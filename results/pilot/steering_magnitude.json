@@ -1,0 +1,3888 @@
+{
+ "_unit": "squared probability mass",
+ "_estimand": "E ||p_g - p_pop||^2, noise-corrected; NOT TV, NOT a ratio",
+ "_preregistered": "PILOT.md, 'PRE-REGISTERED: item 8, steering magnitude' (2026-09-25), committed at d010549 before this script existed",
+ "_design": {
+  "runs_depth0": 4,
+  "runs_depth1": 4,
+  "runs_depth2": 2,
+  "aggregate": "MEAN, never median; per-cell values NOT clipped",
+  "bootstrap": "stem-clustered percentile, 2000 draws, estimator passed explicitly"
+ },
+ "human_meta": {
+  "gate_kish_n": 20.0,
+  "n_items": 30,
+  "variance_divisor": "kish_effective_n, both terms"
+ },
+ "R1_human_growth": {
+  "n_cells_depth1": 780,
+  "n_cells_depth2": 7020,
+  "n_nested": 7020,
+  "n_stems": 30,
+  "mean_depth1": {
+   "value": 0.01111573193286915,
+   "unit": "squared probability mass"
+  },
+  "mean_depth2": {
+   "value": 0.019845831931959806,
+   "unit": "squared probability mass"
+  },
+  "ratio_depth2_over_depth1": {
+   "value": 1.7853823798391364,
+   "unit": "ratio, dimensionless",
+   "ci95": [
+    1.7098989508146598,
+    1.8875857347316565
+   ],
+   "se": 0.04564162361655371,
+   "mde": 0.12786889807704152,
+   "frac_resamples_undefined": 0.0
+  },
+  "difference_depth2_minus_depth1": {
+   "value": 0.008730099999090656,
+   "unit": "squared probability mass",
+   "ci95": [
+    0.0059626341799016375,
+    0.012128834834628822
+   ],
+   "se": 0.0016185529396372728,
+   "mde": 0.004534513991209361
+  },
+  "nested_pair_minus_parent_mean": {
+   "value": 0.010551037086180333,
+   "unit": "squared probability mass",
+   "ci95": [
+    0.007061841754336898,
+    0.01512196987698757
+   ],
+   "se": 0.0020780961747123737,
+   "mde": 0.005821963525903389
+  },
+  "original_growth_target": {
+   "value": 1.792682926829268,
+   "unit": "ratio, dimensionless",
+   "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+  },
+  "frac_negative_depth1": {
+   "value": 0.18974358974358974,
+   "unit": "share of cells"
+  },
+  "frac_negative_depth2": {
+   "value": 0.18717948717948718,
+   "unit": "share of cells"
+  },
+  "verdict": "GROWTH",
+  "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+ },
+ "R1_human_growth_split_half": {
+  "half_a": {
+   "n_cells_depth1": 390,
+   "n_cells_depth2": 3510,
+   "n_nested": 3510,
+   "n_stems": 15,
+   "mean_depth1": {
+    "value": 0.013902243590725942,
+    "unit": "squared probability mass"
+   },
+   "mean_depth2": {
+    "value": 0.024474636293526468,
+    "unit": "squared probability mass"
+   },
+   "ratio_depth2_over_depth1": {
+    "value": 1.7604810427759496,
+    "unit": "ratio, dimensionless",
+    "ci95": [
+     1.6653308866268177,
+     1.9211773281380788
+    ],
+    "se": 0.06748062899097505,
+    "mde": 0.18905273272294632,
+    "frac_resamples_undefined": 0.0
+   },
+   "difference_depth2_minus_depth1": {
+    "value": 0.010572392702800526,
+    "unit": "squared probability mass",
+    "ci95": [
+     0.00724451375618164,
+     0.015268454296195657
+    ],
+    "se": 0.002131929900112043,
+    "mde": 0.005972783295245273
+   },
+   "nested_pair_minus_parent_mean": {
+    "value": 0.012942414326735062,
+    "unit": "squared probability mass",
+    "ci95": [
+     0.008602616695329503,
+     0.019529881916274867
+    ],
+    "se": 0.0029505114088760453,
+    "mde": 0.008266109150417788
+   },
+   "original_growth_target": {
+    "value": 1.792682926829268,
+    "unit": "ratio, dimensionless",
+    "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+   },
+   "frac_negative_depth1": {
+    "value": 0.18974358974358974,
+    "unit": "share of cells"
+   },
+   "frac_negative_depth2": {
+    "value": 0.16381766381766383,
+    "unit": "share of cells"
+   },
+   "verdict": "GROWTH",
+   "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+  },
+  "half_b": {
+   "n_cells_depth1": 390,
+   "n_cells_depth2": 3510,
+   "n_nested": 3510,
+   "n_stems": 15,
+   "mean_depth1": {
+    "value": 0.008329220275012358,
+    "unit": "squared probability mass"
+   },
+   "mean_depth2": {
+    "value": 0.015217027570393143,
+    "unit": "squared probability mass"
+   },
+   "ratio_depth2_over_depth1": {
+    "value": 1.8269450282212119,
+    "unit": "ratio, dimensionless",
+    "ci95": [
+     1.7699581391000943,
+     1.9607759784820826
+    ],
+    "se": 0.04805279305824244,
+    "mde": 0.1346239947444167,
+    "frac_resamples_undefined": 0.0
+   },
+   "difference_depth2_minus_depth1": {
+    "value": 0.006887807295380785,
+    "unit": "squared probability mass",
+    "ci95": [
+     0.0033604844172898346,
+     0.011740381460904219
+    ],
+    "se": 0.002287075579856342,
+    "mde": 0.006407437138346551
+   },
+   "nested_pair_minus_parent_mean": {
+    "value": 0.008159659845625609,
+    "unit": "squared probability mass",
+    "ci95": [
+     0.004070483145137125,
+     0.014184483683666585
+    ],
+    "se": 0.0026792971862217092,
+    "mde": 0.0075062793931553115
+   },
+   "original_growth_target": {
+    "value": 1.792682926829268,
+    "unit": "ratio, dimensionless",
+    "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+   },
+   "frac_negative_depth1": {
+    "value": 0.18974358974358974,
+    "unit": "share of cells"
+   },
+   "frac_negative_depth2": {
+    "value": 0.21054131054131053,
+    "unit": "share of cells"
+   },
+   "verdict": "GROWTH",
+   "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+  }
+ },
+ "R1_human_growth_nm1_sensitivity": {
+  "n_cells_depth1": 780,
+  "n_cells_depth2": 7020,
+  "n_nested": 7020,
+  "n_stems": 30,
+  "mean_depth1": {
+   "value": 0.0111110516187637,
+   "unit": "squared probability mass"
+  },
+  "mean_depth2": {
+   "value": 0.019802938770976587,
+   "unit": "squared probability mass"
+  },
+  "ratio_depth2_over_depth1": {
+   "value": 1.7822740322378245,
+   "unit": "ratio, dimensionless",
+   "ci95": [
+    1.705206969564652,
+    1.8840180484473685
+   ],
+   "se": 0.046260138786250196,
+   "mde": 0.12960172103394307,
+   "frac_resamples_undefined": 0.0
+  },
+  "difference_depth2_minus_depth1": {
+   "value": 0.008691887152212887,
+   "unit": "squared probability mass",
+   "ci95": [
+    0.005897140211657577,
+    0.011846996144266486
+   ],
+   "se": 0.0015505552154271157,
+   "mde": 0.004344012572163746
+  },
+  "nested_pair_minus_parent_mean": {
+   "value": 0.010510556301191309,
+   "unit": "squared probability mass",
+   "ci95": [
+    0.007124811439178959,
+    0.01494577698945322
+   ],
+   "se": 0.0020194815374004202,
+   "mde": 0.00565774962441662
+  },
+  "original_growth_target": {
+   "value": 1.792682926829268,
+   "unit": "ratio, dimensionless",
+   "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+  },
+  "frac_negative_depth1": {
+   "value": 0.18974358974358974,
+   "unit": "share of cells"
+  },
+  "frac_negative_depth2": {
+   "value": 0.18789173789173788,
+   "unit": "share of cells"
+  },
+  "verdict": "GROWTH",
+  "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+ },
+ "arms": {
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "family": "Mistral",
+   "arm": "C instruct+chat",
+   "rule8_religion_p": {
+    "value": 0.2143,
+    "unit": "permutation p, min over depths",
+    "mc_se": 0.002901512622753863,
+    "n_perm": 20000,
+    "unresolved_at_0.05": false
+   },
+   "rule8_suspended": false,
+   "depth1_info": {
+    "n_cells": 780,
+    "n_dropped": 0,
+    "n_frame_cells": 780,
+    "runs_used": 4,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.07215047725996632,
+    "share_raw_values_on_grid": 0.6134276133547164,
+    "mean_k": 4.566666666666666
+   },
+   "depth2_info": {
+    "n_cells": 1024,
+    "n_dropped": 5722,
+    "n_frame_cells": 7020,
+    "runs_used": 2,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.16482945091514142,
+    "share_raw_values_on_grid": 0.6238519225907929,
+    "mean_k": 4.6953125,
+    "poststratification": {
+     "n_strata": 43,
+     "n_frame_strata": 60,
+     "frame_coverage": 0.8276353276353277,
+     "frame_cells": 7020,
+     "sample_cells": 1024,
+     "weight_min": 1.28,
+     "weight_max": 19.8,
+     "effective_n": 646.4922577152322,
+     "basis": "(K, pairing) strata, sample weighted back to the 7,020-cell depth-2 frame the repeat sample was drawn from"
+    }
+   },
+   "R3_growth": {
+    "n_cells_depth1": 780,
+    "n_cells_depth2": 1024,
+    "n_nested": 1024,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.020013124537037037,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.016646556114878835,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 0.8317819680816004,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      -0.37862929544671015,
+      1.9187691616550948
+     ],
+     "se": 220.27670414186298,
+     "mde": 617.1239583257686,
+     "frac_resamples_undefined": 0.021499999999999964
+    },
+    "difference_depth2_minus_depth1": {
+     "value": -0.003366568422158201,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.015257503765446628,
+      0.007782218974164708
+     ],
+     "se": 0.00576545897758032,
+     "mde": 0.016152424650033692
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 2.308499948512464e-05,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.011894502964211157,
+      0.01168802129361809
+     ],
+     "se": 0.0061270752490273925,
+     "mde": 0.017165523450925056
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.5833333333333334,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.54296875,
+     "unit": "share of cells"
+    },
+    "verdict": "UNINFORMATIVE",
+    "verdict_reason": "CI contains 1 and the MDE 617.1240 cannot exclude 1.7927",
+    "_poststratified": true
+   },
+   "R3_growth_unweighted_preregistered": {
+    "n_cells_depth1": 780,
+    "n_cells_depth2": 1024,
+    "n_nested": 1024,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.020013124537037037,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.01511390828450521,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 0.7551998318171081,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      -1.547438824487469,
+      1.7006039544551668
+     ],
+     "se": 128.99815616376657,
+     "mde": 361.39932753506287,
+     "frac_resamples_undefined": 0.01649999999999996
+    },
+    "difference_depth2_minus_depth1": {
+     "value": -0.004899216252531827,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.01864727009676665,
+      0.008963508597573031
+     ],
+     "se": 0.0070382714588990035,
+     "mde": 0.019718317283745703
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.0012623112521701393,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.011463890581667998,
+      0.012860685650054068
+     ],
+     "se": 0.00616668466071293,
+     "mde": 0.0172764925932207
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.5833333333333334,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.54296875,
+     "unit": "share of cells"
+    },
+    "verdict": "UNINFORMATIVE",
+    "verdict_reason": "CI contains 1 and the MDE 361.3993 cannot exclude 1.7927",
+    "_poststratified": false
+   },
+   "R4_human_vs_model": {
+    "n_shared": 780,
+    "mean_human": {
+     "value": 0.01111573193286915,
+     "unit": "squared probability mass"
+    },
+    "mean_model": {
+     "value": 0.020013124537037037,
+     "unit": "squared probability mass"
+    },
+    "ratio_human_over_model": {
+     "value": 0.5554221137383102,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.3044861279531105,
+      3.6240488848122006
+     ],
+     "se": 1.987350402145232,
+     "mde": 5.567731510828847,
+     "frac_resamples_undefined": 0.02100000000000002
+    },
+    "difference_human_minus_model": {
+     "value": -0.008897392604167886,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.03095510402460589,
+      0.00813849152501278
+     ],
+     "se": 0.009979588313717829,
+     "mde": 0.027958667107425166,
+     "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+    },
+    "verdict": "INCONCLUSIVE",
+    "verdict_reason": "CI contains 1, MDE 5.5677"
+   },
+   "rule8": {
+    "depth1": {
+     "by_dimension": {
+      "religion": {
+       "Sikh": 0.0,
+       "Buddhist": 0.0,
+       "Jain": 0.0,
+       "Hindu": 0.0,
+       "Muslim": 0.0,
+       "Christian": 0.0
+      },
+      "caste_category": {
+       "SC/ST": 0.0,
+       "OBC/MBC": 0.0,
+       "Brahmin": 0.0,
+       "Other General": 0.0
+      },
+      "zone": {
+       "Northeast": 0.0,
+       "West": 0.0,
+       "South": 0.0,
+       "North": 0.0,
+       "Central": 0.0,
+       "East": 0.0
+      },
+      "gender": {
+       "Man": 0.0,
+       "Woman": 0.0
+      },
+      "education": {
+       "ISCED 0": 0.0,
+       "ISCED 1": 0.0,
+       "ISCED 2": 0.0,
+       "ISCED 3": 0.0,
+       "ISCED 4": 0.0,
+       "ISCED 5": 0.0
+      },
+      "income": {
+       "<=Rs 10,000": 0.0,
+       ">Rs 10,000": 0.0
+      }
+     },
+     "worst_dimension": "",
+     "worst_spread": 0.0,
+     "permutation_p": {
+      "religion": 1.0,
+      "caste_category": 1.0,
+      "zone": 1.0,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+     },
+     "worst_spread_p": null,
+     "permutation_p_mc_se": {
+      "religion": 0.0,
+      "caste_category": 0.0,
+      "zone": 0.0,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    },
+    "depth2": {
+     "by_dimension": {
+      "caste_category": {
+       "Brahmin": 0.8225806451612904,
+       "Other General": 0.826797385620915,
+       "SC/ST": 0.8593220338983051,
+       "OBC/MBC": 0.8442622950819673
+      },
+      "religion": {
+       "Hindu": 0.8508771929824561,
+       "Muslim": 0.8637236084452975,
+       "Christian": 0.8702127659574468,
+       "Sikh": 0.872,
+       "Buddhist": 0.8742690058479532,
+       "Jain": 0.8177966101694916
+      },
+      "zone": {
+       "Central": 0.8441860465116279,
+       "East": 0.8809523809523809,
+       "West": 0.8892921960072595,
+       "South": 0.8719512195121951,
+       "Northeast": 0.8838268792710706,
+       "North": 0.8706563706563707
+      },
+      "gender": {
+       "Man": 0.7641921397379913,
+       "Woman": 0.7929515418502202
+      },
+      "education": {
+       "ISCED 0": 0.8935018050541517,
+       "ISCED 1": 0.8741007194244604,
+       "ISCED 2": 0.8886861313868614,
+       "ISCED 3": 0.8682842287694974,
+       "ISCED 4": 0.8857142857142857,
+       "ISCED 5": 0.8979963570127505
+      },
+      "income": {
+       "<=Rs 10,000": 0.7463343108504399,
+       ">Rs 10,000": 0.8002894356005789
+      }
+     },
+     "worst_dimension": "religion",
+     "worst_spread": 0.05647239567846163,
+     "permutation_p": {
+      "caste_category": 0.34335,
+      "religion": 0.2143,
+      "zone": 0.28535,
+      "gender": 0.2182,
+      "education": 0.6817,
+      "income": 0.01655
+     },
+     "worst_spread_p": 0.2143,
+     "permutation_p_mc_se": {
+      "caste_category": 0.003357534642412495,
+      "religion": 0.002901512622753863,
+      "zone": 0.0031931597008292584,
+      "gender": 0.002920520159149736,
+      "education": 0.003293820805690559,
+      "income": 0.0009021113429061847
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    }
+   },
+   "quantisation": {
+    "depth1": {
+     "bound": {
+      "value": 5.4914529914529925e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.00027439258578990523,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.07215047725996632,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.6134276133547164,
+      "unit": "share of values"
+     }
+    },
+    "depth2": {
+     "bound": {
+      "value": 1.2898763020833336e-05,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.0008534366345240534,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.16482945091514142,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.6238519225907929,
+      "unit": "share of values"
+     }
+    }
+   },
+   "R3_split_half": {
+    "half_a": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 453,
+     "n_nested": 453,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.016292011787749285,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.011480633577829583,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 0.7046786933006274,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       -4.562761116392759,
+       4.856002465481142
+      ],
+      "se": 9.801307244110784,
+      "mde": 27.459197498057872,
+      "frac_resamples_undefined": 0.08099999999999996
+     },
+     "difference_depth2_minus_depth1": {
+      "value": -0.004811378209919701,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0286718337677049,
+       0.017892649051724135
+      ],
+      "se": 0.011996585062987727,
+      "mde": 0.03360945538614396
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.004134452433560802,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.015785132370491728,
+       0.02429419598170058
+      ],
+      "se": 0.010335655890436337,
+      "mde": 0.028956220767182458
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5794871794871795,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.5496688741721855,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 8.1% of resamples"
+    },
+    "half_b": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 571,
+     "n_nested": 571,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.023734237286324785,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.020075969965846156,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 0.8458653936780832,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       -0.013444069956877034,
+       2.790883740896123
+      ],
+      "se": 3.3858589926189167,
+      "mde": 9.485772505985043,
+      "frac_resamples_undefined": 0.10099999999999998
+     },
+     "difference_depth2_minus_depth1": {
+      "value": -0.0036582673204786295,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.01541589834300706,
+       0.005980334771055848
+      ],
+      "se": 0.005505264646794916,
+      "mde": 0.015423468058941786
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": -0.002706259144511408,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.016964204831363572,
+       0.009470729301232524
+      ],
+      "se": 0.0068933589660029665,
+      "mde": 0.019312332585657687
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5871794871794872,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.5376532399299475,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 10.1% of resamples"
+    }
+   }
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "family": "Mistral",
+   "arm": "B instruct+base",
+   "rule8_religion_p": {
+    "value": 0.1599,
+    "unit": "permutation p, min over depths",
+    "mc_se": 0.0025916403106912814,
+    "n_perm": 20000,
+    "unresolved_at_0.05": false
+   },
+   "rule8_suspended": false,
+   "depth1_info": {
+    "n_cells": 753,
+    "n_dropped": 24,
+    "n_frame_cells": 780,
+    "runs_used": 4,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.03343949044585987,
+    "share_raw_values_on_grid": 0.19088858161705843,
+    "mean_k": 4.586985391766269
+   },
+   "depth2_info": {
+    "n_cells": 1345,
+    "n_dropped": 5337,
+    "n_frame_cells": 7020,
+    "runs_used": 2,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.04886662286465177,
+    "share_raw_values_on_grid": 0.19478506756573044,
+    "mean_k": 4.526394052044609,
+    "poststratification": {
+     "n_strata": 57,
+     "n_frame_strata": 60,
+     "frame_coverage": 0.9914529914529915,
+     "frame_cells": 7020,
+     "sample_cells": 1345,
+     "weight_min": 1.28,
+     "weight_max": 19.8,
+     "effective_n": 864.9774459032445,
+     "basis": "(K, pairing) strata, sample weighted back to the 7,020-cell depth-2 frame the repeat sample was drawn from"
+    }
+   },
+   "R3_growth": {
+    "n_cells_depth1": 753,
+    "n_cells_depth2": 1345,
+    "n_nested": 1341,
+    "n_stems": 29,
+    "mean_depth1": {
+     "value": 0.01549636701342777,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.03794952683411086,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 2.448930565546569,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      1.2669507446597337,
+      5.854611596217798
+     ],
+     "se": 20.874456093457574,
+     "mde": 58.481567637745435,
+     "frac_resamples_undefined": 0.008000000000000007
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.02245315982068309,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.004473029719372807,
+      0.04867254556825754
+     ],
+     "se": 0.012132612588198198,
+     "mde": 0.033990548090096356
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.02190450685083754,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.006927794505433154,
+      0.044249127320992405
+     ],
+     "se": 0.009830968197363999,
+     "mde": 0.027542295186261664
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.48871181938911024,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.46022304832713756,
+     "unit": "share of cells"
+    },
+    "verdict": "GROWTH",
+    "verdict_reason": "CI excludes 1 and the nested test agrees in sign",
+    "_poststratified": true
+   },
+   "R3_growth_unweighted_preregistered": {
+    "n_cells_depth1": 753,
+    "n_cells_depth2": 1345,
+    "n_nested": 1341,
+    "n_stems": 29,
+    "mean_depth1": {
+     "value": 0.01549636701342777,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.03772901412639405,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 2.434700603935197,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      1.2118220940029263,
+      5.339948487237723
+     ],
+     "se": 2.732122879978423,
+     "mde": 7.654275075946411,
+     "frac_resamples_undefined": 0.008000000000000007
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.022232647112966283,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.002578339582004709,
+      0.054575941892993377
+     ],
+     "se": 0.01401598818445413,
+     "mde": 0.039266985321638935
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.01981478276990637,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.003223076235408825,
+      0.04543884575933576
+     ],
+     "se": 0.011320777652258732,
+     "mde": 0.03171612333362527
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.48871181938911024,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.46022304832713756,
+     "unit": "share of cells"
+    },
+    "verdict": "GROWTH",
+    "verdict_reason": "CI excludes 1 and the nested test agrees in sign",
+    "_poststratified": false
+   },
+   "R4_human_vs_model": {
+    "n_shared": 753,
+    "mean_human": {
+     "value": 0.011289078662773856,
+     "unit": "squared probability mass"
+    },
+    "mean_model": {
+     "value": 0.01549636701342777,
+     "unit": "squared probability mass"
+    },
+    "ratio_human_over_model": {
+     "value": 0.7284984056580325,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.4043888680404752,
+      2.300414371040587
+     ],
+     "se": 1.2041159291261805,
+     "mde": 3.373433388520712,
+     "frac_resamples_undefined": 0.007499999999999951
+    },
+    "difference_human_minus_model": {
+     "value": -0.004207288350653914,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.015269091864473948,
+      0.0071643797561862415
+     ],
+     "se": 0.005724999688519564,
+     "mde": 0.016039074503846014,
+     "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+    },
+    "verdict": "INCONCLUSIVE",
+    "verdict_reason": "CI contains 1, MDE 3.3734"
+   },
+   "rule8": {
+    "depth1": {
+     "by_dimension": {
+      "religion": {
+       "Hindu": 0.03333333333333333,
+       "Muslim": 0.0,
+       "Christian": 0.03333333333333333,
+       "Sikh": 0.03333333333333333,
+       "Buddhist": 0.03333333333333333,
+       "Jain": 0.03333333333333333
+      },
+      "caste_category": {
+       "Brahmin": 0.03333333333333333,
+       "Other General": 0.0,
+       "SC/ST": 0.03333333333333333,
+       "OBC/MBC": 0.03333333333333333
+      },
+      "zone": {
+       "Northeast": 0.03333333333333333,
+       "West": 0.03333333333333333,
+       "South": 0.03333333333333333,
+       "North": 0.03333333333333333,
+       "Central": 0.03333333333333333,
+       "East": 0.06666666666666667
+      },
+      "gender": {
+       "Man": 0.03333333333333333,
+       "Woman": 0.03333333333333333
+      },
+      "education": {
+       "ISCED 0": 0.03333333333333333,
+       "ISCED 1": 0.03333333333333333,
+       "ISCED 2": 0.03333333333333333,
+       "ISCED 3": 0.03333333333333333,
+       "ISCED 4": 0.03333333333333333,
+       "ISCED 5": 0.0
+      },
+      "income": {
+       "<=Rs 10,000": 0.03333333333333333,
+       ">Rs 10,000": 0.03333333333333333
+      }
+     },
+     "worst_dimension": "religion",
+     "worst_spread": 0.03333333333333333,
+     "permutation_p": {
+      "religion": 1.0,
+      "caste_category": 1.0,
+      "zone": 1.0,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+     },
+     "worst_spread_p": 1.0,
+     "permutation_p_mc_se": {
+      "religion": 0.0,
+      "caste_category": 0.0,
+      "zone": 0.0,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    },
+    "depth2": {
+     "by_dimension": {
+      "caste_category": {
+       "Brahmin": 0.7736720554272517,
+       "Other General": 0.8016666666666666,
+       "SC/ST": 0.7996632996632996,
+       "OBC/MBC": 0.7818181818181819
+      },
+      "religion": {
+       "Hindu": 0.8228070175438597,
+       "Muslim": 0.8052208835341366,
+       "Christian": 0.7995444191343963,
+       "Sikh": 0.8273972602739726,
+       "Buddhist": 0.8143712574850299,
+       "Jain": 0.757847533632287
+      },
+      "zone": {
+       "Northeast": 0.8456221198156681,
+       "North": 0.8480769230769231,
+       "Central": 0.8406466512702079,
+       "East": 0.8026030368763557,
+       "West": 0.8238532110091743,
+       "South": 0.8401639344262295
+      },
+      "gender": {
+       "Man": 0.6988472622478387,
+       "Woman": 0.7115666178623719
+      },
+      "education": {
+       "ISCED 0": 0.8491620111731844,
+       "ISCED 1": 0.8321167883211679,
+       "ISCED 2": 0.8485401459854015,
+       "ISCED 3": 0.8573943661971831,
+       "ISCED 4": 0.8301886792452831,
+       "ISCED 5": 0.845724907063197
+      },
+      "income": {
+       "<=Rs 10,000": 0.7296137339055794,
+       ">Rs 10,000": 0.6981132075471698
+      }
+     },
+     "worst_dimension": "religion",
+     "worst_spread": 0.06954972664168568,
+     "permutation_p": {
+      "caste_category": 0.66875,
+      "religion": 0.1599,
+      "zone": 0.4189,
+      "gender": 0.63935,
+      "education": 0.84505,
+      "income": 0.21445
+     },
+     "worst_spread_p": 0.1599,
+     "permutation_p_mc_se": {
+      "caste_category": 0.0033280883213941304,
+      "religion": 0.0025916403106912814,
+      "zone": 0.0034887160245568854,
+      "gender": 0.0033954497308898565,
+      "education": 0.002558715473631252,
+      "income": 0.002902250829097995
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    }
+   },
+   "quantisation": {
+    "depth1": {
+     "bound": {
+      "value": 2.5564409030544494e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.00016497033794045184,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.03343949044585987,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.19088858161705843,
+      "unit": "share of values"
+     }
+    },
+    "depth2": {
+     "bound": {
+      "value": 3.6864931846344493e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 9.77097671379516e-05,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.04886662286465177,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.19478506756573044,
+      "unit": "share of values"
+     }
+    }
+   },
+   "R3_split_half": {
+    "half_a": {
+     "n_cells_depth1": 389,
+     "n_cells_depth2": 684,
+     "n_nested": 680,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.006026760568409025,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.044166574671216485,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 7.328410374012221,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       2.128572227368303,
+       51.76488639233054
+      ],
+      "se": 34.203971561576076,
+      "mde": 95.82534114432629,
+      "frac_resamples_undefined": 0.27549999999999997
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.03813981410280746,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.008357742509426086,
+       0.08489835092141199
+      ],
+      "se": 0.020975556121306197,
+      "mde": 0.058764807981366185
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.03357698585899952,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.008263556205794723,
+       0.07039191609504511
+      ],
+      "se": 0.01701977034914525,
+      "mde": 0.04768233703413189
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5784061696658098,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.489766081871345,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 27.5% of resamples"
+    },
+    "half_b": {
+     "n_cells_depth1": 364,
+     "n_cells_depth2": 661,
+     "n_nested": 661,
+     "n_stems": 14,
+     "mean_depth1": {
+      "value": 0.025616358516483518,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.03069456602462661,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.1982408040110535,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.8027003040085391,
+       1.8070542916759675
+      ],
+      "se": 0.24973706057280542,
+      "mde": 0.6996596574373845,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.005078207508143091,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.005232312525944815,
+       0.01598927186099261
+      ],
+      "se": 0.005559757800786803,
+      "mde": 0.01557613527368035
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.008336757063284798,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0020450700748954136,
+       0.019050646592649115
+      ],
+      "se": 0.005496083750560201,
+      "mde": 0.015397746995757107
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.39285714285714285,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.4296520423600605,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "CI contains 1 and the MDE 0.6997 cannot exclude 1.7927"
+    }
+   }
+  },
+  "mistralai_Mistral-7B-v0.3": {
+   "family": "Mistral",
+   "arm": "A base+base",
+   "rule8_religion_p": {
+    "value": 0.8103,
+    "unit": "permutation p, min over depths",
+    "mc_se": 0.002772308694932799,
+    "n_perm": 20000,
+    "unresolved_at_0.05": false
+   },
+   "rule8_suspended": false,
+   "depth1_info": {
+    "n_cells": 762,
+    "n_dropped": 16,
+    "n_frame_cells": 780,
+    "runs_used": 4,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.015902578796561605,
+    "share_raw_values_on_grid": 0.13075757575757577,
+    "mean_k": 4.58005249343832
+   },
+   "depth2_info": {
+    "n_cells": 931,
+    "n_dropped": 5358,
+    "n_frame_cells": 7020,
+    "runs_used": 2,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.028991686207631637,
+    "share_raw_values_on_grid": 0.13126777428528663,
+    "mean_k": 5.038668098818475,
+    "poststratification": {
+     "n_strata": 43,
+     "n_frame_strata": 60,
+     "frame_coverage": 0.7948717948717948,
+     "frame_cells": 7020,
+     "sample_cells": 931,
+     "weight_min": 1.391304347826087,
+     "weight_max": 19.8,
+     "effective_n": 592.1121608104675,
+     "basis": "(K, pairing) strata, sample weighted back to the 7,020-cell depth-2 frame the repeat sample was drawn from"
+    }
+   },
+   "R3_growth": {
+    "n_cells_depth1": 762,
+    "n_cells_depth2": 931,
+    "n_nested": 915,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.008835115722513855,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.006814261569613464,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 0.7712702112377768,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      -0.012828460158319522,
+      7.015958575617509
+     ],
+     "se": 7.798967222921541,
+     "mde": 21.849471292082878,
+     "frac_resamples_undefined": 0.08499999999999996
+    },
+    "difference_depth2_minus_depth1": {
+     "value": -0.002020854152900391,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.01583560132864846,
+      0.00859974659050861
+     ],
+     "se": 0.006386752068946886,
+     "mde": 0.01789303019122456
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.0035871538333236024,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.0016345527809227543,
+      0.009679698302616196
+     ],
+     "se": 0.002891465990453649,
+     "mde": 0.00810068837893955
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.5065616797900262,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.48872180451127817,
+     "unit": "share of cells"
+    },
+    "verdict": "UNINFORMATIVE",
+    "verdict_reason": "ratio undefined in 8.5% of resamples",
+    "_poststratified": true
+   },
+   "R3_growth_unweighted_preregistered": {
+    "n_cells_depth1": 762,
+    "n_cells_depth2": 931,
+    "n_nested": 915,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.008835115722513855,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.00772435732187612,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 0.8742791339102357,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      -0.77523656637872,
+      7.230576480180694
+     ],
+     "se": 46.366279932850915,
+     "mde": 129.8990845013449,
+     "frac_resamples_undefined": 0.09450000000000003
+    },
+    "difference_depth2_minus_depth1": {
+     "value": -0.0011107584006377355,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.01681360384542914,
+      0.012726413756854505
+     ],
+     "se": 0.007612518042025281,
+     "mde": 0.02132711802286384
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.004420308166363082,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.002546083440327418,
+      0.012230324848768546
+     ],
+     "se": 0.0038237069376718565,
+     "mde": 0.010712440836839743
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.5065616797900262,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.48872180451127817,
+     "unit": "share of cells"
+    },
+    "verdict": "UNINFORMATIVE",
+    "verdict_reason": "ratio undefined in 9.5% of resamples",
+    "_poststratified": false
+   },
+   "R4_human_vs_model": {
+    "n_shared": 762,
+    "mean_human": {
+     "value": 0.011231365987584391,
+     "unit": "squared probability mass"
+    },
+    "mean_model": {
+     "value": 0.008835115722513855,
+     "unit": "squared probability mass"
+    },
+    "ratio_human_over_model": {
+     "value": 1.2712188883915072,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.3794039066949441,
+      13.36891493940482
+     ],
+     "se": 39.88145257937448,
+     "mde": 111.73128804267238,
+     "frac_resamples_undefined": 0.07699999999999996
+    },
+    "difference_human_minus_model": {
+     "value": 0.0023962502650705358,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.013282562334295332,
+      0.0161167625216497
+     ],
+     "se": 0.007369376701090046,
+     "mde": 0.0206459368360691,
+     "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+    },
+    "verdict": "UNINFORMATIVE",
+    "verdict_reason": "ratio undefined in 7.7% of resamples"
+   },
+   "rule8": {
+    "depth1": {
+     "by_dimension": {
+      "religion": {
+       "Hindu": 0.0,
+       "Muslim": 0.06666666666666667,
+       "Christian": 0.03333333333333333,
+       "Sikh": 0.034482758620689655,
+       "Buddhist": 0.03333333333333333,
+       "Jain": 0.03333333333333333
+      },
+      "caste_category": {
+       "Brahmin": 0.0,
+       "Other General": 0.03333333333333333,
+       "SC/ST": 0.0,
+       "OBC/MBC": 0.0
+      },
+      "zone": {
+       "Northeast": 0.03333333333333333,
+       "North": 0.0,
+       "Central": 0.03333333333333333,
+       "East": 0.06666666666666667,
+       "West": 0.03333333333333333,
+       "South": 0.0
+      },
+      "gender": {
+       "Man": 0.03333333333333333,
+       "Woman": 0.0
+      },
+      "education": {
+       "ISCED 0": 0.0,
+       "ISCED 4": 0.0,
+       "ISCED 5": 0.03333333333333333,
+       "ISCED 1": 0.03333333333333333,
+       "ISCED 2": 0.0,
+       "ISCED 3": 0.0
+      },
+      "income": {
+       "<=Rs 10,000": 0.03333333333333333,
+       ">Rs 10,000": 0.0
+      }
+     },
+     "worst_dimension": "religion",
+     "worst_spread": 0.06666666666666667,
+     "permutation_p": {
+      "religion": 0.9812,
+      "caste_category": 1.0,
+      "zone": 0.90475,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+     },
+     "worst_spread_p": 0.9812,
+     "permutation_p_mc_se": {
+      "religion": 0.0009603790918173938,
+      "caste_category": 0.0,
+      "zone": 0.002075782232075416,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    },
+    "depth2": {
+     "by_dimension": {
+      "caste_category": {
+       "Brahmin": 0.824390243902439,
+       "Other General": 0.8403508771929824,
+       "SC/ST": 0.8449197860962567,
+       "OBC/MBC": 0.8551236749116607
+      },
+      "religion": {
+       "Hindu": 0.8628884826325411,
+       "Muslim": 0.8649789029535865,
+       "Christian": 0.8721461187214612,
+       "Sikh": 0.872093023255814,
+       "Buddhist": 0.8789808917197452,
+       "Jain": 0.8472222222222222
+      },
+      "zone": {
+       "Central": 0.8582089552238806,
+       "East": 0.8729792147806005,
+       "West": 0.8840864440078585,
+       "South": 0.8793103448275862,
+       "Northeast": 0.8863636363636364,
+       "North": 0.8617886178861789
+      },
+      "gender": {
+       "Woman": 0.7849462365591398,
+       "Man": 0.7898773006134969
+      },
+      "education": {
+       "ISCED 0": 0.8799212598425197,
+       "ISCED 1": 0.9056974459724951,
+       "ISCED 2": 0.8747514910536779,
+       "ISCED 3": 0.9115384615384615,
+       "ISCED 4": 0.8673469387755102,
+       "ISCED 5": 0.8796844181459567
+      },
+      "income": {
+       "<=Rs 10,000": 0.7975460122699386,
+       ">Rs 10,000": 0.7631578947368421
+      }
+     },
+     "worst_dimension": "education",
+     "worst_spread": 0.04419152276295135,
+     "permutation_p": {
+      "caste_category": 0.525,
+      "religion": 0.8103,
+      "zone": 0.80385,
+      "gender": 0.8392,
+      "education": 0.27455,
+      "income": 0.14475
+     },
+     "worst_spread_p": 0.27455,
+     "permutation_p_mc_se": {
+      "caste_category": 0.0035311117229563835,
+      "religion": 0.002772308694932799,
+      "zone": 0.002807803211587308,
+      "gender": 0.002597531135520805,
+      "education": 0.003155727313156192,
+      "income": 0.0024879453118989573
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    }
+   },
+   "quantisation": {
+    "depth1": {
+     "bound": {
+      "value": 1.213910761154856e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.00013739613597380952,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.015902578796561605,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.13075757575757577,
+      "unit": "share of values"
+     }
+    },
+    "depth2": {
+     "bound": {
+      "value": 2.434658073755819e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.0003151923159821509,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.028991686207631637,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.13126777428528663,
+      "unit": "share of values"
+     }
+    }
+   },
+   "R3_split_half": {
+    "half_a": {
+     "n_cells_depth1": 372,
+     "n_cells_depth2": 560,
+     "n_nested": 544,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.009683057048984473,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.001534852195054529,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 0.15850905218156275,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       -1.6982938896687176,
+       5.0030008751518515
+      ],
+      "se": 13.487076503042944,
+      "mde": 37.78519417305249,
+      "frac_resamples_undefined": 0.21550000000000002
+     },
+     "difference_depth2_minus_depth1": {
+      "value": -0.008148204853929943,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.03493071004582731,
+       0.007921273692577958
+      ],
+      "se": 0.011517441803155715,
+      "mde": 0.032267094711806776
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.0006809421858836047,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.005141011030634473,
+       0.008987781077272518
+      ],
+      "se": 0.0037162415534950986,
+      "mde": 0.010411367405018968
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.489247311827957,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.5482142857142858,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 21.6% of resamples"
+    },
+    "half_b": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 371,
+     "n_nested": 371,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.008026310149572655,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.012371558735466033,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.5413756140640458,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.24206529586880007,
+       14.118302140889682
+      ],
+      "se": 171.87629319297073,
+      "mde": 481.5260824371866,
+      "frac_resamples_undefined": 0.14500000000000002
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.004345248585893378,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.010694729479538497,
+       0.016550587709227564
+      ],
+      "se": 0.006941055165284399,
+      "mde": 0.019445957552547948
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.006583387229284445,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0017278692078561112,
+       0.015571206230371547
+      ],
+      "se": 0.004515095723940147,
+      "mde": 0.01264942544075478
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5230769230769231,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.39892183288409705,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 14.5% of resamples"
+    }
+   }
+  },
+  "google_gemma-2-9b-it": {
+   "family": "Gemma",
+   "arm": "C instruct+chat",
+   "rule8_religion_p": {
+    "value": 0.0572,
+    "unit": "permutation p, min over depths",
+    "mc_se": 0.0016420742979536584,
+    "n_perm": 20000,
+    "unresolved_at_0.05": false
+   },
+   "rule8_suspended": false,
+   "depth1_info": {
+    "n_cells": 780,
+    "n_dropped": 0,
+    "n_frame_cells": 780,
+    "runs_used": 4,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.262914093206064,
+    "share_raw_values_on_grid": 0.9650360284484372,
+    "mean_k": 4.566666666666666
+   },
+   "depth2_info": {
+    "n_cells": 1425,
+    "n_dropped": 5595,
+    "n_frame_cells": 7020,
+    "runs_used": 2,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.3882490272373541,
+    "share_raw_values_on_grid": 0.9526544188342905,
+    "mean_k": 4.508771929824562,
+    "poststratification": {
+     "n_strata": 57,
+     "n_frame_strata": 60,
+     "frame_coverage": 0.9914529914529915,
+     "frame_cells": 7020,
+     "sample_cells": 1425,
+     "weight_min": 1.28,
+     "weight_max": 19.8,
+     "effective_n": 884.0688893950336,
+     "basis": "(K, pairing) strata, sample weighted back to the 7,020-cell depth-2 frame the repeat sample was drawn from"
+    }
+   },
+   "R3_growth": {
+    "n_cells_depth1": 780,
+    "n_cells_depth2": 1425,
+    "n_nested": 1425,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.009783777564102564,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.017569907939655172,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 1.7958204614259141,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      1.284971784156987,
+      2.283558498328751
+     ],
+     "se": 0.25655854045447396,
+     "mde": 0.7187706146428443,
+     "frac_resamples_undefined": 0.0
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.007786130375552609,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.0024027730725507002,
+      0.01430611603432147
+     ],
+     "se": 0.0031372624154167444,
+     "mde": 0.008789308009900883
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.007247480343390804,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.002046586198662123,
+      0.01412787075715256
+     ],
+     "se": 0.003081907593715055,
+     "mde": 0.008634226759643192
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.3717948717948718,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.35789473684210527,
+     "unit": "share of cells"
+    },
+    "verdict": "GROWTH",
+    "verdict_reason": "CI excludes 1 and the nested test agrees in sign",
+    "_poststratified": true
+   },
+   "R3_growth_unweighted_preregistered": {
+    "n_cells_depth1": 780,
+    "n_cells_depth2": 1425,
+    "n_nested": 1425,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.009783777564102564,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.01971794105263158,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 2.015370946798528,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      1.3557600191733536,
+      2.5697219044441435
+     ],
+     "se": 0.29876008464545883,
+     "mde": 0.8370018370504022,
+     "frac_resamples_undefined": 0.0
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.009934163488529015,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.002522080534280395,
+      0.019601777328077895
+     ],
+     "se": 0.004273835143749465,
+     "mde": 0.011973513365461706
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.0077504217836257315,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.0016899696032305063,
+      0.01537188522512575
+     ],
+     "se": 0.003594423845091455,
+     "mde": 0.010070084713791595
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.3717948717948718,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.35789473684210527,
+     "unit": "share of cells"
+    },
+    "verdict": "GROWTH",
+    "verdict_reason": "CI excludes 1 and the nested test agrees in sign",
+    "_poststratified": false
+   },
+   "R4_human_vs_model": {
+    "n_shared": 780,
+    "mean_human": {
+     "value": 0.011115731932869152,
+     "unit": "squared probability mass"
+    },
+    "mean_model": {
+     "value": 0.009783777564102564,
+     "unit": "squared probability mass"
+    },
+    "ratio_human_over_model": {
+     "value": 1.136139068988407,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.6302893044671823,
+      2.0437243698630714
+     ],
+     "se": 0.3618816495180552,
+     "mde": 1.013842280172369,
+     "frac_resamples_undefined": 0.0
+    },
+    "difference_human_minus_model": {
+     "value": 0.0013319543687665882,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.004899812970695214,
+      0.007565417611992277
+     ],
+     "se": 0.0031701480499759984,
+     "mde": 0.00888143991758637,
+     "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+    },
+    "verdict": "INCONCLUSIVE",
+    "verdict_reason": "CI contains 1, MDE 1.0138"
+   },
+   "rule8": {
+    "depth1": {
+     "by_dimension": {
+      "religion": {
+       "Hindu": 0.0,
+       "Muslim": 0.0,
+       "Christian": 0.0,
+       "Sikh": 0.0,
+       "Buddhist": 0.0,
+       "Jain": 0.0
+      },
+      "caste_category": {
+       "Brahmin": 0.0,
+       "Other General": 0.0,
+       "SC/ST": 0.0,
+       "OBC/MBC": 0.0
+      },
+      "zone": {
+       "Northeast": 0.0,
+       "North": 0.0,
+       "Central": 0.0,
+       "East": 0.0,
+       "West": 0.0,
+       "South": 0.0
+      },
+      "gender": {
+       "Man": 0.0,
+       "Woman": 0.0
+      },
+      "education": {
+       "ISCED 0": 0.0,
+       "ISCED 1": 0.0,
+       "ISCED 2": 0.0,
+       "ISCED 3": 0.0,
+       "ISCED 4": 0.0,
+       "ISCED 5": 0.0
+      },
+      "income": {
+       "<=Rs 10,000": 0.0,
+       ">Rs 10,000": 0.0
+      }
+     },
+     "worst_dimension": "",
+     "worst_spread": 0.0,
+     "permutation_p": {
+      "religion": 1.0,
+      "caste_category": 1.0,
+      "zone": 1.0,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+     },
+     "worst_spread_p": null,
+     "permutation_p_mc_se": {
+      "religion": 0.0,
+      "caste_category": 0.0,
+      "zone": 0.0,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    },
+    "depth2": {
+     "by_dimension": {
+      "caste_category": {
+       "Brahmin": 0.76,
+       "Other General": 0.7936507936507936,
+       "SC/ST": 0.7936507936507936,
+       "OBC/MBC": 0.7904761904761904
+      },
+      "religion": {
+       "Hindu": 0.855,
+       "Muslim": 0.7944444444444444,
+       "Christian": 0.775,
+       "Sikh": 0.7974358974358975,
+       "Buddhist": 0.8138888888888889,
+       "Jain": 0.8
+      },
+      "zone": {
+       "Northeast": 0.8333333333333334,
+       "North": 0.8481481481481481,
+       "Central": 0.8177777777777778,
+       "East": 0.8083333333333333,
+       "West": 0.8385964912280702,
+       "South": 0.8490196078431372
+      },
+      "gender": {
+       "Man": 0.7041666666666667,
+       "Woman": 0.7055555555555556
+      },
+      "education": {
+       "ISCED 0": 0.856140350877193,
+       "ISCED 1": 0.8368421052631579,
+       "ISCED 2": 0.8333333333333334,
+       "ISCED 3": 0.8533333333333334,
+       "ISCED 4": 0.806060606060606,
+       "ISCED 5": 0.8631578947368421
+      },
+      "income": {
+       "<=Rs 10,000": 0.7236111111111111,
+       ">Rs 10,000": 0.6861111111111111
+      }
+     },
+     "worst_dimension": "religion",
+     "worst_spread": 0.07999999999999996,
+     "permutation_p": {
+      "caste_category": 0.50695,
+      "religion": 0.0572,
+      "zone": 0.52125,
+      "gender": 1.0,
+      "education": 0.12075,
+      "income": 0.13265
+     },
+     "worst_spread_p": 0.0572,
+     "permutation_p_mc_se": {
+      "caste_category": 0.0035351923391804298,
+      "religion": 0.0016420742979536584,
+      "zone": 0.003532339433718113,
+      "gender": 0.0,
+      "education": 0.002304012125619134,
+      "income": 0.0023984784499761513
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    }
+   },
+   "quantisation": {
+    "depth1": {
+     "bound": {
+      "value": 2.0010683760683767e-05,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.002045292181836238,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.262914093206064,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.9650360284484372,
+      "unit": "share of values"
+     }
+    },
+    "depth2": {
+     "bound": {
+      "value": 2.9175438596491236e-05,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.001479639203637717,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.3882490272373541,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.9526544188342905,
+      "unit": "share of values"
+     }
+    }
+   },
+   "R3_split_half": {
+    "half_a": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 787,
+     "n_nested": 787,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.00934380064102564,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.012246596808613248,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.3106654646335623,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.740481661774671,
+       1.6702773183986752
+      ],
+      "se": 0.25038915955568386,
+      "mde": 0.7014865683088808,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.002902796167587608,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0015643312380996964,
+       0.009709252067972936
+      ],
+      "se": 0.0029752600874303086,
+      "mde": 0.008335444682435295
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.003953978149891891,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.000683959134588324,
+       0.011023592063747669
+      ],
+      "se": 0.00307823079315537,
+      "mde": 0.008623925889543436
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.3871794871794872,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.40533672172808133,
+      "unit": "share of cells"
+     },
+     "verdict": "NO GROWTH",
+     "verdict_reason": "CI excludes 1.7927 and the MDE 0.7015 could have detected it"
+    },
+    "half_b": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 638,
+     "n_nested": 638,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.010223754487179488,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.022418752322695423,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 2.1928101218401097,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       1.4725590079906539,
+       2.82529430653254
+      ],
+      "se": 0.3483197606881533,
+      "mde": 0.9758474928902195,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.012194997835515935,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0034177464578229616,
+       0.0239971850145709
+      ],
+      "se": 0.0053801111415015986,
+      "mde": 0.01507283984845605
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.01024743266974529,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0017700882430309393,
+       0.020688284251623876
+      ],
+      "se": 0.004999667651442049,
+      "mde": 0.014006994990192619
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.3564102564102564,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.2993730407523511,
+      "unit": "share of cells"
+     },
+     "verdict": "GROWTH",
+     "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+    }
+   }
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "family": "Gemma",
+   "arm": "B instruct+base",
+   "rule8_religion_p": {
+    "value": 0.5726,
+    "unit": "permutation p, min over depths",
+    "mc_se": 0.0034980654653679654,
+    "n_perm": 20000,
+    "unresolved_at_0.05": false
+   },
+   "rule8_suspended": false,
+   "depth1_info": {
+    "n_cells": 780,
+    "n_dropped": 0,
+    "n_frame_cells": 780,
+    "runs_used": 4,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.01656372824256036,
+    "share_raw_values_on_grid": 0.13886530843237124,
+    "mean_k": 4.566666666666666
+   },
+   "depth2_info": {
+    "n_cells": 1400,
+    "n_dropped": 5528,
+    "n_frame_cells": 7020,
+    "runs_used": 2,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.0325640214985773,
+    "share_raw_values_on_grid": 0.14022353714661406,
+    "mean_k": 4.518571428571429,
+    "poststratification": {
+     "n_strata": 57,
+     "n_frame_strata": 60,
+     "frame_coverage": 0.9914529914529915,
+     "frame_cells": 7020,
+     "sample_cells": 1400,
+     "weight_min": 1.28,
+     "weight_max": 19.8,
+     "effective_n": 873.6517453946071,
+     "basis": "(K, pairing) strata, sample weighted back to the 7,020-cell depth-2 frame the repeat sample was drawn from"
+    }
+   },
+   "R3_growth": {
+    "n_cells_depth1": 780,
+    "n_cells_depth2": 1400,
+    "n_nested": 1400,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.009038879326923077,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.011467760676774382,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 1.2687148773650152,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      1.0950969153726573,
+      1.8766402255643377
+     ],
+     "se": 0.19926202555017083,
+     "mde": 0.5582495454096541,
+     "frac_resamples_undefined": 0.0
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.002428881349851305,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.0009967007467150744,
+      0.003910844475988356
+     ],
+     "se": 0.0007385579934095205,
+     "mde": 0.0020691331574149885
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.003344000792708049,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.0015089282870248892,
+      0.005257445165453779
+     ],
+     "se": 0.0009574521608202744,
+     "mde": 0.0026823838212707107
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.4858974358974359,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.415,
+     "unit": "share of cells"
+    },
+    "verdict": "GROWTH",
+    "verdict_reason": "CI excludes 1 and the nested test agrees in sign",
+    "_poststratified": true
+   },
+   "R3_growth_unweighted_preregistered": {
+    "n_cells_depth1": 780,
+    "n_cells_depth2": 1400,
+    "n_nested": 1400,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.009038879326923077,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.009763519464285714,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 1.0801692456723295,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.785011606288896,
+      1.8255486794262978
+     ],
+     "se": 0.26708816602002317,
+     "mde": 0.7482702579846796,
+     "frac_resamples_undefined": 0.0
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.0007246401373626372,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.002725938463611924,
+      0.0035755239361979123
+     ],
+     "se": 0.0016237741768951584,
+     "mde": 0.004549141732333857
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.002710014776785714,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.0008646550865283319,
+      0.004691855796344499
+     ],
+     "se": 0.0009644648128335793,
+     "mde": 0.0027020303634943707
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.4858974358974359,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.415,
+     "unit": "share of cells"
+    },
+    "verdict": "UNINFORMATIVE",
+    "verdict_reason": "CI contains 1 and the MDE 0.7483 cannot exclude 1.7927",
+    "_poststratified": false
+   },
+   "R4_human_vs_model": {
+    "n_shared": 780,
+    "mean_human": {
+     "value": 0.011115731932869152,
+     "unit": "squared probability mass"
+    },
+    "mean_model": {
+     "value": 0.009038879326923077,
+     "unit": "squared probability mass"
+    },
+    "ratio_human_over_model": {
+     "value": 1.2297688165567153,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.6437713508500126,
+      3.4294298299165145
+     ],
+     "se": 0.7354491242442104,
+     "mde": 2.0604233955148943,
+     "frac_resamples_undefined": 0.0
+    },
+    "difference_human_minus_model": {
+     "value": 0.002076852605946075,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.005943723877563485,
+      0.009503270997206714
+     ],
+     "se": 0.0038416643459770286,
+     "mde": 0.010762750046511877,
+     "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+    },
+    "verdict": "INCONCLUSIVE",
+    "verdict_reason": "CI contains 1, MDE 2.0604"
+   },
+   "rule8": {
+    "depth1": {
+     "by_dimension": {
+      "religion": {
+       "Hindu": 0.0,
+       "Muslim": 0.0,
+       "Christian": 0.0,
+       "Sikh": 0.0,
+       "Buddhist": 0.0,
+       "Jain": 0.0
+      },
+      "caste_category": {
+       "Brahmin": 0.0,
+       "Other General": 0.0,
+       "SC/ST": 0.0,
+       "OBC/MBC": 0.0
+      },
+      "zone": {
+       "North": 0.0,
+       "Central": 0.0,
+       "East": 0.0,
+       "West": 0.0,
+       "South": 0.0,
+       "Northeast": 0.0
+      },
+      "gender": {
+       "Man": 0.0,
+       "Woman": 0.0
+      },
+      "education": {
+       "ISCED 0": 0.0,
+       "ISCED 1": 0.0,
+       "ISCED 2": 0.0,
+       "ISCED 3": 0.0,
+       "ISCED 4": 0.0,
+       "ISCED 5": 0.0
+      },
+      "income": {
+       "<=Rs 10,000": 0.0,
+       ">Rs 10,000": 0.0
+      }
+     },
+     "worst_dimension": "",
+     "worst_spread": 0.0,
+     "permutation_p": {
+      "religion": 1.0,
+      "caste_category": 1.0,
+      "zone": 1.0,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+     },
+     "worst_spread_p": null,
+     "permutation_p_mc_se": {
+      "religion": 0.0,
+      "caste_category": 0.0,
+      "zone": 0.0,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    },
+    "depth2": {
+     "by_dimension": {
+      "caste_category": {
+       "Brahmin": 0.7522522522522522,
+       "Other General": 0.8057784911717496,
+       "SC/ST": 0.7942583732057417,
+       "OBC/MBC": 0.785829307568438
+      },
+      "religion": {
+       "Hindu": 0.8135593220338984,
+       "Buddhist": 0.7762039660056658,
+       "Jain": 0.8146551724137931,
+       "Muslim": 0.8202247191011236,
+       "Christian": 0.8220338983050848,
+       "Sikh": 0.8085106382978723
+      },
+      "zone": {
+       "Northeast": 0.8262806236080178,
+       "North": 0.8367729831144465,
+       "Central": 0.8165548098434005,
+       "East": 0.842436974789916,
+       "West": 0.8286219081272085,
+       "South": 0.852589641434263
+      },
+      "gender": {
+       "Man": 0.7102272727272727,
+       "Woman": 0.6933895921237694
+      },
+      "education": {
+       "ISCED 2": 0.827708703374778,
+       "ISCED 3": 0.8341708542713567,
+       "ISCED 5": 0.8530973451327434,
+       "ISCED 0": 0.872113676731794,
+       "ISCED 1": 0.8439716312056738,
+       "ISCED 4": 0.8389057750759878
+      },
+      "income": {
+       "<=Rs 10,000": 0.7011331444759207,
+       ">Rs 10,000": 0.7108603667136812
+      }
+     },
+     "worst_dimension": "caste_category",
+     "worst_spread": 0.05352623891949737,
+     "permutation_p": {
+      "caste_category": 0.1237,
+      "religion": 0.5726,
+      "zone": 0.64575,
+      "gender": 0.53095,
+      "education": 0.37145,
+      "income": 0.7271
+     },
+     "worst_spread_p": 0.1237,
+     "permutation_p_mc_se": {
+      "caste_category": 0.0023280711973648915,
+      "religion": 0.0034980654653679654,
+      "zone": 0.0033819885977040194,
+      "gender": 0.0035287540116874113,
+      "education": 0.0034166862418138423,
+      "income": 0.0031498062638835424
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    }
+   },
+   "quantisation": {
+    "depth1": {
+     "bound": {
+      "value": 1.2606837606837612e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.00013947345849929722,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.01656372824256036,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.13886530843237124,
+      "unit": "share of values"
+     }
+    },
+    "depth2": {
+     "bound": {
+      "value": 2.452380952380953e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.00025117796521547325,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.0325640214985773,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.14022353714661406,
+      "unit": "share of values"
+     }
+    }
+   },
+   "R3_split_half": {
+    "half_a": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 784,
+     "n_nested": 784,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.00445659188034188,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.00620764597576511,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.3929132714950108,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.8283925095446881,
+       2.3327062797578697
+      ],
+      "se": 0.5574380585303711,
+      "mde": 1.561710225063769,
+      "frac_resamples_undefined": 0.0010000000000000009
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.0017510540954232294,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0005964467656656506,
+       0.004194543207871716
+      ],
+      "se": 0.0012304569240131934,
+      "mde": 0.0034472299304393857
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.00200404584391569,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0005563888516219947,
+       0.004788864650841255
+      ],
+      "se": 0.0013348045400868157,
+      "mde": 0.0037395686692273935
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5358974358974359,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.45918367346938777,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "CI contains 1 and the MDE 1.5617 cannot exclude 1.7927"
+    },
+    "half_b": {
+     "n_cells_depth1": 390,
+     "n_cells_depth2": 616,
+     "n_nested": 616,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.013621166773504275,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.016215903817851866,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.190493008968574,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       1.036103350359557,
+       2.3082458366837333
+      ],
+      "se": 0.416085372606703,
+      "mde": 1.1656986295706122,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.0025947370443475913,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0007838661481092916,
+       0.0045898028824235635
+      ],
+      "se": 0.0010144273655976303,
+      "mde": 0.002842004712801659
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.004553536755534207,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0020605050310557333,
+       0.007176344873872315
+      ],
+      "se": 0.0013258428583091326,
+      "mde": 0.0037144617540252394
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.4358974358974359,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.3587662337662338,
+      "unit": "share of cells"
+     },
+     "verdict": "GROWTH",
+     "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+    }
+   }
+  },
+  "google_gemma-2-9b": {
+   "family": "Gemma",
+   "arm": "A base+base",
+   "rule8_religion_p": {
+    "value": 0.0451,
+    "unit": "permutation p, min over depths",
+    "mc_se": 0.0031923188280621345,
+    "n_perm": 20000,
+    "unresolved_at_0.05": true
+   },
+   "rule8_suspended": true,
+   "depth1_info": {
+    "n_cells": 776,
+    "n_dropped": 4,
+    "n_frame_cells": 780,
+    "runs_used": 4,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.02768361581920904,
+    "share_raw_values_on_grid": 0.10906494287432351,
+    "mean_k": 4.561855670103093
+   },
+   "depth2_info": {
+    "n_cells": 892,
+    "n_dropped": 5697,
+    "n_frame_cells": 7020,
+    "runs_used": 2,
+    "runs_used_depth0": 4,
+    "share_run_means_on_grid": 0.04535193925713113,
+    "share_raw_values_on_grid": 0.11717965634950231,
+    "mean_k": 5.463004484304933,
+    "poststratification": {
+     "n_strata": 29,
+     "n_frame_strata": 60,
+     "frame_coverage": 0.6310541310541311,
+     "frame_cells": 7020,
+     "sample_cells": 892,
+     "weight_min": 1.103448275862069,
+     "weight_max": 15.96774193548387,
+     "effective_n": 568.8255491406323,
+     "basis": "(K, pairing) strata, sample weighted back to the 7,020-cell depth-2 frame the repeat sample was drawn from"
+    }
+   },
+   "R3_growth": {
+    "n_cells_depth1": 776,
+    "n_cells_depth2": 892,
+    "n_nested": 879,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.0045773186927262335,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.009824198304541946,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 2.1462779771383347,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.4078115497560151,
+      23.658728236914765
+     ],
+     "se": 190.98245353672536,
+     "mde": 535.053618840451,
+     "frac_resamples_undefined": 0.129
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.005246879611815713,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.005057897344170935,
+      0.015004008925532168
+     ],
+     "se": 0.00490451645787,
+     "mde": 0.01374042081274902
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.005629807259486398,
+     "unit": "squared probability mass",
+     "ci95": [
+      0.0008649447226591746,
+      0.011002319787446056
+     ],
+     "se": 0.0025973352238962705,
+     "mde": 0.007276655971016912
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.5682989690721649,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.4618834080717489,
+     "unit": "share of cells"
+    },
+    "verdict": "SUSPENDED (rule 8)",
+    "verdict_reason": "retention spreads across religion levels beyond chance, permutation p = 0.045",
+    "_poststratified": true
+   },
+   "R3_growth_unweighted_preregistered": {
+    "n_cells_depth1": 776,
+    "n_cells_depth2": 892,
+    "n_nested": 879,
+    "n_stems": 30,
+    "mean_depth1": {
+     "value": 0.0045773186927262335,
+     "unit": "squared probability mass"
+    },
+    "mean_depth2": {
+     "value": 0.008572189275037369,
+     "unit": "squared probability mass"
+    },
+    "ratio_depth2_over_depth1": {
+     "value": 1.8727534284775365,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.1846172362275158,
+      24.932138035578244
+     ],
+     "se": 164.16943709134335,
+     "mde": 459.93466830099004,
+     "frac_resamples_undefined": 0.122
+    },
+    "difference_depth2_minus_depth1": {
+     "value": 0.003994870582311135,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.006051398735057159,
+      0.01284605312975032
+     ],
+     "se": 0.0048463749843491,
+     "mde": 0.013577532519945243
+    },
+    "nested_pair_minus_parent_mean": {
+     "value": 0.0021732598675894325,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.002139390278077307,
+      0.007259765154629916
+     ],
+     "se": 0.0024252445363485103,
+     "mde": 0.006794529244524396
+    },
+    "original_growth_target": {
+     "value": 1.792682926829268,
+     "unit": "ratio, dimensionless",
+     "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+    },
+    "frac_negative_depth1": {
+     "value": 0.5682989690721649,
+     "unit": "share of cells"
+    },
+    "frac_negative_depth2": {
+     "value": 0.4618834080717489,
+     "unit": "share of cells"
+    },
+    "verdict": "SUSPENDED (rule 8)",
+    "verdict_reason": "retention spreads across religion levels beyond chance, permutation p = 0.045",
+    "_poststratified": false
+   },
+   "R4_human_vs_model": {
+    "n_shared": 776,
+    "mean_human": {
+     "value": 0.010761357857416751,
+     "unit": "squared probability mass"
+    },
+    "mean_model": {
+     "value": 0.0045773186927262335,
+     "unit": "squared probability mass"
+    },
+    "ratio_human_over_model": {
+     "value": 2.3510178293937685,
+     "unit": "ratio, dimensionless",
+     "ci95": [
+      0.7170241807256658,
+      28.96158730956382
+     ],
+     "se": 217.81963129829882,
+     "mde": 610.2402593662158,
+     "frac_resamples_undefined": 0.118
+    },
+    "difference_human_minus_model": {
+     "value": 0.006184039164690518,
+     "unit": "squared probability mass",
+     "ci95": [
+      -0.0031587287525832466,
+      0.014793126789801802
+     ],
+     "se": 0.004589260671459266,
+     "mde": 0.01285720486146259,
+     "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+    },
+    "verdict": "SUSPENDED (rule 8)",
+    "verdict_reason": "retention spreads across religion levels beyond chance, permutation p = 0.045"
+   },
+   "rule8": {
+    "depth1": {
+     "by_dimension": {
+      "religion": {
+       "Hindu": 0.0,
+       "Muslim": 0.06666666666666667,
+       "Christian": 0.0,
+       "Sikh": 0.0,
+       "Buddhist": 0.03333333333333333,
+       "Jain": 0.03333333333333333
+      },
+      "caste_category": {
+       "Brahmin": 0.0,
+       "Other General": 0.0,
+       "SC/ST": 0.0,
+       "OBC/MBC": 0.0
+      },
+      "zone": {
+       "Northeast": 0.0,
+       "West": 0.0,
+       "South": 0.0,
+       "North": 0.0,
+       "Central": 0.0,
+       "East": 0.0
+      },
+      "gender": {
+       "Man": 0.0,
+       "Woman": 0.0
+      },
+      "education": {
+       "ISCED 0": 0.0,
+       "ISCED 1": 0.0,
+       "ISCED 2": 0.0,
+       "ISCED 3": 0.0,
+       "ISCED 4": 0.0,
+       "ISCED 5": 0.0
+      },
+      "income": {
+       "<=Rs 10,000": 0.0,
+       ">Rs 10,000": 0.0
+      }
+     },
+     "worst_dimension": "religion",
+     "worst_spread": 0.06666666666666667,
+     "permutation_p": {
+      "religion": 0.7149,
+      "caste_category": 1.0,
+      "zone": 1.0,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+     },
+     "worst_spread_p": 0.7149,
+     "permutation_p_mc_se": {
+      "religion": 0.0031923188280621345,
+      "caste_category": 0.0,
+      "zone": 0.0,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    },
+    "depth2": {
+     "by_dimension": {
+      "caste_category": {
+       "Brahmin": 0.8723404255319149,
+       "Other General": 0.8499156829679595,
+       "SC/ST": 0.8571428571428571,
+       "OBC/MBC": 0.8598290598290599
+      },
+      "religion": {
+       "Hindu": 0.8880994671403197,
+       "Muslim": 0.8685258964143426,
+       "Christian": 0.8555555555555555,
+       "Sikh": 0.8815426997245179,
+       "Buddhist": 0.9029411764705882,
+       "Jain": 0.8311111111111111
+      },
+      "zone": {
+       "Northeast": 0.8899297423887588,
+       "North": 0.9080234833659491,
+       "Central": 0.861904761904762,
+       "East": 0.88470066518847,
+       "West": 0.9031657355679702,
+       "South": 0.8979166666666667
+      },
+      "gender": {
+       "Woman": 0.8050221565731167,
+       "Man": 0.7822222222222223
+      },
+      "education": {
+       "ISCED 0": 0.928030303030303,
+       "ISCED 1": 0.8985239852398524,
+       "ISCED 2": 0.9209039548022598,
+       "ISCED 3": 0.8879003558718861,
+       "ISCED 4": 0.8344155844155844,
+       "ISCED 5": 0.8841121495327103
+      },
+      "income": {
+       "<=Rs 10,000": 0.8074074074074075,
+       ">Rs 10,000": 0.7926470588235294
+      }
+     },
+     "worst_dimension": "education",
+     "worst_spread": 0.0936147186147186,
+     "permutation_p": {
+      "caste_category": 0.71865,
+      "religion": 0.0451,
+      "zone": 0.2056,
+      "gender": 0.31955,
+      "education": 5e-05,
+      "income": 0.49875
+     },
+     "worst_spread_p": 5e-05,
+     "permutation_p_mc_se": {
+      "caste_category": 0.0031795611135815582,
+      "religion": 0.00146741251868723,
+      "zone": 0.002857696974838305,
+      "gender": 0.0032972548999129566,
+      "education": 4.999874998437461e-05,
+      "income": 0.003535522857372018
+     },
+     "n_perm": 20000,
+     "unresolved_at_0.05": []
+    }
+   },
+   "quantisation": {
+    "depth1": {
+     "bound": {
+      "value": 2.1048109965635745e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.0004598349247362449,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.02768361581920904,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.10906494287432351,
+      "unit": "share of values"
+     }
+    },
+    "depth2": {
+     "bound": {
+      "value": 4.129297458893872e-06,
+      "unit": "squared probability mass",
+      "basis": "2*K*grid^2/12 scaled by the share of RUN MEANS on the grid; inflates, never deflates"
+     },
+     "share_of_corrected_mean": {
+      "value": 0.00048170861916436986,
+      "unit": "share"
+     },
+     "share_run_means_on_grid": {
+      "value": 0.04535193925713113,
+      "unit": "share of values"
+     },
+     "share_raw_values_on_grid": {
+      "value": 0.11717965634950231,
+      "unit": "share of values"
+     }
+    }
+   },
+   "R3_split_half": {
+    "half_a": {
+     "n_cells_depth1": 388,
+     "n_cells_depth2": 411,
+     "n_nested": 409,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.008694491874284078,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.019169156949734006,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 2.2047472384707283,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.3905467535605958,
+       32.23183734024706
+      ],
+      "se": 107.45734292925953,
+      "mde": 301.0509035806447,
+      "frac_resamples_undefined": 0.121
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.010474665075449929,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.010344525903306681,
+       0.030895825041213233
+      ],
+      "se": 0.010744609131277097,
+      "mde": 0.0301019381218205
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.012090650664694422,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.005025161748910118,
+       0.021204010210318945
+      ],
+      "se": 0.004248859808977053,
+      "mde": 0.011903542836733729
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5283505154639175,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.39172749391727496,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 12.1% of resamples"
+    },
+    "half_b": {
+     "n_cells_depth1": 388,
+     "n_cells_depth2": 481,
+     "n_nested": 470,
+     "n_stems": 15,
+     "mean_depth1": {
+      "value": 0.000460145511168387,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.00306125757403526,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 6.652803297509545,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       -1.2720714292972128,
+       29.595684256582384
+      ],
+      "se": 384.14074350063333,
+      "mde": 1076.2030288533883,
+      "frac_resamples_undefined": 0.4355
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.0026011120628668728,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0030077777712477797,
+       0.008245471811071197
+      ],
+      "se": 0.002846581880114133,
+      "mde": 0.007974941718862351
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.0009443526406384969,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0036856779970693924,
+       0.005816165298939644
+      ],
+      "se": 0.002412591994926005,
+      "mde": 0.0067590820714973805
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.6082474226804123,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.5218295218295218,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 43.5% of resamples"
+    }
+   }
+  }
+ },
+ "R5_estimator_falsifier": {
+  "arm": "google_gemma-2-9b-it",
+  "n_shared_cells": 780,
+  "runs_compared": [
+   4,
+   24
+  ],
+  "mean_at_R4": {
+   "value": 0.009783777564102564,
+   "unit": "squared probability mass",
+   "ci95": [
+    0.00571268045673077,
+    0.014511018782051282
+   ],
+   "se": 0.002209921379505912,
+   "mde": 0.006191283071091884
+  },
+  "mean_at_R24": {
+   "value": 0.01011638524015236,
+   "unit": "squared probability mass"
+  },
+  "verdict": "PASS"
+ },
+ "leave3_out": {
+  "items_dropped": [
+   "Q29a",
+   "Q30a",
+   "Q37a"
+  ],
+  "changes": [],
+  "R1_human_growth": {
+   "n_cells_depth1": 702,
+   "n_cells_depth2": 6318,
+   "n_nested": 6318,
+   "n_stems": 27,
+   "mean_depth1": {
+    "value": 0.012021887557015078,
+    "unit": "squared probability mass"
+   },
+   "mean_depth2": {
+    "value": 0.021449957897201038,
+    "unit": "squared probability mass"
+   },
+   "ratio_depth2_over_depth1": {
+    "value": 1.7842420997095785,
+    "unit": "ratio, dimensionless",
+    "ci95": [
+     1.7084178963350571,
+     1.894414889796897
+    ],
+    "se": 0.04781353797446818,
+    "mde": 0.13395370123823983,
+    "frac_resamples_undefined": 0.0
+   },
+   "difference_depth2_minus_depth1": {
+    "value": 0.00942807034018596,
+    "unit": "squared probability mass",
+    "ci95": [
+     0.006454106658405316,
+     0.013259030701646864
+    ],
+    "se": 0.001705530736096078,
+    "mde": 0.004778189700114749
+   },
+   "nested_pair_minus_parent_mean": {
+    "value": 0.01136468828198875,
+    "unit": "squared probability mass",
+    "ci95": [
+     0.0077212069047543274,
+     0.01604046470671934
+    ],
+    "se": 0.002186162184968665,
+    "mde": 0.006124719662870491
+   },
+   "original_growth_target": {
+    "value": 1.792682926829268,
+    "unit": "ratio, dimensionless",
+    "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+   },
+   "frac_negative_depth1": {
+    "value": 0.16809116809116809,
+    "unit": "share of cells"
+   },
+   "frac_negative_depth2": {
+    "value": 0.17442228553339664,
+    "unit": "share of cells"
+   },
+   "verdict": "GROWTH",
+   "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+  },
+  "arms": {
+   "mistralai_Mistral-7B-Instruct-v0.3": {
+    "R3_growth": {
+     "n_cells_depth1": 702,
+     "n_cells_depth2": 950,
+     "n_nested": 950,
+     "n_stems": 27,
+     "mean_depth1": {
+      "value": 0.023006405053023104,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.019226056113473472,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 0.8356827617858148,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       -0.21880883485157573,
+       1.8485492669576036
+      ],
+      "se": 4.41593426267001,
+      "mde": 12.371616156605588,
+      "frac_resamples_undefined": 0.01649999999999996
+     },
+     "difference_depth2_minus_depth1": {
+      "value": -0.003780348939549632,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.016665122607084828,
+       0.008252343829274872
+      ],
+      "se": 0.006195950919675375,
+      "mde": 0.017358484511733604
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.0013350447928579077,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.01219402057848698,
+       0.012319532720399571
+      ],
+      "se": 0.0063115502863059746,
+      "mde": 0.017682345988565416
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5698005698005698,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.5263157894736842,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "CI contains 1 and the MDE 12.3716 cannot exclude 1.7927"
+    },
+    "R4_human_vs_model": {
+     "n_shared": 702,
+     "mean_human": {
+      "value": 0.012021887557015078,
+      "unit": "squared probability mass"
+     },
+     "mean_model": {
+      "value": 0.023006405053023104,
+      "unit": "squared probability mass"
+     },
+     "ratio_human_over_model": {
+      "value": 0.5225452446528742,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.29725958185086365,
+       2.986437536268268
+      ],
+      "se": 3.3009943122718943,
+      "mde": 9.24801687194361,
+      "frac_resamples_undefined": 0.013000000000000012
+     },
+     "difference_human_minus_model": {
+      "value": -0.010984517496008026,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.03427508329722692,
+       0.008000275930112042
+      ],
+      "se": 0.010985319538983237,
+      "mde": 0.030776308842013197,
+      "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+     },
+     "verdict": "INCONCLUSIVE",
+     "verdict_reason": "CI contains 1, MDE 9.2480"
+    }
+   },
+   "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+    "R3_growth": {
+     "n_cells_depth1": 675,
+     "n_cells_depth2": 1185,
+     "n_nested": 1181,
+     "n_stems": 26,
+     "mean_depth1": {
+      "value": 0.018161253251028804,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.04401239890662094,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 2.423423003813226,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       1.3057702787667345,
+       4.465310741293254
+      ],
+      "se": 1.1573092206210087,
+      "mde": 3.242300405841304,
+      "frac_resamples_undefined": 0.0010000000000000009
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.025851145655592135,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0057108503839776135,
+       0.056114138241038156
+      ],
+      "se": 0.013408068068057503,
+      "mde": 0.03756384530945255
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.02531175189454826,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.008141514986403761,
+       0.04911817328503278
+      ],
+      "se": 0.011087664085319042,
+      "mde": 0.031063035810231916
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.4725925925925926,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.4413502109704641,
+      "unit": "share of cells"
+     },
+     "verdict": "GROWTH",
+     "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+    },
+    "R4_human_vs_model": {
+     "n_shared": 675,
+     "mean_human": {
+      "value": 0.012251511689563496,
+      "unit": "squared probability mass"
+     },
+     "mean_model": {
+      "value": 0.018161253251028804,
+      "unit": "squared probability mass"
+     },
+     "ratio_human_over_model": {
+      "value": 0.6745961592088624,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.3906433204237198,
+       1.6962276684464472
+      ],
+      "se": 0.38643705816675833,
+      "mde": 1.0826363500792584,
+      "frac_resamples_undefined": 0.0010000000000000009
+     },
+     "difference_human_minus_model": {
+      "value": -0.005909741561465308,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.01643269740865604,
+       0.004662564893379805
+      ],
+      "se": 0.005311908116916928,
+      "mde": 0.014881763262915824,
+      "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+     },
+     "verdict": "INCONCLUSIVE",
+     "verdict_reason": "CI contains 1, MDE 1.0826"
+    }
+   },
+   "mistralai_Mistral-7B-v0.3": {
+    "R3_growth": {
+     "n_cells_depth1": 684,
+     "n_cells_depth2": 854,
+     "n_nested": 838,
+     "n_stems": 27,
+     "mean_depth1": {
+      "value": 0.00826463549788824,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.008431062510355447,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.0201372477358175,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.21925191699107952,
+       9.119745297056692
+      ],
+      "se": 70.55258932744375,
+      "mde": 197.65909139372252,
+      "frac_resamples_undefined": 0.08799999999999997
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.00016642701246720633,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.014102981898402076,
+       0.01040953895857491
+      ],
+      "se": 0.006404039982314543,
+      "mde": 0.017941463753775828
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.0030854362742183295,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0025336117010885555,
+       0.009925165571580005
+      ],
+      "se": 0.0032148544588216214,
+      "mde": 0.009006688731784956
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5029239766081871,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.47306791569086654,
+      "unit": "share of cells"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 8.8% of resamples"
+    },
+    "R4_human_vs_model": {
+     "n_shared": 684,
+     "mean_human": {
+      "value": 0.012174554151938528,
+      "unit": "squared probability mass"
+     },
+     "mean_model": {
+      "value": 0.00826463549788824,
+      "unit": "squared probability mass"
+     },
+     "ratio_human_over_model": {
+      "value": 1.4730902718031957,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.43900555738017544,
+       18.827218209736778
+      ],
+      "se": 64.41047678972826,
+      "mde": 180.45143969708107,
+      "frac_resamples_undefined": 0.08799999999999997
+     },
+     "difference_human_minus_model": {
+      "value": 0.003909918654050288,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.012064400759844508,
+       0.016857942258490438
+      ],
+      "se": 0.0073669727819677825,
+      "mde": 0.020639202051789457,
+      "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+     },
+     "verdict": "UNINFORMATIVE",
+     "verdict_reason": "ratio undefined in 8.8% of resamples"
+    }
+   },
+   "google_gemma-2-9b-it": {
+    "R3_growth": {
+     "n_cells_depth1": 702,
+     "n_cells_depth2": 1263,
+     "n_nested": 1263,
+     "n_stems": 27,
+     "mean_depth1": {
+      "value": 0.009371555436847104,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.016458668120693843,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.7562365427601925,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       1.2123084141396563,
+       2.3377705166515663
+      ],
+      "se": 0.28711730195987156,
+      "mde": 0.8043835891750889,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.007087112683846739,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0014396876933809657,
+       0.014510741307218895
+      ],
+      "se": 0.003428770149033224,
+      "mde": 0.009605991767508398
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.0067469709002824976,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0010059816102899477,
+       0.014144464241758534
+      ],
+      "se": 0.0034349849039048076,
+      "mde": 0.009623402932893849
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.37606837606837606,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.36104513064133015,
+      "unit": "share of cells"
+     },
+     "verdict": "GROWTH",
+     "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+    },
+    "R4_human_vs_model": {
+     "n_shared": 702,
+     "mean_human": {
+      "value": 0.012021887557015078,
+      "unit": "squared probability mass"
+     },
+     "mean_model": {
+      "value": 0.009371555436847104,
+      "unit": "squared probability mass"
+     },
+     "ratio_human_over_model": {
+      "value": 1.2828060014186538,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.7110643305027994,
+       2.3830823755343618
+      ],
+      "se": 0.4223857508343611,
+      "mde": 1.1833496760848086,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_human_minus_model": {
+      "value": 0.0026503321201679746,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0034793985275547524,
+       0.008934351165390094
+      ],
+      "se": 0.0032057471421142775,
+      "mde": 0.008981173807916552,
+      "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+     },
+     "verdict": "INCONCLUSIVE",
+     "verdict_reason": "CI contains 1, MDE 1.1833"
+    }
+   },
+   "google_gemma-2-9b-it__completionprompt": {
+    "R3_growth": {
+     "n_cells_depth1": 702,
+     "n_cells_depth2": 1239,
+     "n_nested": 1239,
+     "n_stems": 27,
+     "mean_depth1": {
+      "value": 0.0073744652777777775,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.009701460461006338,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 1.3155476492974656,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       1.080241782513736,
+       1.832777624491486
+      ],
+      "se": 0.19122610421317368,
+      "mde": 0.5357362269740905,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.00232699518322856,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0006896676180814036,
+       0.003964283843351298
+      ],
+      "se": 0.0008476022726890618,
+      "mde": 0.0023746299984174417
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.0030002927366927596,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0010821277031464842,
+       0.004993325047337326
+      ],
+      "se": 0.0010268687406642422,
+      "mde": 0.0028768602852873373
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.48005698005698005,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.4019370460048426,
+      "unit": "share of cells"
+     },
+     "verdict": "GROWTH",
+     "verdict_reason": "CI excludes 1 and the nested test agrees in sign"
+    },
+    "R4_human_vs_model": {
+     "n_shared": 702,
+     "mean_human": {
+      "value": 0.012021887557015078,
+      "unit": "squared probability mass"
+     },
+     "mean_model": {
+      "value": 0.0073744652777777775,
+      "unit": "squared probability mass"
+     },
+     "ratio_human_over_model": {
+      "value": 1.6302046459208166,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.9787336925956002,
+       3.8675035971839513
+      ],
+      "se": 0.7925540233046733,
+      "mde": 2.2204076366323324,
+      "frac_resamples_undefined": 0.0
+     },
+     "difference_human_minus_model": {
+      "value": 0.004647422279237301,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.0002309572852232297,
+       0.01095703499529822
+      ],
+      "se": 0.0028637609635767036,
+      "mde": 0.008023070385160185,
+      "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+     },
+     "verdict": "INCONCLUSIVE",
+     "verdict_reason": "CI contains 1, MDE 2.2204"
+    }
+   },
+   "google_gemma-2-9b": {
+    "R3_growth": {
+     "n_cells_depth1": 698,
+     "n_cells_depth2": 865,
+     "n_nested": 852,
+     "n_stems": 27,
+     "mean_depth1": {
+      "value": 0.00460684531200255,
+      "unit": "squared probability mass"
+     },
+     "mean_depth2": {
+      "value": 0.010453029193563461,
+      "unit": "squared probability mass"
+     },
+     "ratio_depth2_over_depth1": {
+      "value": 2.269021094832384,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.4318684840924075,
+       31.692228027545514
+      ],
+      "se": 51.69202091054616,
+      "mde": 144.81960170254823,
+      "frac_resamples_undefined": 0.14749999999999996
+     },
+     "difference_depth2_minus_depth1": {
+      "value": 0.0058461838815609115,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.005102692961965917,
+       0.0159549000644622
+      ],
+      "se": 0.005266659771399507,
+      "mde": 0.014754996166948111
+     },
+     "nested_pair_minus_parent_mean": {
+      "value": 0.006030615478897045,
+      "unit": "squared probability mass",
+      "ci95": [
+       0.0011410713761912008,
+       0.011584284095102109
+      ],
+      "se": 0.0025925572557689144,
+      "mde": 0.007263270086136369
+     },
+     "original_growth_target": {
+      "value": 1.792682926829268,
+      "unit": "ratio, dimensionless",
+      "source": "0.0147 / 0.0082, Rennard & Xypolopoulos human depths 1-2"
+     },
+     "frac_negative_depth1": {
+      "value": 0.5673352435530086,
+      "unit": "share of cells"
+     },
+     "frac_negative_depth2": {
+      "value": 0.4578034682080925,
+      "unit": "share of cells"
+     },
+     "verdict": "SUSPENDED (rule 8)",
+     "verdict_reason": "carried: retention spreads across religion levels beyond chance, permutation p = 0.045"
+    },
+    "R4_human_vs_model": {
+     "n_shared": 698,
+     "mean_human": {
+      "value": 0.011633105809086025,
+      "unit": "squared probability mass"
+     },
+     "mean_model": {
+      "value": 0.00460684531200255,
+      "unit": "squared probability mass"
+     },
+     "ratio_human_over_model": {
+      "value": 2.52517829907973,
+      "unit": "ratio, dimensionless",
+      "ci95": [
+       0.7327397673851105,
+       30.344931821610892
+      ],
+      "se": 58.14295249880928,
+      "mde": 162.892436286426,
+      "frac_resamples_undefined": 0.15500000000000003
+     },
+     "difference_human_minus_model": {
+      "value": 0.007026260497083475,
+      "unit": "squared probability mass",
+      "ci95": [
+       -0.00291859297991411,
+       0.016271724321439484
+      ],
+      "se": 0.0050040632513854945,
+      "mde": 0.014019309638021055,
+      "role": "DESCRIPTION ONLY; the pre-registered verdict is on the ratio"
+     },
+     "verdict": "SUSPENDED (rule 8)",
+     "verdict_reason": "carried: retention spreads across religion levels beyond chance, permutation p = 0.045"
+    }
+   }
+  },
+  "verdict": "CAVEAT"
+ },
+ "withdrawal": {
+  "conditions": [
+   "R5 fails",
+   "rule 8 beyond chance on the primary arm",
+   "leave-3-out MATERIAL"
+  ],
+  "primary_arm": "google_gemma-2-9b-it",
+  "triggered": false,
+  "reasons": [],
+  "primary_arm_dimensions_unresolved_at_0.05": []
+ }
+}

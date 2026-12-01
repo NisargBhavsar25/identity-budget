@@ -1,0 +1,107 @@
+\section{Measuring a budget through noise}
+\label{sec:measure}
+
+Every shift in Equation~\ref{eq:budget} is estimated: on the model side as an
+average over a handful of sampled answers, on the survey side as a weighted
+average over a finite sample of people. Noise affects the budget in two ways,
+and they pull in different directions.
+
+The first is the textbook one. Noise in the regressors $s_A$ and $s_B$ drags
+both coefficients toward zero \citep{fuller1987}, and their sum with them, so a
+model that uses both features fully reads less than two.
+
+The second comes from the baseline. Every shift is measured against the same
+estimated baseline $\hat{p}_0$, so its error $\varepsilon_0$ appears, with the
+same sign, in all three shifts: $\hat{s}_{AB}$, $\hat{s}_A$ and $\hat{s}_B$
+each contain $-\varepsilon_0$. The fit can explain that common component
+perfectly with any $\alpha$ and $\beta$ that add to one. When the baseline is
+noisy compared with the real shifts, this component dominates and drags the
+budget toward one, whatever the model does.
+
+\paragraph{Planted readings.} Rather than correct these effects from a formula,
+we measure them. For every intersection cell we take the model's averaged
+single-feature shifts as the truth and build two synthetic answers whose budget
+we know: a \emph{one-feature} answer $p_0 + s_A$ and a \emph{two-feature}
+answer $p_0 + s_A + s_B$, projected back onto the probability simplex when they
+leave it. We add noise to the synthetic answer, to each single-feature shift
+and to the baseline, resampled from the model's own differences between
+repeated answers at the real density, and fit Equation~\ref{eq:budget} exactly
+as on the real data. The medians that come back are the \emph{planted
+readings}: where a one-feature and a two-feature model land when measured the
+way we measured the real one. On the survey side we do the same with
+multinomial noise at each cell's effective sample size; because an
+intersection's respondents also belong to both single-feature groups, their
+sampling errors are shared (Appendix~\ref{app:planted}).
+
+At the density we bought, Gemma~2 9B's planted one-feature model reads
+\PlantOneGemmaC{} and its planted two-feature model \PlantTwoGemmaC{}: the
+two-feature truth comes back well short of two, the one-feature truth close to
+one. The model itself has a budget of \ModelBudget{}, on the one-feature
+reading.
+
+Two points do not make a scale, so we also planted a model that ignores both
+features, one that keeps only the second, an equal blend, and one that keeps
+one feature fully and the other at half strength (Table~\ref{tab:curve}). The
+readings rise in a straight line with the planted budget ($r^2$ at least
+\CurveRsqMin{}), compressed by noise to a slope of \CurveSlopeModelMin{} to
+\CurveSlopeModelMax{} on the model side. A model that ignores both features
+reads \ZeroPlantModelMin{} to \ZeroPlantModelMax{}, and every real model sits
+far above it: whatever the models do with an intersection, they do not ignore
+its features.
+
+Building the planted truths from shrunk, less noisy shifts does not change
+which reading any model sits nearer, and accounts for Mistral Small falling
+below its one-feature reading: its single-feature shifts are mostly noise
+(Appendix~\ref{app:planted}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{density.pdf}
+\caption{Planted readings and the observed budget on Gemma~2 9B at different
+densities. In the shaded column every profile, intersections included, gets one
+sampled answer; there copying pulls the observed
+budget up to the two-feature reading (see text). In the other columns
+intersections get \PrimaryRunsPair{} answers and the baseline and
+single-feature profiles get the number on the axis. Bars are 95\% intervals
+from the question-level bootstrap.}
+\label{fig:density}
+\end{figure}
+
+\paragraph{Copying at one answer per profile.} The planted readings are only
+as good as the noise we give them, so we checked them against the real thing:
+on Qwen~2.5 7B and Mistral 7B we drew 200 random subsets of the sampled
+answers at each density and recomputed the budget on each. From four answers
+per profile up, the observed budget follows the planted one-feature reading on
+both models, as it does on Gemma~2 9B in Figure~\ref{fig:density}.
+
+At one answer per profile the two models part ways, and the generations show
+why. Models write their allocations from a small stock of round answers, and
+with a single answer per profile Qwen~2.5 7B repeats, exactly, its answer for
+one of the two single features in \CopyShareQwen{} of its intersection cells,
+against \CopyChanceQwenOneGen{} for an unrelated profile's answer; Gemma~2 9B
+does the same in \CopyShareGemmaOneGen{}, against \CopyChanceGemmaOneGen{}. A
+verbatim copy fixes that cell's budget at one, so Qwen's budget sits above its
+planted one-feature reading (\CalibObsQwen{} against \CalibOneQwen{}), and
+Gemma's in Figure~\ref{fig:density} reaches the two-feature one. Mistral 7B
+copies in only \CopyShareMistral{} of cells, and its budget stays on its
+one-feature reading. (These shares are per cell at one answer per profile;
+Section~\ref{sec:results-saturation} counts copies per sampled answer at full
+density.) Our planted noise is drawn independently for every profile, so it
+never copies. With four answers per intersection the copies
+average away, to \CopyShareQwenFour{} of Qwen's cells, and the planted readings
+hold.
+
+\paragraph{Correcting the budget.} The two planted readings define a line from
+true to measured budget, and inverting it de-attenuates a measurement. Because
+the models sit near their one-feature reading and the respondents near their
+two-feature one, correcting widens the gap, by \DeattSharedMin{} to
+\DeattSharedMax{} on Gemma~2 9B and 27B, Mistral 7B and Qwen~2.5 7B
+(Appendix~\ref{app:planted}). We report the measured gap throughout.
+
+\paragraph{Why only the sum.} A model that keeps one feature at full strength
+and a model that keeps both at half strength both have budget one, and noise
+spreads $\alpha$ and $\beta$ apart while leaving their sum alone: a planted
+equal blend comes back with a median $\lvert \alpha - \beta \rvert$ of
+\BlendPlantAbsdiff{}. An instrumental-variable fit and a stacked fit across
+cells agree with ours on the sum and not on the split, so we report the budget
+and not its split.

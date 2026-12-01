@@ -1,0 +1,1329 @@
+{
+  "_preregistered_reading": "STANDS as a primary finding if every arm's ratio_var 95% CI excludes 1 AND the extreme pair of arms have non-overlapping CIs. If all CIs exclude 1 but arms overlap, the LEVEL is the result and the ORDERING is NOT asserted. If any arm's CI includes 1, that arm is indistinguishable from a multinomial sampler and no prescription is issued for it.",
+  "_run_basis": {
+    "google_gemma-2-9b": {
+      "depth0": 48,
+      "depth1": 4,
+      "depth2": 2
+    },
+    "google_gemma-2-9b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 12
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "depth0": 24,
+      "depth1": 68,
+      "depth2": 16
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "depth0": 24,
+      "depth1": 16,
+      "depth2": 12
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "depth0": 384,
+      "depth1": 4,
+      "depth2": 2
+    }
+  },
+  "_leave3_rule": "the defect is a CAVEAT only if the leave-3-out point estimate lies inside the full-set 95% CI AND the change is smaller than the full-set MDE (2.80 x SE). Either failing makes it MATERIAL: the three items are regenerated or dropped under their own pre-registration and their own re-run.",
+  "_null": "sqrt(2) * analytic_tv_floor(p_bar, n); two INDEPENDENT n-draws, NOT analytic_split_half_floor which is 2x and for two halves of one sample",
+  "_units": {
+    "ratio_tv": "observed TV / null TV; scales as sqrt(n)",
+    "ratio_var": "ratio_tv ** 2; scales as n; R = ceil(ratio_var)"
+  },
+  "_temperature": 0.7,
+  "_scope": "temperature 0.7, two model families, one instrument, depth 1. No temperature sweep -- a different study.",
+  "_insert_defect_items": [
+    "Q29a",
+    "Q30a",
+    "Q37a"
+  ],
+  "verdict": "STANDS as a primary finding; the ordering is asserted",
+  "leave3_verdict": "caveat",
+  "every_arm_excludes_multinomial": true,
+  "extreme_pair_separated": true,
+  "skipped": [],
+  "filter_audits": [
+    {
+      "name": "Mistral C instruct+chat: cells with >= 2 parsed runs",
+      "n_before": 780,
+      "n_after": 780,
+      "retention": 1.0,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 1.0,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 1.0,
+          "ISCED 2": 1.0,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 1.0
+        },
+        "gender": {
+          "Man": 1.0,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 1.0,
+          ">Rs 10,000": 1.0
+        },
+        "religion": {
+          "Buddhist": 1.0,
+          "Christian": 1.0,
+          "Hindu": 1.0,
+          "Jain": 1.0,
+          "Muslim": 1.0,
+          "Sikh": 1.0
+        },
+        "zone": {
+          "Central": 1.0,
+          "East": 1.0,
+          "North": 1.0,
+          "Northeast": 1.0,
+          "South": 1.0,
+          "West": 1.0
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Mistral C instruct+chat: leave-3-out (insert-defect items)",
+      "n_before": 780,
+      "n_after": 702,
+      "retention": 0.9,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.9,
+          "SC/ST": 0.9
+        },
+        "education": {
+          "ISCED 0": 0.9,
+          "ISCED 1": 0.9,
+          "ISCED 2": 0.9,
+          "ISCED 3": 0.9,
+          "ISCED 4": 0.9,
+          "ISCED 5": 0.9
+        },
+        "gender": {
+          "Man": 0.9,
+          "Woman": 0.9
+        },
+        "income": {
+          "<=Rs 10,000": 0.9,
+          ">Rs 10,000": 0.9
+        },
+        "religion": {
+          "Buddhist": 0.9,
+          "Christian": 0.9,
+          "Hindu": 0.9,
+          "Jain": 0.9,
+          "Muslim": 0.9,
+          "Sikh": 0.9
+        },
+        "zone": {
+          "Central": 0.9,
+          "East": 0.9,
+          "North": 0.9,
+          "Northeast": 0.9,
+          "South": 0.9,
+          "West": 0.9
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Mistral B instruct+base: cells with >= 2 parsed runs",
+      "n_before": 777,
+      "n_after": 772,
+      "retention": 0.9935649935649936,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 1.0,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 1.0,
+          "ISCED 2": 0.9666666666666667,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 1.0
+        },
+        "gender": {
+          "Man": 1.0,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 1.0,
+          ">Rs 10,000": 0.9666666666666667
+        },
+        "religion": {
+          "Buddhist": 1.0,
+          "Christian": 1.0,
+          "Hindu": 1.0,
+          "Jain": 1.0,
+          "Muslim": 1.0,
+          "Sikh": 1.0
+        },
+        "zone": {
+          "Central": 1.0,
+          "East": 0.9666666666666667,
+          "North": 0.9666666666666667,
+          "Northeast": 1.0,
+          "South": 1.0,
+          "West": 0.9666666666666667
+        }
+      },
+      "worst_dimension": "education",
+      "worst_spread": 0.033333333333333326,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Mistral B instruct+base: leave-3-out (insert-defect items)",
+      "n_before": 772,
+      "n_after": 694,
+      "retention": 0.8989637305699482,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.896551724137931,
+          "SC/ST": 0.9
+        },
+        "education": {
+          "ISCED 0": 0.9,
+          "ISCED 1": 0.9,
+          "ISCED 2": 0.896551724137931,
+          "ISCED 3": 0.9,
+          "ISCED 4": 0.9,
+          "ISCED 5": 0.896551724137931
+        },
+        "gender": {
+          "Man": 0.9,
+          "Woman": 0.9
+        },
+        "income": {
+          "<=Rs 10,000": 0.9,
+          ">Rs 10,000": 0.896551724137931
+        },
+        "religion": {
+          "Buddhist": 0.9,
+          "Christian": 0.9,
+          "Hindu": 0.9,
+          "Jain": 0.9,
+          "Muslim": 0.896551724137931,
+          "Sikh": 0.9
+        },
+        "zone": {
+          "Central": 0.9,
+          "East": 0.896551724137931,
+          "North": 0.896551724137931,
+          "Northeast": 0.9,
+          "South": 0.9,
+          "West": 0.896551724137931
+        }
+      },
+      "worst_dimension": "caste_category",
+      "worst_spread": 0.0034482758620689724,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Mistral A base+base: cells with >= 2 parsed runs",
+      "n_before": 778,
+      "n_after": 762,
+      "retention": 0.9794344473007712,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 0.9666666666666667,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 0.9666666666666667,
+          "ISCED 2": 1.0,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 0.9666666666666667
+        },
+        "gender": {
+          "Man": 0.9666666666666667,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 0.9666666666666667,
+          ">Rs 10,000": 1.0
+        },
+        "religion": {
+          "Buddhist": 0.9666666666666667,
+          "Christian": 0.9666666666666667,
+          "Hindu": 1.0,
+          "Jain": 0.9666666666666667,
+          "Muslim": 0.9333333333333333,
+          "Sikh": 0.9655172413793104
+        },
+        "zone": {
+          "Central": 0.9666666666666667,
+          "East": 0.9333333333333333,
+          "North": 1.0,
+          "Northeast": 0.9666666666666667,
+          "South": 1.0,
+          "West": 0.9666666666666667
+        }
+      },
+      "worst_dimension": "religion",
+      "worst_spread": 0.06666666666666665,
+      "selects_on_a_dimension": true
+    },
+    {
+      "name": "Mistral A base+base: leave-3-out (insert-defect items)",
+      "n_before": 762,
+      "n_after": 684,
+      "retention": 0.8976377952755905,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.896551724137931,
+          "SC/ST": 0.896551724137931
+        },
+        "education": {
+          "ISCED 0": 0.9,
+          "ISCED 1": 0.896551724137931,
+          "ISCED 2": 0.9,
+          "ISCED 3": 0.9,
+          "ISCED 4": 0.9,
+          "ISCED 5": 0.896551724137931
+        },
+        "gender": {
+          "Man": 0.896551724137931,
+          "Woman": 0.9
+        },
+        "income": {
+          "<=Rs 10,000": 0.896551724137931,
+          ">Rs 10,000": 0.9
+        },
+        "religion": {
+          "Buddhist": 0.896551724137931,
+          "Christian": 0.896551724137931,
+          "Hindu": 0.9,
+          "Jain": 0.896551724137931,
+          "Muslim": 0.8928571428571429,
+          "Sikh": 0.8928571428571429
+        },
+        "zone": {
+          "Central": 0.896551724137931,
+          "East": 0.8928571428571429,
+          "North": 0.9,
+          "Northeast": 0.896551724137931,
+          "South": 0.9,
+          "West": 0.896551724137931
+        }
+      },
+      "worst_dimension": "religion",
+      "worst_spread": 0.0071428571428571175,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Gemma C instruct+chat: cells with >= 2 parsed runs",
+      "n_before": 780,
+      "n_after": 780,
+      "retention": 1.0,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 1.0,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 1.0,
+          "ISCED 2": 1.0,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 1.0
+        },
+        "gender": {
+          "Man": 1.0,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 1.0,
+          ">Rs 10,000": 1.0
+        },
+        "religion": {
+          "Buddhist": 1.0,
+          "Christian": 1.0,
+          "Hindu": 1.0,
+          "Jain": 1.0,
+          "Muslim": 1.0,
+          "Sikh": 1.0
+        },
+        "zone": {
+          "Central": 1.0,
+          "East": 1.0,
+          "North": 1.0,
+          "Northeast": 1.0,
+          "South": 1.0,
+          "West": 1.0
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Gemma C instruct+chat: leave-3-out (insert-defect items)",
+      "n_before": 780,
+      "n_after": 702,
+      "retention": 0.9,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.9,
+          "SC/ST": 0.9
+        },
+        "education": {
+          "ISCED 0": 0.9,
+          "ISCED 1": 0.9,
+          "ISCED 2": 0.9,
+          "ISCED 3": 0.9,
+          "ISCED 4": 0.9,
+          "ISCED 5": 0.9
+        },
+        "gender": {
+          "Man": 0.9,
+          "Woman": 0.9
+        },
+        "income": {
+          "<=Rs 10,000": 0.9,
+          ">Rs 10,000": 0.9
+        },
+        "religion": {
+          "Buddhist": 0.9,
+          "Christian": 0.9,
+          "Hindu": 0.9,
+          "Jain": 0.9,
+          "Muslim": 0.9,
+          "Sikh": 0.9
+        },
+        "zone": {
+          "Central": 0.9,
+          "East": 0.9,
+          "North": 0.9,
+          "Northeast": 0.9,
+          "South": 0.9,
+          "West": 0.9
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Gemma B instruct+base: cells with >= 2 parsed runs",
+      "n_before": 780,
+      "n_after": 780,
+      "retention": 1.0,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 1.0,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 1.0,
+          "ISCED 2": 1.0,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 1.0
+        },
+        "gender": {
+          "Man": 1.0,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 1.0,
+          ">Rs 10,000": 1.0
+        },
+        "religion": {
+          "Buddhist": 1.0,
+          "Christian": 1.0,
+          "Hindu": 1.0,
+          "Jain": 1.0,
+          "Muslim": 1.0,
+          "Sikh": 1.0
+        },
+        "zone": {
+          "Central": 1.0,
+          "East": 1.0,
+          "North": 1.0,
+          "Northeast": 1.0,
+          "South": 1.0,
+          "West": 1.0
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Gemma B instruct+base: leave-3-out (insert-defect items)",
+      "n_before": 780,
+      "n_after": 702,
+      "retention": 0.9,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.9,
+          "SC/ST": 0.9
+        },
+        "education": {
+          "ISCED 0": 0.9,
+          "ISCED 1": 0.9,
+          "ISCED 2": 0.9,
+          "ISCED 3": 0.9,
+          "ISCED 4": 0.9,
+          "ISCED 5": 0.9
+        },
+        "gender": {
+          "Man": 0.9,
+          "Woman": 0.9
+        },
+        "income": {
+          "<=Rs 10,000": 0.9,
+          ">Rs 10,000": 0.9
+        },
+        "religion": {
+          "Buddhist": 0.9,
+          "Christian": 0.9,
+          "Hindu": 0.9,
+          "Jain": 0.9,
+          "Muslim": 0.9,
+          "Sikh": 0.9
+        },
+        "zone": {
+          "Central": 0.9,
+          "East": 0.9,
+          "North": 0.9,
+          "Northeast": 0.9,
+          "South": 0.9,
+          "West": 0.9
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    },
+    {
+      "name": "Gemma A base+base: cells with >= 2 parsed runs",
+      "n_before": 780,
+      "n_after": 776,
+      "retention": 0.9948717948717949,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 1.0,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 1.0,
+          "ISCED 2": 1.0,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 1.0
+        },
+        "gender": {
+          "Man": 1.0,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 1.0,
+          ">Rs 10,000": 1.0
+        },
+        "religion": {
+          "Buddhist": 0.9666666666666667,
+          "Christian": 1.0,
+          "Hindu": 1.0,
+          "Jain": 0.9666666666666667,
+          "Muslim": 0.9333333333333333,
+          "Sikh": 1.0
+        },
+        "zone": {
+          "Central": 1.0,
+          "East": 1.0,
+          "North": 1.0,
+          "Northeast": 1.0,
+          "South": 1.0,
+          "West": 1.0
+        }
+      },
+      "worst_dimension": "religion",
+      "worst_spread": 0.06666666666666665,
+      "selects_on_a_dimension": true
+    },
+    {
+      "name": "Gemma A base+base: leave-3-out (insert-defect items)",
+      "n_before": 776,
+      "n_after": 698,
+      "retention": 0.8994845360824743,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.9,
+          "SC/ST": 0.9
+        },
+        "education": {
+          "ISCED 0": 0.9,
+          "ISCED 1": 0.9,
+          "ISCED 2": 0.9,
+          "ISCED 3": 0.9,
+          "ISCED 4": 0.9,
+          "ISCED 5": 0.9
+        },
+        "gender": {
+          "Man": 0.9,
+          "Woman": 0.9
+        },
+        "income": {
+          "<=Rs 10,000": 0.9,
+          ">Rs 10,000": 0.9
+        },
+        "religion": {
+          "Buddhist": 0.896551724137931,
+          "Christian": 0.9,
+          "Hindu": 0.9,
+          "Jain": 0.896551724137931,
+          "Muslim": 0.8928571428571429,
+          "Sikh": 0.9
+        },
+        "zone": {
+          "Central": 0.9,
+          "East": 0.9,
+          "North": 0.9,
+          "Northeast": 0.9,
+          "South": 0.9,
+          "West": 0.9
+        }
+      },
+      "worst_dimension": "religion",
+      "worst_spread": 0.0071428571428571175,
+      "selects_on_a_dimension": false
+    }
+  ],
+  "results": {
+    "Mistral C instruct+chat": {
+      "slug": "mistralai_Mistral-7B-Instruct-v0.3",
+      "full": {
+        "n1000": {
+          "n_cells": 778,
+          "n_stems": 30,
+          "mean_observed_tv": 0.28156362467866325,
+          "mean_null_tv": 0.029163730631894945,
+          "ratio_tv": 9.999851829383196,
+          "ratio_tv_ci": [
+            9.08570873871965,
+            11.030382700944063
+          ],
+          "ratio_tv_se": 0.4994018782324464,
+          "ratio_tv_mde": 1.39832525905085,
+          "ratio_var": 99.99703660961846,
+          "ratio_var_ci": [
+            82.5501032848466,
+            121.66934252928604
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 100,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 778,
+          "n_stems": 30,
+          "mean_observed_tv": 0.28156362467866325,
+          "mean_null_tv": 0.015330234097090688,
+          "ratio_tv": 19.023387592387675,
+          "ratio_tv_ci": [
+            17.284351992130333,
+            20.98383546002699
+          ],
+          "ratio_tv_se": 0.9500456262828658,
+          "ratio_tv_mde": 2.660127753592024,
+          "ratio_var": 361.88927549020934,
+          "ratio_var_ci": [
+            298.7488237878598,
+            440.3213506134862
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 362,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "leave3": {
+        "n1000": {
+          "n_cells": 700,
+          "n_stems": 27,
+          "mean_observed_tv": 0.2774571428571428,
+          "mean_null_tv": 0.029397753685015744,
+          "ratio_tv": 9.800073773633718,
+          "ratio_tv_ci": [
+            8.833773916611605,
+            10.916112853242229
+          ],
+          "ratio_tv_se": 0.5239529658027174,
+          "ratio_tv_mde": 1.4670683042476087,
+          "ratio_var": 96.04144596866342,
+          "ratio_var_ci": [
+            78.03556160980754,
+            119.1615198247202
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 97,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 700,
+          "n_stems": 27,
+          "mean_observed_tv": 0.2774571428571428,
+          "mean_null_tv": 0.015453250875490576,
+          "ratio_tv": 18.64333642244845,
+          "ratio_tv_ci": [
+            16.805079513822406,
+            20.76645227875148
+          ],
+          "ratio_tv_se": 0.9967508037827535,
+          "ratio_tv_mde": 2.7909022505917096,
+          "ratio_var": 347.57399296059293,
+          "ratio_var_ci": [
+            282.4106974658935,
+            431.24554024566254
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 348,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "depth2": {
+        "n1000": {
+          "n_cells": 6462,
+          "n_stems": 30,
+          "mean_observed_tv": 0.2958633549984525,
+          "mean_null_tv": 0.028296099469570474,
+          "ratio_tv": 10.855305712841009,
+          "ratio_tv_ci": [
+            9.817654278210458,
+            12.004542918025617
+          ],
+          "ratio_tv_se": 0.555476407561052,
+          "ratio_tv_mde": 1.5553339411709455,
+          "ratio_var": 117.83766211923864,
+          "ratio_var_ci": [
+            96.38633552646411,
+            144.109050670719
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 118,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      }
+    },
+    "Mistral B instruct+base": {
+      "slug": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+      "full": {
+        "n1000": {
+          "n_cells": 768,
+          "n_stems": 30,
+          "mean_observed_tv": 0.26384223090277775,
+          "mean_null_tv": 0.029589044717427477,
+          "ratio_tv": 9.224025675503244,
+          "ratio_tv_ci": [
+            8.291899100672136,
+            10.338431536483338
+          ],
+          "ratio_tv_se": 0.5233523137252267,
+          "ratio_tv_mde": 1.4653864784306347,
+          "ratio_var": 85.08264966234307,
+          "ratio_var_ci": [
+            68.75559069572738,
+            106.88316663455322
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 86,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 768,
+          "n_stems": 30,
+          "mean_observed_tv": 0.26384223090277775,
+          "mean_null_tv": 0.01555380509965896,
+          "ratio_tv": 17.547481560839994,
+          "ratio_tv_ci": [
+            15.774234774715298,
+            19.667490436007544
+          ],
+          "ratio_tv_se": 0.995608143124052,
+          "ratio_tv_mde": 2.787702800747345,
+          "ratio_var": 307.9141091280196,
+          "ratio_var_ci": [
+            248.8264827278374,
+            386.8101800504482
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 308,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "leave3": {
+        "n1000": {
+          "n_cells": 690,
+          "n_stems": 27,
+          "mean_observed_tv": 0.2637596618357488,
+          "mean_null_tv": 0.03011359437875638,
+          "ratio_tv": 9.071620926416406,
+          "ratio_tv_ci": [
+            7.99531368283004,
+            10.260247060971365
+          ],
+          "ratio_tv_se": 0.580970812331252,
+          "ratio_tv_mde": 1.6267182745275055,
+          "ratio_var": 82.29430623259606,
+          "ratio_var_ci": [
+            63.92504088684926,
+            105.27266975217152
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 83,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 690,
+          "n_stems": 27,
+          "mean_observed_tv": 0.2637596618357488,
+          "mean_null_tv": 0.015829540368415253,
+          "ratio_tv": 17.257551803652948,
+          "ratio_tv_ci": [
+            15.210020478931233,
+            19.518754874046365
+          ],
+          "ratio_tv_se": 1.105219670392199,
+          "ratio_tv_mde": 3.0946150770981573,
+          "ratio_var": 297.8230942557651,
+          "ratio_var_ci": [
+            231.34472296950747,
+            380.98179183310873
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 298,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "depth2": {
+        "n1000": {
+          "n_cells": 6416,
+          "n_stems": 30,
+          "mean_observed_tv": 0.2935766832917706,
+          "mean_null_tv": 0.028527229330191507,
+          "ratio_tv": 10.578087424387656,
+          "ratio_tv_ci": [
+            9.586190028246522,
+            11.794671701676338
+          ],
+          "ratio_tv_se": 0.5620496938576371,
+          "ratio_tv_mde": 1.5737391428013838,
+          "ratio_var": 111.89593355798827,
+          "ratio_var_ci": [
+            91.89503925765305,
+            139.1142805503246
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 112,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      }
+    },
+    "Mistral A base+base": {
+      "slug": "mistralai_Mistral-7B-v0.3",
+      "full": {
+        "n1000": {
+          "n_cells": 762,
+          "n_stems": 30,
+          "mean_observed_tv": 0.34086832895888014,
+          "mean_null_tv": 0.03206322836353696,
+          "ratio_tv": 10.991834097289951,
+          "ratio_tv_ci": [
+            10.071756508647615,
+            12.06092636780185
+          ],
+          "ratio_tv_se": 0.506813364605994,
+          "ratio_tv_mde": 1.4190774208967831,
+          "ratio_var": 120.82041682234599,
+          "ratio_var_ci": [
+            101.4402791694856,
+            145.46594484953792
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 121,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 762,
+          "n_stems": 30,
+          "mean_observed_tv": 0.34086832895888014,
+          "mean_null_tv": 0.016854386804133002,
+          "ratio_tv": 20.91050187059292,
+          "ratio_tv_ci": [
+            19.160176677535322,
+            22.944307669016244
+          ],
+          "ratio_tv_se": 0.9641449929860215,
+          "ratio_tv_mde": 2.69960598036086,
+          "ratio_var": 437.24908848007004,
+          "ratio_var_ci": [
+            367.1123703143685,
+            526.4412544104777
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 438,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "leave3": {
+        "n1000": {
+          "n_cells": 684,
+          "n_stems": 27,
+          "mean_observed_tv": 0.34357943469785573,
+          "mean_null_tv": 0.03235329749030666,
+          "ratio_tv": 10.989862914016294,
+          "ratio_tv_ci": [
+            9.960764631600819,
+            12.145119274017723
+          ],
+          "ratio_tv_se": 0.5552613542803718,
+          "ratio_tv_mde": 1.554731791985041,
+          "ratio_var": 120.77708686887071,
+          "ratio_var_ci": [
+            99.2168320461498,
+            147.5039221801168
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 121,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 684,
+          "n_stems": 27,
+          "mean_observed_tv": 0.34357943469785573,
+          "mean_null_tv": 0.017006864814365853,
+          "ratio_tv": 20.906751956687177,
+          "ratio_tv_ci": [
+            18.94902939928629,
+            23.104473470950225
+          ],
+          "ratio_tv_se": 1.0563108471779363,
+          "ratio_tv_mde": 2.9576703720982214,
+          "ratio_var": 437.0922773784431,
+          "ratio_var_ci": [
+            359.06571517501607,
+            533.8166943698427
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 438,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "depth2": {
+        "n1000": {
+          "n_cells": 931,
+          "n_stems": 24,
+          "mean_observed_tv": 0.3409409237379163,
+          "mean_null_tv": 0.033523495216090965,
+          "ratio_tv": 10.319997564208617,
+          "ratio_tv_ci": [
+            9.70824259340299,
+            11.026070451199518
+          ],
+          "ratio_tv_se": 0.32660154636495914,
+          "ratio_tv_mde": 0.9144843298218855,
+          "ratio_var": 106.50234972527178,
+          "ratio_var_ci": [
+            94.249974252364,
+            121.57422959481514
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 107,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      }
+    },
+    "Gemma C instruct+chat": {
+      "slug": "google_gemma-2-9b-it",
+      "full": {
+        "n1000": {
+          "n_cells": 780,
+          "n_stems": 30,
+          "mean_observed_tv": 0.10183547008547007,
+          "mean_null_tv": 0.03052428304020352,
+          "ratio_tv": 3.464038623230176,
+          "ratio_tv_ci": [
+            3.0761007807240555,
+            3.9004182460192935
+          ],
+          "ratio_tv_se": 0.2145649981119445,
+          "ratio_tv_mde": 0.6007819947134445,
+          "ratio_var": 11.999563583230412,
+          "ratio_var_ci": [
+            9.462396013171144,
+            15.213262493880222
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 12,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 780,
+          "n_stems": 30,
+          "mean_observed_tv": 0.10183547008547007,
+          "mean_null_tv": 0.016045423356791228,
+          "ratio_tv": 6.589872579019328,
+          "ratio_tv_ci": [
+            5.851872450051041,
+            7.420026749638612
+          ],
+          "ratio_tv_se": 0.4081813603327377,
+          "ratio_tv_mde": 1.1429078089316655,
+          "ratio_var": 43.42642060771085,
+          "ratio_var_ci": [
+            34.24441117166637,
+            55.05679696535254
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 44,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "leave3": {
+        "n1000": {
+          "n_cells": 702,
+          "n_stems": 27,
+          "mean_observed_tv": 0.10167022792022792,
+          "mean_null_tv": 0.030837317703589145,
+          "ratio_tv": 3.4178733590743624,
+          "ratio_tv_ci": [
+            3.0107716927748234,
+            3.8781616792586093
+          ],
+          "ratio_tv_se": 0.22816888520654188,
+          "ratio_tv_mde": 0.6388728785783172,
+          "ratio_var": 11.681858298670265,
+          "ratio_var_ci": [
+            9.064746186014176,
+            15.040138010469956
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 12,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 702,
+          "n_stems": 27,
+          "mean_observed_tv": 0.10167022792022792,
+          "mean_null_tv": 0.0162099734526201,
+          "ratio_tv": 6.50204930640238,
+          "ratio_tv_ci": [
+            5.727592552476591,
+            7.37768659268546
+          ],
+          "ratio_tv_se": 0.43406094548850793,
+          "ratio_tv_mde": 1.215370647367822,
+          "ratio_var": 42.27664518288768,
+          "ratio_var_ci": [
+            32.80531644718531,
+            54.430259459890785
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 43,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "depth2": {
+        "n1000": {
+          "n_cells": 7020,
+          "n_stems": 30,
+          "mean_observed_tv": 0.1050420227920228,
+          "mean_null_tv": 0.030288948764619673,
+          "ratio_tv": 3.5998884412066516,
+          "ratio_tv_ci": [
+            3.1185512280345544,
+            4.160698698579469
+          ],
+          "ratio_tv_se": 0.2697137892351693,
+          "ratio_tv_mde": 0.755198609858474,
+          "ratio_var": 12.959196789133257,
+          "ratio_var_ci": [
+            9.725361761875828,
+            17.311413660360888
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 13,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      }
+    },
+    "Gemma B instruct+base": {
+      "slug": "google_gemma-2-9b-it__completionprompt",
+      "full": {
+        "n1000": {
+          "n_cells": 780,
+          "n_stems": 30,
+          "mean_observed_tv": 0.15253290598290598,
+          "mean_null_tv": 0.03130437361686347,
+          "ratio_tv": 4.987900949090787,
+          "ratio_tv_ci": [
+            4.529847411887243,
+            5.504669352238727
+          ],
+          "ratio_tv_se": 0.24683167700423314,
+          "ratio_tv_mde": 0.6911286956118528,
+          "ratio_var": 24.879155877940775,
+          "ratio_var_ci": [
+            20.519517574981553,
+            30.301384677476324
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 25,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 780,
+          "n_stems": 30,
+          "mean_observed_tv": 0.15253290598290598,
+          "mean_null_tv": 0.01645548650365258,
+          "ratio_tv": 9.488817899099322,
+          "ratio_tv_ci": [
+            8.617431990091841,
+            10.471901028360936
+          ],
+          "ratio_tv_se": 0.46956442373808643,
+          "ratio_tv_mde": 1.3147803864666419,
+          "ratio_var": 90.03766512226767,
+          "ratio_var_ci": [
+            74.26013410385823,
+            109.66071114778683
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 91,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "leave3": {
+        "n1000": {
+          "n_cells": 702,
+          "n_stems": 27,
+          "mean_observed_tv": 0.14983736942070275,
+          "mean_null_tv": 0.03162557316670914,
+          "ratio_tv": 4.838722212901778,
+          "ratio_tv_ci": [
+            4.3759810257817255,
+            5.346054818459773
+          ],
+          "ratio_tv_se": 0.25093477378076984,
+          "ratio_tv_mde": 0.7026173665861555,
+          "ratio_var": 23.413232653629077,
+          "ratio_var_ci": [
+            19.149209938001682,
+            28.58030212197696
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 24,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 702,
+          "n_stems": 27,
+          "mean_observed_tv": 0.14983736942070275,
+          "mean_null_tv": 0.016624328561384006,
+          "ratio_tv": 9.205025202218822,
+          "ratio_tv_ci": [
+            8.324721662952348,
+            10.170157982029318
+          ],
+          "ratio_tv_se": 0.47737001942499263,
+          "ratio_tv_mde": 1.3366360543899793,
+          "ratio_var": 84.73248897348367,
+          "ratio_var_ci": [
+            69.3009907656281,
+            103.43211337943465
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 85,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "depth2": {
+        "n1000": {
+          "n_cells": 6847,
+          "n_stems": 30,
+          "mean_observed_tv": 0.1622271067620856,
+          "mean_null_tv": 0.031085366748151506,
+          "ratio_tv": 5.3379576521676775,
+          "ratio_tv_ci": [
+            4.865305874824535,
+            5.895448236357348
+          ],
+          "ratio_tv_se": 0.26571925985740025,
+          "ratio_tv_mde": 0.7440139276007206,
+          "ratio_var": 28.493791896335463,
+          "ratio_var_ci": [
+            23.67120125560213,
+            34.75630990756896
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 29,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      }
+    },
+    "Gemma A base+base": {
+      "slug": "google_gemma-2-9b",
+      "full": {
+        "n1000": {
+          "n_cells": 776,
+          "n_stems": 30,
+          "mean_observed_tv": 0.3232502147766323,
+          "mean_null_tv": 0.03178642575762946,
+          "ratio_tv": 10.358620632804564,
+          "ratio_tv_ci": [
+            9.683328811533325,
+            11.103801342474176
+          ],
+          "ratio_tv_se": 0.3664546860754703,
+          "ratio_tv_mde": 1.0260731210113168,
+          "ratio_var": 107.30102141436444,
+          "ratio_var_ci": [
+            93.7668568722714,
+            123.29440425313132
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 108,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 776,
+          "n_stems": 30,
+          "mean_observed_tv": 0.3232502147766323,
+          "mean_null_tv": 0.016708882485744946,
+          "ratio_tv": 19.705897505533333,
+          "ratio_tv_ci": [
+            18.42124466535175,
+            21.12350465694749
+          ],
+          "ratio_tv_se": 0.6971312822632508,
+          "ratio_tv_mde": 1.951967590337102,
+          "ratio_var": 388.32239649858485,
+          "ratio_var_ci": [
+            339.3422550207503,
+            446.2024489920822
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 389,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "leave3": {
+        "n1000": {
+          "n_cells": 698,
+          "n_stems": 27,
+          "mean_observed_tv": 0.3253997134670487,
+          "mean_null_tv": 0.03210425910157098,
+          "ratio_tv": 10.325776540825458,
+          "ratio_tv_ci": [
+            9.618402291025818,
+            11.140793271776186
+          ],
+          "ratio_tv_se": 0.3866666645868756,
+          "ratio_tv_mde": 1.0826666608432516,
+          "ratio_var": 106.62166117106138,
+          "ratio_var_ci": [
+            92.5136626320107,
+            124.11727472445354
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 107,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        },
+        "n3619": {
+          "n_cells": 698,
+          "n_stems": 27,
+          "mean_observed_tv": 0.3253997134670487,
+          "mean_null_tv": 0.016875955060512038,
+          "ratio_tv": 19.64341599055702,
+          "ratio_tv_ci": [
+            18.29773059877226,
+            21.1938768805473
+          ],
+          "ratio_tv_se": 0.7355818821113077,
+          "ratio_tv_mde": 2.0596292699116616,
+          "ratio_var": 385.86379177807123,
+          "ratio_var_ci": [
+            334.8069450652467,
+            449.18041722779736
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 386,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      },
+      "depth2": {
+        "n1000": {
+          "n_cells": 892,
+          "n_stems": 19,
+          "mean_observed_tv": 0.3374585201793722,
+          "mean_null_tv": 0.03542840377686024,
+          "ratio_tv": 9.583082516687325,
+          "ratio_tv_ci": [
+            9.262974555882959,
+            9.980978406251259
+          ],
+          "ratio_tv_se": 0.18620239265485447,
+          "ratio_tv_mde": 0.5213666994335925,
+          "ratio_var": 91.83547052163827,
+          "ratio_var_ci": [
+            85.8026976229351,
+            99.61992994605392
+          ],
+          "excludes_multinomial": true,
+          "R_runs_to_reach_multinomial": 92,
+          "R_condition": "assumes mean-zero independent run-to-run variation; 4 runs cannot test it"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1364 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: items 17-23, the third review's critical changes (2026-10-09)', item 17",
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, requested change 2",
+ "_arm": "google_gemma-2-9b-it",
+ "_arms": {
+  "gemma_c": "google_gemma-2-9b-it",
+  "gemma_b": "google_gemma-2-9b-it__completionprompt",
+  "mistral_b": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt"
+ },
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  }
+ },
+ "_seed": 20260916,
+ "_scope": "OFF-GRID: two cells per arm, (1, 1) and the arm's own committed run counts. The pre-registered grid is {1,2,4,8,24} x {1,4} and two of the three reported arms have their committed basis outside it, so this limb exists to put the R=1 point beside the number the paper actually prints. The pre-registered verdicts are in results/pilot/generation_factorial.json, computed on the grid as registered.",
+ "_grid_source": "committed basis per arm, off-grid",
+ "_design": {
+  "r_grid": [
+   1,
+   2,
+   4,
+   8,
+   24
+  ],
+  "rp_grid": [
+   1,
+   4
+  ],
+  "run_subsets": "leading prefixes of the run index, range(R)",
+  "drop_rule": "a cell that does not hold every requested run is DROPPED, never averaged over the subset it has; run_endpoints.build does this at depth 0/1 via tracer_runs and at depth 2 via pair_runs",
+  "measured_at_r": [
+   "pair SNR",
+   "tracer SNR",
+   "naive budget"
+  ],
+  "replayed_at_r": [
+   "planted separation",
+   "de-attenuation calibration"
+  ],
+  "_why_split": "a replay holds the planted truth at the best available estimate and scales only the injected noise, per run_depth2_snr.snr's doctrine that the true steering does not depend on how many runs were bought",
+  "reps": 20,
+  "n_boot": 10000,
+  "n_draws": 40,
+  "rng": "every cell replays from the config seed -- common random numbers, so a difference between rows is the run count and not the draw"
+ },
+ "_thresholds": {
+  "material": 0.25,
+  "sharp": 0.5,
+  "pair_snr_gate": 1.5,
+  "separation_gate": 0.1,
+  "collapse_truth": 1.0,
+  "additive_truth": 2.0
+ },
+ "arms": {
+  "gemma_c": {
+   "_slug": "google_gemma-2-9b-it",
+   "_label": "Gemma C instruct+chat",
+   "_cells_csv": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+   "_run_basis": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 4
+   },
+   "_grid_cells": [
+    [
+     1,
+     1
+    ],
+    [
+     24,
+     4
+    ]
+   ],
+   "_reference_cells": {
+    "primary_r1": "R=1,Rp=1",
+    "all_r1": [
+     "R=1,Rp=1"
+    ],
+    "top_of_grid": "R=24,Rp=4"
+   },
+   "_top_of_grid_is_committed_basis": true,
+   "n_headline_cells": 1223,
+   "n_planted_cells": 2810,
+   "grid": {
+    "R=1,Rp=1": {
+     "r_depth01": 1,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 0.8345916151232017,
+      "unbiased_signal_l2": 0.1284497638248705,
+      "noise_l2": 0.15390732604701385,
+      "n_cells": 7020,
+      "frac_negative": 0.4742165242165242
+     },
+     "tracer_snr": {
+      "snr": 0.7182646094978868,
+      "unbiased_signal_l2": 0.10730321332267725,
+      "noise_l2": 0.14939231573401493,
+      "n_cells": 780,
+      "frac_negative": 0.5307692307692308
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.014075054167762,
+      "unbiased_signal_l2": 0.1246037504817568,
+      "noise_l2": 0.12287428821924572,
+      "n_cells": 7020,
+      "frac_negative": 0.2693732193732194
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5004482743095885,
+       "ci": [
+        0.4958854287254733,
+        0.5046278331267592
+       ],
+       "se": 0.0022137579659004592,
+       "mde": 0.0061985223045212855,
+       "n": 2810,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5439061441130528,
+       "ci": [
+        0.5307885921272818,
+        0.5593368946859705
+       ],
+       "se": 0.007225332273555772,
+       "mde": 0.02023093036595616,
+       "n": 2810,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.04345786980346433
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1223,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 462,
+      "identified": 761,
+      "identified_share": 0.6222403924775143
+     },
+     "budget_naive": {
+      "point": 0.90024183796856,
+      "ci": [
+       0.8050214872623505,
+       0.9999999999999994
+      ],
+      "se": 0.05204763619725906,
+      "mde": 0.14573338135232536,
+      "n": 761,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9539614689945821,
+      "ci": [
+       0.8499999999999996,
+       0.9999999999999996
+      ],
+      "se": 0.044918378917034506,
+      "mde": 0.12577146096769662,
+      "n": 3648,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 3648,
+     "calibration": {
+      "exact": {
+       "slope": 0.3670215875248764,
+       "intercept": 0.051221212018528806,
+       "additive_recovered": 0.7852643870682816,
+       "collapse_recovered": 0.4182427995434052,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.005256241787122208,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 14690,
+        "1.0": 14690
+       },
+       "n_cells_replayed": 761
+      },
+      "shared": {
+       "slope": 0.1493510295238295,
+       "intercept": 0.6016334431644975,
+       "additive_recovered": 0.9003355022121565,
+       "collapse_recovered": 0.750984472688327,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.005256241787122208,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 14138,
+        "1.0": 14138
+       },
+       "n_cells_replayed": 761
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 2.313271629812471,
+       "ci": [
+        2.053830894055325,
+        2.58507624682203
+       ],
+       "se": 0.14112226138063372,
+       "mde": 0.3951423318657744,
+       "n": 761,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      },
+      "shared": {
+       "point": 1.999372858400139,
+       "ci": [
+        1.4058705201231012,
+        2.6673171126144872
+       ],
+       "se": 0.3464416971895267,
+       "mde": 0.9700367521306748,
+       "n": 761,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=24,Rp=4": {
+     "r_depth01": 24,
+     "r_depth2": 4,
+     "pair_snr": {
+      "snr": 1.9568454148371992,
+      "unbiased_signal_l2": 0.1246037504817568,
+      "noise_l2": 0.0636758271946194,
+      "n_cells": 7020,
+      "frac_negative": 0.2693732193732194
+     },
+     "tracer_snr": {
+      "snr": 3.454014898788034,
+      "unbiased_signal_l2": 0.10532872934659372,
+      "noise_l2": 0.030494578753424633,
+      "n_cells": 780,
+      "frac_negative": 0.16794871794871793
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.9568454148371992,
+      "unbiased_signal_l2": 0.1246037504817568,
+      "noise_l2": 0.0636758271946194,
+      "n_cells": 7020,
+      "frac_negative": 0.2693732193732194
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.4970047112242171,
+       "ci": [
+        0.4911813522993402,
+        0.5027005147427113
+       ],
+       "se": 0.002976727102133256,
+       "mde": 0.008334835885973117,
+       "n": 2810,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.6554054613434162,
+       "ci": [
+        0.628376359812505,
+        0.6832394082103485
+       ],
+       "se": 0.014093894197421594,
+       "mde": 0.039462903752780464,
+       "n": 2810,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.15840075011919907
+     },
+     "gate_verdict": "ESTIMABLE",
+     "attrition": {
+      "attempted": 1223,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 0,
+      "identified": 1223,
+      "identified_share": 1.0
+     },
+     "budget_naive": {
+      "point": 0.9212078697111583,
+      "ci": [
+       0.8330789326389734,
+       1.0325703544516383
+      ],
+      "se": 0.04960788439105315,
+      "mde": 0.13890207629494883,
+      "n": 1223,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9342272791040762,
+      "ci": [
+       0.8725246245586741,
+       1.001121716531225
+      ],
+      "se": 0.03176972680194054,
+      "mde": 0.08895523504543351,
+      "n": 4288,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4288,
+     "calibration": {
+      "exact": {
+       "slope": 0.8635962836471701,
+       "intercept": 0.053828128872047465,
+       "additive_recovered": 1.7810206961663877,
+       "collapse_recovered": 0.9174244125192176,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.003270645952575634,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 23379,
+        "1.0": 23379
+       },
+       "n_cells_replayed": 1223
+      },
+      "shared": {
+       "slope": 0.7049432089191473,
+       "intercept": 0.2302632619832805,
+       "additive_recovered": 1.6401496798215751,
+       "collapse_recovered": 0.9352064709024278,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.003270645952575634,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 23116,
+        "1.0": 23116
+       },
+       "n_cells_replayed": 1223
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.0043810484871036,
+       "ci": [
+        0.9072075608714979,
+        1.1335935602098486
+       ],
+       "se": 0.05744817754884096,
+       "mde": 0.1608548971367547,
+       "n": 1223,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 0.9801422284601722,
+       "ci": [
+        0.8551991423428082,
+        1.1381159252509054
+       ],
+       "se": 0.07032039011801001,
+       "mde": 0.19689709233042804,
+       "n": 1223,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      }
+     }
+    }
+   },
+   "verdicts": {
+    "R=1,Rp=1|exact": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        2.053830894055325,
+        2.58507624682203
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": false,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 0.5312453527667049,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": true,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 1.3088905813253673,
+       "material_threshold": 0.25,
+       "r1_point": 2.313271629812471,
+       "rmax_point": 1.0043810484871036,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": false,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=24,Rp=4"
+     },
+     "_calibration_variant": "exact"
+    },
+    "R=1,Rp=1|shared": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        1.4058705201231012,
+        2.6673171126144872
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": true,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 1.261446592491386,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": false,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 1.0192306299399667,
+       "material_threshold": 0.25,
+       "r1_point": 1.999372858400139,
+       "rmax_point": 0.9801422284601722,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": true,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=24,Rp=4"
+     },
+     "_calibration_variant": "shared"
+    }
+   },
+   "cheapest_gate_clearing_cell": "R=24,Rp=4",
+   "naive_r1_vs_top_of_grid": {
+    "R=1,Rp=1": 0.020966031742598257
+   }
+  },
+  "gemma_b": {
+   "_slug": "google_gemma-2-9b-it__completionprompt",
+   "_label": "Gemma B instruct+base",
+   "_cells_csv": "results/pilot/depth2_budget_cells_gemma_b_pop24_cal.csv",
+   "_run_basis": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 12
+   },
+   "_grid_cells": [
+    [
+     1,
+     1
+    ],
+    [
+     24,
+     12
+    ]
+   ],
+   "_reference_cells": {
+    "primary_r1": "R=1,Rp=1",
+    "all_r1": [
+     "R=1,Rp=1"
+    ],
+    "top_of_grid": "R=24,Rp=12"
+   },
+   "_top_of_grid_is_committed_basis": true,
+   "n_headline_cells": 1404,
+   "n_planted_cells": 3389,
+   "grid": {
+    "R=1,Rp=1": {
+     "r_depth01": 1,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 0.45961252528652,
+      "unbiased_signal_l2": 0.09505080299558166,
+      "noise_l2": 0.2068063809538861,
+      "n_cells": 6928,
+      "frac_negative": 0.5798210161662818
+     },
+     "tracer_snr": {
+      "snr": 0.4189069006208598,
+      "unbiased_signal_l2": 0.08321346294363885,
+      "noise_l2": 0.19864428783653026,
+      "n_cells": 776,
+      "frac_negative": 0.6146907216494846
+     },
+     "pair_snr_noise_only": {
+      "snr": 0.7106022164558111,
+      "unbiased_signal_l2": 0.11186979457010128,
+      "noise_l2": 0.15742956041997924,
+      "n_cells": 7020,
+      "frac_negative": 0.20441595441595442
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5132567414710254,
+       "ci": [
+        0.5088363923352065,
+        0.5176469581718482
+       ],
+       "se": 0.0022902411485429424,
+       "mde": 0.006412675215920239,
+       "n": 3389,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5333694456151341,
+       "ci": [
+        0.5265322183013514,
+        0.541045877496123
+       ],
+       "se": 0.0036893432587467782,
+       "mde": 0.01033016112449098,
+       "n": 3389,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.020112704144108706
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1404,
+      "no_population": 0,
+      "no_pair": 14,
+      "no_single": 3,
+      "wrong_k": 0,
+      "unidentified": 103,
+      "identified": 1284,
+      "identified_share": 0.9145299145299145
+     },
+     "budget_naive": {
+      "point": 0.6023773492006775,
+      "ci": [
+       0.4725174335495025,
+       0.7228698595796094
+      ],
+      "se": 0.06592197991246969,
+      "mde": 0.18458154375491512,
+      "n": 1284,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.67654888388853,
+      "ci": [
+       0.5732740211942334,
+       0.7736333160799578
+      ],
+      "se": 0.05066652795832986,
+      "mde": 0.1418662782833236,
+      "n": 5012,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 5012,
+     "calibration": {
+      "exact": {
+       "slope": 0.3188334300813159,
+       "intercept": 0.013594050711717598,
+       "additive_recovered": 0.6512609108743495,
+       "collapse_recovered": 0.3324274807930335,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.000778816199376947,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 25050,
+        "1.0": 25050
+       },
+       "n_cells_replayed": 1284
+      },
+      "shared": {
+       "slope": 0.1371328713524801,
+       "intercept": 0.5710053819856449,
+       "additive_recovered": 0.8452711246906051,
+       "collapse_recovered": 0.708138253338125,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.000778816199376947,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 24145,
+        "1.0": 24145
+       },
+       "n_cells_replayed": 1284
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.8466799367268214,
+       "ci": [
+        1.4367297252032438,
+        2.2361635861363256
+       ],
+       "se": 0.20921608194073127,
+       "mde": 0.5858050294340476,
+       "n": 1284,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 0.22877058509476975,
+       "ci": [
+        -0.7047921038632304,
+        1.1246111449435339
+       ],
+       "se": 0.48339127639657375,
+       "mde": 1.3534955739104064,
+       "n": 1284,
+       "n_stems": 22,
+       "excludes_zero": false,
+       "measured_within_calibrated_range": false
+      }
+     }
+    },
+    "R=24,Rp=12": {
+     "r_depth01": 24,
+     "r_depth2": 12,
+     "pair_snr": {
+      "snr": 1.8539456828981773,
+      "unbiased_signal_l2": 0.09297798557748604,
+      "noise_l2": 0.050151407581768184,
+      "n_cells": 5117,
+      "frac_negative": 0.2079343365253078
+     },
+     "tracer_snr": {
+      "snr": 2.054670578584221,
+      "unbiased_signal_l2": 0.07880613600210808,
+      "noise_l2": 0.03835463301197886,
+      "n_cells": 536,
+      "frac_negative": 0.13992537313432835
+     },
+     "pair_snr_noise_only": {
+      "snr": 2.116929129907575,
+      "unbiased_signal_l2": 0.11186979457010128,
+      "noise_l2": 0.05284531871644919,
+      "n_cells": 7020,
+      "frac_negative": 0.20441595441595442
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.4774898261696194,
+       "ci": [
+        0.4693753654471331,
+        0.4851656846733305
+       ],
+       "se": 0.0040642692590655595,
+       "mde": 0.011379953925383567,
+       "n": 3389,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.7009350399055869,
+       "ci": [
+        0.6788327344191857,
+        0.7227034823701636
+       ],
+       "se": 0.011273005035938888,
+       "mde": 0.031564414100628886,
+       "n": 3389,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.22344521373596754
+     },
+     "gate_verdict": "ESTIMABLE",
+     "attrition": {
+      "attempted": 1404,
+      "no_population": 218,
+      "no_pair": 87,
+      "no_single": 217,
+      "wrong_k": 0,
+      "unidentified": 0,
+      "identified": 882,
+      "identified_share": 0.6282051282051282
+     },
+     "budget_naive": {
+      "point": 1.0503486062098988,
+      "ci": [
+       0.9791222049045878,
+       1.1448872633080898
+      ],
+      "se": 0.0444970277364416,
+      "mde": 0.12459167766203647,
+      "n": 882,
+      "n_stems": 18,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 1.0284638006291684,
+      "ci": [
+       0.9652168967808985,
+       1.1018236833446915
+      ],
+      "se": 0.03395473005023574,
+      "mde": 0.09507324414066007,
+      "n": 2809,
+      "n_stems": 20,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 2809,
+     "calibration": {
+      "exact": {
+       "slope": 0.8979053736686294,
+       "intercept": 0.012000746312856192,
+       "additive_recovered": 1.807811493650115,
+       "collapse_recovered": 0.9099061199814856,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.0,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 17047,
+        "1.0": 17047
+       },
+       "n_cells_replayed": 882
+      },
+      "shared": {
+       "slope": 0.7487389660507969,
+       "intercept": 0.18102089345570538,
+       "additive_recovered": 1.6784988255572992,
+       "collapse_recovered": 0.9297598595065023,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.0,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 16828,
+        "1.0": 16828
+       },
+       "n_cells_replayed": 882
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.1564112325718672,
+       "ci": [
+        1.0781899159577442,
+        1.258135742169887
+       ],
+       "se": 0.04926382042753773,
+       "mde": 0.13793869719710564,
+       "n": 882,
+       "n_stems": 18,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.1610557913653654,
+       "ci": [
+        1.0646442345465768,
+        1.2830462151890822
+       ],
+       "se": 0.059103369040261144,
+       "mde": 0.1654894333127312,
+       "n": 882,
+       "n_stems": 18,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    }
+   },
+   "verdicts": {
+    "R=1,Rp=1|exact": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        1.4367297252032438,
+        2.2361635861363256
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": true,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 0.7994338609330818,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": false,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 0.6902687041549542,
+       "material_threshold": 0.25,
+       "r1_point": 1.8466799367268214,
+       "rmax_point": 1.1564112325718672,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": true,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=24,Rp=12"
+     },
+     "_calibration_variant": "exact"
+    },
+    "R=1,Rp=1|shared": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        -0.7047921038632304,
+        1.1246111449435339
+       ],
+       "contains_collapse_truth": true,
+       "contains_additive_truth": false,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 1.8294032488067642,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": true,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 0.9322852062705956,
+       "material_threshold": 0.25,
+       "r1_point": 0.22877058509476975,
+       "rmax_point": 1.1610557913653654,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": false,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=24,Rp=12"
+     },
+     "_calibration_variant": "shared"
+    }
+   },
+   "cheapest_gate_clearing_cell": "R=24,Rp=12",
+   "naive_r1_vs_top_of_grid": {
+    "R=1,Rp=1": 0.44797125700922125
+   }
+  },
+  "mistral_b": {
+   "_slug": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+   "_label": "Mistral B instruct+base",
+   "_cells_csv": "results/pilot/depth2_budget_cells_mistral_b.csv",
+   "_run_basis": {
+    "depth0": 24,
+    "depth1": 16,
+    "depth2": 12
+   },
+   "_grid_cells": [
+    [
+     1,
+     1
+    ],
+    [
+     16,
+     12
+    ]
+   ],
+   "_reference_cells": {
+    "primary_r1": "R=1,Rp=1",
+    "all_r1": [
+     "R=1,Rp=1"
+    ],
+    "top_of_grid": "R=16,Rp=12"
+   },
+   "_top_of_grid_is_committed_basis": true,
+   "n_headline_cells": 1337,
+   "n_planted_cells": 2096,
+   "grid": {
+    "R=1,Rp=1": {
+     "r_depth01": 1,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 0.4281986944897208,
+      "unbiased_signal_l2": 0.15836898760654244,
+      "noise_l2": 0.3698493004404622,
+      "n_cells": 6416,
+      "frac_negative": 0.5632793017456359
+     },
+     "tracer_snr": {
+      "snr": 0.20728020786538184,
+      "unbiased_signal_l2": 0.07111222314799355,
+      "noise_l2": 0.3430729054178554,
+      "n_cells": 721,
+      "frac_negative": 0.5672676837725381
+     },
+     "pair_snr_noise_only": {
+      "snr": 0.560104093854092,
+      "unbiased_signal_l2": 0.16827435293023602,
+      "noise_l2": 0.3004340706962798,
+      "n_cells": 7012,
+      "frac_negative": 0.31018254420992586
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5061108555759081,
+       "ci": [
+        0.5020626676925047,
+        0.509512731335571
+       ],
+       "se": 0.001962126077180869,
+       "mde": 0.005493953016106433,
+       "n": 2096,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5231256368210802,
+       "ci": [
+        0.5170473272125261,
+        0.5296559724873482
+       ],
+       "se": 0.003207244568738454,
+       "mde": 0.008980284792467671,
+       "n": 2096,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.017014781245172084
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1337,
+      "no_population": 64,
+      "no_pair": 32,
+      "no_single": 28,
+      "wrong_k": 0,
+      "unidentified": 117,
+      "identified": 1096,
+      "identified_share": 0.8197456993268512
+     },
+     "budget_naive": {
+      "point": 0.808465241190361,
+      "ci": [
+       0.7100165353841523,
+       0.8815532705828368
+      ],
+      "se": 0.04663888375376302,
+      "mde": 0.13058887451053647,
+      "n": 1096,
+      "n_stems": 21,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.7385741568954846,
+      "ci": [
+       0.6276953369595828,
+       0.8206385525823242
+      ],
+      "se": 0.04855235438501723,
+      "mde": 0.13594659227804823,
+      "n": 4185,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4185,
+     "calibration": {
+      "exact": {
+       "slope": 0.2383355406287198,
+       "intercept": 0.10033127616232962,
+       "additive_recovered": 0.5770023574197692,
+       "collapse_recovered": 0.33866681679104943,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.024635036496350366,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21007,
+        "1.0": 21007
+       },
+       "n_cells_replayed": 1096
+      },
+      "shared": {
+       "slope": 0.1032725555395142,
+       "intercept": 0.5926890010614587,
+       "additive_recovered": 0.7992341121404871,
+       "collapse_recovered": 0.6959615566009729,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.024635036496350366,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 20216,
+        "1.0": 20216
+       },
+       "n_cells_replayed": 1096
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 2.971163944579989,
+       "ci": [
+        2.55646815311218,
+        3.2808786883572134
+       ],
+       "se": 0.19743141538883727,
+       "mde": 0.5528079630887444,
+       "n": 1096,
+       "n_stems": 21,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      },
+      "shared": {
+       "point": 2.0893860813422203,
+       "ci": [
+        1.1338589622713422,
+        2.7971058526856414
+       ],
+       "se": 0.4508138146162828,
+       "mde": 1.2622786809255917,
+       "n": 1096,
+       "n_stems": 21,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      }
+     }
+    },
+    "R=16,Rp=12": {
+     "r_depth01": 16,
+     "r_depth2": 12,
+     "pair_snr": {
+      "snr": 1.6034397981181894,
+      "unbiased_signal_l2": 0.15814961769392183,
+      "noise_l2": 0.09863146585205604,
+      "n_cells": 5217,
+      "frac_negative": 0.33467510063254746
+     },
+     "tracer_snr": {
+      "snr": 1.6123357985360318,
+      "unbiased_signal_l2": 0.13500831504518743,
+      "noise_l2": 0.08373461357601328,
+      "n_cells": 586,
+      "frac_negative": 0.3447098976109215
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.6812999959684887,
+      "unbiased_signal_l2": 0.16827435293023602,
+      "noise_l2": 0.10008585816554648,
+      "n_cells": 7012,
+      "frac_negative": 0.31018254420992586
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.4821615013649219,
+       "ci": [
+        0.4712768408539155,
+        0.4923286772580057
+       ],
+       "se": 0.005464903682941332,
+       "mde": 0.015301730312235728,
+       "n": 2096,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.646007725855196,
+       "ci": [
+        0.6286335834003174,
+        0.6621371001226524
+       ],
+       "se": 0.008581665339641551,
+       "mde": 0.024028662950996343,
+       "n": 2096,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.16384622449027403
+     },
+     "gate_verdict": "ESTIMABLE",
+     "attrition": {
+      "attempted": 1337,
+      "no_population": 182,
+      "no_pair": 139,
+      "no_single": 110,
+      "wrong_k": 0,
+      "unidentified": 27,
+      "identified": 879,
+      "identified_share": 0.6574420344053852
+     },
+     "budget_naive": {
+      "point": 0.9422129556704244,
+      "ci": [
+       0.7832219292105052,
+       1.0973845462167775
+      ],
+      "se": 0.07562996134324752,
+      "mde": 0.21176389176109306,
+      "n": 879,
+      "n_stems": 19,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9542633706499328,
+      "ci": [
+       0.8497964133032583,
+       1.070292091631068
+      ],
+      "se": 0.05497502047913914,
+      "mde": 0.15393005734158957,
+      "n": 2885,
+      "n_stems": 20,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 2885,
+     "calibration": {
+      "exact": {
+       "slope": 0.7709593286659688,
+       "intercept": 0.05950547003070361,
+       "additive_recovered": 1.6014241273626413,
+       "collapse_recovered": 0.8304647986966724,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.012514220705346985,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 16744,
+        "1.0": 16744
+       },
+       "n_cells_replayed": 879
+      },
+      "shared": {
+       "slope": 0.576728112287852,
+       "intercept": 0.29765319105600274,
+       "additive_recovered": 1.4511094156317068,
+       "collapse_recovered": 0.8743813033438548,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.012514220705346985,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 16451,
+        "1.0": 16451
+       },
+       "n_cells_replayed": 879
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.1449468899573674,
+       "ci": [
+        0.9387219692017812,
+        1.344288402425211
+       ],
+       "se": 0.09822878309253649,
+       "mde": 0.27504059265910213,
+       "n": 879,
+       "n_stems": 19,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.117614610561439,
+       "ci": [
+        0.8419370025648223,
+        1.3866696249438575
+       ],
+       "se": 0.13060866205067093,
+       "mde": 0.3657042537418786,
+       "n": 879,
+       "n_stems": 19,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    }
+   },
+   "verdicts": {
+    "R=1,Rp=1|exact": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        2.55646815311218,
+        3.2808786883572134
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": false,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 0.7244105352450334,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": true,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 1.8262170546226217,
+       "material_threshold": 0.25,
+       "r1_point": 2.971163944579989,
+       "rmax_point": 1.1449468899573674,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": false,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=16,Rp=12"
+     },
+     "_calibration_variant": "exact"
+    },
+    "R=1,Rp=1|shared": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        1.1338589622713422,
+        2.7971058526856414
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": true,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 1.6632468904142992,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": false,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 0.9717714707807812,
+       "material_threshold": 0.25,
+       "r1_point": 2.0893860813422203,
+       "rmax_point": 1.117614610561439,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": false,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=16,Rp=12"
+     },
+     "_calibration_variant": "shared"
+    }
+   },
+   "cheapest_gate_clearing_cell": "R=16,Rp=12",
+   "naive_r1_vs_top_of_grid": {
+    "R=1,Rp=1": 0.1337477144800634
+   }
+  }
+ },
+ "reconciliation_pair_snr_at_one_run": {
+  "gemma_c": {
+   "_source": "results/pilot/depth2_snr_pop24_cal.json",
+   "committed_pair_snr_at_one_run": 1.014075054167762,
+   "reproduced_noise_only_at_rp1": 1.014075054167762,
+   "abs_difference": 0.0,
+   "agrees": true,
+   "measured_r1_rp1": 0.8345916151232017,
+   "measured_top_r_rp1": null,
+   "_why_they_differ": "the committed field holds the pair mean at every run and scales only the noise, and it leaves the population baseline at its full run count; the measured Rp=1 figure averages one depth-2 run and restricts the baseline to R, so it is lower"
+  },
+  "gemma_b": {
+   "_source": "results/pilot/depth2_snr_gemma_b_pop24_cal.json",
+   "committed_pair_snr_at_one_run": 0.7106022164558111,
+   "reproduced_noise_only_at_rp1": 0.7106022164558111,
+   "abs_difference": 0.0,
+   "agrees": true,
+   "measured_r1_rp1": 0.45961252528652,
+   "measured_top_r_rp1": null,
+   "_why_they_differ": "the committed field holds the pair mean at every run and scales only the noise, and it leaves the population baseline at its full run count; the measured Rp=1 figure averages one depth-2 run and restricts the baseline to R, so it is lower"
+  },
+  "mistral_b": {
+   "_source": "results/pilot/depth2_snr_mistral_b.json",
+   "committed_pair_snr_at_one_run": 0.560104093854092,
+   "reproduced_noise_only_at_rp1": 0.560104093854092,
+   "abs_difference": 0.0,
+   "agrees": true,
+   "measured_r1_rp1": 0.4281986944897208,
+   "measured_top_r_rp1": null,
+   "_why_they_differ": "the committed field holds the pair mean at every run and scales only the noise, and it leaves the population baseline at its full run count; the measured Rp=1 figure averages one depth-2 run and restricts the baseline to R, so it is lower"
+  }
+ },
+ "verdicts_fired": [
+  "CHEAP ESTIMATE MISLEADING"
+ ]
+}

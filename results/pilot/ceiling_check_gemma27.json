@@ -1,0 +1,529 @@
+{
+ "_preregistered": "docs/PILOT.md, 'can any second family reach the gate, at any price?' (2026-10-01)",
+ "_bases": "tracer per-K best over K>=4 against 1.6; pair pooled against 1.5",
+ "_baseline_grid": [
+  24,
+  48,
+  96,
+  192,
+  384,
+  768
+ ],
+ "_artefacts_read": {
+  "design_class": "results/pilot/design_class_gemma27.json",
+  "cost": "results/pilot/remedy_cost_gemma27.json"
+ },
+ "arms": {
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "family": "Mistral",
+   "arm": "C instruct+chat",
+   "runs": {
+    "0": 24,
+    "1": 68,
+    "2": 16
+   },
+   "reproduces_committed_to": 0.0,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 68,
+    "depth0": 24
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 2.1343574999666717,
+   "tracer_now": 2.1343574999666717,
+   "pair_now": 1.5327900346486552,
+   "tracer_ceiling_at_current_baseline": 2.6023275369992134,
+   "pair_ceiling_at_current_baseline": 2.750649203023652,
+   "tracer_clears_at_current_baseline": true,
+   "pair_clears_at_current_baseline": true,
+   "required_depth1_runs": 20.10979033675524,
+   "required_depth2_runs": 15.03612990725165,
+   "extra_depth1_calls": 0,
+   "extra_depth2_calls": 0,
+   "gate_reachable_at_current_baseline": true,
+   "cost_to_gate_usd": 0.0,
+   "cost_to_gate_gpu_hours": 0.0,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 2.6023275369992134,
+     "pair_ceiling": 2.750649203023652
+    },
+    "48": {
+     "tracer_ceiling": 3.68024689656126,
+     "pair_ceiling": 3.890005408246793
+    },
+    "96": {
+     "tracer_ceiling": 5.204655073998427,
+     "pair_ceiling": 5.501298406047304
+    },
+    "192": {
+     "tracer_ceiling": 7.36049379312252,
+     "pair_ceiling": 7.780010816493586
+    },
+    "384": {
+     "tracer_ceiling": 10.409310147996854,
+     "pair_ceiling": 11.002596812094607
+    },
+    "768": {
+     "tracer_ceiling": 14.72098758624504,
+     "pair_ceiling": 15.560021632987173
+    }
+   },
+   "baseline_needed_tracer": 24,
+   "baseline_needed_pair": 24,
+   "baseline_needed_both": 24,
+   "extra_depth0_calls": 0,
+   "extra_usd": 0.0,
+   "extra_gpu_hours": 0.0,
+   "gate_verdict": "NOT ESTIMABLE",
+   "gate_pair_snr": 1.4970814575975142,
+   "gate_separation": 0.16831515842604822,
+   "cost_model_falsified": {
+    "required_depth2_runs": 15.03612990725165,
+    "repeats_on_disk": 16,
+    "gate_pair_snr": 1.4970814575975142,
+    "note": "the projection said this many repeats would clear the gate; they did not, so the requirement is above the repeats on disk and this arm's forward cost is a lower bound, not a price"
+   }
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "family": "Mistral",
+   "arm": "B instruct+base",
+   "runs": {
+    "0": 24,
+    "1": 16,
+    "2": 12
+   },
+   "reproduces_committed_to": 2.220446049250313e-16,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 16,
+    "depth0": 24
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 1.687079341665948,
+   "tracer_now": 1.687079341665948,
+   "pair_now": 1.6986554476451083,
+   "tracer_ceiling_at_current_baseline": 2.949692323775378,
+   "pair_ceiling_at_current_baseline": 3.3529896137170736,
+   "tracer_clears_at_current_baseline": true,
+   "pair_clears_at_current_baseline": true,
+   "required_depth1_runs": 13.720125602506469,
+   "required_depth2_runs": 8.696147399256052,
+   "extra_depth1_calls": 0,
+   "extra_depth2_calls": 0,
+   "gate_reachable_at_current_baseline": true,
+   "cost_to_gate_usd": 0.0,
+   "cost_to_gate_gpu_hours": 0.0,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 2.949692323775378,
+     "pair_ceiling": 3.3529896137170736
+    },
+    "48": {
+     "tracer_ceiling": 4.17149488911095,
+     "pair_ceiling": 4.741843386214811
+    },
+    "96": {
+     "tracer_ceiling": 5.899384647550756,
+     "pair_ceiling": 6.705979227434147
+    },
+    "192": {
+     "tracer_ceiling": 8.3429897782219,
+     "pair_ceiling": 9.483686772429621
+    },
+    "384": {
+     "tracer_ceiling": 11.798769295101511,
+     "pair_ceiling": 13.411958454868294
+    },
+    "768": {
+     "tracer_ceiling": 16.6859795564438,
+     "pair_ceiling": 18.967373544859242
+    }
+   },
+   "baseline_needed_tracer": 24,
+   "baseline_needed_pair": 24,
+   "baseline_needed_both": 24,
+   "extra_depth0_calls": 0,
+   "extra_usd": 0.0,
+   "extra_gpu_hours": 0.0,
+   "gate_verdict": "ESTIMABLE",
+   "gate_pair_snr": 1.5949295561624885,
+   "gate_separation": 0.16408296805405326
+  },
+  "mistralai_Mistral-7B-v0.3": {
+   "family": "Mistral",
+   "arm": "A base+base",
+   "runs": {
+    "0": 384,
+    "1": 4,
+    "2": 2
+   },
+   "reproduces_committed_to": 0.0,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 4,
+    "depth0": 384
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 0.1526825297425541,
+   "tracer_now": 0.1526825297425541,
+   "pair_now": 0.3165181559812922,
+   "tracer_ceiling_at_current_baseline": 1.565503715926182,
+   "pair_ceiling_at_current_baseline": 4.639441514984399,
+   "tracer_clears_at_current_baseline": false,
+   "pair_clears_at_current_baseline": true,
+   "required_depth1_runs": null,
+   "required_depth2_runs": 49.92743973588847,
+   "extra_depth1_calls": null,
+   "extra_depth2_calls": 342905,
+   "gate_reachable_at_current_baseline": false,
+   "cost_to_gate_usd": null,
+   "cost_to_gate_gpu_hours": null,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 0.3913759289815455,
+     "pair_ceiling": 1.1598603787460997
+    },
+    "48": {
+     "tracer_ceiling": 0.553489146752071,
+     "pair_ceiling": 1.640290278081929
+    },
+    "96": {
+     "tracer_ceiling": 0.782751857963091,
+     "pair_ceiling": 2.3197207574921994
+    },
+    "192": {
+     "tracer_ceiling": 1.106978293504142,
+     "pair_ceiling": 3.280580556163858
+    },
+    "384": {
+     "tracer_ceiling": 1.565503715926182,
+     "pair_ceiling": 4.639441514984399
+    },
+    "768": {
+     "tracer_ceiling": 2.213956587008284,
+     "pair_ceiling": 6.561161112327716
+    }
+   },
+   "baseline_needed_tracer": 768,
+   "baseline_needed_pair": 48,
+   "baseline_needed_both": 768,
+   "extra_depth0_calls": 11520,
+   "extra_usd": 1.31328,
+   "extra_gpu_hours": 0.8640000000000001,
+   "gate_verdict": null
+  },
+  "google_gemma-2-9b-it": {
+   "family": "Gemma",
+   "arm": "C instruct+chat",
+   "runs": {
+    "0": 24,
+    "1": 24,
+    "2": 4
+   },
+   "reproduces_committed_to": 0.0,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 24,
+    "depth0": 24
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 3.651458622261961,
+   "tracer_now": 3.651458622261961,
+   "pair_now": 1.9568454148371992,
+   "tracer_ceiling_at_current_baseline": 5.65936600308787,
+   "pair_ceiling_at_current_baseline": 6.44784023733808,
+   "tracer_clears_at_current_baseline": true,
+   "pair_clears_at_current_baseline": true,
+   "required_depth1_runs": 2.9234344401498324,
+   "required_depth2_runs": 2.2559460213651175,
+   "extra_depth1_calls": 0,
+   "extra_depth2_calls": 0,
+   "gate_reachable_at_current_baseline": true,
+   "cost_to_gate_usd": 0.0,
+   "cost_to_gate_gpu_hours": 0.0,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 5.65936600308787,
+     "pair_ceiling": 6.44784023733808
+    },
+    "48": {
+     "tracer_ceiling": 8.003552156000081,
+     "pair_ceiling": 9.118623111658469
+    },
+    "96": {
+     "tracer_ceiling": 11.31873200617574,
+     "pair_ceiling": 12.89568047467616
+    },
+    "192": {
+     "tracer_ceiling": 16.007104312000163,
+     "pair_ceiling": 18.237246223316937
+    },
+    "384": {
+     "tracer_ceiling": 22.63746401235148,
+     "pair_ceiling": 25.79136094935232
+    },
+    "768": {
+     "tracer_ceiling": 32.014208624000325,
+     "pair_ceiling": 36.474492446633874
+    }
+   },
+   "baseline_needed_tracer": 24,
+   "baseline_needed_pair": 24,
+   "baseline_needed_both": 24,
+   "extra_depth0_calls": 0,
+   "extra_usd": 0.0,
+   "extra_gpu_hours": 0.0,
+   "gate_verdict": "ESTIMABLE",
+   "gate_pair_snr": 1.9568454148371992,
+   "gate_separation": 0.15840075011919907
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "family": "Gemma",
+   "arm": "B instruct+base",
+   "runs": {
+    "0": 24,
+    "1": 24,
+    "2": 12
+   },
+   "reproduces_committed_to": 8.881784197001252e-16,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 24,
+    "depth0": 24
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 2.188891559053309,
+   "tracer_now": 2.188891559053309,
+   "pair_now": 2.1204283769159864,
+   "tracer_ceiling_at_current_baseline": 3.150908732584313,
+   "pair_ceiling_at_current_baseline": 3.9948491727910502,
+   "tracer_clears_at_current_baseline": true,
+   "pair_clears_at_current_baseline": true,
+   "required_depth1_runs": 8.94020803739503,
+   "required_depth2_runs": 5.021110099386698,
+   "extra_depth1_calls": 0,
+   "extra_depth2_calls": 0,
+   "gate_reachable_at_current_baseline": true,
+   "cost_to_gate_usd": 0.0,
+   "cost_to_gate_gpu_hours": 0.0,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 3.150908732584313,
+     "pair_ceiling": 3.9948491727910502
+    },
+    "48": {
+     "tracer_ceiling": 4.456057863420556,
+     "pair_ceiling": 5.649569879796043
+    },
+    "96": {
+     "tracer_ceiling": 6.301817465168626,
+     "pair_ceiling": 7.9896983455821005
+    },
+    "192": {
+     "tracer_ceiling": 8.912115726841112,
+     "pair_ceiling": 11.299139759592085
+    },
+    "384": {
+     "tracer_ceiling": 12.603634930337252,
+     "pair_ceiling": 15.979396691164201
+    },
+    "768": {
+     "tracer_ceiling": 17.824231453682224,
+     "pair_ceiling": 22.59827951918417
+    }
+   },
+   "baseline_needed_tracer": 24,
+   "baseline_needed_pair": 24,
+   "baseline_needed_both": 24,
+   "extra_depth0_calls": 0,
+   "extra_usd": 0.0,
+   "extra_gpu_hours": 0.0,
+   "gate_verdict": "ESTIMABLE",
+   "gate_pair_snr": 2.104101179560259,
+   "gate_separation": 0.22344521373596754
+  },
+  "google_gemma-2-9b": {
+   "family": "Gemma",
+   "arm": "A base+base",
+   "runs": {
+    "0": 48,
+    "1": 4,
+    "2": 2
+   },
+   "reproduces_committed_to": 5.551115123125783e-17,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 4,
+    "depth0": 48
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 0.4328332428870579,
+   "tracer_now": 0.4328332428870579,
+   "pair_now": 0.27589379885331144,
+   "tracer_ceiling_at_current_baseline": 1.6538674831849245,
+   "pair_ceiling_at_current_baseline": 1.444721445145781,
+   "tracer_clears_at_current_baseline": true,
+   "pair_clears_at_current_baseline": false,
+   "required_depth1_runs": 794.5481170045477,
+   "required_depth2_runs": null,
+   "extra_depth1_calls": 616980,
+   "extra_depth2_calls": null,
+   "gate_reachable_at_current_baseline": false,
+   "cost_to_gate_usd": null,
+   "cost_to_gate_gpu_hours": null,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 1.1694609125439885,
+     "pair_ceiling": 1.0215723307882105
+    },
+    "48": {
+     "tracer_ceiling": 1.6538674831849245,
+     "pair_ceiling": 1.444721445145781
+    },
+    "96": {
+     "tracer_ceiling": 2.338921825087977,
+     "pair_ceiling": 2.043144661576421
+    },
+    "192": {
+     "tracer_ceiling": 3.307734966369849,
+     "pair_ceiling": 2.889442890291562
+    },
+    "384": {
+     "tracer_ceiling": 4.677843650175954,
+     "pair_ceiling": 4.086289323152842
+    },
+    "768": {
+     "tracer_ceiling": 6.615469932739698,
+     "pair_ceiling": 5.778885780583124
+    }
+   },
+   "baseline_needed_tracer": 48,
+   "baseline_needed_pair": 96,
+   "baseline_needed_both": 96,
+   "extra_depth0_calls": 1440,
+   "extra_usd": 0.16416,
+   "extra_gpu_hours": 0.10800000000000001,
+   "gate_verdict": null
+  },
+  "google_gemma-2-27b-it": {
+   "family": "Gemma",
+   "arm": "27B C instruct+chat",
+   "runs": {
+    "0": 24,
+    "1": 24,
+    "2": 4
+   },
+   "reproduces_committed_to": 0.0,
+   "verified": true,
+   "design_class_runs": {
+    "depth1": 24,
+    "depth0": 24
+   },
+   "design_class_stale_vs_disk": false,
+   "tracer_at_design_class_runs": 5.1898692362005026,
+   "tracer_now": 5.1898692362005026,
+   "pair_now": 2.634277709191729,
+   "tracer_ceiling_at_current_baseline": 8.232289225849104,
+   "pair_ceiling_at_current_baseline": 6.034482896753879,
+   "tracer_clears_at_current_baseline": true,
+   "pair_clears_at_current_baseline": true,
+   "required_depth1_runs": 1.3666800248968032,
+   "required_depth2_runs": 1.1189232841532273,
+   "extra_depth1_calls": 0,
+   "extra_depth2_calls": 0,
+   "gate_reachable_at_current_baseline": true,
+   "cost_to_gate_usd": 0.0,
+   "cost_to_gate_gpu_hours": 0.0,
+   "baseline_grid": {
+    "24": {
+     "tracer_ceiling": 8.232289225849104,
+     "pair_ceiling": 6.034482896753879
+    },
+    "48": {
+     "tracer_ceiling": 11.64221507257371,
+     "pair_ceiling": 8.534047554497816
+    },
+    "96": {
+     "tracer_ceiling": 16.46457845169821,
+     "pair_ceiling": 12.068965793507758
+    },
+    "192": {
+     "tracer_ceiling": 23.28443014514742,
+     "pair_ceiling": 17.06809510899563
+    },
+    "384": {
+     "tracer_ceiling": 32.92915690339642,
+     "pair_ceiling": 24.137931587015515
+    },
+    "768": {
+     "tracer_ceiling": 46.56886029029484,
+     "pair_ceiling": 34.13619021799126
+    }
+   },
+   "baseline_needed_tracer": 24,
+   "baseline_needed_pair": 24,
+   "baseline_needed_both": 24,
+   "extra_depth0_calls": 0,
+   "extra_usd": 0.0,
+   "extra_gpu_hours": 0.0,
+   "gate_verdict": "ESTIMABLE",
+   "gate_pair_snr": 2.634277709191729,
+   "gate_separation": 0.1501260413947998
+  }
+ },
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b": {
+   "depth0": 48,
+   "depth1": 4,
+   "depth2": 2
+  },
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "depth0": 24,
+   "depth1": 68,
+   "depth2": 16
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-v0.3": {
+   "depth0": 384,
+   "depth1": 4,
+   "depth2": 2
+  }
+ },
+ "arms_above_threshold": {
+  "at_design_class_runs": 5,
+  "at_current_runs": 5,
+  "threshold": 1.6,
+  "moves": false
+ },
+ "cost_model_falsified_on": [
+  "mistralai_Mistral-7B-Instruct-v0.3"
+ ],
+ "decision": {
+  "name": "PURCHASE EXISTS with baseline spend",
+  "reachable_now": [],
+  "reachable_with_baseline_spend": [
+   "mistralai_Mistral-7B-v0.3",
+   "google_gemma-2-9b"
+  ]
+ }
+}

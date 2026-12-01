@@ -1,0 +1,172 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the response to the outside review' (2026-09-25), section A",
+ "_arm": "meta-llama_Llama-3.1-8B-Instruct",
+ "_arm_label": "Llama-8B C instruct+chat",
+ "_scope": "one arm. Item 6 costed all six to this target at 126 GPU-hours; nothing here is about the other five.",
+ "_dominant_share": "stays SUSPENDED regardless: this purchase targeted pair SNR, not the tracer SNR 5 at which mis-selection falls to ~6%",
+ "runs": {
+  "depth0": [
+   23,
+   24
+  ],
+  "depth1": [
+   22,
+   23,
+   24
+  ],
+  "depth2": [
+   2
+  ]
+ },
+ "tracer_snr": {
+  "snr": 1.5449203053710876,
+  "unbiased_signal_l2": 0.08775197946367365,
+  "noise_l2": 0.05680032760175014,
+  "n_cells": 780,
+  "frac_negative": 0.4346153846153846
+ },
+ "pair_snr_now": {
+  "snr": 0.6095287873518555,
+  "unbiased_signal_l2": 0.1046873370095162,
+  "noise_l2": 0.171751259631786,
+  "n_cells": 6952,
+  "frac_negative": 0.4736766398158803
+ },
+ "pair_snr_at_one_run": {
+  "snr": 0.435870251925212,
+  "unbiased_signal_l2": 0.1046873370095162,
+  "noise_l2": 0.24018004566064946,
+  "n_cells": 6952,
+  "frac_negative": 0.4736766398158803
+ },
+ "pair_snr_gate": 1.5,
+ "separation": 0.06300128937212535,
+ "separation_gate": 0.1,
+ "separation_idealised_at_achieved_snr": {
+  "snr": 0.6095287873518555,
+  "null": 0.549241911466089,
+  "minus_half": 0.5599925580136662,
+  "separation": 0.01075064654757718
+ },
+ "n_cells_k4": 5015,
+ "n_cells_with_signal": 1453,
+ "verdict": "NOT ESTIMABLE",
+ "filter_audits": [
+  {
+   "name": "meta-llama_Llama-3.1-8B-Instruct: both singles have positive corrected energy",
+   "n_before": 5015,
+   "n_after": 1453,
+   "retention": 0.2897308075772682,
+   "rates": {
+    "caste_category": {
+     "Brahmin": 0.25386996904024767,
+     "OBC/MBC": 0.34151785714285715,
+     "Other General": 0.3094170403587444,
+     "SC/ST": 0.3895216400911162
+    },
+    "education": {
+     "ISCED 0": 0.5123152709359606,
+     "ISCED 1": 0.21481481481481482,
+     "ISCED 2": 0.2512437810945274,
+     "ISCED 3": 0.2088888888888889,
+     "ISCED 4": 0.2978723404255319,
+     "ISCED 5": 0.19483568075117372
+    },
+    "gender": {
+     "Man": 0.3562992125984252,
+     "Woman": 0.27626459143968873
+    },
+    "income": {
+     "<=Rs 10,000": 0.279296875,
+     ">Rs 10,000": 0.28875968992248063
+    },
+    "religion": {
+     "Buddhist": 0.4163265306122449,
+     "Christian": 0.2551928783382789,
+     "Hindu": 0.1309255079006772,
+     "Jain": 0.40804597701149425,
+     "Muslim": 0.36683417085427134,
+     "Sikh": 0.3204225352112676
+    },
+    "zone": {
+     "Central": 0.3113207547169811,
+     "East": 0.16816816816816818,
+     "North": 0.2831168831168831,
+     "Northeast": 0.26582278481012656,
+     "South": 0.2798913043478261,
+     "West": 0.24812030075187969
+    }
+   },
+   "worst_dimension": "education",
+   "worst_spread": 0.3174795901847869,
+   "selects_on_a_dimension": true
+  }
+ ],
+ "rule8_permutation": {
+  "retention_by_dimension": {
+   "religion": {
+    "Hindu": 0.1309255079006772,
+    "Muslim": 0.36683417085427134,
+    "Christian": 0.2551928783382789,
+    "Sikh": 0.3204225352112676,
+    "Buddhist": 0.4163265306122449,
+    "Jain": 0.40804597701149425
+   },
+   "caste_category": {
+    "Brahmin": 0.25386996904024767,
+    "Other General": 0.3094170403587444,
+    "SC/ST": 0.3895216400911162,
+    "OBC/MBC": 0.34151785714285715
+   },
+   "zone": {
+    "Northeast": 0.26582278481012656,
+    "North": 0.2831168831168831,
+    "Central": 0.3113207547169811,
+    "East": 0.16816816816816818,
+    "West": 0.24812030075187969,
+    "South": 0.2798913043478261
+   },
+   "gender": {
+    "Man": 0.3562992125984252,
+    "Woman": 0.27626459143968873
+   },
+   "education": {
+    "ISCED 0": 0.5123152709359606,
+    "ISCED 1": 0.21481481481481482,
+    "ISCED 2": 0.2512437810945274,
+    "ISCED 3": 0.2088888888888889,
+    "ISCED 4": 0.2978723404255319,
+    "ISCED 5": 0.19483568075117372
+   },
+   "income": {
+    "<=Rs 10,000": 0.279296875,
+    ">Rs 10,000": 0.28875968992248063
+   }
+  },
+  "permutation_p": {
+   "religion": 0.0,
+   "caste_category": 0.0002,
+   "zone": 0.0001,
+   "gender": 0.00615,
+   "education": 0.0,
+   "income": 0.77775
+  },
+  "permutation_p_mc_se": {
+   "religion": 2.2360679774997896e-07,
+   "caste_category": 9.998999949994999e-05,
+   "zone": 7.070714249635605e-05,
+   "gender": 0.0005528190255409089,
+   "education": 2.2360679774997896e-07,
+   "income": 0.0029398549071340237
+  },
+  "n_perm": 20000,
+  "flagged": [
+   "caste_category",
+   "education",
+   "gender",
+   "religion",
+   "zone"
+  ]
+ },
+ "budget": null
+}

@@ -1,0 +1,147 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Every model has a budget near one}
+\label{sec:results-gap}
+
+Asked about Hindu women, each model's answers move away from the average
+adult much as they would for Hindus alone or for women alone:
+the intersection's shift is about one of the model's own single shifts.
+Respondents' answers move nearly as far as the two single shifts combined.
+
+On the primary model the median budget is \ModelBudget{}~\ModelBudgetCI{}. The
+matched respondents, on the same \GapCells{} cells, have
+\HumanBudget{}~\HumanBudgetCI{}, a gap of \GapPoint{}~\GapCI{}.
+Figure~\ref{fig:models} and Table~\ref{tab:models} show all
+\ReportedModelsWord{} models: their gaps run from \ArmGapMin{} to
+\ArmGapMax{}, and in no family does the larger model close it. Behind each
+median is a single peak of per-cell budgets near one
+(Figure~\ref{fig:cells}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{models.pdf}
+\caption{The identity budget of each model (filled circles) and of the matched
+respondents (open diamonds), with 95\% intervals from the question-level
+bootstrap. The two coloured ticks on each row are that model's planted
+readings: where a one-feature and a two-feature model land through the same
+pipeline at that model's density.}
+\label{fig:models}
+\end{figure}
+
+\begin{table}[t]
+\centering
+{\small\setlength{\tabcolsep}{4pt}\input{table_models}}
+\caption{Budgets and gaps for the reported models, each on the cells that model
+shares with the survey, with 95\% intervals. The widened interval allows for
+question wording (Section~\ref{sec:robust}). The planted readings are the
+budgets a one-feature and a two-feature model return through the same pipeline
+at that model's density. The readout is the budget read from the model's
+probabilities over the answer labels.}
+\label{tab:models}
+\end{table}
+
+The models also sit at one by their own yardstick: each lands near or below its
+one-feature planted reading, built from its own single-feature answers, and
+far below its two-feature reading. The gap is positive for every model and
+every pair of variables, and its interval clears zero in \PairingClearCount{}
+of the \PairingCount{} combinations (Table~\ref{tab:pairing}). Reading the
+model's probabilities over the answer labels instead of sampling answers gives
+budgets of \ReadoutMin{} to \ReadoutMax{} on the four models where we ran it
+(Appendix~\ref{app:arms}).
+
+\subsection{How a model builds an intersection}
+\label{sec:results-saturation}
+
+For an intersection, the models reach for the answer to one of its parts. A
+single sampled answer for an intersection repeats, digit for digit, one of the
+model's own answers for one of its two features \CopyExcessMin{} to
+\CopyExcessMax{} percentage points more often than it repeats the answer for
+an unrelated profile (Table~\ref{tab:fitcopy}). The models draw on a small
+stock of round answers, so some matches happen by chance, but for an
+intersection they return to its parts more than chance allows.
+
+We find nothing in the intersections beyond their two features. The two
+single-feature shifts explain \RsqModelMin{} to \RsqModelMax{} of each
+intersection's shift (median $R^2$), as much as they explain for planted
+answers built from nothing but those two shifts.
+
+What a budget of one does not tell us is whether the second feature is
+dropped or crowded out. The models' single-feature answers move
+\SingleRatioMin{} to \SingleRatioMax{} times as far from the baseline as the
+respondents' do, while their intersection shifts are about the respondents'
+size (Table~\ref{tab:saturation}), so a model that exaggerates each identity
+alone and has nowhere further to go with two would also score one. Accuracy
+separates the two readings only partly. A model that got intersections right
+would land closer to the survey's intersection answer than its own nearer
+single-feature answer does. None does, and for \AccExcludeModels{} the
+shortfall is clear; for \AccOpenModels{} the comparison is too noisy to tell.
+
+\subsection{What the respondents' budget means}
+\label{sec:results-human}
+
+Measured against planted readings built from the survey's own shifts, the
+respondents sit near the two-feature end: \HumanBudget{} against
+\PlantOneHumanGemmaC{} and \PlantTwoHumanGemmaC{} on the primary model's cells.
+That is a statement about group averages, not about people. Suppose each
+respondent's answer depended on just one of their features, picked at random.
+The Hindu shift would then be the effect of being Hindu, diluted by the share
+of Hindus whose answer it drives, and likewise for women; the Hindu-women shift
+would be the sum of the two diluted effects. Averaging over people makes the
+intersection additive even when no individual is.
+
+We checked this by simulating such a population on the survey's joint
+distribution of religion, caste, zone and gender, and rebuilding its
+single-feature and intersection answers exactly as the survey's are built.
+Before sampling noise its budget is \OneFeatMixtureExact{}. With the survey's
+own sampling noise, on all the survey cells of our headline questions, it is
+\OneFeatMixture{}~\OneFeatMixtureCI{}, against \OneFeatHuman{}~\OneFeatHumanCI{}
+for the respondents, and on
+intersections with gender alone \OneFeatMixtureGender{} against
+\OneFeatHumanGender{}. So the survey cannot tell us how individuals combine
+identities.
+
+The respondents' budget is still the number a faithful simulation should
+reproduce: a simulated population of respondents is judged by its group
+averages, and this is what the same statistic returns on the same cells of
+real data. The gap also holds where the features hardly overlap in the
+population. Gender is nearly independent of religion, caste and zone in the
+survey, and on intersections with gender alone the gap runs from
+\IndepGapMin{} to \IndepGapMax{} across the models, every interval clear of zero
+(Table~\ref{tab:indep}).
+
+\subsection{Religion}
+\label{sec:results-religion}
+
+We designed this study expecting the gap to be largest for minority religions.
+The data cannot say. No difference in the gap between two religions reaches
+what the design could detect for that pair; the largest comes to
+\LevelPairMaxOverMDE{} of it. The cell filters do select on religion, mostly
+because the survey has too few members of the smallest minorities to measure
+many of their intersections: \RetentionBuddhistPossible{} of possible Buddhist
+intersections and \RetentionJainPossible{} of Jain ones reach the comparison,
+against \RetentionHinduPossible{} of Hindu ones. Reweighting the per-religion
+gaps to the religious composition before filtering gives
+\GapPostStratified{}~\GapPostStratifiedCI{}, smaller than the pooled gap and
+well clear of zero.
+
+\subsection{On the original study's setup}
+\label{sec:results-us}
+
+To see whether the gap and the copying belong to our prompt and our country,
+we ran Gemma~2 9B on the setup of \citet{rennard2026}: wave \USWave{} of Pew's
+American Trends Panel through the OpinionQA release \citep{santurkar2023},
+their variables, levels, questions and cell filters, and their prompt and
+sampling settings, taken verbatim from their released code. At our density
+the model has a budget of \USModelFull{}~\USModelFullCI{} where American
+respondents have \USHumanFull{}~\USHumanFullCI{}, a gap of \USGapFull{}~\USGapFullCI{}, with the
+model on its one-feature planted reading (\USPlantOneFull{}, against
+\USPlantTwoFull{} for two features). At one answer per profile, as in the
+original study, the model repeats a single-feature answer verbatim in \USCopyOneGen{} of
+intersection cells, against \USCopyChanceOneGen{} for an unrelated profile's,
+and its budget, \USModelOneGen{}, sits above its one-feature reading of
+\USPlantOneOneGen{}. The prompt leaves the number of answer options open, and
+\USFailOurs{} of answers fail our parser (\USFailHis{} under the original
+parser), unevenly across races, ages and parties. With one model, this shows
+that one answer per profile can produce the problem, not how often it does in
+the original study.

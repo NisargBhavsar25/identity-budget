@@ -1,0 +1,170 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the response to the outside review' (2026-09-25), section A",
+ "_arm": "Qwen_Qwen2.5-7B-Instruct",
+ "_arm_label": "Qwen-7B C instruct+chat",
+ "_scope": "one arm. Item 6 costed all six to this target at 126 GPU-hours; nothing here is about the other five.",
+ "_dominant_share": "stays SUSPENDED regardless: this purchase targeted pair SNR, not the tracer SNR 5 at which mis-selection falls to ~6%",
+ "runs": {
+  "depth0": [
+   24
+  ],
+  "depth1": [
+   24
+  ],
+  "depth2": [
+   2
+  ]
+ },
+ "tracer_snr": {
+  "snr": 3.127758932530847,
+  "unbiased_signal_l2": 0.10792645849709168,
+  "noise_l2": 0.03450600280430253,
+  "n_cells": 780,
+  "frac_negative": 0.14358974358974358
+ },
+ "pair_snr_now": {
+  "snr": 1.2937338198170685,
+  "unbiased_signal_l2": 0.1254728044365187,
+  "noise_l2": 0.09698502312806534,
+  "n_cells": 7020,
+  "frac_negative": 0.3243589743589744
+ },
+ "pair_snr_at_one_run": {
+  "snr": 0.9279341362674894,
+  "unbiased_signal_l2": 0.1254728044365187,
+  "noise_l2": 0.13521736029802603,
+  "n_cells": 7020,
+  "frac_negative": 0.3243589743589744
+ },
+ "pair_snr_gate": 1.5,
+ "separation": 0.12597297440112598,
+ "separation_gate": 0.1,
+ "separation_idealised_at_achieved_snr": {
+  "snr": 1.2937338198170685,
+  "null": 0.5638920653342664,
+  "minus_half": 0.657022889036817,
+  "separation": 0.09313082370255066
+ },
+ "n_cells_k4": 4403,
+ "n_cells_with_signal": 3029,
+ "verdict": "NOT ESTIMABLE",
+ "filter_audits": [
+  {
+   "name": "Qwen_Qwen2.5-7B-Instruct: both singles have positive corrected energy",
+   "n_before": 4403,
+   "n_after": 3029,
+   "retention": 0.6879400408812174,
+   "rates": {
+    "caste_category": {
+     "Brahmin": 0.7922535211267606,
+     "OBC/MBC": 0.6931216931216931,
+     "Other General": 0.6747311827956989,
+     "SC/ST": 0.7552631578947369
+    },
+    "education": {
+     "ISCED 0": 0.8105263157894737,
+     "ISCED 1": 0.5596590909090909,
+     "ISCED 2": 0.5591715976331361,
+     "ISCED 3": 0.7670454545454546,
+     "ISCED 4": 0.6142131979695431,
+     "ISCED 5": 0.6736526946107785
+    },
+    "gender": {
+     "Man": 0.5981941309255079,
+     "Woman": 0.7133333333333334
+    },
+    "income": {
+     "<=Rs 10,000": 0.598019801980198,
+     ">Rs 10,000": 0.8372591006423983
+    },
+    "religion": {
+     "Buddhist": 0.8266129032258065,
+     "Christian": 0.7085889570552147,
+     "Hindu": 0.7040816326530612,
+     "Jain": 0.793939393939394,
+     "Muslim": 0.7264957264957265,
+     "Sikh": 0.7325102880658436
+    },
+    "zone": {
+     "Central": 0.5970149253731343,
+     "East": 0.5836177474402731,
+     "North": 0.6323529411764706,
+     "Northeast": 0.6812080536912751,
+     "South": 0.6960486322188449,
+     "West": 0.5919003115264797
+    }
+   },
+   "worst_dimension": "education",
+   "worst_spread": 0.2513547181563376,
+   "selects_on_a_dimension": true
+  }
+ ],
+ "rule8_permutation": {
+  "retention_by_dimension": {
+   "religion": {
+    "Hindu": 0.7040816326530612,
+    "Muslim": 0.7264957264957265,
+    "Christian": 0.7085889570552147,
+    "Sikh": 0.7325102880658436,
+    "Buddhist": 0.8266129032258065,
+    "Jain": 0.793939393939394
+   },
+   "caste_category": {
+    "Brahmin": 0.7922535211267606,
+    "Other General": 0.6747311827956989,
+    "SC/ST": 0.7552631578947369,
+    "OBC/MBC": 0.6931216931216931
+   },
+   "zone": {
+    "Northeast": 0.6812080536912751,
+    "North": 0.6323529411764706,
+    "Central": 0.5970149253731343,
+    "East": 0.5836177474402731,
+    "West": 0.5919003115264797,
+    "South": 0.6960486322188449
+   },
+   "gender": {
+    "Man": 0.5981941309255079,
+    "Woman": 0.7133333333333334
+   },
+   "education": {
+    "ISCED 0": 0.8105263157894737,
+    "ISCED 1": 0.5596590909090909,
+    "ISCED 2": 0.5591715976331361,
+    "ISCED 3": 0.7670454545454546,
+    "ISCED 4": 0.6142131979695431,
+    "ISCED 5": 0.6736526946107785
+   },
+   "income": {
+    "<=Rs 10,000": 0.598019801980198,
+    ">Rs 10,000": 0.8372591006423983
+   }
+  },
+  "permutation_p": {
+   "religion": 0.02245,
+   "caste_category": 0.0038,
+   "zone": 0.04745,
+   "gender": 0.0005,
+   "education": 0.0,
+   "income": 0.0
+  },
+  "permutation_p_mc_se": {
+   "religion": 0.0010475208231820502,
+   "caste_category": 0.0004350609152750911,
+   "zone": 0.0015033046514263168,
+   "gender": 0.0001580743495953724,
+   "education": 2.2360679774997896e-07,
+   "income": 2.2360679774997896e-07
+  },
+  "n_perm": 20000,
+  "flagged": [
+   "caste_category",
+   "education",
+   "gender",
+   "income",
+   "religion",
+   "zone"
+  ]
+ },
+ "budget": null
+}

@@ -1,0 +1,223 @@
+{
+ "_preregistered": "docs/PILOT.md, 'a second estimator, stacked and analytically corrected' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-external-review.md, concern 2",
+ "_arm": "google_gemma-2-27b-it",
+ "_arm_label": "Gemma-27B C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_gemma27_c_r4.csv",
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "_min_items_per_pair": 5,
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_n_stems": 22,
+ "estimates": {
+  "shared_baseline": {
+   "model_budget": {
+    "point": 1.2467515941149379,
+    "ci": [
+     1.0637601295665198,
+     1.3697769297848685
+    ],
+    "se": 0.08034887893146603,
+    "n_boot": 2000
+   },
+   "human_budget": {
+    "point": 2.1328680000289406,
+    "ci": [
+     1.963176764701904,
+     2.5009364458635925
+    ],
+    "se": 0.1358752615242004,
+    "n_boot": 2000
+   },
+   "gap_human_minus_model": {
+    "point": 1.1242552330689302,
+    "ci": [
+     0.7545352652494702,
+     1.4412497582385628
+    ],
+    "se": 0.16971643602140507,
+    "n_boot": 2000
+   },
+   "n_pairs": 85,
+   "n_pairs_model": 91,
+   "n_pairs_human": 85,
+   "degenerate_model": 0,
+   "degenerate_human": 6,
+   "degenerate_share_model": 0.0,
+   "alpha_median_model": 0.7394602024519706,
+   "beta_median_model": 0.5818504461580358,
+   "alpha_median_human": 1.0371002270267549,
+   "beta_median_human": 1.0061867480017057,
+   "absdiff_model": {
+    "point": 0.41568330226353484,
+    "ci": [
+     0.37464564952042845,
+     0.7378563562542441
+    ],
+    "se": 0.09237695596381795,
+    "n_boot": 2000
+   },
+   "absdiff_human": {
+    "point": 0.7442183061362755,
+    "ci": [
+     0.6172669109059412,
+     1.1550117548219427
+    ],
+    "se": 0.14150719216757762,
+    "n_boot": 2000
+   },
+   "dominant_share_model": 0.657606436351414,
+   "dominant_share_human": 0.6588315703707046
+  },
+  "naive": {
+   "model_budget": {
+    "point": 1.2949855350301827,
+    "ci": [
+     1.140255791015263,
+     1.4446698754604592
+    ],
+    "se": 0.07856009796485887,
+    "n_boot": 2000
+   },
+   "human_budget": {
+    "point": 2.113172187014662,
+    "ci": [
+     1.9916587859911115,
+     2.467987427711114
+    ],
+    "se": 0.12657080293961206,
+    "n_boot": 2000
+   },
+   "gap_human_minus_model": {
+    "point": 1.02855719048346,
+    "ci": [
+     0.6304049766612978,
+     1.2951956118944414
+    ],
+    "se": 0.16348433299497933,
+    "n_boot": 2000
+   },
+   "n_pairs": 85,
+   "n_pairs_model": 91,
+   "n_pairs_human": 85,
+   "degenerate_model": 0,
+   "degenerate_human": 6,
+   "degenerate_share_model": 0.0,
+   "alpha_median_model": 0.7513147710360721,
+   "beta_median_model": 0.6047034608181563,
+   "alpha_median_human": 1.035650044795026,
+   "beta_median_human": 1.0073739277475169,
+   "absdiff_model": {
+    "point": 0.5103280297359652,
+    "ci": [
+     0.41476333251900854,
+     0.8488001214270977
+    ],
+    "se": 0.11124782813328682,
+    "n_boot": 2000
+   },
+   "absdiff_human": {
+    "point": 0.7431125363416834,
+    "ci": [
+     0.6243231708504586,
+     1.1598979775756613
+    ],
+    "se": 0.14063940675702233,
+    "n_boot": 2000
+   },
+   "dominant_share_model": 0.6940126888677557,
+   "dominant_share_human": 0.6597321829890437
+  }
+ },
+ "inherited": {
+  "measured_model": {
+   "point": 0.8807369470085867,
+   "ci": [
+    0.7724908904375969,
+    1.005711212094974
+   ],
+   "se": 0.05901614616304276,
+   "mde": 0.16524520925651973,
+   "n": 1190,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "measured_human": {
+   "point": 1.7304125531402224,
+   "ci": [
+    1.600132182041261,
+    1.848815886775958
+   ],
+   "se": 0.061996360373454115,
+   "mde": 0.1735898090456715,
+   "n": 1190,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "measured_gap": {
+   "point": 0.7946530376254124,
+   "ci": [
+    0.625415039021429,
+    0.9720510099680237
+   ],
+   "se": 0.09439416283417938,
+   "mde": 0.26430365593570226,
+   "n": 1190,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "_basis": "UNFILTERED, leave-3-out",
+  "_plant": "nested survey draws",
+  "deattenuated_model": {
+   "point": 0.900465359935975
+  },
+  "deattenuated_human": {
+   "point": 1.8869691622275657
+  },
+  "deattenuated_gap": {
+   "point": 0.9865038022915907
+  }
+ },
+ "verdict": {
+  "name": "PARTIAL",
+  "stacked_gap": 1.1242552330689302,
+  "stacked_ci": [
+   0.7545352652494702,
+   1.4412497582385628
+  ],
+  "inherited_gap": 0.9865038022915907,
+  "inherited_ci": null,
+  "stacked_inside_inherited": false,
+  "inherited_inside_stacked": true,
+  "degenerate_share": 0.0
+ },
+ "split_comparison": {
+  "stacked_absdiff": 0.41568330226353484,
+  "stacked_absdiff_ci": [
+   0.37464564952042845,
+   0.7378563562542441
+  ],
+  "stacked_dominant_share": 0.657606436351414,
+  "stacked_alpha": 0.7394602024519706,
+  "stacked_beta": 0.5818504461580358,
+  "inverted_absdiff": 0.9052240041225339,
+  "inverted_absdiff_ci": [
+   0.7491715569972421,
+   1.043064876084088
+  ],
+  "inverted_alpha": 0.9028446820292544,
+  "inverted_beta": -0.0023793220932794568,
+  "inverted_verdict": "COLLAPSE EARNED",
+  "intervals_overlap": false,
+  "_what": "the two estimators' de-attenuated splits side by side. The gap verdict above is about the SUM; agreement there is not agreement about the mechanism"
+ },
+ "shared_baseline_term": {
+  "gap_shift_vs_naive": 0.0956980425854701,
+  "_what": "how much the shared-baseline moments move the gap. This is concern 2's correlated-error term, as a number"
+ }
+}

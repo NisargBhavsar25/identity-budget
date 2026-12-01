@@ -1,0 +1,308 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the held-out confirmatory gate (2026-10-12)', commit c6a9817, which carries the prediction and no code",
+ "_prompted_by": "the fourth external review's suggestion 4: one confirmatory element, registered then run once",
+ "_one_run_one_answer": "the registration forbids moving a threshold, swapping a stem or trying a second subset. Nothing here does any of those, and the K >= 4 filter that decides the separation leg is imported from run_mixture_baseline rather than restated",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_gate_artefact": "results/pilot/depth2_snr_pop24_cal.json",
+ "_budget_cells_artefact": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_interval_artefact": "results/pilot/gate_intervals.json",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_machinery": {
+  "thresholds": "run_depth2_snr.PAIR_SNR_GATE and SEPARATION_GATE, imported; no gate is written in this file",
+  "pair_snr_cells": "run_gate_intervals.pair_snr_cells",
+  "pair_snr_bootstrap": "run_gate_intervals._stem_boot_pooled",
+  "interval_label": "run_gate_intervals.label",
+  "planted_replay": "run_estimability.plant",
+  "calibration": "run_estimability.shrink_factors",
+  "signal_filter": "run_estimability.zero_signal_singles",
+  "k_filter": "run_mixture_baseline.MIN_K_FOR_DECOMPOSITION",
+  "mde_multiplier": "run_collapse_floor.MDE_MULTIPLIER"
+ },
+ "gates": {
+  "pair_snr": 1.5,
+  "separation": 0.1,
+  "min_cells": 30,
+  "min_k_for_decomposition": 4,
+  "_source": "imported from run_depth2_snr and run_mixture_baseline, never literals here"
+ },
+ "held_out_items": [
+  "Q10",
+  "Q11ya",
+  "Q36a",
+  "Q37a",
+  "Q43a",
+  "Q48a"
+ ],
+ "held_out_derivation": {
+  "registered": [
+   "Q10",
+   "Q11ya",
+   "Q36a",
+   "Q37a",
+   "Q43a",
+   "Q48a"
+  ],
+  "absent_from_committed_budget_cells": [
+   "Q10",
+   "Q11ya",
+   "Q36a",
+   "Q37a",
+   "Q43a",
+   "Q48a"
+  ],
+  "agree": true,
+  "n_selected_items": 30,
+  "n_items_in_budget_cells": 24,
+  "option_count": {
+   "Q10": 3,
+   "Q11ya": 3,
+   "Q36a": 3,
+   "Q37a": 3,
+   "Q43a": 3,
+   "Q48a": 3
+  },
+  "stem": {
+   "Q10": "Q10",
+   "Q11ya": "Q11y",
+   "Q36a": "Q36",
+   "Q37a": "Q37",
+   "Q43a": "Q43",
+   "Q48a": "Q48"
+  },
+  "human_cells_per_held_out_item": {
+   "Q10": 69,
+   "Q11ya": 72,
+   "Q36a": 0,
+   "Q37a": 26,
+   "Q43a": 32,
+   "Q48a": 65
+  },
+  "n_held_out_items_the_human_side_prices": 5,
+  "_the_registration_got_the_reason_wrong": "the registration says the six are absent because the survey benchmark cannot price them at depth 2. They are absent because they are exactly the 6 K = 3 items of the 30, and the budget is defined only where the decomposition is (MIN_K_FOR_DECOMPOSITION = 4). The human side does price 5 of the 6: results/pilot/human_contest_cells.csv holds 69 cells for Q10, 72 cells for Q11ya, 0 cells for Q36a, 26 cells for Q37a, 32 cells for Q43a, 65 cells for Q48a. docs/PILOT.md:6680 already named four of them as the three-option items the K >= 4 requirement removes, and docs/PILOT.md:607 records the same mistake being made once before, in Phase D's first item selection, where it voided a third of a selection."
+ },
+ "held_out_pair_cells": {
+  "n_total": 1404,
+  "per_item": {
+   "Q10": 234,
+   "Q11ya": 234,
+   "Q36a": 234,
+   "Q37a": 234,
+   "Q43a": 234,
+   "Q48a": 234
+  },
+  "n_distinct_profile_keys": 234,
+  "n_stems": 6,
+  "_basis": "every depth-2 pair cell on this arm whose item is held out and whose option count matches its population baseline"
+ },
+ "pair_snr": {
+  "held_out": {
+   "point": 2.2820602857390164,
+   "gate": 1.5,
+   "label": "CLEARS",
+   "n_cells": 1404,
+   "mde": 0.8480151327225447,
+   "at_or_above_gate": true,
+   "ci": [
+    1.6638290432159253,
+    2.8840908751237673
+   ],
+   "se": 0.30286254740090884,
+   "n_stems": 6,
+   "n_boot": 10000
+  },
+  "retained": {
+   "point": 1.7756269086183476,
+   "gate": 1.5,
+   "label": "BORDERLINE",
+   "n_cells": 5616,
+   "mde": 0.46085495122401465,
+   "at_or_above_gate": true,
+   "ci": [
+    1.4733892452371204,
+    2.1075936047573873
+   ],
+   "se": 0.16459105400857668,
+   "n_stems": 24,
+   "n_boot": 10000
+  },
+  "all": {
+   "point": 1.9568454148371992,
+   "gate": 1.5,
+   "label": "CLEARS",
+   "n_cells": 7020,
+   "mde": 0.44319975343109685,
+   "at_or_above_gate": true,
+   "ci": [
+    1.6297096666110595,
+    2.2520602737457454
+   ],
+   "se": 0.15828562622539175,
+   "n_stems": 30,
+   "n_boot": 10000
+  },
+  "committed_point": 1.9568454148371992,
+  "abs_difference_all_cells": 0.0,
+  "committed_ci": [
+   1.6297096666110595,
+   2.2520602737457454
+  ],
+  "abs_difference_all_cells_ci": [
+   0.0,
+   0.0
+  ],
+  "_confirmatory_status": "NOT confirmatory for the pair ratio in isolation. This statistic already ran over all 7,020 model cells, so the held-out six were never outside it. It is confirmatory only as a leg of the gate verdict on these stems, exactly as the registration states in advance.",
+  "_the_held_out_six_carry_the_pooled_verdict": "worth reporting on its own: the held-out six score 2.2821 and the retained 24 score 1.7756, so the items the budget cannot use sit at the HIGH end of the pooled 1.9568. The retained interval is BORDERLINE against the 1.5 gate while the pooled interval is CLEARS, so the committed pair-SNR verdict rests in part on stems that contribute no budget cell."
+ },
+ "separation": {
+  "held_out": {
+   "n_cells": 0,
+   "filter_funnel": {
+    "depth2_cells": 1404,
+    "is_a_pair_with_a_population_baseline": 1404,
+    "option_count_matches": 1404,
+    "both_singles_present": 1404,
+    "decomposes_under_the_collinearity_gate": 603
+   },
+   "min_cells_required": 30,
+   "min_k_for_decomposition": 4,
+   "computable": false,
+   "point": null,
+   "ci": null,
+   "se": null,
+   "mde": null,
+   "label": "NOT COMPUTABLE",
+   "at_or_above_gate": false,
+   "_why": "the planted separation replay is defined only on cells with at least 4 options -- two coefficients on two free dimensions is saturated at K = 3, where the residual is identically zero however the model behaves (src/idcollapse/geometry.py:132-136). Every held-out item has K = 3, so the restriction leaves no cell at all and the statistic has no value to compare against the gate. This is a structural zero, not a small number."
+  },
+  "retained": {
+   "n_cells": 2810,
+   "filter_funnel": {
+    "depth2_cells": 5616,
+    "is_a_pair_with_a_population_baseline": 5616,
+    "option_count_matches": 5616,
+    "both_singles_present": 5616,
+    "decomposes_under_the_collinearity_gate": 4288,
+    "option_count_at_least_4": 4288,
+    "both_singles_have_signal": 2810
+   },
+   "min_cells_required": 30,
+   "min_k_for_decomposition": 4,
+   "computable": true,
+   "at_or_above_gate": true,
+   "point": 0.1584007501191991,
+   "ci": [
+    0.1335306193637124,
+    0.18598762100555893
+   ],
+   "se": 0.013376141311344496,
+   "mde": 0.03745319567176459,
+   "n_cells_paired": 2810,
+   "n_stems": 24,
+   "n_dropped_unpaired": {
+    "0.0": 0,
+    "-0.5": 0
+   },
+   "label": "CLEARS",
+   "committed_depth2_snr_point": 0.15840075011919907,
+   "committed_gate_intervals_point": 0.1584007501191991,
+   "abs_difference_against_depth2_snr": 2.7755575615628914e-17,
+   "abs_difference_against_gate_intervals": 0.0,
+   "committed_gate_intervals_ci": [
+    0.1335306193637124,
+    0.18598762100555893
+   ],
+   "abs_difference_ci_against_gate_intervals": [
+    0.0,
+    0.0
+   ]
+  },
+  "_confirmatory_status": "confirmatory in design: the planted separation replay had never been computed on these stems. It returns no value, because the replay is defined only at K >= 4 and all six held-out items are K = 3."
+ },
+ "conditions": {
+  "separation_at_or_above_gate": false,
+  "pair_snr_at_or_above_gate": true
+ },
+ "gate_verdict": "partial -- pair SNR met, subtraction separation still below its gate",
+ "gate_verdict_note": "the verdict string is the committed three-way label from run_depth2_snr.py:342-348 and is reported unaltered. Read its wording carefully: `separation still below its gate` is the label's phrasing for a failed separation leg, and here the leg did not come in below the gate -- it produced no value at all, because the held-out restriction leaves zero cells at K >= 4. Either way the registered rule awards the same verdict, which is not ESTIMABLE.",
+ "confirmed": false,
+ "decision_rule_consequence": "FAILURE TO CONFIRM. Per the registration's rule, fixed in advance, the design-class claim is narrowed in the paper to the stems it was derived on. No threshold moves, no stem is swapped, and the analysis is not repeated on a different subset.",
+ "evidential_asymmetry": "Registered in advance: six stems give a stem-clustered bootstrap five degrees of freedom, so a clear result here is WEAK POSITIVE evidence while a failure is STRONG NEGATIVE evidence. That is a property of the design and not something discovered now. The intervals are printed; no point is reported alone.",
+ "mde": {
+  "_rule": "CLAUDE.md rule 7: no null without an MDE",
+  "multiplier": 2.8,
+  "pair_snr_held_out": 0.8480151327225447,
+  "separation_held_out": null,
+  "separation_held_out_note": "UNBOUNDED, and not a sampling statement. The held-out restriction leaves zero cells for the replay, so no separation of any magnitude would have been detected on these stems. An MDE read off a bootstrap SE does not exist because there is no bootstrap.",
+  "separation_retained": 0.03745319567176459
+ },
+ "calibration_provenance": {
+  "shrink_file": "results/pilot/snr_corrected_basebought.json",
+  "shrink_file_run_basis": {
+   "google_gemma-2-9b": {
+    "depth0": 48,
+    "depth1": 4,
+    "depth2": 2
+   },
+   "google_gemma-2-9b-it": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 4
+   },
+   "google_gemma-2-9b-it__completionprompt": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 12
+   },
+   "mistralai_Mistral-7B-Instruct-v0.3": {
+    "depth0": 24,
+    "depth1": 68,
+    "depth2": 16
+   },
+   "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+    "depth0": 24,
+    "depth1": 16,
+    "depth2": 12
+   },
+   "mistralai_Mistral-7B-v0.3": {
+    "depth0": 384,
+    "depth1": 4,
+    "depth2": 2
+   }
+  },
+  "stale_file_not_used": "results/pilot/snr_corrected_pop24.json",
+  "_which_calibration": "the REFRESHED one. shrink_factors() was called with no argument, which selects run_estimability.SNR_CORRECTED and checks its recorded _run_basis against the generations on disk, raising if they have diverged (run_estimability.py:116-131). The stale 2026-09-17 four-run file, which understated the separation gate by up to 0.0784 against a 0.10 threshold, is reachable only by passing an explicit path and was not passed.",
+  "shrink_factors_by_k": {
+   "3": 0.9755849783567468,
+   "4": 0.9644851818950053,
+   "5": 0.9392573212321058,
+   "6": 0.9280312594489205
+  },
+  "calibration_cells_by_k": {
+   "3": 156,
+   "4": 130,
+   "5": 390,
+   "6": 104
+  },
+  "held_out_option_counts": [
+   3
+  ],
+  "retained_option_counts": [
+   4,
+   5,
+   6
+  ],
+  "estimated_on_data_including_the_held_out_stems": {
+   "retained_separation": false,
+   "held_out_separation_if_it_had_been_computable": true,
+   "_evidence": "run_snr_corrected.py:220-281 builds by_k per option count, keeping only depth-1 cells whose distribution has exactly k entries, so shrink[k] is estimated on cells of that K alone. The held-out 6 are exactly the K = [3] items, and the calibration's K = 3 bucket holds 156 cells -- all of them theirs. The retained separation plants at K in [4, 5, 6], whose buckets contain no held-out cell, so the confirmatory comparison on the retained side is uncontaminated. Had the held-out separation been computable it would have planted at a shrink factor estimated entirely on the held-out stems, which would have contaminated the confirmatory claim completely and the paper would have had to disclose it.",
+   "_not_re_estimated": "the calibration was NOT re-estimated on retained stems to avoid the problem. The situation was determined and is reported."
+  }
+ }
+}

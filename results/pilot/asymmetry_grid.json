@@ -1,0 +1,434 @@
+{
+ "_preregistered": "docs/PILOT.md, 'how asymmetric, measured?' (2026-10-06), labelled POST-HOC there",
+ "_prompted_by": "results/pilot/planted_blend*.json: one arm between two disjoint intervals, and |alpha-beta| scaling with budget",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_reps": 20,
+ "_n_cells": 1223,
+ "_fractions": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "_extended": false,
+ "_grid_budget": {
+  "model": 1.0,
+  "human": 2.0
+ },
+ "_collapse_fraction": 0.75,
+ "_budget_source": "results/pilot/planted_blend.json",
+ "grid": {
+  "exact": {
+   "model": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 0.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 0.63213366373167,
+      "recovered_budget_median": 0.8953769385573092,
+      "n_fits": 23379,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.25,
+      "planted_alpha": 0.625,
+      "planted_beta": 0.375,
+      "recovered_absdiff_median": 0.6615681816204813,
+      "recovered_budget_median": 0.885799323217733,
+      "n_fits": 23386,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 0.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 0.7520462322809636,
+      "recovered_budget_median": 0.9030501023842881,
+      "n_fits": 23358,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 0.75,
+      "planted_alpha": 0.875,
+      "planted_beta": 0.125,
+      "recovered_absdiff_median": 0.8753904087754636,
+      "recovered_budget_median": 0.9015358723352163,
+      "n_fits": 23369,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.0200740547605203,
+      "recovered_budget_median": 0.9293413717328001,
+      "n_fits": 23393,
+      "clip_rate": 0.0
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 1.1198921673618314,
+    "local_interpolation": {
+     "asymmetry": null,
+     "_what": "the measured value is outside the planted range, so no bracketing pair exists -- which is exactly the extrapolation this grid was extended to remove"
+    },
+    "calibration": {
+     "slope": 0.395881203685073,
+     "intercept": 0.5903019063912835
+    },
+    "verdict": {
+     "name": "COLLAPSE EARNED",
+     "asymmetry": 1.3377504565532279,
+     "ci": [
+      0.994092210225389,
+      1.7221863182257247
+     ],
+     "budget_deattenuated": 1.01080153893284,
+     "threshold": 0.75810115419963,
+     "opposed": true,
+     "opposed_resolved": false,
+     "alpha": 1.174275997743034,
+     "beta": -0.16347445881019396,
+     "se": 0.19268478181063817,
+     "n_boot": 2000
+    }
+   },
+   "human": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 1.0,
+      "recovered_absdiff_median": 0.8270827359963315,
+      "recovered_budget_median": 1.7569321052946067,
+      "n_fits": 22855,
+      "clip_rate": 0.07686017988552739
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 1.25,
+      "planted_beta": 0.75,
+      "recovered_absdiff_median": 0.9166652961874369,
+      "recovered_budget_median": 1.7459785371027183,
+      "n_fits": 22797,
+      "clip_rate": 0.1054783319705642
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 1.1607632095592804,
+      "recovered_budget_median": 1.7169471403319514,
+      "n_fits": 22808,
+      "clip_rate": 0.13900245298446443
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 1.4733288343195083,
+      "recovered_budget_median": 1.6957039549857262,
+      "n_fits": 22799,
+      "clip_rate": 0.18969746524938674
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 2.0,
+      "planted_alpha": 2.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.853187182159689,
+      "recovered_budget_median": 1.660185777359921,
+      "n_fits": 22729,
+      "clip_rate": 0.22567457072771874
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.9426500088027886,
+    "local_interpolation": {
+     "asymmetry": 0.5532260031567092,
+     "bracket": [
+      0.5,
+      1.0
+     ],
+     "_what": "linear interpolation between the bracketing planted points; a sensitivity to the convexity of the curve, not the pre-registered estimator"
+    },
+    "calibration": {
+     "slope": 0.5217744860917574,
+     "intercept": 0.7244309655526924
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.4182248252202217,
+     "ci": [
+      0.22943055008022692,
+      0.5949235457976636
+     ],
+     "budget_deattenuated": 2.010641690937805,
+     "threshold": 1.5079812682033538,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 1.2144332580790134,
+     "beta": 0.7962084328587916,
+     "se": 0.09310088387861407,
+     "n_boot": 2000
+    }
+   }
+  },
+  "shared": {
+   "model": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 0.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 0.6113190852627242,
+      "recovered_budget_median": 0.9147371490335816,
+      "n_fits": 23087,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.25,
+      "planted_alpha": 0.625,
+      "planted_beta": 0.375,
+      "recovered_absdiff_median": 0.6414690671688403,
+      "recovered_budget_median": 0.9205733669234637,
+      "n_fits": 23099,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 0.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 0.7249649424726832,
+      "recovered_budget_median": 0.9266078655326757,
+      "n_fits": 23158,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 0.75,
+      "planted_alpha": 0.875,
+      "planted_beta": 0.125,
+      "recovered_absdiff_median": 0.8595550153060434,
+      "recovered_budget_median": 0.9214202237761511,
+      "n_fits": 23099,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.0142747312661327,
+      "recovered_budget_median": 0.9380191259487564,
+      "n_fits": 23120,
+      "clip_rate": 0.0
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 1.1198921673618314,
+    "local_interpolation": {
+     "asymmetry": null,
+     "_what": "the measured value is outside the planted range, so no bracketing pair exists -- which is exactly the extrapolation this grid was extended to remove"
+    },
+    "calibration": {
+     "slope": 0.4095988960576081,
+     "intercept": 0.565517120266481
+    },
+    "verdict": {
+     "name": "COLLAPSE EARNED",
+     "asymmetry": 1.353458352625492,
+     "ci": [
+      0.9985681700886293,
+      1.7245815594437393
+     ],
+     "budget_deattenuated": 0.9773764543400338,
+     "threshold": 0.7330323407550254,
+     "opposed": true,
+     "opposed_resolved": true,
+     "alpha": 1.165417403482763,
+     "beta": -0.18804094914272906,
+     "se": 0.18751885575089816,
+     "n_boot": 2000
+    }
+   },
+   "human": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 1.0,
+      "recovered_absdiff_median": 0.8057173258759025,
+      "recovered_budget_median": 1.6914297286001334,
+      "n_fits": 22636,
+      "clip_rate": 0.07686017988552739
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 1.25,
+      "planted_beta": 0.75,
+      "recovered_absdiff_median": 0.8993631914561308,
+      "recovered_budget_median": 1.676980761131039,
+      "n_fits": 22625,
+      "clip_rate": 0.1054783319705642
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 1.1559583292009057,
+      "recovered_budget_median": 1.6466086882156987,
+      "n_fits": 22683,
+      "clip_rate": 0.13900245298446443
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 1.4992383922386712,
+      "recovered_budget_median": 1.6240621408015583,
+      "n_fits": 22636,
+      "clip_rate": 0.18969746524938674
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 2.0,
+      "planted_alpha": 2.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.8382791602297384,
+      "recovered_budget_median": 1.627410692702576,
+      "n_fits": 22673,
+      "clip_rate": 0.22567457072771874
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.9426500088027886,
+    "local_interpolation": {
+     "asymmetry": 0.5843484754370395,
+     "bracket": [
+      0.5,
+      1.0
+     ],
+     "_what": "linear interpolation between the bracketing planted points; a sensitivity to the convexity of the curve, not the pre-registered estimator"
+    },
+    "calibration": {
+     "slope": 0.5329997738980425,
+     "intercept": 0.7067115059022274
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.4426615440660465,
+     "ci": [
+      0.25708859918928223,
+      0.6082824198826293
+     ],
+     "budget_deattenuated": 2.05806524902276,
+     "threshold": 1.5435489367670698,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 1.2503633965444032,
+     "beta": 0.8077018524783566,
+     "se": 0.09221000167993369,
+     "n_boot": 2000
+    }
+   }
+  }
+ },
+ "verdict": {
+  "exact": {
+   "model": {
+    "name": "COLLAPSE EARNED",
+    "asymmetry": 1.3377504565532279,
+    "ci": [
+     0.994092210225389,
+     1.7221863182257247
+    ],
+    "budget_deattenuated": 1.01080153893284,
+    "threshold": 0.75810115419963,
+    "opposed": true,
+    "opposed_resolved": false,
+    "alpha": 1.174275997743034,
+    "beta": -0.16347445881019396,
+    "se": 0.19268478181063817,
+    "n_boot": 2000
+   },
+   "human": {
+    "name": "PARTIAL",
+    "asymmetry": 0.4182248252202217,
+    "ci": [
+     0.22943055008022692,
+     0.5949235457976636
+    ],
+    "budget_deattenuated": 2.010641690937805,
+    "threshold": 1.5079812682033538,
+    "opposed": false,
+    "opposed_resolved": false,
+    "alpha": 1.2144332580790134,
+    "beta": 0.7962084328587916,
+    "se": 0.09310088387861407,
+    "n_boot": 2000
+   }
+  },
+  "shared": {
+   "model": {
+    "name": "COLLAPSE EARNED",
+    "asymmetry": 1.353458352625492,
+    "ci": [
+     0.9985681700886293,
+     1.7245815594437393
+    ],
+    "budget_deattenuated": 0.9773764543400338,
+    "threshold": 0.7330323407550254,
+    "opposed": true,
+    "opposed_resolved": true,
+    "alpha": 1.165417403482763,
+    "beta": -0.18804094914272906,
+    "se": 0.18751885575089816,
+    "n_boot": 2000
+   },
+   "human": {
+    "name": "PARTIAL",
+    "asymmetry": 0.4426615440660465,
+    "ci": [
+     0.25708859918928223,
+     0.6082824198826293
+    ],
+    "budget_deattenuated": 2.05806524902276,
+    "threshold": 1.5435489367670698,
+    "opposed": false,
+    "opposed_resolved": false,
+    "alpha": 1.2503633965444032,
+    "beta": 0.8077018524783566,
+    "se": 0.09221000167993369,
+    "n_boot": 2000
+   }
+  }
+ }
+}

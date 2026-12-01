@@ -1,0 +1,62 @@
+\section{Introduction}
+\label{sec:intro}
+
+Ask a language model how a Hindu woman in India would answer a survey question,
+and it will give you an answer. Ask how Hindus answer and how women answer, and
+it will give you those too. This paper asks how the first answer relates to
+the other two: does it combine both halves of the description, or quietly keep
+one?
+
+This matters because of what people want simulated respondents for. Large
+surveys are expensive, and their samples thin out exactly where the interesting
+questions are: a religious minority in one region, a caste category among
+women. A model that could stand in for such a group would be useful. But a model
+that, asked about Hindu women, answers as if asked only about Hindus is
+describing a different population, and nothing in its output would warn you.
+
+\citet{rennard2026} turned this into a number. Each profile's answers are
+compared with the answers for an unmarked ``average adult'', giving a shift for
+each single feature and a shift for the pair. Regressing the pair's shift on the
+two single-feature shifts and adding the two coefficients gives the
+\emph{identity budget}. If the pair's shift is the sum of the two single shifts,
+the budget is two. If it equals one of them, the budget is one. People are a
+useful reference here, because a survey lets us compute the same budget for the
+respondents themselves.
+
+We measured the budget on Indian intersections of religion, caste category,
+region and gender against the Pew \emph{Religion in India} survey
+\citep{pew2021india}, for Gemma~2, Mistral and Qwen~2.5 at two sizes each.
+Every model has a budget near one, and the matched respondents about
+\HumanBudgetApprox{}. For Gemma~2 9B the gap is \GapPoint{}~\GapCI{}; across the
+\ReportedModelsWord{} models it runs from \ArmGapMin{} to \ArmGapMax{}, and the
+larger model in each family does not close it. A model's answer for an
+intersection mostly looks like its answer for one of the two features, and is
+a digit-for-digit copy of it more often than chance.
+
+Getting a number we trust took most of the work. Each shift is estimated from
+a finite number of sampled answers, and noise in the regressors of a
+least-squares fit drags the coefficients toward zero \citep{fuller1987}, while
+noise in the shared baseline pulls the budget toward one. So we never read a
+budget on its own: we build synthetic profiles whose budget we know, give them
+the same noise as the real data, and run them through the same pipeline. Gemma~2
+9B has a budget of \ModelBudget{}, on its planted one-feature reading of
+\PlantOneGemmaC{} and far from the two-feature reading of \PlantTwoGemmaC{}.
+
+The same calibration shows that sampling density matters. With one sampled
+answer per profile, Qwen~2.5 7B copies one of its single-feature answers verbatim into \CopyShareQwen{} of
+its intersection cells, and each copy fixes that cell's budget at one. Noise at
+that density pulls a true one-feature model well below one, so a model that
+copies looks as if it used both features. With a few answers per profile the
+copies average away and the calibration holds. On the
+original study's US setup, with its prompt and the American Trends Panel,
+Gemma~2 9B again has a budget near one where American respondents have
+\USHumanFull{}.
+
+The respondents' budget turned out to be more interesting than we expected.
+It is a statistic of group averages, and averaging makes intersections add up:
+a simulated population in which each person uses only one feature has almost
+the same budget as the real one (Section~\ref{sec:results-human}). So the survey gives a benchmark that a
+faithful simulation should reproduce, but it says little about how people
+combine identities. A budget of one also leaves open why a model lands there:
+its single-feature answers move further than the respondents' do, and
+Section~\ref{sec:results-saturation} looks at what that means.

@@ -1,0 +1,98 @@
+{
+ "_preregistered": "docs/PILOT.md, \"promoting the gate-failed arm, and a sweep of the gate itself\" (2026-10-10); the authorisation to compute this arm at all is item 9 of \"optional stopping\" (2026-10-06)",
+ "_arm": "mistralai_Mistral-7B-Instruct-v0.3",
+ "_arm_label": "Mistral C instruct+chat",
+ "_basis": "UNFILTERED, leave-3-out",
+ "_estimator": "paired stem-clustered median of per-cell differences, the estimator run_depth2_snr.py applies to every other arm",
+ "_deattenuation": "UNCORRECTED. This arm has no planted anchors of its own. Comparable to the other arms' MEASURED budgets, never to their de-attenuated ones",
+ "_cells_export": "results/pilot/depth2_budget_cells_mistral_c_rerun.csv",
+ "_run_basis": {
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "depth0": 24,
+   "depth1": 68,
+   "depth2": 16
+  }
+ },
+ "n_cells": 1144,
+ "n_stems": 22,
+ "model_budget": {
+  "point": 0.9551319802152359,
+  "ci": [
+   0.8564948764194318,
+   1.060057381355349
+  ],
+  "se": 0.050355463506406344,
+  "mde": 0.14099529781793776,
+  "n": 1144,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "human_budget": {
+  "point": 1.7637399450931772,
+  "ci": [
+   1.6665398408655707,
+   1.8515353374443955
+  ],
+  "se": 0.04530138199386068,
+  "mde": 0.1268438695828099,
+  "n": 1144,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "gap_human_minus_model": {
+  "point": 0.8487419409849605,
+  "ci": [
+   0.6677973179375103,
+   1.0317160224290798
+  ],
+  "se": 0.09659517681221301,
+  "mde": 0.2704664950741964,
+  "n": 1144,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "difference_of_medians_as_published": {
+  "source": "results/pilot/stopping_audit.json",
+  "node": "item9_mistral_c_budget",
+  "gap_human_minus_model": {
+   "point": 0.7764351378543122,
+   "ci": [
+    0.6144941547035198,
+    0.9199444879544345
+   ],
+   "se": 0.07699668814918635,
+   "mde": 0.21559072681772176,
+   "n_boot": 10000
+  },
+  "_why_it_differs": "run_stopping_audit.py took the median human budget minus the median model budget within each bootstrap draw. run_depth2_snr.py takes the median of the per-cell differences. The second is the committed estimator and the only one comparable across arms"
+ },
+ "full_item_basis": {
+  "n_cells": 1266,
+  "n_stems": 24,
+  "model_budget": 0.9615240510008402,
+  "human_budget": 1.759629347037277,
+  "gap_human_minus_model": 0.7981052960364369
+ },
+ "comparison_with_committed": {
+  "n_matched_cells": {
+   "committed": 1082.0,
+   "rerun": 1144.0
+  },
+  "n_stems": {
+   "committed": 22.0,
+   "rerun": 22.0
+  },
+  "model_budget": {
+   "committed": 0.9582637075239828,
+   "rerun": 0.9551319802152359
+  },
+  "human_budget": {
+   "committed": 1.734698845378295,
+   "rerun": 1.7637399450931772
+  },
+  "gap": {
+   "committed": 0.7764351378543122,
+   "rerun": 0.8086079648779413
+  }
+ }
+}

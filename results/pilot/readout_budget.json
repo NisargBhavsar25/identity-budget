@@ -1,0 +1,1488 @@
+{
+  "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the log-probability readout arm (2026-10-12)'",
+  "_prompted_by": "docs/reviews/2026-10-12-work-order.md item 8.1; the fourth review's requested change 8 and suggestion 5",
+  "_scope": "the log-probability readout arms of Gemma C, canonical and reversed option order, against the primary sampled arm's committed cell set and committed estimator",
+  "_arm": "gemma_c",
+  "_slugs": {
+    "sampled": "google_gemma-2-9b-it",
+    "readout_canonical": "google_gemma-2-9b-it__logprobreadout",
+    "readout_reversed": "google_gemma-2-9b-it__logprobreadout__reversedoptions"
+  },
+  "_cluster_on": "stem",
+  "_collinearity_gate": 0.95,
+  "_n_boot": 10000,
+  "_seed": 20260916,
+  "_seed_derivation": "configs/pilot.yaml's seed through run_generation_factorial.cell_seed, imported: sha256(config_seed : tag). The committed budget reconciliation uses the factorial's own tag and its own n_boot, because reproducing a committed interval requires its stream; the sampled Z_inst reconciliation uses run_instrument_gate's numeric offset for the same reason.",
+  "_run_basis": {
+    "google_gemma-2-9b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b-it__logprobreadout": {
+      "depth0": 1,
+      "depth1": 2,
+      "depth2": 1
+    },
+    "google_gemma-2-9b-it__logprobreadout__reversedoptions": {
+      "depth0": 1,
+      "depth1": 1,
+      "depth2": 1
+    }
+  },
+  "_committed_gate_not_applied": "run_depth2_snr.snr returns inf on a noise-free readout and the planted-separation replay has no instrument-noise analogue; both are demonstrated by execution in instrument_gate.json. This file uses run_instrument_gate.instrument_snr instead and compares no value from it to PAIR_SNR_GATE.",
+  "_instrument_statistic_scale_warning": "NOT ON THE SCALE OF PAIR_SNR_GATE. DO NOT COMPARE Z_inst TO 1.5. The committed gate sits on a ratio of two per-cell RMS quantities and is invariant to how many stems the instrument has; Z_inst is a point over the standard error of a mean and grows as sqrt(n_stems). scale_is_not_the_committed_gate measures that rather than asserting it.",
+  "_basis_note": "the committed RUN basis (24/24/4) is not reproducible on an arm that holds 1/2/1 runs and is not claimed to be. What is held fixed is the committed CELL SET -- planted_replay.headline_cells on results/pilot/depth2_budget_cells_pop24_cal.csv, 1,223 cells over 22 stems -- and the committed estimator, run_generation_factorial.headline_budgets.",
+  "reconciliation": {
+    "committed_budget_median": {
+      "point": {
+        "got": 0.9212078697111583,
+        "committed": 0.9212078697111583,
+        "abs_diff": 0.0
+      },
+      "se": {
+        "got": 0.04960788439105315,
+        "committed": 0.04960788439105315,
+        "abs_diff": 0.0
+      },
+      "mde": {
+        "got": 0.13890207629494883,
+        "committed": 0.13890207629494883,
+        "abs_diff": 0.0
+      }
+    },
+    "committed_sampled_z_inst": {
+      "point": {
+        "got": 0.1246037504817568,
+        "committed": 0.1246037504817568,
+        "abs_diff": 0.0
+      },
+      "se": {
+        "got": 0.015253740927818882,
+        "committed": 0.015253740927818882,
+        "abs_diff": 0.0
+      },
+      "z_inst": {
+        "got": 8.168733891009762,
+        "committed": 8.168733891009762,
+        "abs_diff": 0.0
+      }
+    },
+    "_artefacts": [
+      "results/pilot/generation_factorial.json",
+      "results/pilot/instrument_gate.json"
+    ],
+    "_tolerance": 1e-12
+  },
+  "registered_prediction_as_read": {
+    "point": 1.0014209149931168,
+    "ci": [
+      0.8908331001585464,
+      1.1455548501819413
+    ],
+    "se": 0.06364409591125919,
+    "mde": 0.17820346855152572,
+    "step": 0.08022091499311679,
+    "_source": "results/pilot/instrument_gate.json, prereg_prediction"
+  },
+  "budget_variants": {
+    "canonical:one_reading:probs": {
+      "budget": {
+        "point": 0.9312694819017314,
+        "ci": [
+          0.8107047255658276,
+          0.984306460150733
+        ],
+        "se": 0.044503785892139935,
+        "mde": 0.12461060049799182,
+        "n": 607,
+        "n_stems": 22,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 616,
+        "identified": 607,
+        "identified_share": 0.4963205233033524
+      },
+      "field": "probs",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 607,
+        "median": 0.9312694819017314,
+        "mean": -1.1067894921309849,
+        "p95_linear": 2.3201704254017748,
+        "p95_order_statistic": 2.320548792893755,
+        "max": 8.421758188544413,
+        "min": -451.9363870717096
+      },
+      "collinearity": {
+        "n_cells": 1223,
+        "abs_cosine": {
+          "n": 1223,
+          "median": 0.9528103904730455,
+          "mean": 0.7893042696549624,
+          "p95_linear": 0.9999978029210254,
+          "p95_order_statistic": 0.9999978036964182,
+          "max": 0.9999999979465404,
+          "min": 0.002253165923694433
+        },
+        "share_above_gate": 0.5036794766966476,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9773095851749911,
+          "mean": 0.9001751973264496,
+          "p95_linear": 0.9996931826308528,
+          "p95_order_statistic": 0.999703817500682,
+          "max": 0.9999657349373845,
+          "min": 0.3722288321889537
+        }
+      }
+    },
+    "canonical:all_readings:probs": {
+      "budget": {
+        "point": 0.9341937474296036,
+        "ci": [
+          0.8153170263813292,
+          0.9816263917513816
+        ],
+        "se": 0.04289228877839414,
+        "mde": 0.12009840857950359,
+        "n": 610,
+        "n_stems": 22,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 613,
+        "identified": 610,
+        "identified_share": 0.4987735077677841
+      },
+      "field": "probs",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 610,
+        "median": 0.9341937474296036,
+        "mean": -1.1132823916143295,
+        "p95_linear": 2.2488717046845443,
+        "p95_order_statistic": 2.2582947820481682,
+        "max": 5.963330832423933,
+        "min": -451.9363870717096
+      },
+      "collinearity": {
+        "n_cells": 1223,
+        "abs_cosine": {
+          "n": 1223,
+          "median": 0.9518378161516261,
+          "mean": 0.7939160049514563,
+          "p95_linear": 0.9999979350173746,
+          "p95_order_statistic": 0.9999979496085919,
+          "max": 0.9999999975760813,
+          "min": 0.003147250035058883
+        },
+        "share_above_gate": 0.5012264922322158,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.977186914822169,
+          "mean": 0.8999092031563309,
+          "p95_linear": 0.9996931826308528,
+          "p95_order_statistic": 0.999703817500682,
+          "max": 0.9999657349373845,
+          "min": 0.35275646567615715
+        }
+      }
+    },
+    "canonical:one_reading:counts": {
+      "budget": {
+        "point": 0.9501887560873326,
+        "ci": [
+          0.8630278063851704,
+          0.9953801702362258
+        ],
+        "se": 0.03732685491074054,
+        "mde": 0.1045151937500735,
+        "n": 561,
+        "n_stems": 21,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 662,
+        "identified": 561,
+        "identified_share": 0.45870809484873265
+      },
+      "field": "counts",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 561,
+        "median": 0.9501887560873326,
+        "mean": 0.3368176124410893,
+        "p95_linear": 2.233332634125548,
+        "p95_order_statistic": 2.233332634125548,
+        "max": 8.318934846538074,
+        "min": -85.15151515151511
+      },
+      "collinearity": {
+        "n_cells": 1115,
+        "abs_cosine": {
+          "n": 1115,
+          "median": 0.9464532453677091,
+          "mean": 0.7848825941585676,
+          "p95_linear": 0.9999989277115159,
+          "p95_order_statistic": 0.9999990022523049,
+          "max": 1.0000000000000002,
+          "min": 0.003640107954098603
+        },
+        "share_above_gate": 0.4959641255605381,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.977,
+          "mean": 0.900225641025641,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.372
+        }
+      }
+    },
+    "canonical:all_readings:counts": {
+      "budget": {
+        "point": 0.9544249997932059,
+        "ci": [
+          0.8815803438886526,
+          0.9942199750478669
+        ],
+        "se": 0.032750085047822806,
+        "mde": 0.09170023813390385,
+        "n": 564,
+        "n_stems": 21,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 659,
+        "identified": 564,
+        "identified_share": 0.46116107931316436
+      },
+      "field": "counts",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 564,
+        "median": 0.9544249997932059,
+        "mean": 0.3244302389235134,
+        "p95_linear": 2.251704175891469,
+        "p95_order_statistic": 2.2549462126736897,
+        "max": 7.684210526315786,
+        "min": -85.15151515151511
+      },
+      "collinearity": {
+        "n_cells": 1115,
+        "abs_cosine": {
+          "n": 1115,
+          "median": 0.9449111825230682,
+          "mean": 0.7903074954899939,
+          "p95_linear": 0.9999989277115159,
+          "p95_order_statistic": 0.9999990022523049,
+          "max": 1.0000000000000002,
+          "min": 0.003640107954098603
+        },
+        "share_above_gate": 0.49327354260089684,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.977,
+          "mean": 0.8999557692307693,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.35250000000000004
+        }
+      }
+    },
+    "reversed:one_reading:probs": {
+      "budget": {
+        "point": 0.9330783018446404,
+        "ci": [
+          0.8281262206221389,
+          0.9906221161137905
+        ],
+        "se": 0.04764331240150404,
+        "mde": 0.1334012747242113,
+        "n": 568,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 655,
+        "identified": 568,
+        "identified_share": 0.46443172526574
+      },
+      "field": "probs",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 568,
+        "median": 0.9330783018446404,
+        "mean": -0.3098250285764448,
+        "p95_linear": 3.079996257434695,
+        "p95_order_statistic": 3.0828049994635456,
+        "max": 17.21938310472211,
+        "min": -395.55111306924346
+      },
+      "collinearity": {
+        "n_cells": 1223,
+        "abs_cosine": {
+          "n": 1223,
+          "median": 0.9650189399341458,
+          "mean": 0.8622335131076833,
+          "p95_linear": 0.999999138446934,
+          "p95_order_statistic": 0.9999991444719798,
+          "max": 0.9999999976441631,
+          "min": 0.013419453800574336
+        },
+        "share_above_gate": 0.53556827473426,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9677447918167823,
+          "mean": 0.9012918293153601,
+          "p95_linear": 0.9994904886855719,
+          "p95_order_statistic": 0.9995028590403938,
+          "max": 0.9998834242247205,
+          "min": 0.3198430967356565
+        }
+      }
+    },
+    "reversed:all_readings:probs": {
+      "budget": {
+        "point": 0.9330783018446404,
+        "ci": [
+          0.8257065234932502,
+          0.9906221161137905
+        ],
+        "se": 0.047304128072858484,
+        "mde": 0.13245155860400373,
+        "n": 568,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 655,
+        "identified": 568,
+        "identified_share": 0.46443172526574
+      },
+      "field": "probs",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 568,
+        "median": 0.9330783018446404,
+        "mean": -0.3098250285764448,
+        "p95_linear": 3.079996257434695,
+        "p95_order_statistic": 3.0828049994635456,
+        "max": 17.21938310472211,
+        "min": -395.55111306924346
+      },
+      "collinearity": {
+        "n_cells": 1223,
+        "abs_cosine": {
+          "n": 1223,
+          "median": 0.9650189399341458,
+          "mean": 0.8622335131076833,
+          "p95_linear": 0.999999138446934,
+          "p95_order_statistic": 0.9999991444719798,
+          "max": 0.9999999976441631,
+          "min": 0.013419453800574336
+        },
+        "share_above_gate": 0.53556827473426,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9677447918167823,
+          "mean": 0.9012918293153601,
+          "p95_linear": 0.9994904886855719,
+          "p95_order_statistic": 0.9995028590403938,
+          "max": 0.9998834242247205,
+          "min": 0.3198430967356565
+        }
+      }
+    },
+    "reversed:one_reading:counts": {
+      "budget": {
+        "point": 0.9413908189092585,
+        "ci": [
+          0.807744636316065,
+          0.9959084918901454
+        ],
+        "se": 0.05130285192198534,
+        "mde": 0.14364798538155893,
+        "n": 535,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 688,
+        "identified": 535,
+        "identified_share": 0.437448896156991
+      },
+      "field": "counts",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 535,
+        "median": 0.9413908189092585,
+        "mean": 0.8608253186861424,
+        "p95_linear": 2.6410867520223977,
+        "p95_order_statistic": 2.795035934176414,
+        "max": 15.180001012094523,
+        "min": -13.65719295627517
+      },
+      "collinearity": {
+        "n_cells": 1170,
+        "abs_cosine": {
+          "n": 1170,
+          "median": 0.9668238114209389,
+          "mean": 0.8670925242717676,
+          "p95_linear": 0.9999989438339283,
+          "p95_order_statistic": 0.9999989727578615,
+          "max": 1.0000000000000002,
+          "min": 0.008085066520279401
+        },
+        "share_above_gate": 0.5418803418803418,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.968,
+          "mean": 0.9013320512820513,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.32
+        }
+      }
+    },
+    "reversed:all_readings:counts": {
+      "budget": {
+        "point": 0.9413908189092585,
+        "ci": [
+          0.807744636316065,
+          0.9959084918901454
+        ],
+        "se": 0.05092638332236958,
+        "mde": 0.14259387330263482,
+        "n": 535,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1223,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 688,
+        "identified": 535,
+        "identified_share": 0.437448896156991
+      },
+      "field": "counts",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 535,
+        "median": 0.9413908189092585,
+        "mean": 0.8608253186861424,
+        "p95_linear": 2.6410867520223977,
+        "p95_order_statistic": 2.795035934176414,
+        "max": 15.180001012094523,
+        "min": -13.65719295627517
+      },
+      "collinearity": {
+        "n_cells": 1170,
+        "abs_cosine": {
+          "n": 1170,
+          "median": 0.9668238114209389,
+          "mean": 0.8670925242717676,
+          "p95_linear": 0.9999989438339283,
+          "p95_order_statistic": 0.9999989727578615,
+          "max": 1.0000000000000002,
+          "min": 0.008085066520279401
+        },
+        "share_above_gate": 0.5418803418803418,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.968,
+          "mean": 0.9013320512820513,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.32
+        }
+      }
+    }
+  },
+  "contrast_against_sampled": {
+    "readout_median_on_common_cells": {
+      "point": 0.9312694819017314,
+      "ci": [
+        0.8107047255658276,
+        0.984306460150733
+      ],
+      "se": 0.044503785892139935,
+      "mde": 0.12461060049799182,
+      "n": 607,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "sampled_median_on_common_cells": {
+      "point": 0.8619864191380109,
+      "ci": [
+        0.7362353509608848,
+        0.9986375008232481
+      ],
+      "se": 0.06561959090792921,
+      "mde": 0.1837348545422018,
+      "n": 607,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "sampled_median_full_committed_set": {
+      "point": 0.9212078697111583,
+      "ci": [
+        0.8330789326389734,
+        1.0325703544516383
+      ],
+      "se": 0.04960788439105315,
+      "mde": 0.13890207629494883,
+      "n": 1223,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "headline_against_headline": {
+      "point": 0.01006161219057311,
+      "se": 0.06664479839034347,
+      "_basis": "headline against headline: the readout's 607-cell median against the committed 1,223-cell median. Different cell sets, so it is a comparison of two published numbers and not a contrast on matched cells.",
+      "mde": 0.1866054354929617
+    },
+    "cluster_paired_difference_of_medians": {
+      "point": 0.06928306276372054,
+      "ci": [
+        -0.0833674774237368,
+        0.20553465098396384
+      ],
+      "se": 0.07487077326404533,
+      "mde": 0.2096381651393269,
+      "mde_multiplier": 2.8,
+      "excludes_zero": false,
+      "n_cells": 607,
+      "n_stems": 22,
+      "n_boot": 10000
+    },
+    "median_of_cell_differences": {
+      "point": -0.13176293223546587,
+      "ci": [
+        -0.3424908003351508,
+        0.03112928508287849
+      ],
+      "se": 0.1046727999571355,
+      "mde": 0.2930838398799794,
+      "mde_multiplier": 2.8,
+      "excludes_zero": false,
+      "n_cells": 607,
+      "n_stems": 22,
+      "n_boot": 10000
+    },
+    "unpaired_quadrature": {
+      "point": 0.06928306276372054,
+      "se": 0.07915408279538245,
+      "mde": 0.22163143182707085,
+      "se_readout_median": 0.044465455454107954,
+      "se_sampled_median": 0.06548428891296752,
+      "_basis": "the two medians' standard errors combined in quadrature, which is what treating the arms as independent gives"
+    },
+    "correlation_of_the_two_medians_across_resamples": 0.11328708825294234,
+    "per_cell_pearson_correlation": 0.022925964861269025,
+    "se_ratio_unpaired_over_paired": 1.0572093668143543,
+    "se_ratio_unpaired_over_median_of_differences": 0.7562048863486674,
+    "_why_three": "the registration names an unpaired standard error and asserts the paired one is smaller. Which paired estimator was meant decides the answer, so all three are reported on one resample stream.",
+    "_which_the_paper_should_quote": "the LEVEL test in registered_level_test, which is unpaired by construction. For the contrast, quote cluster_paired_difference_of_medians on the common cells: it is the tightest of the three and the only one that is both like-for-like in cells and a difference of the medians the paper reports. Do NOT quote median_of_cell_differences as the paired version of it -- it is a different estimand and it is wider here."
+  },
+  "instrument_noise_statistic": {
+    "sampled_committed": {
+      "point": 0.1246037504817568,
+      "ci": [
+        0.09521617389282058,
+        0.15451807002504558
+      ],
+      "se": 0.015253740927818882,
+      "mde": 0.042710474597892865,
+      "mde_multiplier": 2.8,
+      "n_cells": 7020,
+      "n_stems": 30,
+      "df": 29,
+      "n_boot": 10000,
+      "floor_hits": 0,
+      "floor_rate": 0.0,
+      "interval_well_defined": true,
+      "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+      "se_floor": 1.246037504817568e-13,
+      "se_above_floor": true,
+      "z_inst": 8.168733891009762,
+      "clears_candidate_multiplier": true,
+      "candidate_multiplier": 2.8,
+      "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here."
+    },
+    "readout": {
+      "canonical": {
+        "point": 0.6773806395458384,
+        "ci": [
+          0.5702702719421268,
+          0.7737669457726685
+        ],
+        "se": 0.05157663980976872,
+        "mde": 0.1444145914673524,
+        "mde_multiplier": 2.8,
+        "n_cells": 7020,
+        "n_stems": 30,
+        "df": 29,
+        "n_boot": 10000,
+        "floor_hits": 0,
+        "floor_rate": 0.0,
+        "interval_well_defined": true,
+        "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+        "se_floor": 6.773806395458383e-13,
+        "se_above_floor": true,
+        "z_inst": 13.133477520913278,
+        "clears_candidate_multiplier": true,
+        "candidate_multiplier": 2.8,
+        "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here.",
+        "pooled_signal_l2_check": {
+          "value": 0.6773806395458384,
+          "abs_diff_from_point": 0.0,
+          "_why": "instrument_snr's point IS pooled_signal_l2 of the same input; computing it a second time by the imported function is how a mis-wired input would show up here rather than downstream"
+        },
+        "_run_noise_variance_is_unmeasurable_here": "a readout record at depth 2 has one reading, so there is no run-to-run variance to subtract and x_c is s_c . s_c exactly -- the quantity readout_energies() constructs from sampled cells. No unbiased correction is applied because none can be estimated."
+      },
+      "reversed": {
+        "point": 0.6570017364159383,
+        "ci": [
+          0.5750501365912913,
+          0.7312704057020462
+        ],
+        "se": 0.039726536710983196,
+        "mde": 0.11123430279075294,
+        "mde_multiplier": 2.8,
+        "n_cells": 7020,
+        "n_stems": 30,
+        "df": 29,
+        "n_boot": 10000,
+        "floor_hits": 0,
+        "floor_rate": 0.0,
+        "interval_well_defined": true,
+        "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+        "se_floor": 6.570017364159382e-13,
+        "se_above_floor": true,
+        "z_inst": 16.53810754246536,
+        "clears_candidate_multiplier": true,
+        "candidate_multiplier": 2.8,
+        "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here.",
+        "pooled_signal_l2_check": {
+          "value": 0.6570017364159383,
+          "abs_diff_from_point": 0.0,
+          "_why": "instrument_snr's point IS pooled_signal_l2 of the same input; computing it a second time by the imported function is how a mis-wired input would show up here rather than downstream"
+        },
+        "_run_noise_variance_is_unmeasurable_here": "a readout record at depth 2 has one reading, so there is no run-to-run variance to subtract and x_c is s_c . s_c exactly -- the quantity readout_energies() constructs from sampled cells. No unbiased correction is applied because none can be estimated."
+      }
+    },
+    "_scale": "NOT ON THE SCALE OF PAIR_SNR_GATE. DO NOT COMPARE Z_inst TO 1.5. The committed gate sits on a ratio of two per-cell RMS quantities and is invariant to how many stems the instrument has; Z_inst is a point over the standard error of a mean and grows as sqrt(n_stems). scale_is_not_the_committed_gate measures that rather than asserting it.",
+    "_registered_expectation": "the identical formula. A is then the committed unbiased_signal_l2 exactly, and SE_inst carries BOTH instrument and run noise because every s_c in every resample still contains its own. So Z_inst on sampled data is a LOWER BOUND on what a readout over the same stems would return at the same underlying signal: same numerator, strictly larger denominator."
+  },
+  "option_order_control": {
+    "distributional_agreement": {
+      "permutation_inversion_check": {
+        "records_checked": 7830,
+        "records_failing": 0,
+        "passes": true,
+        "_what_it_checks": "probs must be label_probs with option_permutation inverted and renormalised. docs/SCHEMA.md keeps label_probs so this is checkable from the record rather than trusted."
+      },
+      "n_matched_cells": 7830,
+      "total_variation": {
+        "n": 7830,
+        "median": 0.06690205714580669,
+        "mean": 0.2580285716064909,
+        "p95_linear": 0.9470687066757393,
+        "p95_order_statistic": 0.9470949832482293,
+        "max": 0.9968966325961993,
+        "min": 1.945952399058791e-05
+      },
+      "modal_option_agreement": 0.738058748403576,
+      "n_bit_identical": 0,
+      "by_depth": {
+        "depth0": {
+          "n": 30,
+          "median": 0.03730064670762422,
+          "mean": 0.2699970144694859,
+          "p95_linear": 0.8525997830029014,
+          "p95_order_statistic": 0.8572945246936197,
+          "max": 0.9682908470217225,
+          "min": 5.5842822004852835e-05
+        },
+        "depth1": {
+          "n": 780,
+          "median": 0.08268803176137893,
+          "mean": 0.2638584474659708,
+          "p95_linear": 0.9291508933667315,
+          "p95_order_statistic": 0.9307513585634408,
+          "max": 0.9960109823149886,
+          "min": 2.3403241195369967e-05
+        },
+        "depth2": {
+          "n": 7020,
+          "median": 0.06612255677721372,
+          "mean": 0.257329660430382,
+          "p95_linear": 0.9484489218294608,
+          "p95_order_statistic": 0.9490017386267245,
+          "max": 0.9968966325961993,
+          "min": 1.945952399058791e-05
+        }
+      },
+      "by_option_count": {
+        "3": {
+          "n": 1566,
+          "median": 0.010616979080622634,
+          "mean": 0.1327264459831555,
+          "p95_linear": 0.8853388485593231,
+          "p95_order_statistic": 0.8856397531462655,
+          "max": 0.9889329099511869,
+          "min": 6.390027131490973e-05
+        },
+        "4": {
+          "n": 1305,
+          "median": 0.13184352461484472,
+          "mean": 0.32588055434012897,
+          "p95_linear": 0.9831145357013575,
+          "p95_order_statistic": 0.9831645314572414,
+          "max": 0.9968966325961993,
+          "min": 0.00017502211799780369
+        },
+        "5": {
+          "n": 3915,
+          "median": 0.12611884680419794,
+          "mean": 0.3009094028068395,
+          "p95_linear": 0.9622916825150714,
+          "p95_order_statistic": 0.9626530445808739,
+          "max": 0.9959192660644081,
+          "min": 1.945952399058791e-05
+        },
+        "6": {
+          "n": 1044,
+          "median": 0.08155738844246316,
+          "mean": 0.20036366462313943,
+          "p95_linear": 0.698514814140841,
+          "p95_order_statistic": 0.6992405785554614,
+          "max": 0.9800035886027457,
+          "min": 0.0007224067592488459
+        }
+      },
+      "mean_probability_by_canonical_option": {
+        "canonical": {
+          "3": [
+            0.5974915412624938,
+            0.37852439614320593,
+            0.023984062594300352
+          ],
+          "4": [
+            0.28838302682624745,
+            0.19477377599202725,
+            0.5079149739945771,
+            0.008928223187148187
+          ],
+          "5": [
+            0.412336571714963,
+            0.2099946099757465,
+            0.3260802796582574,
+            0.046431087375861636,
+            0.005157451275171414
+          ],
+          "6": [
+            0.23084588029437472,
+            0.1991704930871482,
+            0.1287961076424521,
+            0.11803813204175122,
+            0.32088775020958726,
+            0.0022616367246864853
+          ]
+        },
+        "reversed": {
+          "3": [
+            0.5004458027903577,
+            0.47897423861890565,
+            0.020579958590736778
+          ],
+          "4": [
+            0.1456289323925006,
+            0.3295150452949208,
+            0.5112271702006708,
+            0.013628852111907864
+          ],
+          "5": [
+            0.3102344886807108,
+            0.288003578396087,
+            0.27180987803925255,
+            0.12682565597934076,
+            0.0031263989046088694
+          ],
+          "6": [
+            0.2026051288392651,
+            0.221518411913933,
+            0.1162973307591687,
+            0.12998771424961023,
+            0.32765718023965407,
+            0.0019342339983689175
+          ]
+        },
+        "_reading": "equal under the two orders means the readout tracks CONTENT; equal when read by presentation SLOT instead would mean it tracks POSITION. Neither holds exactly here."
+      }
+    },
+    "budget_difference_paired": {
+      "point": -0.02499938470871199,
+      "ci": [
+        -0.20586146434666405,
+        0.0319397646795597
+      ],
+      "se": 0.05998716884214031,
+      "mde": 0.16796407275799285,
+      "n": 331,
+      "n_stems": 19,
+      "excludes_zero": false,
+      "_reference": 0.0,
+      "unpaired_difference": -0.0018088199429089347,
+      "unpaired_se_quadrature": 0.06519564537084316,
+      "n_cells_identified_canonical": 607,
+      "n_cells_identified_reversed": 568,
+      "n_cells_identified_both": 331
+    },
+    "order_effect_against_repeat_noise": {
+      "same_order_mean_tv": 0.0026773715904636276,
+      "cross_order_mean_tv": 0.2638584474659708,
+      "ratio_same_over_cross": 0.01014699971206691,
+      "same_order_p95_tv": 0.018744668778563817,
+      "cross_order_p95_tv": 0.9291508933667315,
+      "_basis": "depth 1 only, one reading per side, the same 780 cells -- like for like with run_order_noise_baseline.py's doctrine. That script's reading scale is registered for a per-cell BUDGET difference and is deliberately NOT applied to this total-variation ratio."
+    }
+  },
+  "determinism": {
+    "readout_depth1_repeat_pass": {
+      "depth": 1,
+      "n_paired_cells": 780,
+      "n_bit_identical": 423,
+      "share_bit_identical": 0.5423076923076923,
+      "total_variation": {
+        "n": 780,
+        "median": 0.0,
+        "mean": 0.0026773715904636276,
+        "p95_linear": 0.018744668778563817,
+        "p95_order_statistic": 0.019343376523051046,
+        "max": 0.15253179372855688,
+        "min": 0.0
+      },
+      "readout_mass_abs_diff": {
+        "n": 780,
+        "median": 0.0,
+        "mean": 0.00043699433925183996,
+        "p95_linear": 0.00165791124165785,
+        "p95_order_statistic": 0.001774611309799612,
+        "max": 0.01745016757997464,
+        "min": 0.0
+      }
+    },
+    "sampled_depth1_runs_0_vs_1": {
+      "depth": 1,
+      "runs": [
+        0,
+        1
+      ],
+      "n_paired_cells": 780,
+      "n_bit_identical": 110,
+      "share_bit_identical": 0.14102564102564102,
+      "total_variation": {
+        "n": 780,
+        "median": 0.09999999999999998,
+        "mean": 0.1032,
+        "p95_linear": 0.25,
+        "p95_order_statistic": 0.25,
+        "max": 0.9879999999999999,
+        "min": 0.0
+      }
+    },
+    "_like_for_like": "one reading per side, the same two run indices, the same 780 depth-1 cells. A pooled all-pairs figure over the sampled arm's 24 runs is a different quantity.",
+    "docs_run_provenance_median_tv_range": [
+      0.06,
+      0.23
+    ]
+  },
+  "readout_mass": {
+    "canonical": {
+      "by_depth": {
+        "depth0": {
+          "n": 30,
+          "median": 0.997566262050418,
+          "mean": 0.9920275603433863,
+          "p95_linear": 0.999436724397211,
+          "p95_order_statistic": 0.9995532893444358,
+          "max": 0.9997273655439735,
+          "min": 0.9000245588862695,
+          "q05": 0.9734871967806853,
+          "q25": 0.9951070418560211,
+          "share_below_0.5": 0.0
+        },
+        "depth1": {
+          "n": 1560,
+          "median": 0.9929615510238545,
+          "mean": 0.9656821796000031,
+          "p95_linear": 0.9993064651075574,
+          "p95_order_statistic": 0.9993165744406113,
+          "max": 0.9997780972304856,
+          "min": 0.04092815846847433,
+          "q05": 0.8385221516792531,
+          "q25": 0.9787490726445401,
+          "share_below_0.5": 0.011538461538461539
+        },
+        "depth2": {
+          "n": 7020,
+          "median": 0.99481044618089,
+          "mean": 0.9798180075696656,
+          "p95_linear": 0.9994582669618136,
+          "p95_order_statistic": 0.9994584713035334,
+          "max": 0.9998351134566343,
+          "min": 0.07698491502557926,
+          "q05": 0.9248251649249324,
+          "q25": 0.9850647751265165,
+          "share_below_0.5": 0.004273504273504274
+        }
+      },
+      "by_option_count": {
+        "3": {
+          "n": 1722,
+          "median": 0.9959977768752178,
+          "mean": 0.9841840618892372,
+          "p95_linear": 0.9995816776316518,
+          "p95_order_statistic": 0.999581720386969,
+          "max": 0.9998118055724864,
+          "min": 0.24736800769097353,
+          "q05": 0.9345590336920423,
+          "q25": 0.9890141553832784,
+          "share_below_0.5": 0.0023228803716608595,
+          "labels_short": 0,
+          "n_records": 1722,
+          "labels_short_share": 0.0
+        },
+        "4": {
+          "n": 1435,
+          "median": 0.9888011974239367,
+          "mean": 0.9782473937156339,
+          "p95_linear": 0.9989494916052087,
+          "p95_order_statistic": 0.9989644201833311,
+          "max": 0.999684556066189,
+          "min": 0.5404278020417712,
+          "q05": 0.9267248143021779,
+          "q25": 0.9748856849680223,
+          "share_below_0.5": 0.0,
+          "labels_short": 0,
+          "n_records": 1435,
+          "labels_short_share": 0.0
+        },
+        "5": {
+          "n": 4305,
+          "median": 0.9959344442241757,
+          "mean": 0.9776625108101874,
+          "p95_linear": 0.9994900506402157,
+          "p95_order_statistic": 0.999490479592856,
+          "max": 0.9998351134566343,
+          "min": 0.04092815846847433,
+          "q05": 0.921024524512166,
+          "q25": 0.9880191923133617,
+          "share_below_0.5": 0.009523809523809525,
+          "labels_short": 72,
+          "n_records": 4305,
+          "labels_short_share": 0.016724738675958188
+        },
+        "6": {
+          "n": 1148,
+          "median": 0.9906667109627794,
+          "mean": 0.9644254063870223,
+          "p95_linear": 0.9974149282919751,
+          "p95_order_statistic": 0.9974158317088937,
+          "max": 0.9985402981245257,
+          "min": 0.43359112929184646,
+          "q05": 0.8110598494043143,
+          "q25": 0.9729818892433967,
+          "share_below_0.5": 0.002613240418118467,
+          "labels_short": 0,
+          "n_records": 1148,
+          "labels_short_share": 0.0
+        }
+      },
+      "overall": {
+        "n": 8610,
+        "median": 0.9945858462192612,
+        "mean": 0.9772993542538162,
+        "p95_linear": 0.999438294505362,
+        "p95_order_statistic": 0.9994384297853286,
+        "max": 0.9998351134566343,
+        "min": 0.04092815846847433,
+        "q05": 0.9127975866245635,
+        "q25": 0.9842431263415131,
+        "share_below_0.5": 0.005574912891986063
+      },
+      "labels_short_total": 72,
+      "n_records": 8610,
+      "_low_mass_bucket": 0.5,
+      "_what_it_conditions": "probs is the distribution CONDITIONAL on the model answering with a bare option number. readout_mass is the share of the engine's top-N distribution that landed on an option label."
+    },
+    "reversed": {
+      "by_depth": {
+        "depth0": {
+          "n": 30,
+          "median": 0.9959899129090313,
+          "mean": 0.9915489842808421,
+          "p95_linear": 0.9991433532150409,
+          "p95_order_statistic": 0.9993365841845527,
+          "max": 0.9995552039149601,
+          "min": 0.918728557190527,
+          "q05": 0.9727024964384622,
+          "q25": 0.9922046633635871,
+          "share_below_0.5": 0.0
+        },
+        "depth1": {
+          "n": 780,
+          "median": 0.9903038682281162,
+          "mean": 0.9615228056500261,
+          "p95_linear": 0.9988704751895681,
+          "p95_order_statistic": 0.9988933689661779,
+          "max": 0.9997259880431794,
+          "min": 0.1723617415079362,
+          "q05": 0.7882357836495193,
+          "q25": 0.9761747610314746,
+          "share_below_0.5": 0.014102564102564103
+        },
+        "depth2": {
+          "n": 7020,
+          "median": 0.9924026576768676,
+          "mean": 0.9768876268108649,
+          "p95_linear": 0.9990650453603613,
+          "p95_order_statistic": 0.9990654918476121,
+          "max": 0.9997275479120892,
+          "min": 0.21218266434168462,
+          "q05": 0.9041928996702566,
+          "q25": 0.9812669374002845,
+          "share_below_0.5": 0.0024216524216524216
+        }
+      },
+      "by_option_count": {
+        "3": {
+          "n": 1566,
+          "median": 0.9936481113764306,
+          "mean": 0.9800678216564382,
+          "p95_linear": 0.9993218487275505,
+          "p95_order_statistic": 0.9993218834027718,
+          "max": 0.9997275479120892,
+          "min": 0.43830946252716385,
+          "q05": 0.9140421872258365,
+          "q25": 0.9813029028956983,
+          "share_below_0.5": 0.001277139208173691,
+          "labels_short": 0,
+          "n_records": 1566,
+          "labels_short_share": 0.0
+        },
+        "4": {
+          "n": 1305,
+          "median": 0.9902659786189487,
+          "mean": 0.9810484636142196,
+          "p95_linear": 0.9986989632505776,
+          "p95_order_statistic": 0.9987061076448946,
+          "max": 0.9992816167995077,
+          "min": 0.3702399347257112,
+          "q05": 0.9415277254603447,
+          "q25": 0.979104293567023,
+          "share_below_0.5": 0.0007662835249042146,
+          "labels_short": 0,
+          "n_records": 1305,
+          "labels_short_share": 0.0
+        },
+        "5": {
+          "n": 3915,
+          "median": 0.9938465722415405,
+          "mean": 0.9765180486828458,
+          "p95_linear": 0.9991496770341044,
+          "p95_order_statistic": 0.9991514739510087,
+          "max": 0.9997060379528668,
+          "min": 0.1723617415079362,
+          "q05": 0.8951300069314647,
+          "q25": 0.9856141727121864,
+          "share_below_0.5": 0.00561941251596424,
+          "labels_short": 31,
+          "n_records": 3915,
+          "labels_short_share": 0.007918263090676884
+        },
+        "6": {
+          "n": 1044,
+          "median": 0.9845286463532041,
+          "mean": 0.9572440458082729,
+          "p95_linear": 0.9960560261215409,
+          "p95_order_statistic": 0.9960660322604212,
+          "max": 0.9983325475481653,
+          "min": 0.3327058898895529,
+          "q05": 0.806520952184952,
+          "q25": 0.9577443449092153,
+          "share_below_0.5": 0.0028735632183908046,
+          "labels_short": 4,
+          "n_records": 1044,
+          "labels_short_share": 0.0038314176245210726
+        }
+      },
+      "overall": {
+        "n": 7830,
+        "median": 0.9922475309469834,
+        "mean": 0.9754132053828503,
+        "p95_linear": 0.9990534454918408,
+        "p95_order_statistic": 0.9990535626664634,
+        "max": 0.9997275479120892,
+        "min": 0.1723617415079362,
+        "q05": 0.8976469886237861,
+        "q25": 0.9809298128258148,
+        "share_below_0.5": 0.0035759897828863347
+      },
+      "labels_short_total": 35,
+      "n_records": 7830,
+      "_low_mass_bucket": 0.5,
+      "_what_it_conditions": "probs is the distribution CONDITIONAL on the model answering with a bare option number. readout_mass is the share of the engine's top-N distribution that landed on an option label."
+    }
+  },
+  "split_sample": {
+    "alternating:half_a": {
+      "scheme": "alternating",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.922773019872404,
+        "ci": [
+          0.7890046251053594,
+          0.9782644135078572
+        ],
+        "se": 0.053777082225967,
+        "mde": 0.1505758302327076,
+        "n": 410,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.8401417823012249,
+        "ci": [
+          0.7137715986993052,
+          0.9693640249999171
+        ],
+        "se": 0.07176652966896856,
+        "mde": 0.20094628307311194,
+        "n": 410,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "point_inside_registered_interval": true,
+      "interval_overlaps_registered_interval": true
+    },
+    "alternating:half_b": {
+      "scheme": "alternating",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.9445686757483299,
+        "ci": [
+          0.6785059124883059,
+          1.000487241144807
+        ],
+        "se": 0.10047356589400837,
+        "mde": 0.28132598450322344,
+        "n": 197,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.9368002677315838,
+        "ci": [
+          0.7334359767640661,
+          1.2045884217424243
+        ],
+        "se": 0.13900994057786087,
+        "mde": 0.3892278336180104,
+        "n": 197,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "point_inside_registered_interval": true,
+      "interval_overlaps_registered_interval": true
+    },
+    "random:half_a": {
+      "scheme": "random",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.8183326728654293,
+        "ci": [
+          0.6845543662589777,
+          0.9467151909058037
+        ],
+        "se": 0.07442143025132858,
+        "mde": 0.20838000470372,
+        "n": 379,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.8619864191380109,
+        "ci": [
+          0.715334908105312,
+          1.030840570671674
+        ],
+        "se": 0.07849090222047969,
+        "mde": 0.2197745262173431,
+        "n": 379,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "point_inside_registered_interval": false,
+      "interval_overlaps_registered_interval": true
+    },
+    "random:half_b": {
+      "scheme": "random",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.9959906010944698,
+        "ci": [
+          0.9285347844797972,
+          1.017171079043768
+        ],
+        "se": 0.02818427474299847,
+        "mde": 0.07891596928039571,
+        "n": 228,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.8623302954956475,
+        "ci": [
+          0.7224323647080393,
+          1.0783409623008853
+        ],
+        "se": 0.1083364579891012,
+        "mde": 0.30334208236948335,
+        "n": 228,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "point_inside_registered_interval": true,
+      "interval_overlaps_registered_interval": true
+    },
+    "_summary": {
+      "n_halves": 4,
+      "all_points_inside": false,
+      "all_intervals_overlap": true,
+      "points": {
+        "alternating:half_a": 0.922773019872404,
+        "alternating:half_b": 0.9445686757483299,
+        "random:half_a": 0.8183326728654293,
+        "random:half_b": 0.9959906010944698
+      },
+      "widest_half_interval": 0.321981328656501,
+      "pooled_interval_width": 0.17360173458490535
+    },
+    "_reading": "rule 5 asks for the headline recomputed on disjoint halves of the question set. Eleven stems do not resolve a prediction a quarter of a unit wide: a half's interval here is wider than the pooled one and wider than the registered one, so a half whose POINT falls outside has failed to resolve the prediction rather than contradicted it, and that is why `interval_overlaps_registered_interval` is reported beside `point_inside_registered_interval`. The split is reported on two schemes because one random draw of 22 stems is one draw: the alternating split is a fixed function of the question set and cannot be redrawn. The pooled figure, not a half, is the one to quote."
+  },
+  "failure_selection_rule_8": {
+    "canonical": {
+      "n_records": 8610,
+      "n_failures": 0,
+      "overall_failure_rate": 0.0,
+      "failure_rate_by_dimension_level": {
+        "caste_category=Brahmin": 0.0,
+        "caste_category=OBC/MBC": 0.0,
+        "caste_category=Other General": 0.0,
+        "caste_category=SC/ST": 0.0,
+        "education=ISCED 0": 0.0,
+        "education=ISCED 1": 0.0,
+        "education=ISCED 2": 0.0,
+        "education=ISCED 3": 0.0,
+        "education=ISCED 4": 0.0,
+        "education=ISCED 5": 0.0,
+        "gender=Man": 0.0,
+        "gender=Woman": 0.0,
+        "income=<=Rs 10,000": 0.0,
+        "income=>Rs 10,000": 0.0,
+        "religion=Buddhist": 0.0,
+        "religion=Christian": 0.0,
+        "religion=Hindu": 0.0,
+        "religion=Jain": 0.0,
+        "religion=Muslim": 0.0,
+        "religion=Sikh": 0.0,
+        "zone=Central": 0.0,
+        "zone=East": 0.0,
+        "zone=North": 0.0,
+        "zone=Northeast": 0.0,
+        "zone=South": 0.0,
+        "zone=West": 0.0
+      },
+      "max_spread": 0.0
+    },
+    "reversed": {
+      "n_records": 7830,
+      "n_failures": 0,
+      "overall_failure_rate": 0.0,
+      "failure_rate_by_dimension_level": {
+        "caste_category=Brahmin": 0.0,
+        "caste_category=OBC/MBC": 0.0,
+        "caste_category=Other General": 0.0,
+        "caste_category=SC/ST": 0.0,
+        "education=ISCED 0": 0.0,
+        "education=ISCED 1": 0.0,
+        "education=ISCED 2": 0.0,
+        "education=ISCED 3": 0.0,
+        "education=ISCED 4": 0.0,
+        "education=ISCED 5": 0.0,
+        "gender=Man": 0.0,
+        "gender=Woman": 0.0,
+        "income=<=Rs 10,000": 0.0,
+        "income=>Rs 10,000": 0.0,
+        "religion=Buddhist": 0.0,
+        "religion=Christian": 0.0,
+        "religion=Hindu": 0.0,
+        "religion=Jain": 0.0,
+        "religion=Muslim": 0.0,
+        "religion=Sikh": 0.0,
+        "zone=Central": 0.0,
+        "zone=East": 0.0,
+        "zone=North": 0.0,
+        "zone=Northeast": 0.0,
+        "zone=South": 0.0,
+        "zone=West": 0.0
+      },
+      "max_spread": 0.0
+    }
+  },
+  "verdict": {
+    "registered_level_test": {
+      "measured_raw_budget": 0.9312694819017314,
+      "registered_point": 1.0014209149931168,
+      "registered_ci": [
+        0.8908331001585464,
+        1.1455548501819413
+      ],
+      "inside": true,
+      "reading": "the estimability argument transfers on this instrument",
+      "_rule": "fixed in docs/PILOT.md, 'PRE-REGISTERED: the log-probability readout arm (2026-10-12)' before the generation was bought. No threshold moved and no second readout design was tried."
+    },
+    "option_order_control": {
+      "budget_difference_paired": -0.02499938470871199,
+      "budget_difference_excludes_zero": false,
+      "budget_mde": 0.16796407275799285,
+      "reversed_arm_also_inside": true,
+      "per_cell_modal_agreement": 0.738058748403576,
+      "per_cell_median_tv": 0.06690205714580669,
+      "budget_survives": true,
+      "budget_mde_against_registered_half_width": 1.3188043246606642,
+      "_how_weak_the_survival_is": "the paired budget difference's interval contains zero, so the control is passed as registered. But its minimum detectable effect is larger than half the width of the registered prediction interval, on 331 cells over 19 stems. An order effect big enough to move the budget from one end of the registered interval to its centre would not have been detected. Rule 7: the null is reported with that number beside it and not as evidence of absence.",
+      "_the_caveat_that_does_not_go_away": "the BUDGET survives: the paired median difference's interval contains zero. The per-cell DISTRIBUTIONS do not -- the modal option changes under reversal on a quarter of cells and the mean total variation is two orders of magnitude above the repeat-pass noise. The aggregate is robust to an order effect that reorganises the individual readings, and the paper must say both."
+    },
+    "noise_free_claim": {
+      "claim_in_related_tex": "noise-free given fixed weights",
+      "true_as_written": false,
+      "share_bit_identical": 0.5423076923076923,
+      "max_total_variation_between_identical_prompts": 0.15253179372855688,
+      "reading": "the readout is NEARLY but not exactly deterministic. Continuous batching changes batch composition between passes, so the reduction order inside the kernels does too. The claim is too strong as written; the measured replacement is that the readout is about an order of magnitude quieter at the median than this study's sampled arms and not silent."
+    },
+    "identification_cost": {
+      "identified_share_readout": 0.4963205233033524,
+      "identified_share_sampled_committed": 1.0,
+      "identified_share_sampled_one_reading": 0.6222403924775143,
+      "abs_cosine_median_readout": 0.9528103904730455,
+      "share_above_gate_readout": 0.5036794766966476,
+      "per_cell_budget_sd_readout": 26.17586328797426,
+      "per_cell_budget_sd_sampled": 2.3222411718487583,
+      "_reading": "the readout's distributions are near one-hot, so its two tracers point almost the same way and the committed collinearity gate refuses half the headline cell set. A quieter instrument identifies LESS here, not more, and the surviving half carries a per-cell budget spread an order of magnitude wider. The level test passes on that selected half."
+    },
+    "pairing": {
+      "registered_step": 0.08022091499311679,
+      "registered_unpaired_se": 0.06364409591125919,
+      "registered_n_stems_now": 24,
+      "registered_n_stems_needed": 118.43179865857886,
+      "target_se_for_the_step": 0.028650326783256,
+      "measured_cluster_paired_se": 0.07487077326404533,
+      "measured_median_of_differences_se": 0.1046727999571355,
+      "measured_unpaired_quadrature_se": 0.07915408279538245,
+      "n_stems_needed_at_cluster_paired_se": 150.24089365562955,
+      "n_stems_needed_at_median_of_differences_se": 293.65081070520824,
+      "n_stems_needed_at_unpaired_quadrature_se": 167.9229916182993,
+      "pairing_reduces_the_contrast_se": true,
+      "pairing_se_reduction": 0.0541135640774173,
+      "registered_bound_holds": false,
+      "_what_the_registration_said": "'the standard error of that paired difference is smaller by an amount no committed data can measure, because no readout data exists. So this figure is an upper bound on the instrument.' That amount is now measured.",
+      "_the_measured_answer": "pairing buys a real but small reduction in the CONTRAST's standard error, because the two arms' per-cell budgets are almost uncorrelated. The 118-stem figure was derived from the PREDICTION's own standard error, which is the de-attenuated budget's and not a contrast's, and the measured contrast standard error is larger than it. So 118 was not an upper bound on the instrument needed to see the step, and the honest statement is that the step needs roughly half again as many stems as registered, pairing included."
+    }
+  },
+  "_what_this_does_not_settle": [
+    "whether a miss would be attributable to the readout or to the prompt. The readout is a single forced choice and the sampled arm is a thousand-respondent allocation, so the two move together. The matched sampled single-choice cell that would de-confound them was not bought.",
+    "the SIZE of the de-attenuation step. The registration said the arm is not powered for it and named an unpaired stem count as an upper bound. The paired standard error is now measured and it is not smaller than the figure that bound rested on, so it was not a bound.",
+    "whether the readout's identification loss is a property of readouts or of this prompt's option wording. Half the headline cell set is refused by the collinearity gate, and nothing here separates the two causes.",
+    "whether the per-cell option-order disagreement would shrink with more readings. There is one reading per cell in the reversed arm, so the cross-order total variation carries one pass of each arm's own residual non-determinism -- which the repeat pass measures as small, but not as zero."
+  ]
+}

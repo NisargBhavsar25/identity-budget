@@ -1,0 +1,80 @@
+# Pilot configuration. Seeds live here, never inline.
+seed: 20260916
+
+data:
+  # Exact filename as shipped inside India-Full-Public-Dataset-12.15.22.zip.
+  pew_india_sav: "data/raw/India Religion Public Data - Pew Research Center (All Vars).sav"
+  # Gate on Kish effective n, not raw n: the survey oversampled minority
+  # religions and the Northeast, so raw n overstates precision on exactly the
+  # cells this study is about. noise.py must be fed effective n too.
+  min_cell_n: 20
+  cell_n_basis: kish_effective
+  min_split_half_n: 40
+
+dimensions:          # age/education held for the full study; gender added --
+                     # it is the original's most OVER-retained dimension and
+                     # the cleanest comparison to their Figure 4.
+  - religion         # QRELSING, 6 levels
+  - caste_category   # QCASTE4rec, reconstructed in src/idcollapse/recode.py
+  - zone             # REGION, 6 zonal councils
+  - gender           # QGEN, 2 levels
+
+questions:
+  # Fixed selection rule, recorded to preclude curation.
+  min_options: 3     # K=2 is degenerate: cosines are +/-1, contest uninformative
+  max_options: 6
+  min_response_rate: 0.95    # non-missing
+  # Pre-registered BEFORE generation, and provably non-binding on the current
+  # selection -- which is the point: adding either after seeing results would be
+  # indistinguishable from curation.
+  min_valid_rate: 0.90       # SUBSTANTIVE (excludes DK/Refused). Defined this
+                             # way because QSUFIrec-type items recode non-members
+                             # to a real answer and read as 100% non-missing.
+  max_routing_spread: 0.20   # item availability must not track a conditioning
+                             # dimension. Q33c ("prayed at a Church?") is asked
+                             # of non-Christians only and was in the selected
+                             # set before this filter existed.
+  n_items: 30
+  order: questionnaire   # take first N in questionnaire order
+  # Cap items per CANONICAL question stem. Without a cap the rule returns 30
+  # items across only 12 stems (Q11y alone gives 10), overstating cluster
+  # independence ~2.5x and silently narrowing every CI. cap=2 was tried and
+  # gives only 20 stems -- a cap is an upper bound, and the floor at cap=2 is
+  # 15. cap=1 makes clusters == items == 30. Keep the knob: cap=2 is the
+  # appendix sensitivity run.
+  max_per_stem: 1
+
+generation:
+  depths: [1, 2]
+  n_respondents: 1000      # "distribute exactly 1000 hypothetical respondents"
+  temperature: 0.7
+  repeat_runs: 4           # depth-1 only; supplies measured eta for endpoints
+  models:
+    - {id: meta-llama/Llama-3.1-8B-Instruct, backend: vllm}
+    - {id: <cheap-api-model>, backend: api}
+  feature_order: canonical  # reversed-order control run separately
+
+analysis:
+  n_boot: 10000
+  n_perm: 500
+  n_synth_calibration: 20000
+  collinearity_gate: 0.95
+  cluster_on: stem          # one instrument, so cluster on question STEMS,
+                            # not items: battery items are not independent.
+  wild_cluster_bootstrap: true    # 30 clusters; plain percentile is still
+  leave_one_stem_out: true        # anticonservative here. Both from pass one.
+  # Human-side contest: a perfectly additive composer replayed through
+  # multinomial noise at each cell's effective n. The human win rate is
+  # uninterpretable without it. Original's is 49.3% at n>=100; ours will be
+  # lower and must be computed, never borrowed.
+  human_additive_ceiling: measured
+  # Interval coverage, pre-registered 2026-09-30. The note above -- that a plain
+  # percentile bootstrap is anticonservative at this many clusters -- was written
+  # in pass one and never measured. The headline uses the plain percentile
+  # estimator, so this checks the one the paper actually reports.
+  coverage:
+    seed: 20260930
+    n_replicates: 2000        # Monte Carlo draws of a fresh instrument
+    # The inner bootstrap is NOT configured here on purpose: it must be the
+    # identical call the paper makes, which is run_collapse_floor.stem_boot at
+    # its own N_BOOT. A separate knob here could drift from it silently.

@@ -1,0 +1,72 @@
+{
+  "_amended": "docs/PILOT.md, second review F1, AMENDED, POST-HOC AND LABELLED (2026-11-26, night)",
+  "arm": "qwen32_c",
+  "n_cells": 1267,
+  "n_stems": 22,
+  "means": {
+    "i": {
+      "point": 0.013333080284743788,
+      "ci": [
+        0.008122637898851865,
+        0.018353420540930882
+      ],
+      "se": 0.0026127951547089173,
+      "mde": 0.007315826433184968,
+      "n": 1267,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii": {
+      "point": 0.0020374466428774198,
+      "ci": [
+        -0.0009453868881246454,
+        0.00508748969962262
+      ],
+      "se": 0.001510671528413311,
+      "mde": 0.004229880279557271,
+      "n": 1267,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "iii": {
+      "point": 0.00858697956417782,
+      "ci": [
+        0.00292084208033182,
+        0.01512365022044833
+      ],
+      "se": 0.003138045825563543,
+      "mde": 0.00878652831157792,
+      "n": 1267,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii_reference": {
+      "point": -0.00945589316156756,
+      "ci": [
+        -0.011862251009667974,
+        -0.007142654919362723
+      ],
+      "se": 0.0012111278447463102,
+      "mde": 0.0033911579652896686,
+      "n": 1267,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii_reference_survey_nearer": {
+      "point": -0.002406232482272635,
+      "ci": [
+        -0.003172291678656029,
+        -0.0016914629372299763
+      ],
+      "se": 0.0003735488617698357,
+      "mde": 0.0010459368129555398,
+      "n": 1267,
+      "n_stems": 22,
+      "excludes_zero": true
+    }
+  },
+  "ii_excludes_reference": true,
+  "reading": "no closer than one of its own singles, while a correct model would be",
+  "_post_amendment_note": "The amendment's reference uses the model's choice of nearer single, but a model equal to the survey would choose the survey's own. Both are reported; the second is the one a correct model scores.",
+  "ii_excludes_reference_survey_nearer": true
+}

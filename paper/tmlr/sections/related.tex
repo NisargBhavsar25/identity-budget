@@ -1,0 +1,37 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Language models as survey respondents.} \citet{argyle2023} showed
+that conditioning GPT-3 on demographic backstories reproduces many
+group-level patterns in American survey data, and called the property
+algorithmic fidelity. Later work was more sceptical. Model opinions match some
+populations far better than others \citep{santurkar2023,durmus2024}; synthetic
+responses are too uniform and move with prompt wording and model version
+\citep{bisbee2024}; much of the apparent alignment comes from answer-order and
+labelling artefacts \citep{dominguezolmedo2024}; and models miss the response
+biases people show in survey experiments \citep{tjuatja2024}. Persona
+variables also explain little of the variance in people's own judgements
+\citep{hu-collier-2024-quantifying}, which makes it more important to know what
+a model does with the few it is given.
+
+\paragraph{Groups and intersections.} Models asked to stand in for identity
+groups flatten them, giving narrower and more stereotyped answers than group
+members do \citep{wang2025}, and simulations of marginalised groups drift
+toward caricature, exaggerating the features that mark a group out
+\citep{cheng2023compost}. Closer to our population, models prefer stereotyped
+completions about caste and religion in India more often than about race and
+gender in the West \citep{khandelwal2024bhed}. \citet{lutz2025} prompted with
+two attributes at once and reported results per combined group, but did not
+ask whether the attributes combine, and \citet{tadaymorocho2026} named the
+risk that a persona-conditioned model matches some attributes while missing
+others, without measuring it. The identity budget of \citet{rennard2026} is,
+as far as we know, the only statistic built for that question. They report
+budgets between one and two on US intersections and leave other populations
+open, which is where this paper starts.
+
+\paragraph{Errors in variables.} Regression on noisy regressors attenuates the
+coefficients, a problem as old as \citet{spearman1904} and treated at length by
+\citet{fuller1987} and \citet{carroll2006}. The usual corrections need the
+noise variance or an instrument. Our setting has an unusual advantage: we
+generate the data ourselves, so we can plant a known truth, pass it through the
+same noise, and read off the bias directly.

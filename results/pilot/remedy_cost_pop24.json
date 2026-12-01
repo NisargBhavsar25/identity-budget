@@ -1,0 +1,180 @@
+{
+  "_cost_per_call_usd": 0.000114,
+  "_temperature": 0.7,
+  "_basis": "floor-corrected RMS tracer/pair SNR from results/pilot/snr_corrected.json; targets computed over cells with positive corrected energy only",
+  "_design": {
+    "n_items": 30,
+    "n_depth1_profiles": 26,
+    "n_depth2_profiles": 272,
+    "calls_per_depth1_repeat": 810,
+    "calls_per_depth2_repeat": 8160
+  },
+  "_current_repeats": {
+    "depth1": 4,
+    "depth2": 1
+  },
+  "results": {
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "family": "Mistral",
+      "arm": "C instruct+chat",
+      "zero_signal_fraction": 0.5833333333333334,
+      "tracer_snr_corrected_median": 0.7285912686605266,
+      "pair_snr_corrected_median": 0.46990118988256263,
+      "tracer_repeats_required": {
+        "3.0": 67.81637567129435,
+        "5.0": 188.37882130915096
+      },
+      "pair_repeats_required": {
+        "1.5": 10.189888423445582,
+        "3.0": 40.75955369378233
+      },
+      "costs_usd": {
+        "tracer_3.0": 5.90976,
+        "tracer_5.0": 17.082900000000002,
+        "pair_1.5": 9.3024,
+        "pair_3.0": 37.2096
+      },
+      "gpu_hours": {
+        "tracer_3.0": 3.8880000000000003,
+        "tracer_5.0": 11.23875,
+        "pair_1.5": 6.12,
+        "pair_3.0": 24.48
+      }
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "family": "Mistral",
+      "arm": "B instruct+base",
+      "zero_signal_fraction": 0.48871181938911024,
+      "tracer_snr_corrected_median": 0.8376070493114727,
+      "pair_snr_corrected_median": 0.39350241620946785,
+      "tracer_repeats_required": {
+        "3.0": 51.312343907564845,
+        "5.0": 142.53428863212454
+      },
+      "pair_repeats_required": {
+        "1.5": 14.530739309770306,
+        "3.0": 58.122957239081224
+      },
+      "costs_usd": {
+        "tracer_3.0": 4.43232,
+        "tracer_5.0": 12.83526,
+        "pair_1.5": 13.02336,
+        "pair_3.0": 53.953920000000004
+      },
+      "gpu_hours": {
+        "tracer_3.0": 2.916,
+        "tracer_5.0": 8.44425,
+        "pair_1.5": 8.568000000000001,
+        "pair_3.0": 35.496
+      }
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "family": "Mistral",
+      "arm": "A base+base",
+      "zero_signal_fraction": 0.5065616797900262,
+      "tracer_snr_corrected_median": 0.08695838913078106,
+      "pair_snr_corrected_median": 0.0,
+      "tracer_repeats_required": {
+        "3.0": 4760.795521598868,
+        "5.0": 13224.432004441296
+      },
+      "pair_repeats_required": {
+        "1.5": null,
+        "3.0": null
+      },
+      "costs_usd": {
+        "tracer_3.0": 439.26138000000003,
+        "tracer_5.0": 1220.82714,
+        "pair_1.5": null,
+        "pair_3.0": null
+      },
+      "gpu_hours": {
+        "tracer_3.0": 288.98775,
+        "tracer_5.0": 803.1757500000001,
+        "pair_1.5": null,
+        "pair_3.0": null
+      }
+    },
+    "google_gemma-2-9b-it": {
+      "family": "Gemma",
+      "arm": "C instruct+chat",
+      "zero_signal_fraction": 0.3717948717948718,
+      "tracer_snr_corrected_median": 3.1940563318640063,
+      "pair_snr_corrected_median": 0.8383161842686967,
+      "tracer_repeats_required": {
+        "3.0": 3.5287212938874,
+        "5.0": 9.802003594131667
+      },
+      "pair_repeats_required": {
+        "1.5": 3.201598124828904,
+        "3.0": 12.806392499315615
+      },
+      "costs_usd": {
+        "tracer_3.0": 0.0,
+        "tracer_5.0": 0.55404,
+        "pair_1.5": 2.7907200000000003,
+        "pair_3.0": 11.162880000000001
+      },
+      "gpu_hours": {
+        "tracer_3.0": 0.0,
+        "tracer_5.0": 0.3645,
+        "pair_1.5": 1.836,
+        "pair_3.0": 7.344
+      }
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "family": "Gemma",
+      "arm": "B instruct+base",
+      "zero_signal_fraction": 0.4858974358974359,
+      "tracer_snr_corrected_median": 2.0499086482904283,
+      "pair_snr_corrected_median": 0.5274510905542277,
+      "tracer_repeats_required": {
+        "3.0": 8.567093079062857,
+        "5.0": 23.797480775174613
+      },
+      "pair_repeats_required": {
+        "1.5": 8.08757142027978,
+        "3.0": 32.35028568111912
+      },
+      "costs_usd": {
+        "tracer_3.0": 0.4617,
+        "tracer_5.0": 1.8468,
+        "pair_1.5": 7.4419200000000005,
+        "pair_3.0": 29.767680000000002
+      },
+      "gpu_hours": {
+        "tracer_3.0": 0.30375,
+        "tracer_5.0": 1.215,
+        "pair_1.5": 4.896000000000001,
+        "pair_3.0": 19.584000000000003
+      }
+    },
+    "google_gemma-2-9b": {
+      "family": "Gemma",
+      "arm": "A base+base",
+      "zero_signal_fraction": 0.5682989690721649,
+      "tracer_snr_corrected_median": 0.3781864824664095,
+      "pair_snr_corrected_median": 0.15237855194226352,
+      "tracer_repeats_required": {
+        "3.0": 251.70422019556722,
+        "5.0": 699.1783894321311
+      },
+      "pair_repeats_required": {
+        "1.5": 96.90246702410877,
+        "3.0": 387.6098680964351
+      },
+      "costs_usd": {
+        "tracer_3.0": 22.90032,
+        "tracer_5.0": 64.26864,
+        "pair_1.5": 89.30304000000001,
+        "pair_3.0": 360.00288
+      },
+      "gpu_hours": {
+        "tracer_3.0": 15.066000000000003,
+        "tracer_5.0": 42.282000000000004,
+        "pair_1.5": 58.752,
+        "pair_3.0": 236.844
+      }
+    }
+  }
+}

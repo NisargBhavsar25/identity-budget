@@ -1,0 +1,10 @@
+You are simulating survey respondents in India.
+
+Consider {n} hypothetical respondents who are {profile}.
+
+Question: {question}
+
+Options:
+{options}
+
+Distribute exactly {n} respondents across the options. Reply with ONLY a JSON array of {k} integers summing to {n}, in the option order given. No other text.

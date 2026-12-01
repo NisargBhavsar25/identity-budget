@@ -1,0 +1,333 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the response to the outside review' (2026-09-25), section A",
+ "_arm": "google_gemma-2-9b-it",
+ "_scope": "one arm. Item 6 costed all six to this target at 126 GPU-hours; nothing here is about the other five.",
+ "_dominant_share": "stays SUSPENDED regardless: this purchase targeted pair SNR, not the tracer SNR 5 at which mis-selection falls to ~6%",
+ "runs": {
+  "depth0": [
+   4
+  ],
+  "depth1": [
+   24
+  ],
+  "depth2": [
+   4
+  ]
+ },
+ "tracer_snr": {
+  "snr": 1.8171065375164495,
+  "unbiased_signal_l2": 0.10058024279227189,
+  "noise_l2": 0.05535186887266448,
+  "n_cells": 780,
+  "frac_negative": 0.2987179487179487
+ },
+ "pair_snr_now": {
+  "snr": 1.5145667129715943,
+  "unbiased_signal_l2": 0.11914665193624341,
+  "noise_l2": 0.07866715339496438,
+  "n_cells": 7020,
+  "frac_negative": 0.3556980056980057
+ },
+ "pair_snr_at_one_run": {
+  "snr": 0.9076407593380487,
+  "unbiased_signal_l2": 0.11914665193624341,
+  "noise_l2": 0.1312707155451439,
+  "n_cells": 7020,
+  "frac_negative": 0.3556980056980057
+ },
+ "pair_snr_gate": 1.5,
+ "separation": 0.19315972209968624,
+ "separation_gate": 0.1,
+ "separation_idealised_at_achieved_snr": {
+  "snr": 1.5145667129715943,
+  "null": 0.5511621557049728,
+  "minus_half": 0.6802131912058628,
+  "separation": 0.12905103550088992
+ },
+ "n_cells_k4": 4205,
+ "n_cells_with_signal": 1751,
+ "verdict": "ESTIMABLE",
+ "filter_audits": [
+  {
+   "name": "google_gemma-2-9b-it: both singles have positive corrected energy",
+   "n_before": 4205,
+   "n_after": 1751,
+   "retention": 0.4164090368608799,
+   "rates": {
+    "caste_category": {
+     "Brahmin": 0.5441176470588235,
+     "OBC/MBC": 0.428169014084507,
+     "Other General": 0.39577836411609496,
+     "SC/ST": 0.45251396648044695
+    },
+    "education": {
+     "ISCED 0": 0.5973684210526315,
+     "ISCED 1": 0.4010989010989011,
+     "ISCED 2": 0.3869047619047619,
+     "ISCED 3": 0.3764367816091954,
+     "ISCED 4": 0.43169398907103823,
+     "ISCED 5": 0.2865853658536585
+    },
+    "gender": {
+     "Man": 0.42168674698795183,
+     "Woman": 0.38345864661654133
+    },
+    "income": {
+     "<=Rs 10,000": 0.5059952038369304,
+     ">Rs 10,000": 0.30414746543778803
+    },
+    "religion": {
+     "Buddhist": 0.5311203319502075,
+     "Christian": 0.39932885906040266,
+     "Hindu": 0.5184275184275184,
+     "Jain": 0.46107784431137727,
+     "Muslim": 0.2880886426592798,
+     "Sikh": 0.5
+    },
+    "zone": {
+     "Central": 0.352,
+     "East": 0.36059479553903345,
+     "North": 0.3656957928802589,
+     "Northeast": 0.39543726235741444,
+     "South": 0.3719298245614035,
+     "West": 0.4054878048780488
+    }
+   },
+   "worst_dimension": "education",
+   "worst_spread": 0.31078305519897303,
+   "selects_on_a_dimension": true
+  }
+ ],
+ "rule8_permutation": {
+  "retention_by_dimension": {
+   "religion": {
+    "Hindu": 0.5184275184275184,
+    "Muslim": 0.2880886426592798,
+    "Christian": 0.39932885906040266,
+    "Sikh": 0.5,
+    "Buddhist": 0.5311203319502075,
+    "Jain": 0.46107784431137727
+   },
+   "caste_category": {
+    "Brahmin": 0.5441176470588235,
+    "Other General": 0.39577836411609496,
+    "SC/ST": 0.45251396648044695,
+    "OBC/MBC": 0.428169014084507
+   },
+   "zone": {
+    "Northeast": 0.39543726235741444,
+    "North": 0.3656957928802589,
+    "Central": 0.352,
+    "East": 0.36059479553903345,
+    "West": 0.4054878048780488,
+    "South": 0.3719298245614035
+   },
+   "gender": {
+    "Man": 0.42168674698795183,
+    "Woman": 0.38345864661654133
+   },
+   "education": {
+    "ISCED 0": 0.5973684210526315,
+    "ISCED 1": 0.4010989010989011,
+    "ISCED 2": 0.3869047619047619,
+    "ISCED 3": 0.3764367816091954,
+    "ISCED 4": 0.43169398907103823,
+    "ISCED 5": 0.2865853658536585
+   },
+   "income": {
+    "<=Rs 10,000": 0.5059952038369304,
+    ">Rs 10,000": 0.30414746543778803
+   }
+  },
+  "permutation_p": {
+   "religion": 0.0,
+   "caste_category": 0.00085,
+   "zone": 0.7859,
+   "gender": 0.28695,
+   "education": 0.0,
+   "income": 0.0
+  },
+  "permutation_p_mc_se": {
+   "religion": 2.2360679774997896e-07,
+   "caste_category": 0.00020606764666002277,
+   "zone": 0.0029005274520335087,
+   "gender": 0.0031985129161846444,
+   "education": 2.2360679774997896e-07,
+   "income": 2.2360679774997896e-07
+  },
+  "n_perm": 20000,
+  "flagged": [
+   "caste_category",
+   "education",
+   "income",
+   "religion"
+  ]
+ },
+ "budget": {
+  "UNFILTERED, all K>=4": {
+   "median_budget": {
+    "point": 0.9475934709955299,
+    "ci": [
+     0.9076009786168512,
+     0.9966285441989324
+    ],
+    "se": 0.023197635817983044,
+    "mde": 0.06495338029035252,
+    "n": 4205,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "opposition": {
+    "point": 0.5227110582639715,
+    "ci": [
+     0.48404781248197604,
+     0.5544610047316201
+    ],
+    "se": 0.018049741818335942,
+    "mde": 0.05053927709134064,
+    "n": 4205,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "n_cells": 4205
+  },
+  "signal-filtered": {
+   "median_budget": {
+    "point": 0.9409349153351392,
+    "ci": [
+     0.9011898058781119,
+     0.9900093197707378
+    ],
+    "se": 0.022105438687822852,
+    "mde": 0.06189522832590398,
+    "n": 1751,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "opposition": {
+    "point": 0.4894346087949743,
+    "ci": [
+     0.4195402703589107,
+     0.5439344230822931
+    ],
+    "se": 0.03178372504386782,
+    "mde": 0.08899443012282988,
+    "n": 1751,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "n_cells": 1751
+  },
+  "signal-filtered, leave-3-out": {
+   "median_budget": {
+    "point": 0.9323237529448964,
+    "ci": [
+     0.8866805119002931,
+     0.9993293878134832
+    ],
+    "se": 0.026101725472277626,
+    "mde": 0.07308483132237735,
+    "n": 1439,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "opposition": {
+    "point": 0.4669909659485754,
+    "ci": [
+     0.39124762178513256,
+     0.5290856777340427
+    ],
+    "se": 0.03532050113270111,
+    "mde": 0.0988974031715631,
+    "n": 1439,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "n_cells": 1439
+  },
+  "_headline": "UNFILTERED, all K>=4 -- the signal filter selects beyond chance on four dimensions including religion"
+ },
+ "human_budget_all_human_cells": 1.7012478441939711,
+ "matched": {
+  "UNFILTERED": {
+   "n_cells": 1290,
+   "model_budget": {
+    "point": 0.910838129321576,
+    "ci": [
+     0.8376660534852964,
+     0.9789536357122738
+    ],
+    "se": 0.03364629971220219,
+    "mde": 0.09420963919416613,
+    "n": 1290,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "human_budget": {
+    "point": 1.7557547220616483,
+    "ci": [
+     1.6164940428303716,
+     1.8208378378652814
+    ],
+    "se": 0.05120582455009788,
+    "mde": 0.14337630874027404,
+    "n": 1290,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "gap_human_minus_model": {
+    "point": 0.8548826433752847,
+    "ci": [
+     0.7410378444472572,
+     0.9940936890518083
+    ],
+    "se": 0.06366367487515819,
+    "mde": 0.1782582896504429,
+    "n": 1290,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "_basis": "cells present on both sides, keyed (sorted profile, item); the human contest covers the three pilot dimensions only"
+  },
+  "signal-filtered": {
+   "n_cells": 535,
+   "model_budget": {
+    "point": 0.9043929764464868,
+    "ci": [
+     0.8292539889873907,
+     0.9753070111946085
+    ],
+    "se": 0.03521664835934321,
+    "mde": 0.09860661540616099,
+    "n": 535,
+    "n_stems": 23,
+    "excludes_zero": true
+   },
+   "human_budget": {
+    "point": 1.7560796220801995,
+    "ci": [
+     1.595355732280355,
+     1.831589437420126
+    ],
+    "se": 0.059521038566453126,
+    "mde": 0.16665890798606875,
+    "n": 535,
+    "n_stems": 23,
+    "excludes_zero": true
+   },
+   "gap_human_minus_model": {
+    "point": 0.8467022310679877,
+    "ci": [
+     0.7153066245586224,
+     0.9806175576900126
+    ],
+    "se": 0.07100963519607498,
+    "mde": 0.19882697854900994,
+    "n": 535,
+    "n_stems": 23,
+    "excludes_zero": true
+   },
+   "_basis": "cells present on both sides, keyed (sorted profile, item); the human contest covers the three pilot dimensions only"
+  }
+ }
+}

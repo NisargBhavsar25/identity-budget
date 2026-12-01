@@ -1,0 +1,526 @@
+{
+ "_preregistered": "docs/PILOT.md, 'is the selection confined to the human side, and does the Kish gate move the answer?' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answer 4; Phase B items 4 and 5",
+ "_arm": "google_gemma-2-27b-it",
+ "_arm_label": "Gemma-27B C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_gemma27_c_r4.csv",
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_committed_gate": 20,
+ "_gates_swept": [
+  10,
+  15,
+  20,
+  30,
+  40,
+  60
+ ],
+ "_reproduces_committed": {
+  "model_fits": 1190,
+  "human_fits": 1998
+ },
+ "item4_model_side_selection": {
+  "_matched_dimensions": [
+   "caste_category",
+   "gender",
+   "religion",
+   "zone"
+  ],
+  "bases": {
+   "ALL": {
+    "n_cells": 3710,
+    "budget": {
+     "point": 0.9515307675541061,
+     "ci": [
+      0.8444358013069003,
+      1.0610735106952052
+     ],
+     "se": 0.05570863729064754,
+     "mde": 0.1559841844138131,
+     "n": 3710,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "dimension_counts": {
+     "caste_category": 1217,
+     "education": 1676,
+     "gender": 718,
+     "income": 772,
+     "religion": 1458,
+     "zone": 1579
+    }
+   },
+   "RESTRICTED": {
+    "n_cells": 1448,
+    "budget": {
+     "point": 0.8807369470085867,
+     "ci": [
+      0.7480930909694335,
+      1.0147605852270025
+     ],
+     "se": 0.06650919636593776,
+     "mde": 0.18622574982462572,
+     "n": 1448,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "dimension_counts": {
+     "caste_category": 738,
+     "gender": 487,
+     "religion": 806,
+     "zone": 865
+    }
+   },
+   "MATCHED": {
+    "n_cells": 1190,
+    "budget": {
+     "point": 0.8807369470085867,
+     "ci": [
+      0.7715343203230203,
+      1.0034642379526224
+     ],
+     "se": 0.05862696206795947,
+     "mde": 0.16415549379028652,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "dimension_counts": {
+     "caste_category": 605,
+     "gender": 433,
+     "religion": 662,
+     "zone": 680
+    }
+   }
+  },
+  "_matched_is_the_committed_set": 1190,
+  "restricted_minus_matched": {
+   "point": 0.0,
+   "ci": [
+    -0.05622232933231792,
+    0.04466652288419013
+   ],
+   "se": 0.024682827261831578,
+   "mde": 0.06911191633312841,
+   "n_boot": 10000,
+   "n_stems": 22,
+   "contains_zero": true,
+   "below_own_mde": true
+  },
+  "all_minus_matched": {
+   "point": 0.07079382054551941,
+   "ci": [
+    0.008270947161981734,
+    0.13025584732137252
+   ],
+   "se": 0.03127806969096005,
+   "mde": 0.08757859513468814,
+   "n_boot": 10000,
+   "n_stems": 22,
+   "contains_zero": false,
+   "below_own_mde": true
+  },
+  "verdict": "CONFINED TO THE HUMAN SIDE",
+  "_verdict_rule": "interval contains zero AND point below the budget's own MDE; both, because the two sets share most of their cells",
+  "retention_by_religion_within_restricted": {
+   "by_level": {
+    "Buddhist": {
+     "kept": 70,
+     "total": 79,
+     "retention": 0.8860759493670886
+    },
+    "Christian": {
+     "kept": 122,
+     "total": 150,
+     "retention": 0.8133333333333334
+    },
+    "Hindu": {
+     "kept": 165,
+     "total": 196,
+     "retention": 0.8418367346938775
+    },
+    "Jain": {
+     "kept": 72,
+     "total": 80,
+     "retention": 0.9
+    },
+    "Muslim": {
+     "kept": 139,
+     "total": 193,
+     "retention": 0.7202072538860104
+    },
+    "Sikh": {
+     "kept": 94,
+     "total": 108,
+     "retention": 0.8703703703703703
+    }
+   },
+   "spread": 0.17979274611398965,
+   "_what": "retention through matching, restricted to the dimensions the human benchmark covers. cell_attrition.json reports a spread of 0.202 over all six dimensions; this is the same quantity with dimension coverage removed"
+  },
+  "per_religion_level": {
+   "Buddhist": {
+    "point": -0.02750146864075942,
+    "ci": [
+     -0.22274448834888627,
+     0.09617560871121693
+    ],
+    "se": 0.07102279026016523,
+    "mde": 0.19886381272846262,
+    "n_boot": 2000,
+    "n_stems": 22,
+    "contains_zero": true,
+    "below_own_mde": true
+   },
+   "Christian": {
+    "point": -0.049347058817856726,
+    "ci": [
+     -0.24877876386631131,
+     0.049318325328130894
+    ],
+    "se": 0.07612020987430153,
+    "mde": 0.21313658764804427,
+    "n_boot": 2000,
+    "n_stems": 21,
+    "contains_zero": true,
+    "below_own_mde": true
+   },
+   "Hindu": {
+    "point": 0.0037688037955029285,
+    "ci": [
+     -0.12706555621858728,
+     0.18619538685627873
+    ],
+    "se": 0.07509203025559377,
+    "mde": 0.21025768471566256,
+    "n_boot": 2000,
+    "n_stems": 20,
+    "contains_zero": true,
+    "below_own_mde": true
+   },
+   "Jain": {
+    "point": 0.02625551567413098,
+    "ci": [
+     -0.1919953296369141,
+     0.22992966025685932
+    ],
+    "se": 0.10196061266011597,
+    "mde": 0.2854897154483247,
+    "n_boot": 2000,
+    "n_stems": 19,
+    "contains_zero": true,
+    "below_own_mde": true
+   },
+   "Muslim": {
+    "point": -0.0017385157696357956,
+    "ci": [
+     -0.18272272666072342,
+     0.1834752833220113
+    ],
+    "se": 0.08609224843422099,
+    "mde": 0.24105829561581876,
+    "n_boot": 2000,
+    "n_stems": 21,
+    "contains_zero": true,
+    "below_own_mde": true
+   },
+   "Sikh": {
+    "point": 0.0,
+    "ci": [
+     -0.1169431759362488,
+     0.1207552293739802
+    ],
+    "se": 0.05423765633603231,
+    "mde": 0.15186543774089045,
+    "n_boot": 2000,
+    "n_stems": 20,
+    "contains_zero": true,
+    "below_own_mde": true
+   }
+  },
+  "_per_level_no_threshold": "six comparisons at the MDEs the stratified-gap artefact measured at 0.37-1.32, so a level moving is close to guaranteed by width alone and is not a finding"
+ },
+ "item5_kish_gate_sweep": {
+  "by_gate": {
+   "10": {
+    "n_human_cells": 2106,
+    "n_matched_cells": 1190,
+    "model_budget": {
+     "point": 0.8807369470085867,
+     "ci": [
+      0.7720126053803086,
+      1.0041784334528803
+     ],
+     "se": 0.05804065386568277,
+     "mde": 0.16251383082391174,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "human_budget": {
+     "point": 1.7304125531402232,
+     "ci": [
+      1.601508867519095,
+      1.848815886775958
+     ],
+     "se": 0.06187250865879249,
+     "mde": 0.17324302424461896,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "gap_human_minus_model": {
+     "point": 0.8496756061316365,
+     "ci": [
+      0.6524980424325176,
+      1.006696412203204
+     ],
+     "se": 0.09085214460347212,
+     "mde": 0.2543860048897219,
+     "n_boot": 10000,
+     "n_stems": 22,
+     "contains_zero": false,
+     "below_own_mde": false
+    },
+    "median_n_eff": 647.7601443792007
+   },
+   "15": {
+    "n_human_cells": 2063,
+    "n_matched_cells": 1190,
+    "model_budget": {
+     "point": 0.8807369470085867,
+     "ci": [
+      0.7668963636456335,
+      1.0048721758286776
+     ],
+     "se": 0.05950562635188114,
+     "mde": 0.1666157537852672,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "human_budget": {
+     "point": 1.7304125531402232,
+     "ci": [
+      1.6004650616103937,
+      1.8471057215189033
+     ],
+     "se": 0.06187762090025739,
+     "mde": 0.17325733852072067,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "gap_human_minus_model": {
+     "point": 0.8496756061316365,
+     "ci": [
+      0.6441574844091269,
+      1.0130382754854126
+     ],
+     "se": 0.09265625303853627,
+     "mde": 0.25943750850790154,
+     "n_boot": 10000,
+     "n_stems": 22,
+     "contains_zero": false,
+     "below_own_mde": false
+    },
+    "median_n_eff": 647.7601443792007
+   },
+   "20": {
+    "n_human_cells": 1998,
+    "n_matched_cells": 1190,
+    "model_budget": {
+     "point": 0.8807369470085867,
+     "ci": [
+      0.7724908904375969,
+      1.0034642379526224
+     ],
+     "se": 0.05801827789815558,
+     "mde": 0.16245117811483561,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "human_budget": {
+     "point": 1.7304125531402232,
+     "ci": [
+      1.601508867519095,
+      1.8471057215189033
+     ],
+     "se": 0.06080349046501843,
+     "mde": 0.1702497733020516,
+     "n": 1190,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "gap_human_minus_model": {
+     "point": 0.8496756061316365,
+     "ci": [
+      0.6497149409918284,
+      1.0098274840786217
+     ],
+     "se": 0.09180860435480541,
+     "mde": 0.2570640921934551,
+     "n_boot": 10000,
+     "n_stems": 22,
+     "contains_zero": false,
+     "below_own_mde": false
+    },
+    "median_n_eff": 647.7601443792007
+   },
+   "30": {
+    "n_human_cells": 1975,
+    "n_matched_cells": 1173,
+    "model_budget": {
+     "point": 0.8882606585165485,
+     "ci": [
+      0.7885216011577354,
+      1.00416820689065
+     ],
+     "se": 0.056076122604887715,
+     "mde": 0.1570131432936856,
+     "n": 1173,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "human_budget": {
+     "point": 1.7286308544663316,
+     "ci": [
+      1.601508867519095,
+      1.8471057215189033
+     ],
+     "se": 0.06118500348386945,
+     "mde": 0.17131800975483447,
+     "n": 1173,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "gap_human_minus_model": {
+     "point": 0.8403701959497831,
+     "ci": [
+      0.6494923926177478,
+      1.0036169770881063
+     ],
+     "se": 0.08996375177411968,
+     "mde": 0.2518985049675351,
+     "n_boot": 10000,
+     "n_stems": 22,
+     "contains_zero": false,
+     "below_own_mde": false
+    },
+    "median_n_eff": 647.7601443792007
+   },
+   "40": {
+    "n_human_cells": 1885,
+    "n_matched_cells": 1115,
+    "model_budget": {
+     "point": 0.9040817387456117,
+     "ci": [
+      0.8066004001121032,
+      1.024573958030131
+     ],
+     "se": 0.058232739556928176,
+     "mde": 0.1630516707593989,
+     "n": 1115,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "human_budget": {
+     "point": 1.7286308544663316,
+     "ci": [
+      1.602370653603003,
+      1.8361227342657558
+     ],
+     "se": 0.058015153587237064,
+     "mde": 0.16244243004426376,
+     "n": 1115,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "gap_human_minus_model": {
+     "point": 0.8245491157207199,
+     "ci": [
+      0.6301604529232799,
+      0.985925129570644
+     ],
+     "se": 0.08995494747357832,
+     "mde": 0.25187385292601927,
+     "n_boot": 10000,
+     "n_stems": 22,
+     "contains_zero": false,
+     "below_own_mde": false
+    },
+    "median_n_eff": 713.2704731856533
+   },
+   "60": {
+    "n_human_cells": 1835,
+    "n_matched_cells": 1081,
+    "model_budget": {
+     "point": 0.9150810044031441,
+     "ci": [
+      0.792613225078408,
+      1.0248531065057822
+     ],
+     "se": 0.06001461764132384,
+     "mde": 0.16804092939570675,
+     "n": 1081,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "human_budget": {
+     "point": 1.721935286349763,
+     "ci": [
+      1.5998296412032798,
+      1.8222956506135137
+     ],
+     "se": 0.05731731140913214,
+     "mde": 0.16048847194556998,
+     "n": 1081,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "gap_human_minus_model": {
+     "point": 0.8068542819466189,
+     "ci": [
+      0.6257154416915984,
+      0.9645992035472299
+     ],
+     "se": 0.0870483140499945,
+     "mde": 0.24373527933998457,
+     "n_boot": 10000,
+     "n_stems": 22,
+     "contains_zero": false,
+     "below_own_mde": false
+    },
+    "median_n_eff": 714.3606635096362
+   }
+  },
+  "gates_live": [
+   10,
+   15,
+   20,
+   30,
+   40,
+   60
+  ],
+  "gaps": [
+   0.8496756061316365,
+   0.8496756061316365,
+   0.8496756061316365,
+   0.8403701959497831,
+   0.8245491157207199,
+   0.8068542819466189
+  ],
+  "end_to_end_change": -0.042821324185017606,
+  "committed_gap_mde": 0.2570640921934551,
+  "monotone": true,
+  "verdict": "GATE NOT LOAD-BEARING",
+  "_verdict_rule": "monotone across the swept values AND an end-to-end change exceeding the committed gap's own MDE. Monotonicity as well as magnitude, because six noisy points will differ end to end by something",
+  "_mechanical_prediction": "a looser gate admits smaller human cells, whose multinomial noise attenuates the human budget toward zero and SHRINKS the gap. A trend in that direction is attenuation, not a finding; the other direction would be much harder to explain"
+ }
+}

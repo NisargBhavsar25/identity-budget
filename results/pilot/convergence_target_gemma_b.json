@@ -1,0 +1,292 @@
+{
+  "_preregistered": "PILOT.md, response to the outside review, section D, committed 0a689a3",
+  "arm": "gemma_b",
+  "slug": "google_gemma-2-9b-it__completionprompt",
+  "label": "Gemma B instruct+base",
+  "seed": 20260916,
+  "n_runs": 24,
+  "r_values": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12
+  ],
+  "n_boot": 2000,
+  "mde_multiplier": 2.8,
+  "join": {
+    "model_cells": 642,
+    "human_cells": 780,
+    "matched": 642,
+    "dropped_model_only": 0,
+    "dropped_k_mismatch": 0,
+    "dimensions_present": [
+      "caste_category",
+      "education",
+      "gender",
+      "income",
+      "religion",
+      "zone"
+    ]
+  },
+  "full": {
+    "label": "full 30 items",
+    "by_R": {
+      "1": {
+        "n_blocks": 24,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.39431985863186014,
+        "ci": [
+          0.3330475512907941,
+          0.4559804219243541
+        ],
+        "se": 0.03144559877391033
+      },
+      "2": {
+        "n_blocks": 12,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.3889485209483235,
+        "ci": [
+          0.3267963532371888,
+          0.45136570285724964
+        ],
+        "se": 0.03199884072916849
+      },
+      "3": {
+        "n_blocks": 8,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.38729049671765914,
+        "ci": [
+          0.32477433836110847,
+          0.45006290736460264
+        ],
+        "se": 0.03215128385500201
+      },
+      "4": {
+        "n_blocks": 6,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.38670858785865925,
+        "ci": [
+          0.32411058284008937,
+          0.44950822591385625
+        ],
+        "se": 0.03219209443336999
+      },
+      "6": {
+        "n_blocks": 4,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.38574200616345755,
+        "ci": [
+          0.3231254500502402,
+          0.4487646835157898
+        ],
+        "se": 0.03231288596218681
+      },
+      "8": {
+        "n_blocks": 3,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.38541825729388424,
+        "ci": [
+          0.3224106182864797,
+          0.44838357253469335
+        ],
+        "se": 0.03235532464983416
+      },
+      "12": {
+        "n_blocks": 2,
+        "n_cells": 642,
+        "mean_tv_to_human": 0.38499239213103226,
+        "ci": [
+          0.3220755954157559,
+          0.44797494212777056
+        ],
+        "se": 0.03240753914438176
+      }
+    },
+    "delta_R1_minus_R12": 0.009327466500827886,
+    "delta_ci": [
+      0.006750752135922114,
+      0.01235806499257922
+    ],
+    "delta_se": 0.0014200507276714556,
+    "mde": 0.003976142037480076,
+    "delta_exceeds_mde": true,
+    "verdict": "CONVERGES",
+    "slope_log_tv_on_log_R": -0.009064566420244132,
+    "slope_ci": [
+      -0.013919197506083445,
+      -0.005859626259599103
+    ],
+    "A": 0.08889521855332524,
+    "A_ci": [
+      0.07891438102691496,
+      0.09829861830620484
+    ],
+    "B": 0.3840467232168105,
+    "B_ci": [
+      0.3208487050989558,
+      0.4471392535914216
+    ],
+    "B_se": 0.03249593466924778,
+    "B_distinguishable_from_zero": true,
+    "removable_fraction": 0.02605279746927669,
+    "removable_fraction_ci": [
+      0.016979474065508062,
+      0.039582514735134
+    ],
+    "mean_human_floor": 0.014103552536404308,
+    "B_minus_floor": 0.36994317068040616,
+    "B_minus_floor_ci": [
+      0.30578224085244066,
+      0.4332718461883692
+    ],
+    "B_minus_floor_se": 0.03271956164813191,
+    "B_minus_floor_mde": 0.09161477261476934,
+    "target_verdict": "DOES NOT REACH THE TARGET: averaging buys reproducibility, not accuracy"
+  },
+  "leave_3_out": {
+    "label": "leave-3-out",
+    "by_R": {
+      "1": {
+        "n_blocks": 24,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.3898612509091704,
+        "ci": [
+          0.32416386940980074,
+          0.45629665048725027
+        ],
+        "se": 0.033759022598529274
+      },
+      "2": {
+        "n_blocks": 12,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.38421036149742016,
+        "ci": [
+          0.31716700660568037,
+          0.45199185997164404
+        ],
+        "se": 0.03434506911594955
+      },
+      "3": {
+        "n_blocks": 8,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.3825271118109897,
+        "ci": [
+          0.3152628976252699,
+          0.45049847909186314
+        ],
+        "se": 0.03449266803139004
+      },
+      "4": {
+        "n_blocks": 6,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.3818586230355067,
+        "ci": [
+          0.31428494555537145,
+          0.4498425556405651
+        ],
+        "se": 0.034543600940903925
+      },
+      "6": {
+        "n_blocks": 4,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.3808416605220847,
+        "ci": [
+          0.31311997701351774,
+          0.44902452222023775
+        ],
+        "se": 0.0346738963067092
+      },
+      "8": {
+        "n_blocks": 3,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.3805102392550121,
+        "ci": [
+          0.3128774423676949,
+          0.44882945185864503
+        ],
+        "se": 0.03470467720738721
+      },
+      "12": {
+        "n_blocks": 2,
+        "n_cells": 583,
+        "mean_tv_to_human": 0.3800342475655285,
+        "ci": [
+          0.31228825658445647,
+          0.44840464671255126
+        ],
+        "se": 0.03476563772832074
+      }
+    },
+    "delta_R1_minus_R12": 0.009827003343641894,
+    "delta_ci": [
+      0.007062893531701352,
+      0.012907739931102781
+    ],
+    "delta_se": 0.0014767086990961182,
+    "mde": 0.0041347843574691305,
+    "delta_exceeds_mde": true,
+    "verdict": "CONVERGES",
+    "slope_log_tv_on_log_R": -0.009665505899124061,
+    "slope_ci": [
+      -0.014716003223858746,
+      -0.0061295581769438
+    ],
+    "A": 0.09061523716745183,
+    "A_ci": [
+      0.08017464556173652,
+      0.09992099567307146
+    ],
+    "B": 0.3790629734758176,
+    "B_ci": [
+      0.3108522000726258,
+      0.44782600132901174
+    ],
+    "B_se": 0.03485901788634379,
+    "B_distinguishable_from_zero": true,
+    "removable_fraction": 0.027697744795541657,
+    "removable_fraction_ci": [
+      0.01775647585228054,
+      0.04172912188175873
+    ],
+    "mean_human_floor": 0.0145832406563835,
+    "B_minus_floor": 0.3644797328194341,
+    "B_minus_floor_ci": [
+      0.29608300392934855,
+      0.43404089647919725
+    ],
+    "B_minus_floor_se": 0.03510695644172744,
+    "B_minus_floor_mde": 0.09829947803683683,
+    "target_verdict": "DOES NOT REACH THE TARGET: averaging buys reproducibility, not accuracy"
+  },
+  "reproducibility_same_cells": {
+    "mean_tv_by_R": {
+      "1": 0.1487440290758048,
+      "2": 0.10877933541017652,
+      "3": 0.08900220664589822,
+      "4": 0.07668341121495327,
+      "6": 0.06203958982346833,
+      "8": 0.054521417445482875,
+      "12": 0.04592393561786085
+    },
+    "slope": -0.48167933352088904,
+    "slope_ci": [
+      -0.49565512402332756,
+      -0.4680148372662346
+    ],
+    "note": "model vs model, R=12 uses one pair only"
+  },
+  "human_floor": {
+    "mean_analytic_human_floor": 0.014103552536404308,
+    "median": 0.009409464751055984,
+    "mean_human_n_eff": 3484.3489674029183
+  },
+  "B_less_human_floor_quadrature_descriptive": 0.3837876697073817,
+  "verdict": "CONVERGES",
+  "verdict_agrees_leave_3_out": true,
+  "target_verdict": "DOES NOT REACH THE TARGET: averaging buys reproducibility, not accuracy",
+  "target_verdict_agrees_leave_3_out": true,
+  "_reading_note": "the pre-registered CONVERGES/PRECISION criterion is satisfiable by noise removal alone -- see the module docstring. target_verdict is the reading that can fail, and it is NOT pre-registered."
+}

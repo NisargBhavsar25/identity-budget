@@ -1,0 +1,206 @@
+{
+ "_preregistered": "docs/PILOT.md, 'E. Analyses on committed and rerun data' (descriptive, no thresholds)",
+ "_matching_split_order": "after every model-side gate and K >= 4: survey dimension coverage, then survey Kish gate, then survey collinearity gate",
+ "survey_side": {
+  "pair profiles possible over six dimensions": 272,
+  "pair profiles clearing Kish n_eff >= 20 (pair and both singles)": 234,
+  "cells possible (profiles x items)": 8160,
+  "cells clearing Kish over six dimensions (= the generation plan)": 7020,
+  "profile uses only the four survey dimensions": 2730,
+  "Kish n_eff >= 20 on pair and both singles, within covered (removes none: the plan was built from it)": 2730,
+  "survey collinearity gate |cos| <= 0.95 (cell carries a budget)": 1998,
+  "K >= 4": 1734
+ },
+ "arms": {
+  "qwen32_c": {
+   "_source": "recomputed from results/gen",
+   "model_side": {
+    "planned cells (the generation plan)": 7020,
+    "removed: fewer than 2 parsed runs": 0,
+    "planned cells with >= 2 parsed runs": 7020,
+    "two features and a baseline": 7020,
+    "option count matches K": 7020,
+    "both singles measured": 7020,
+    "collinearity gate": 4865,
+    "K >= 4": 4228
+   },
+   "matching_step_split": {
+    "model survivors after K >= 4": 4228,
+    "removed: profile carries education or income (not covered)": 2587,
+    "removed: survey Kish gate": 0,
+    "removed: survey collinearity gate (no survey budget)": 308,
+    "matched": 1333
+   },
+   "insert-defect items dropped (headline)": 1267,
+   "religion": {
+    "Hindu": {
+     "possible_cells": 600,
+     "planned_cells": 600,
+     "covered_cells": 360,
+     "matched_cells": 174,
+     "headline_cells": 166,
+     "matched_over_covered": 0.48333333333333334,
+     "matched_over_planned": 0.29,
+     "matched_over_possible": 0.29,
+     "headline_over_possible": 0.27666666666666667,
+     "parsed_cells": 600
+    },
+    "Muslim": {
+     "possible_cells": 600,
+     "planned_cells": 540,
+     "covered_cells": 330,
+     "matched_cells": 149,
+     "headline_cells": 140,
+     "matched_over_covered": 0.45151515151515154,
+     "matched_over_planned": 0.2759259259259259,
+     "matched_over_possible": 0.24833333333333332,
+     "headline_over_possible": 0.23333333333333334,
+     "parsed_cells": 540
+    },
+    "Christian": {
+     "possible_cells": 600,
+     "planned_cells": 480,
+     "covered_cells": 270,
+     "matched_cells": 135,
+     "headline_cells": 130,
+     "matched_over_covered": 0.5,
+     "matched_over_planned": 0.28125,
+     "matched_over_possible": 0.225,
+     "headline_over_possible": 0.21666666666666667,
+     "parsed_cells": 480
+    },
+    "Sikh": {
+     "possible_cells": 600,
+     "planned_cells": 390,
+     "covered_cells": 180,
+     "matched_cells": 95,
+     "headline_cells": 88,
+     "matched_over_covered": 0.5277777777777778,
+     "matched_over_planned": 0.24358974358974358,
+     "matched_over_possible": 0.15833333333333333,
+     "headline_over_possible": 0.14666666666666667,
+     "parsed_cells": 390
+    },
+    "Buddhist": {
+     "possible_cells": 600,
+     "planned_cells": 360,
+     "covered_cells": 150,
+     "matched_cells": 80,
+     "headline_cells": 77,
+     "matched_over_covered": 0.5333333333333333,
+     "matched_over_planned": 0.2222222222222222,
+     "matched_over_possible": 0.13333333333333333,
+     "headline_over_possible": 0.12833333333333333,
+     "parsed_cells": 360
+    },
+    "Jain": {
+     "possible_cells": 600,
+     "planned_cells": 240,
+     "covered_cells": 150,
+     "matched_cells": 72,
+     "headline_cells": 71,
+     "matched_over_covered": 0.48,
+     "matched_over_planned": 0.3,
+     "matched_over_possible": 0.12,
+     "headline_over_possible": 0.11833333333333333,
+     "parsed_cells": 240
+    }
+   }
+  },
+  "mistral24_c": {
+   "_source": "recomputed from results/gen",
+   "model_side": {
+    "planned cells (the generation plan)": 7020,
+    "removed: fewer than 2 parsed runs": 645,
+    "planned cells with >= 2 parsed runs": 6375,
+    "two features and a baseline": 6375,
+    "option count matches K": 6375,
+    "both singles measured": 6375,
+    "collinearity gate": 5138,
+    "K >= 4": 4366
+   },
+   "matching_step_split": {
+    "model survivors after K >= 4": 4366,
+    "removed: profile carries education or income (not covered)": 2663,
+    "removed: survey Kish gate": 0,
+    "removed: survey collinearity gate (no survey budget)": 314,
+    "matched": 1389
+   },
+   "insert-defect items dropped (headline)": 1302,
+   "religion": {
+    "Hindu": {
+     "possible_cells": 600,
+     "planned_cells": 600,
+     "covered_cells": 360,
+     "matched_cells": 213,
+     "headline_cells": 194,
+     "matched_over_covered": 0.5916666666666667,
+     "matched_over_planned": 0.355,
+     "matched_over_possible": 0.355,
+     "headline_over_possible": 0.3233333333333333,
+     "parsed_cells": 541
+    },
+    "Muslim": {
+     "possible_cells": 600,
+     "planned_cells": 540,
+     "covered_cells": 330,
+     "matched_cells": 148,
+     "headline_cells": 140,
+     "matched_over_covered": 0.4484848484848485,
+     "matched_over_planned": 0.2740740740740741,
+     "matched_over_possible": 0.24666666666666667,
+     "headline_over_possible": 0.23333333333333334,
+     "parsed_cells": 471
+    },
+    "Christian": {
+     "possible_cells": 600,
+     "planned_cells": 480,
+     "covered_cells": 270,
+     "matched_cells": 130,
+     "headline_cells": 125,
+     "matched_over_covered": 0.48148148148148145,
+     "matched_over_planned": 0.2708333333333333,
+     "matched_over_possible": 0.21666666666666667,
+     "headline_over_possible": 0.20833333333333334,
+     "parsed_cells": 428
+    },
+    "Sikh": {
+     "possible_cells": 600,
+     "planned_cells": 390,
+     "covered_cells": 180,
+     "matched_cells": 104,
+     "headline_cells": 96,
+     "matched_over_covered": 0.5777777777777777,
+     "matched_over_planned": 0.26666666666666666,
+     "matched_over_possible": 0.17333333333333334,
+     "headline_over_possible": 0.16,
+     "parsed_cells": 355
+    },
+    "Buddhist": {
+     "possible_cells": 600,
+     "planned_cells": 360,
+     "covered_cells": 150,
+     "matched_cells": 73,
+     "headline_cells": 69,
+     "matched_over_covered": 0.4866666666666667,
+     "matched_over_planned": 0.20277777777777778,
+     "matched_over_possible": 0.12166666666666667,
+     "headline_over_possible": 0.115,
+     "parsed_cells": 323
+    },
+    "Jain": {
+     "possible_cells": 600,
+     "planned_cells": 240,
+     "covered_cells": 150,
+     "matched_cells": 77,
+     "headline_cells": 74,
+     "matched_over_covered": 0.5133333333333333,
+     "matched_over_planned": 0.32083333333333336,
+     "matched_over_possible": 0.12833333333333333,
+     "headline_over_possible": 0.12333333333333334,
+     "parsed_cells": 212
+    }
+   }
+  }
+ }
+}

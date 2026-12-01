@@ -1,0 +1,799 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: items 17-23, the third review's critical changes (2026-10-09)', item 19",
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, weakness 3; triaged in docs/reviews/2026-10-09-triage.md",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_primary_arm": "gemma_c",
+ "_all_arms_reported": [
+  "gemma_c",
+  "gemma_b",
+  "mistral_b"
+ ],
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  }
+ },
+ "_seed": {
+  "config_seed": 20260916,
+  "offset": 149,
+  "_why": "run_dimension_split.main's own seed, so the bootstrap draws are the same draws and the rebuilt marginal intervals are the committed ones bit for bit"
+ },
+ "_n_boot": 2000,
+ "_inflates": "the stem-clustered percentile interval's half-widths about the point estimate, by sqrt(1 + rho). rho = 0 returns the committed interval unchanged",
+ "_what_is_still_not_resampled": "the committed artefact discloses that its stem bootstrap resamples items and not pairs, so two pairs sharing a feature level are treated as independent. This inflation adds the paraphrase level. It does NOT fix the pair dependence, which remains disclosed and uncorrected",
+ "rho": {
+  "value": 1.7705259505218158,
+  "source": "IMPORTED from the budget",
+  "imported_from": "results/pilot/paraphrase_variance.json",
+  "by_dimension": null,
+  "inflation_factor": 1.6644896967304472,
+  "_registered_fallback": "item 19 permits importing the budget's measured 1.77 only if the paraphrase sample will not support a by-dimension decomposition. The attempt below is the evidence that it will not"
+ },
+ "by_dimension_attempt": {
+  "_why_the_per_cell_estimator": "the deployed dimension coefficient is a STACKED fit over stems with MIN_ITEMS_PER_PAIR = 5, so a single-stem coefficient does not exist under it and the stem level of the ANOVA has nothing to be measured on. The per-cell estimator is used instead, pooled by dimension exactly as run_dimension_split.marginals() pools the stacked fits -- which is the identical basis run_paraphrase_variance.budget_components measured 1.77 on",
+  "_why_no_energy_workaround": "run_paraphrase_variance uses steering ENERGY because a per-coordinate series cannot cross a stem level spanning K = 4, 5 and 6. A regression coefficient is a dimensionless scalar, the same quantity at every K, so it crosses the stem level directly. Checked, does not bind",
+  "balanced_subset": {
+   "attempted": 880,
+   "balanced": 878,
+   "n_items": 8,
+   "n_pairs": 91,
+   "items": [
+    "Q14a",
+    "Q17a",
+    "Q26",
+    "Q4",
+    "Q5",
+    "Q6a",
+    "Q7",
+    "Q9"
+   ],
+   "pairs_per_dimension": {
+    "caste_category": 47,
+    "gender": 32,
+    "zone": 55,
+    "religion": 48
+   }
+  },
+  "groupings": {
+   "halves_of_four": {
+    "n_groups": 2,
+    "runs_per_group": 4,
+    "min_fits_per_cell": 96,
+    "cells_missing_a_dimension": [],
+    "components": {
+     "religion": {
+      "decoder": 0.024713992151710315,
+      "paraphrase": 0.004934274062325151,
+      "stem": 0.00441831463208451,
+      "mean_squares": {
+       "run": 0.024713992151710315,
+       "paraphrase": 0.03458254027636062,
+       "stem": 0.0699290573330367
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 2
+     },
+     "caste_category": {
+      "decoder": 0.03331673654960987,
+      "paraphrase": 0.0005024705621418067,
+      "stem": 0.03180562284720799,
+      "mean_squares": {
+       "run": 0.03331673654960987,
+       "paraphrase": 0.034321677673893485,
+       "stem": 0.2887666604515574
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 2
+     },
+     "zone": {
+      "decoder": 0.03666236762729909,
+      "paraphrase": -0.0028280358632014595,
+      "stem": -4.319412529218275e-06,
+      "mean_squares": {
+       "run": 0.03666236762729909,
+       "paraphrase": 0.03100629590089617,
+       "stem": 0.030971740600662424
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 2
+     },
+     "gender": {
+      "decoder": 0.033442884931763,
+      "paraphrase": 0.023409077049922605,
+      "stem": -0.004078476219043742,
+      "mean_squares": {
+       "run": 0.033442884931763,
+       "paraphrase": 0.08026103903160821,
+       "stem": 0.047633229279258275
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 2
+     }
+    },
+    "rho": {
+     "religion": 1.1167774305826692,
+     "caste_category": 0.015798167655940602,
+     "zone": null,
+     "gender": null
+    },
+    "support": {
+     "supported": false,
+     "failing_dimensions": [
+      "gender",
+      "zone"
+     ],
+     "reasons": [
+      "gender: negative component(s) stem -4.078e-03",
+      "zone: negative component(s) paraphrase -2.828e-03, stem -4.319e-06"
+     ],
+     "_preconditions": "run_paraphrase_variance.py's precondition 2 (balance) and precondition 4 (non-negative components), applied unchanged to the by-dimension series"
+    }
+   },
+   "quarters_of_two": {
+    "n_groups": 4,
+    "runs_per_group": 2,
+    "min_fits_per_cell": 38,
+    "cells_missing_a_dimension": [],
+    "components": {
+     "religion": {
+      "decoder": 0.032615344991595435,
+      "paraphrase": 0.014422624612918749,
+      "stem": 0.002326641878645042,
+      "mean_squares": {
+       "run": 0.032615344991595435,
+       "paraphrase": 0.09030584344327043,
+       "stem": 0.1275321135015911
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 4
+     },
+     "caste_category": {
+      "decoder": 0.031968027188455005,
+      "paraphrase": -0.0016182043975560391,
+      "stem": 0.02345622385467163,
+      "mean_squares": {
+       "run": 0.031968027188455005,
+       "paraphrase": 0.025495209598230848,
+       "stem": 0.40079479127297696
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 4
+     },
+     "zone": {
+      "decoder": 0.039393456766664454,
+      "paraphrase": 0.00658896063732557,
+      "stem": -0.0018132590417668675,
+      "mean_squares": {
+       "run": 0.039393456766664454,
+       "paraphrase": 0.06574929931596674,
+       "stem": 0.036737154647696856
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 4
+     },
+     "gender": {
+      "decoder": 0.07982622377485049,
+      "paraphrase": -0.004107955748001754,
+      "stem": 0.0017371178854028732,
+      "mean_squares": {
+       "run": 0.07982622377485049,
+       "paraphrase": 0.06339440078284347,
+       "stem": 0.09118828694928945
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 4
+     }
+    },
+    "rho": {
+     "religion": 6.198901835858813,
+     "caste_category": -0.06898827396864868,
+     "zone": null,
+     "gender": -2.364811152151044
+    },
+    "support": {
+     "supported": false,
+     "failing_dimensions": [
+      "caste_category",
+      "gender",
+      "zone"
+     ],
+     "reasons": [
+      "caste_category: negative component(s) paraphrase -1.618e-03",
+      "gender: negative component(s) paraphrase -4.108e-03",
+      "zone: negative component(s) stem -1.813e-03"
+     ],
+     "_preconditions": "run_paraphrase_variance.py's precondition 2 (balance) and precondition 4 (non-negative components), applied unchanged to the by-dimension series"
+    }
+   },
+   "single_runs": {
+    "n_groups": 8,
+    "runs_per_group": 1,
+    "min_fits_per_cell": 14,
+    "cells_missing_a_dimension": [
+     "Q17a/v0/2",
+     "Q17a/v1/0",
+     "Q6a/v2/4",
+     "Q7/v1/5",
+     "Q9/v0/2",
+     "Q9/v1/5",
+     "Q9/v2/0",
+     "Q9/v2/6",
+     "Q9/v3/6"
+    ],
+    "components": {
+     "religion": {
+      "decoder": 0.05288968808634512,
+      "paraphrase": 0.001029686683380113,
+      "stem": 0.0020420671610981806,
+      "mean_squares": {
+       "run": 0.05288968808634512,
+       "paraphrase": 0.06112718155338603,
+       "stem": 0.12647333070852781
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 8
+     },
+     "caste_category": {
+      "decoder": 0.06549920359862003,
+      "paraphrase": -0.0010740872356851958,
+      "stem": 0.013999096038589696,
+      "mean_squares": {
+       "run": 0.06549920359862003,
+       "paraphrase": 0.05690650571313847,
+       "stem": 0.5048775789480088
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 8
+     },
+     "zone": {
+      "decoder": 0.07047222357854317,
+      "paraphrase": 0.0008887393926901906,
+      "stem": 0.0007446626656862766,
+      "mean_squares": {
+       "run": 0.07047222357854317,
+       "paraphrase": 0.0775821387200647,
+       "stem": 0.10141134402202555
+      },
+      "n_stems": 8,
+      "n_variants": 4,
+      "n_runs": 8
+     },
+     "gender": null
+    },
+    "rho": {
+     "religion": 0.5042374232326273,
+     "caste_category": -0.07672547089643382,
+     "zone": 1.1934791868088805,
+     "gender": null
+    },
+    "support": {
+     "supported": false,
+     "failing_dimensions": [
+      "caste_category",
+      "gender"
+     ],
+     "reasons": [
+      "caste_category: negative component(s) paraphrase -1.074e-03",
+      "gender: no balanced series"
+     ],
+     "_preconditions": "run_paraphrase_variance.py's precondition 2 (balance) and precondition 4 (non-negative components), applied unchanged to the by-dimension series"
+    }
+   }
+  },
+  "support": {
+   "supported": false,
+   "failing_dimensions": [
+    "gender",
+    "zone"
+   ],
+   "reasons": [
+    "gender: negative component(s) stem -4.078e-03",
+    "zone: negative component(s) paraphrase -2.828e-03, stem -4.319e-06"
+   ],
+   "_preconditions": "run_paraphrase_variance.py's precondition 2 (balance) and precondition 4 (non-negative components), applied unchanged to the by-dimension series"
+  },
+  "_decisive_grouping": "halves_of_four",
+  "_grouping_note": "the decisive grouping is the one the committed 1.77 was measured at, two four-run halves. The others are reported so that a refusal cannot be read as an artefact of one arbitrary grouping"
+ },
+ "arms": {
+  "gemma_c": {
+   "ordered_criterion": {
+    "_criterion": "run_dimension_split's ORDERED test: the weakest dimension's interval excludes the strongest dimension's point. Counted by \\DimensionOrderedArms",
+    "strongest_point": 0.7852523836736807,
+    "weakest_ci_before": [
+     0.09675277565698945,
+     0.5180666083183667
+    ],
+    "weakest_ci_after": [
+     -0.036333451669794264,
+     0.664939081885084
+    ],
+    "excludes_before": true,
+    "excludes_after": true
+   },
+   "_arm": "google_gemma-2-9b-it",
+   "_arm_label": "Gemma C instruct+chat",
+   "_item_basis": "UNFILTERED, leave-3-out",
+   "_committed_artefact": "results/pilot/dimension_split.json",
+   "_committed_verdict": "CONFOUNDED WITH POSITION",
+   "_n_stems": 22,
+   "_n_pairs_model": 91,
+   "reproduces_committed_intervals": true,
+   "mismatched_intervals": [],
+   "n_intervals_checked": 44,
+   "rho": 1.7705259505218158,
+   "inflation_factor": 1.6644896967304472,
+   "dimensions": {
+    "caste_category": {
+     "point": 0.7852523836736807,
+     "ci_stem_clustered": [
+      0.6396266224259664,
+      0.9139080383034474
+     ],
+     "ci_inflated": [
+      0.5428598044983322,
+      0.9993983952310381
+     ],
+     "se_stem_clustered": 0.06961047339993236,
+     "se_inflated": 0.11586591575871627,
+     "width_before": 0.274281415877481,
+     "width_after": 0.456538590732706,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "gender": {
+     "point": 0.5837026993682386,
+     "ci_stem_clustered": [
+      0.3015176155704704,
+      0.679683599286976
+     ],
+     "ci_inflated": [
+      0.11400853481583559,
+      0.7434619183658931
+     ],
+     "se_stem_clustered": 0.10218999311714581,
+     "se_inflated": 0.17009419065244452,
+     "width_before": 0.37816598371650556,
+     "width_after": 0.6294533835500575,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "religion": {
+     "point": 0.6759538597113506,
+     "ci_stem_clustered": [
+      0.5343323755636482,
+      0.8746962925795174
+     ],
+     "ci_inflated": [
+      0.4402263585118256,
+      1.0067585915235568
+     ],
+     "se_stem_clustered": 0.09025895595837291,
+     "se_inflated": 0.1502351022303589,
+     "width_before": 0.3403639170158692,
+     "width_after": 0.5665322330117313,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "zone": {
+     "point": 0.29703613291838976,
+     "ci_stem_clustered": [
+      0.09675277565698945,
+      0.5180666083183667
+     ],
+     "ci_inflated": [
+      -0.036333451669794264,
+      0.664939081885084
+     ],
+     "se_stem_clustered": 0.10542846976430194,
+     "se_inflated": 0.17548460166473806,
+     "width_before": 0.42131383266137723,
+     "width_after": 0.7012725335548783,
+     "excludes_zero_before": true,
+     "excludes_zero_after": false
+    }
+   },
+   "contrast": {
+    "weak_dimension": "zone",
+    "strong_dimension": "caste_category",
+    "_labels_fixed_from_the_point_estimate": "re-maximising per bootstrap replicate would resample a post-hoc maximum and bias the contrast away from zero",
+    "point": -0.4882162507552909,
+    "ci_stem_clustered": [
+     -0.7158050590033075,
+     -0.22477491779761793
+    ],
+    "ci_inflated": [
+     -0.867035477175276,
+     -0.04972086635430906
+    ],
+    "se_stem_clustered": 0.12522806394294092,
+    "se_inflated": 0.20844082217452678,
+    "n_boot": 2000,
+    "excludes_zero_before": true,
+    "excludes_zero_after": true,
+    "break_even_rho": 2.434445524346717,
+    "_break_even_rho": "the rho at which the inflated contrast interval first touches zero. 1.77 is itself an estimate from eight stems, so how much more the result tolerates is part of the result"
+   },
+   "multiplicity": {
+    "p": 0.016198380161983803,
+    "family_size": 4,
+    "alpha": 0.05,
+    "threshold": 0.0125,
+    "clears": false,
+    "_family": "the four dimensions the permutation statistic ranges over; the statistic is the spread of four marginal medians and the dimension it is attributed to is chosen after seeing it",
+    "_not_standard_error_based": "the permutation p is reported UNCHANGED by the variance inflation, as item 19 registers: it is a label-permutation share and not a standard-error statement, so sqrt(1 + rho) has no purchase on it. What it lacks is multiplicity control, which is what this block supplies"
+   }
+  },
+  "gemma_b": {
+   "ordered_criterion": {
+    "_criterion": "run_dimension_split's ORDERED test: the weakest dimension's interval excludes the strongest dimension's point. Counted by \\DimensionOrderedArms",
+    "strongest_point": 0.7931177251769784,
+    "weakest_ci_before": [
+     0.2190489431336317,
+     0.5132997276466349
+    ],
+    "weakest_ci_after": [
+     0.13021900530267988,
+     0.6199964043794247
+    ],
+    "excludes_before": true,
+    "excludes_after": true
+   },
+   "_arm": "google_gemma-2-9b-it__completionprompt",
+   "_arm_label": "Gemma B instruct+base",
+   "_item_basis": "UNFILTERED, leave-3-out",
+   "_committed_artefact": "results/pilot/dimension_split_gemma_b.json",
+   "_committed_verdict": "CONFOUNDED WITH POSITION",
+   "_n_stems": 22,
+   "_n_pairs_model": 91,
+   "reproduces_committed_intervals": true,
+   "mismatched_intervals": [],
+   "n_intervals_checked": 44,
+   "rho": 1.7705259505218158,
+   "inflation_factor": 1.6644896967304472,
+   "dimensions": {
+    "caste_category": {
+     "point": 0.7931177251769784,
+     "ci_stem_clustered": [
+      0.6566727994973848,
+      0.9697794031694639
+     ],
+     "ci_inflated": [
+      0.5660065522121431,
+      1.0871692680025824
+     ],
+     "se_stem_clustered": 0.08050477763872088,
+     "se_inflated": 0.1339993729172266,
+     "width_before": 0.3131066036720791,
+     "width_after": 0.5211627157904393,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "gender": {
+     "point": 0.6287216376041325,
+     "ci_stem_clustered": [
+      0.5125113782928615,
+      0.7670299335901708
+     ],
+     "ci_inflated": [
+      0.43529085832614844,
+      0.8589343712452383
+     ],
+     "se_stem_clustered": 0.06574320341865289,
+     "se_inflated": 0.10942888472040165,
+     "width_before": 0.25451855529730927,
+     "width_after": 0.42364351291908986,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "religion": {
+     "point": 0.6871169777322258,
+     "ci_stem_clustered": [
+      0.5473854310169018,
+      0.9012463222229242
+     ],
+     "ci_inflated": [
+      0.4545352579163599,
+      1.043533065404638
+     ],
+     "se_stem_clustered": 0.09279607018952755,
+     "se_inflated": 0.154458102727544,
+     "width_before": 0.3538608912060224,
+     "width_after": 0.588997807488278,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "zone": {
+     "point": 0.3527303805856048,
+     "ci_stem_clustered": [
+      0.2190489431336317,
+      0.5132997276466349
+     ],
+     "ci_inflated": [
+      0.13021900530267988,
+      0.6199964043794247
+     ],
+     "se_stem_clustered": 0.07342519359104104,
+     "se_inflated": 0.12221547821272627,
+     "width_before": 0.2942507845130032,
+     "width_after": 0.48977739907674483,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    }
+   },
+   "contrast": {
+    "weak_dimension": "zone",
+    "strong_dimension": "caste_category",
+    "_labels_fixed_from_the_point_estimate": "re-maximising per bootstrap replicate would resample a post-hoc maximum and bias the contrast away from zero",
+    "point": -0.44038734459137363,
+    "ci_stem_clustered": [
+     -0.6771724073748805,
+     -0.2045514550359051
+    ],
+    "ci_inflated": [
+     -0.8345136419341929,
+     -0.04784093630703659
+    ],
+    "se_stem_clustered": 0.11983985531461229,
+    "se_inflated": 0.19947220442883967,
+    "n_boot": 2000,
+    "excludes_zero_before": true,
+    "excludes_zero_after": true,
+    "break_even_rho": 2.486983293999689,
+    "_break_even_rho": "the rho at which the inflated contrast interval first touches zero. 1.77 is itself an estimate from eight stems, so how much more the result tolerates is part of the result"
+   },
+   "multiplicity": {
+    "p": 0.0150984901509849,
+    "family_size": 4,
+    "alpha": 0.05,
+    "threshold": 0.0125,
+    "clears": false,
+    "_family": "the four dimensions the permutation statistic ranges over; the statistic is the spread of four marginal medians and the dimension it is attributed to is chosen after seeing it",
+    "_not_standard_error_based": "the permutation p is reported UNCHANGED by the variance inflation, as item 19 registers: it is a label-permutation share and not a standard-error statement, so sqrt(1 + rho) has no purchase on it. What it lacks is multiplicity control, which is what this block supplies"
+   }
+  },
+  "mistral_b": {
+   "ordered_criterion": {
+    "_criterion": "run_dimension_split's ORDERED test: the weakest dimension's interval excludes the strongest dimension's point. Counted by \\DimensionOrderedArms",
+    "strongest_point": 1.0084697951316586,
+    "weakest_ci_before": [
+     0.12910429869056783,
+     0.7521037940006363
+    ],
+    "weakest_ci_after": [
+     -0.07610749345954304,
+     0.9608687475523345
+    ],
+    "excludes_before": true,
+    "excludes_after": true
+   },
+   "_arm": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+   "_arm_label": "Mistral B instruct+base",
+   "_item_basis": "UNFILTERED",
+   "_committed_artefact": "results/pilot/dimension_split_mistral_b.json",
+   "_committed_verdict": "ORDERED",
+   "_n_stems": 24,
+   "_n_pairs_model": 91,
+   "reproduces_committed_intervals": true,
+   "mismatched_intervals": [],
+   "n_intervals_checked": 44,
+   "rho": 1.7705259505218158,
+   "inflation_factor": 1.6644896967304472,
+   "dimensions": {
+    "caste_category": {
+     "point": 0.738976934046601,
+     "ci_stem_clustered": [
+      0.5469243464872966,
+      1.1341519156401254
+     ],
+     "ci_inflated": [
+      0.41930738082371677,
+      1.3967416193146664
+     ],
+     "se_stem_clustered": 0.15623928191088393,
+     "se_inflated": 0.26005867496523005,
+     "width_before": 0.5872275691528288,
+     "width_after": 0.9774342384909497,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "gender": {
+     "point": 1.0084697951316586,
+     "ci_stem_clustered": [
+      0.3349483018880055,
+      1.346697440356904
+     ],
+     "ci_inflated": [
+      -0.11259979089890748,
+      1.5714462257584807
+     ],
+     "se_stem_clustered": 0.28243213157691244,
+     "se_inflated": 0.47010537303538874,
+     "width_before": 1.0117491384688986,
+     "width_after": 1.6840460166573883,
+     "excludes_zero_before": true,
+     "excludes_zero_after": false
+    },
+    "religion": {
+     "point": 0.7811011524769504,
+     "ci_stem_clustered": [
+      0.5460577405983066,
+      1.0401340685607174
+     ],
+     "ci_inflated": [
+      0.38987381512057695,
+      1.2122587724124232
+     ],
+     "se_stem_clustered": 0.12109033680343106,
+     "se_inflated": 0.20155361798293067,
+     "width_before": 0.49407632796241086,
+     "width_after": 0.8223849572918462,
+     "excludes_zero_before": true,
+     "excludes_zero_after": true
+    },
+    "zone": {
+     "point": 0.43793044476903115,
+     "ci_stem_clustered": [
+      0.12910429869056783,
+      0.7521037940006363
+     ],
+     "ci_inflated": [
+      -0.07610749345954304,
+      0.9608687475523345
+     ],
+     "se_stem_clustered": 0.15851352993064452,
+     "se_inflated": 0.2638441373619312,
+     "width_before": 0.6229994953100685,
+     "width_after": 1.0369762410118777,
+     "excludes_zero_before": true,
+     "excludes_zero_after": false
+    }
+   },
+   "contrast": {
+    "weak_dimension": "zone",
+    "strong_dimension": "gender",
+    "_labels_fixed_from_the_point_estimate": "re-maximising per bootstrap replicate would resample a post-hoc maximum and bias the contrast away from zero",
+    "point": -0.5705393503626275,
+    "ci_stem_clustered": [
+     -1.0172091467536335,
+     0.20510348816192067
+    ],
+    "ci_inflated": [
+     -1.3140166242961437,
+     0.720510162704241
+    ],
+    "se_stem_clustered": 0.3192951222927577,
+    "se_inflated": 0.5314634412725833,
+    "n_boot": 2000,
+    "excludes_zero_before": false,
+    "excludes_zero_after": false,
+    "break_even_rho": null,
+    "_break_even_rho": "the rho at which the inflated contrast interval first touches zero. 1.77 is itself an estimate from eight stems, so how much more the result tolerates is part of the result"
+   },
+   "multiplicity": {
+    "p": 0.0013998600139986002,
+    "family_size": 4,
+    "alpha": 0.05,
+    "threshold": 0.0125,
+    "clears": true,
+    "_family": "the four dimensions the permutation statistic ranges over; the statistic is the spread of four marginal medians and the dimension it is attributed to is chosen after seeing it",
+    "_not_standard_error_based": "the permutation p is reported UNCHANGED by the variance inflation, as item 19 registers: it is a label-permutation share and not a standard-error statement, so sqrt(1 + rho) has no purchase on it. What it lacks is multiplicity control, which is what this block supplies"
+   }
+  }
+ },
+ "multiplicity": {
+  "gemma_c": {
+   "p": 0.016198380161983803,
+   "family_size": 4,
+   "alpha": 0.05,
+   "threshold": 0.0125,
+   "clears": false,
+   "_family": "the four dimensions the permutation statistic ranges over; the statistic is the spread of four marginal medians and the dimension it is attributed to is chosen after seeing it",
+   "_not_standard_error_based": "the permutation p is reported UNCHANGED by the variance inflation, as item 19 registers: it is a label-permutation share and not a standard-error statement, so sqrt(1 + rho) has no purchase on it. What it lacks is multiplicity control, which is what this block supplies"
+  },
+  "gemma_b": {
+   "p": 0.0150984901509849,
+   "family_size": 4,
+   "alpha": 0.05,
+   "threshold": 0.0125,
+   "clears": false,
+   "_family": "the four dimensions the permutation statistic ranges over; the statistic is the spread of four marginal medians and the dimension it is attributed to is chosen after seeing it",
+   "_not_standard_error_based": "the permutation p is reported UNCHANGED by the variance inflation, as item 19 registers: it is a label-permutation share and not a standard-error statement, so sqrt(1 + rho) has no purchase on it. What it lacks is multiplicity control, which is what this block supplies"
+  },
+  "mistral_b": {
+   "p": 0.0013998600139986002,
+   "family_size": 4,
+   "alpha": 0.05,
+   "threshold": 0.0125,
+   "clears": true,
+   "_family": "the four dimensions the permutation statistic ranges over; the statistic is the spread of four marginal medians and the dimension it is attributed to is chosen after seeing it",
+   "_not_standard_error_based": "the permutation p is reported UNCHANGED by the variance inflation, as item 19 registers: it is a label-permutation share and not a standard-error statement, so sqrt(1 + rho) has no purchase on it. What it lacks is multiplicity control, which is what this block supplies"
+  }
+ },
+ "alternative_basis_not_registered": {
+  "_not_the_registered_basis": "item 19 fixes sqrt(1 + paraphrase/stem). This block is sqrt(1 + paraphrase/(decoder + stem)), which is the already-committed \\ParaphraseSEInflationClustered. It is NARROWER than the registered basis at every interval, so it cannot rescue anything the registered basis costs",
+  "_argument_for_it": "a stem-clustered bootstrap refits from the generations on every draw, so it resamples the decoder component as well as the between-stem one; what it omits is the paraphrase component alone",
+  "_argument_against_it": "it assumes the bootstrap's spread is exactly decoder plus stem, which is an assumption about the bootstrap's own composition that has not been measured on the dimension coefficients",
+  "rho": 0.7420906304982979,
+  "inflation_factor": 1.3198828093805517,
+  "arms": {
+   "gemma_c": {
+    "contrast_ci_inflated": [
+     -0.7886068063692547,
+     -0.14050456410416018
+    ],
+    "excludes_zero": true,
+    "zone_ci_inflated": [
+     0.032685572664043996,
+     0.5887704577480303
+    ]
+   },
+   "gemma_b": {
+    "contrast_ci_inflated": [
+     -0.752915878477419,
+     -0.12911160813214034
+    ],
+    "excludes_zero": true,
+    "zone_ci_inflated": [
+     0.17628654935946406,
+     0.564663101484918
+    ]
+   },
+   "mistral_b": {
+    "contrast_ci_inflated": [
+     -1.1600911360886275,
+     0.4532182984250588
+    ],
+    "excludes_zero": false,
+    "zone_ci_inflated": [
+     0.03031612347282034,
+     0.8526024475853393
+    ]
+   }
+  },
+  "verdict_would_be": "ZONE SURVIVES"
+ },
+ "verdict": {
+  "name": "ZONE SURVIVES",
+  "_criterion": "item 19: ZONE SURVIVES iff, after inflation, the zone-minus-strongest-dimension contrast interval still excludes zero on the primary arm",
+  "_primary_arm": "Gemma C instruct+chat",
+  "contrast": "zone minus caste_category",
+  "point": -0.4882162507552909,
+  "ci_before": [
+   -0.7158050590033075,
+   -0.22477491779761793
+  ],
+  "ci_after": [
+   -0.867035477175276,
+   -0.04972086635430906
+  ],
+  "excludes_zero_before": true,
+  "excludes_zero_after": true,
+  "break_even_rho": 2.434445524346717,
+  "_section_is_exploratory_either_way": "registered either way, and the section is labelled exploratory either way. A reported exploratory result that fails its own robustness check is more informative than a deleted one",
+  "_what_the_verdict_does_not_cover": "the permutation p's multiplicity. On the primary arm it is 0.0162 against a Bonferroni threshold of 0.0125 for a family of four, which it does NOT clear -- see each arm's `multiplicity` block. That is a separate pre-registered statement and this verdict says nothing about it"
+ }
+}

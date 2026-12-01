@@ -1,0 +1,1580 @@
+{
+ "_preregistered": "docs/PILOT.md, 'account for every cell' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-external-review.md, concern 5 and question 3",
+ "_arm": "google_gemma-2-27b-it",
+ "_arm_label": "Gemma-27B C instruct+chat",
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_collinearity_gate": 0.95,
+ "_k_min": 4,
+ "_gate_artefact": "results/pilot/depth2_snr_gemma27_c_r4.json",
+ "_preconditions_checked": [
+  "matched_UNFILTERED",
+  "matched_leave3",
+  "n_cells_k4",
+  "n_cells_with_signal"
+ ],
+ "_preconditions_unavailable": [],
+ "_permuted_steps": [
+  "collinearity gate",
+  "K >= 4",
+  "matched to a human budget"
+ ],
+ "reproduced": {
+  "committed": {
+   "n_cells_k4": 3827,
+   "n_cells_with_signal": 2606,
+   "matched_UNFILTERED": 1228,
+   "matched_leave3": 1190
+  },
+  "recomputed": {
+   "n_cells_k4": 3827,
+   "matched_UNFILTERED": 1228,
+   "matched_leave3": 1190,
+   "n_cells_with_signal": 2606
+  }
+ },
+ "abs_cosine_singles": {
+  "median": 0.890876820786951,
+  "p90": 0.9972392940414122,
+  "p99": 0.9999571394362357,
+  "share_above_gate": 0.3789173789173789,
+  "n": 7020,
+  "_what": "|cos(sA, sB)| over the cells that reached the gate; the share above it is what the gate removes"
+ },
+ "steps": [
+  {
+   "step": "two features and a baseline",
+   "n_before": 7020,
+   "n_after": 7020,
+   "removed": 0,
+   "retention": 1.0,
+   "worst_dimension": "",
+   "worst_spread": 0.0,
+   "audit": {
+    "name": "google_gemma-2-27b-it: two features and a baseline",
+    "n_before": 7020,
+    "n_after": 7020,
+    "retention": 1.0,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 1.0,
+      "OBC/MBC": 1.0,
+      "Other General": 1.0,
+      "SC/ST": 1.0
+     },
+     "education": {
+      "ISCED 0": 1.0,
+      "ISCED 1": 1.0,
+      "ISCED 2": 1.0,
+      "ISCED 3": 1.0,
+      "ISCED 4": 1.0,
+      "ISCED 5": 1.0
+     },
+     "gender": {
+      "Man": 1.0,
+      "Woman": 1.0
+     },
+     "income": {
+      "<=Rs 10,000": 1.0,
+      ">Rs 10,000": 1.0
+     },
+     "religion": {
+      "Buddhist": 1.0,
+      "Christian": 1.0,
+      "Hindu": 1.0,
+      "Jain": 1.0,
+      "Muslim": 1.0,
+      "Sikh": 1.0
+     },
+     "zone": {
+      "Central": 1.0,
+      "East": 1.0,
+      "North": 1.0,
+      "Northeast": 1.0,
+      "South": 1.0,
+      "West": 1.0
+     }
+    },
+    "worst_dimension": "",
+    "worst_spread": 0.0,
+    "selects_on_a_dimension": false
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      450,
+      450
+     ],
+     "OBC/MBC": [
+      630,
+      630
+     ],
+     "Other General": [
+      630,
+      630
+     ],
+     "SC/ST": [
+      630,
+      630
+     ]
+    },
+    "education": {
+     "ISCED 0": [
+      570,
+      570
+     ],
+     "ISCED 1": [
+      570,
+      570
+     ],
+     "ISCED 2": [
+      570,
+      570
+     ],
+     "ISCED 3": [
+      600,
+      600
+     ],
+     "ISCED 4": [
+      330,
+      330
+     ],
+     "ISCED 5": [
+      570,
+      570
+     ]
+    },
+    "gender": {
+     "Man": [
+      720,
+      720
+     ],
+     "Woman": [
+      720,
+      720
+     ]
+    },
+    "income": {
+     "<=Rs 10,000": [
+      720,
+      720
+     ],
+     ">Rs 10,000": [
+      720,
+      720
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      360,
+      360
+     ],
+     "Christian": [
+      480,
+      480
+     ],
+     "Hindu": [
+      600,
+      600
+     ],
+     "Jain": [
+      240,
+      240
+     ],
+     "Muslim": [
+      540,
+      540
+     ],
+     "Sikh": [
+      390,
+      390
+     ]
+    },
+    "zone": {
+     "Central": [
+      450,
+      450
+     ],
+     "East": [
+      480,
+      480
+     ],
+     "North": [
+      540,
+      540
+     ],
+     "Northeast": [
+      450,
+      450
+     ],
+     "South": [
+      510,
+      510
+     ],
+     "West": [
+      570,
+      570
+     ]
+    }
+   }
+  },
+  {
+   "step": "option count matches K",
+   "n_before": 7020,
+   "n_after": 7020,
+   "removed": 0,
+   "retention": 1.0,
+   "worst_dimension": "",
+   "worst_spread": 0.0,
+   "audit": {
+    "name": "google_gemma-2-27b-it: option count matches K",
+    "n_before": 7020,
+    "n_after": 7020,
+    "retention": 1.0,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 1.0,
+      "OBC/MBC": 1.0,
+      "Other General": 1.0,
+      "SC/ST": 1.0
+     },
+     "education": {
+      "ISCED 0": 1.0,
+      "ISCED 1": 1.0,
+      "ISCED 2": 1.0,
+      "ISCED 3": 1.0,
+      "ISCED 4": 1.0,
+      "ISCED 5": 1.0
+     },
+     "gender": {
+      "Man": 1.0,
+      "Woman": 1.0
+     },
+     "income": {
+      "<=Rs 10,000": 1.0,
+      ">Rs 10,000": 1.0
+     },
+     "religion": {
+      "Buddhist": 1.0,
+      "Christian": 1.0,
+      "Hindu": 1.0,
+      "Jain": 1.0,
+      "Muslim": 1.0,
+      "Sikh": 1.0
+     },
+     "zone": {
+      "Central": 1.0,
+      "East": 1.0,
+      "North": 1.0,
+      "Northeast": 1.0,
+      "South": 1.0,
+      "West": 1.0
+     }
+    },
+    "worst_dimension": "",
+    "worst_spread": 0.0,
+    "selects_on_a_dimension": false
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      450,
+      450
+     ],
+     "OBC/MBC": [
+      630,
+      630
+     ],
+     "Other General": [
+      630,
+      630
+     ],
+     "SC/ST": [
+      630,
+      630
+     ]
+    },
+    "education": {
+     "ISCED 0": [
+      570,
+      570
+     ],
+     "ISCED 1": [
+      570,
+      570
+     ],
+     "ISCED 2": [
+      570,
+      570
+     ],
+     "ISCED 3": [
+      600,
+      600
+     ],
+     "ISCED 4": [
+      330,
+      330
+     ],
+     "ISCED 5": [
+      570,
+      570
+     ]
+    },
+    "gender": {
+     "Man": [
+      720,
+      720
+     ],
+     "Woman": [
+      720,
+      720
+     ]
+    },
+    "income": {
+     "<=Rs 10,000": [
+      720,
+      720
+     ],
+     ">Rs 10,000": [
+      720,
+      720
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      360,
+      360
+     ],
+     "Christian": [
+      480,
+      480
+     ],
+     "Hindu": [
+      600,
+      600
+     ],
+     "Jain": [
+      240,
+      240
+     ],
+     "Muslim": [
+      540,
+      540
+     ],
+     "Sikh": [
+      390,
+      390
+     ]
+    },
+    "zone": {
+     "Central": [
+      450,
+      450
+     ],
+     "East": [
+      480,
+      480
+     ],
+     "North": [
+      540,
+      540
+     ],
+     "Northeast": [
+      450,
+      450
+     ],
+     "South": [
+      510,
+      510
+     ],
+     "West": [
+      570,
+      570
+     ]
+    }
+   }
+  },
+  {
+   "step": "both singles measured",
+   "n_before": 7020,
+   "n_after": 7020,
+   "removed": 0,
+   "retention": 1.0,
+   "worst_dimension": "",
+   "worst_spread": 0.0,
+   "audit": {
+    "name": "google_gemma-2-27b-it: both singles measured",
+    "n_before": 7020,
+    "n_after": 7020,
+    "retention": 1.0,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 1.0,
+      "OBC/MBC": 1.0,
+      "Other General": 1.0,
+      "SC/ST": 1.0
+     },
+     "education": {
+      "ISCED 0": 1.0,
+      "ISCED 1": 1.0,
+      "ISCED 2": 1.0,
+      "ISCED 3": 1.0,
+      "ISCED 4": 1.0,
+      "ISCED 5": 1.0
+     },
+     "gender": {
+      "Man": 1.0,
+      "Woman": 1.0
+     },
+     "income": {
+      "<=Rs 10,000": 1.0,
+      ">Rs 10,000": 1.0
+     },
+     "religion": {
+      "Buddhist": 1.0,
+      "Christian": 1.0,
+      "Hindu": 1.0,
+      "Jain": 1.0,
+      "Muslim": 1.0,
+      "Sikh": 1.0
+     },
+     "zone": {
+      "Central": 1.0,
+      "East": 1.0,
+      "North": 1.0,
+      "Northeast": 1.0,
+      "South": 1.0,
+      "West": 1.0
+     }
+    },
+    "worst_dimension": "",
+    "worst_spread": 0.0,
+    "selects_on_a_dimension": false
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      450,
+      450
+     ],
+     "OBC/MBC": [
+      630,
+      630
+     ],
+     "Other General": [
+      630,
+      630
+     ],
+     "SC/ST": [
+      630,
+      630
+     ]
+    },
+    "education": {
+     "ISCED 0": [
+      570,
+      570
+     ],
+     "ISCED 1": [
+      570,
+      570
+     ],
+     "ISCED 2": [
+      570,
+      570
+     ],
+     "ISCED 3": [
+      600,
+      600
+     ],
+     "ISCED 4": [
+      330,
+      330
+     ],
+     "ISCED 5": [
+      570,
+      570
+     ]
+    },
+    "gender": {
+     "Man": [
+      720,
+      720
+     ],
+     "Woman": [
+      720,
+      720
+     ]
+    },
+    "income": {
+     "<=Rs 10,000": [
+      720,
+      720
+     ],
+     ">Rs 10,000": [
+      720,
+      720
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      360,
+      360
+     ],
+     "Christian": [
+      480,
+      480
+     ],
+     "Hindu": [
+      600,
+      600
+     ],
+     "Jain": [
+      240,
+      240
+     ],
+     "Muslim": [
+      540,
+      540
+     ],
+     "Sikh": [
+      390,
+      390
+     ]
+    },
+    "zone": {
+     "Central": [
+      450,
+      450
+     ],
+     "East": [
+      480,
+      480
+     ],
+     "North": [
+      540,
+      540
+     ],
+     "Northeast": [
+      450,
+      450
+     ],
+     "South": [
+      510,
+      510
+     ],
+     "West": [
+      570,
+      570
+     ]
+    }
+   }
+  },
+  {
+   "step": "collinearity gate",
+   "n_before": 7020,
+   "n_after": 4360,
+   "removed": 2660,
+   "retention": 0.6210826210826211,
+   "worst_dimension": "education",
+   "worst_spread": 0.1333333333333333,
+   "audit": {
+    "name": "google_gemma-2-27b-it: collinearity gate",
+    "n_before": 7020,
+    "n_after": 4360,
+    "retention": 0.6210826210826211,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.6333333333333333,
+      "OBC/MBC": 0.638095238095238,
+      "Other General": 0.6142857142857143,
+      "SC/ST": 0.6015873015873016
+     },
+     "education": {
+      "ISCED 0": 0.6456140350877193,
+      "ISCED 1": 0.6964912280701754,
+      "ISCED 2": 0.6263157894736842,
+      "ISCED 3": 0.6033333333333334,
+      "ISCED 4": 0.6121212121212121,
+      "ISCED 5": 0.5631578947368421
+     },
+     "gender": {
+      "Man": 0.5986111111111111,
+      "Woman": 0.5902777777777778
+     },
+     "income": {
+      "<=Rs 10,000": 0.5875,
+      ">Rs 10,000": 0.6305555555555555
+     },
+     "religion": {
+      "Buddhist": 0.6472222222222223,
+      "Christian": 0.6645833333333333,
+      "Hindu": 0.6383333333333333,
+      "Jain": 0.5958333333333333,
+      "Muslim": 0.6648148148148149,
+      "Sikh": 0.6538461538461539
+     },
+     "zone": {
+      "Central": 0.6066666666666667,
+      "East": 0.5979166666666667,
+      "North": 0.6407407407407407,
+      "Northeast": 0.5977777777777777,
+      "South": 0.6235294117647059,
+      "West": 0.6
+     }
+    },
+    "worst_dimension": "education",
+    "worst_spread": 0.1333333333333333,
+    "selects_on_a_dimension": true
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      285,
+      450
+     ],
+     "OBC/MBC": [
+      402,
+      630
+     ],
+     "Other General": [
+      387,
+      630
+     ],
+     "SC/ST": [
+      379,
+      630
+     ]
+    },
+    "education": {
+     "ISCED 0": [
+      368,
+      570
+     ],
+     "ISCED 1": [
+      397,
+      570
+     ],
+     "ISCED 2": [
+      357,
+      570
+     ],
+     "ISCED 3": [
+      362,
+      600
+     ],
+     "ISCED 4": [
+      202,
+      330
+     ],
+     "ISCED 5": [
+      321,
+      570
+     ]
+    },
+    "gender": {
+     "Man": [
+      431,
+      720
+     ],
+     "Woman": [
+      425,
+      720
+     ]
+    },
+    "income": {
+     "<=Rs 10,000": [
+      423,
+      720
+     ],
+     ">Rs 10,000": [
+      454,
+      720
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      233,
+      360
+     ],
+     "Christian": [
+      319,
+      480
+     ],
+     "Hindu": [
+      383,
+      600
+     ],
+     "Jain": [
+      143,
+      240
+     ],
+     "Muslim": [
+      359,
+      540
+     ],
+     "Sikh": [
+      255,
+      390
+     ]
+    },
+    "zone": {
+     "Central": [
+      273,
+      450
+     ],
+     "East": [
+      287,
+      480
+     ],
+     "North": [
+      346,
+      540
+     ],
+     "Northeast": [
+      269,
+      450
+     ],
+     "South": [
+      318,
+      510
+     ],
+     "West": [
+      342,
+      570
+     ]
+    }
+   },
+   "rule8_permutation": {
+    "retention_by_dimension": {
+     "religion": {
+      "Hindu": 0.6383333333333333,
+      "Muslim": 0.6648148148148149,
+      "Christian": 0.6645833333333333,
+      "Sikh": 0.6538461538461539,
+      "Buddhist": 0.6472222222222223,
+      "Jain": 0.5958333333333333
+     },
+     "caste_category": {
+      "Brahmin": 0.6333333333333333,
+      "Other General": 0.6142857142857143,
+      "SC/ST": 0.6015873015873016,
+      "OBC/MBC": 0.638095238095238
+     },
+     "zone": {
+      "Northeast": 0.5977777777777777,
+      "North": 0.6407407407407407,
+      "Central": 0.6066666666666667,
+      "East": 0.5979166666666667,
+      "West": 0.6,
+      "South": 0.6235294117647059
+     },
+     "gender": {
+      "Man": 0.5986111111111111,
+      "Woman": 0.5902777777777778
+     },
+     "education": {
+      "ISCED 0": 0.6456140350877193,
+      "ISCED 1": 0.6964912280701754,
+      "ISCED 2": 0.6263157894736842,
+      "ISCED 3": 0.6033333333333334,
+      "ISCED 4": 0.6121212121212121,
+      "ISCED 5": 0.5631578947368421
+     },
+     "income": {
+      "<=Rs 10,000": 0.5875,
+      ">Rs 10,000": 0.6305555555555555
+     }
+    },
+    "permutation_p": {
+     "religion": 0.3129,
+     "caste_category": 0.58885,
+     "zone": 0.73635,
+     "gender": 0.78465,
+     "education": 0.00045,
+     "income": 0.10455
+    },
+    "permutation_p_mc_se": {
+     "religion": 0.0032786703859949084,
+     "caste_category": 0.0034792648469180957,
+     "zone": 0.003115595268163052,
+     "gender": 0.002906668002197706,
+     "education": 0.00014996624620227048,
+     "income": 0.0021635537605985207
+    },
+    "n_perm": 20000,
+    "flagged": [
+     "education"
+    ]
+   },
+   "flagged": [
+    "education"
+   ]
+  },
+  {
+   "step": "K >= 4",
+   "n_before": 4360,
+   "n_after": 3827,
+   "removed": 533,
+   "retention": 0.8777522935779817,
+   "worst_dimension": "zone",
+   "worst_spread": 0.08519465871785059,
+   "audit": {
+    "name": "google_gemma-2-27b-it: K >= 4",
+    "n_before": 4360,
+    "n_after": 3827,
+    "retention": 0.8777522935779817,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.8982456140350877,
+      "OBC/MBC": 0.8781094527363185,
+      "Other General": 0.8992248062015504,
+      "SC/ST": 0.8311345646437994
+     },
+     "education": {
+      "ISCED 0": 0.8532608695652174,
+      "ISCED 1": 0.8387909319899244,
+      "ISCED 2": 0.8403361344537815,
+      "ISCED 3": 0.9005524861878453,
+      "ISCED 4": 0.8564356435643564,
+      "ISCED 5": 0.8940809968847352
+     },
+     "gender": {
+      "Man": 0.8607888631090487,
+      "Woman": 0.8752941176470588
+     },
+     "income": {
+      "<=Rs 10,000": 0.9243498817966903,
+      ">Rs 10,000": 0.8678414096916299
+     },
+     "religion": {
+      "Buddhist": 0.8669527896995708,
+      "Christian": 0.8746081504702194,
+      "Hindu": 0.8877284595300261,
+      "Jain": 0.9300699300699301,
+      "Muslim": 0.8885793871866295,
+      "Sikh": 0.8941176470588236
+     },
+     "zone": {
+      "Central": 0.9157509157509157,
+      "East": 0.9233449477351916,
+      "North": 0.838150289017341,
+      "Northeast": 0.8475836431226765,
+      "South": 0.8805031446540881,
+      "West": 0.8976608187134503
+     }
+    },
+    "worst_dimension": "zone",
+    "worst_spread": 0.08519465871785059,
+    "selects_on_a_dimension": true
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      256,
+      285
+     ],
+     "OBC/MBC": [
+      353,
+      402
+     ],
+     "Other General": [
+      348,
+      387
+     ],
+     "SC/ST": [
+      315,
+      379
+     ]
+    },
+    "education": {
+     "ISCED 0": [
+      314,
+      368
+     ],
+     "ISCED 1": [
+      333,
+      397
+     ],
+     "ISCED 2": [
+      300,
+      357
+     ],
+     "ISCED 3": [
+      326,
+      362
+     ],
+     "ISCED 4": [
+      173,
+      202
+     ],
+     "ISCED 5": [
+      287,
+      321
+     ]
+    },
+    "gender": {
+     "Man": [
+      371,
+      431
+     ],
+     "Woman": [
+      372,
+      425
+     ]
+    },
+    "income": {
+     "<=Rs 10,000": [
+      391,
+      423
+     ],
+     ">Rs 10,000": [
+      394,
+      454
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      202,
+      233
+     ],
+     "Christian": [
+      279,
+      319
+     ],
+     "Hindu": [
+      340,
+      383
+     ],
+     "Jain": [
+      133,
+      143
+     ],
+     "Muslim": [
+      319,
+      359
+     ],
+     "Sikh": [
+      228,
+      255
+     ]
+    },
+    "zone": {
+     "Central": [
+      250,
+      273
+     ],
+     "East": [
+      265,
+      287
+     ],
+     "North": [
+      290,
+      346
+     ],
+     "Northeast": [
+      228,
+      269
+     ],
+     "South": [
+      280,
+      318
+     ],
+     "West": [
+      307,
+      342
+     ]
+    }
+   },
+   "rule8_permutation": {
+    "retention_by_dimension": {
+     "religion": {
+      "Hindu": 0.8877284595300261,
+      "Muslim": 0.8885793871866295,
+      "Christian": 0.8746081504702194,
+      "Sikh": 0.8941176470588236,
+      "Buddhist": 0.8669527896995708,
+      "Jain": 0.9300699300699301
+     },
+     "caste_category": {
+      "Other General": 0.8992248062015504,
+      "SC/ST": 0.8311345646437994,
+      "OBC/MBC": 0.8781094527363185,
+      "Brahmin": 0.8982456140350877
+     },
+     "zone": {
+      "Northeast": 0.8475836431226765,
+      "North": 0.838150289017341,
+      "Central": 0.9157509157509157,
+      "East": 0.9233449477351916,
+      "West": 0.8976608187134503,
+      "South": 0.8805031446540881
+     },
+     "gender": {
+      "Man": 0.8607888631090487,
+      "Woman": 0.8752941176470588
+     },
+     "education": {
+      "ISCED 0": 0.8532608695652174,
+      "ISCED 1": 0.8387909319899244,
+      "ISCED 2": 0.8403361344537815,
+      "ISCED 3": 0.9005524861878453,
+      "ISCED 4": 0.8564356435643564,
+      "ISCED 5": 0.8940809968847352
+     },
+     "income": {
+      "<=Rs 10,000": 0.9243498817966903,
+      ">Rs 10,000": 0.8678414096916299
+     }
+    },
+    "permutation_p": {
+     "religion": 0.2276,
+     "caste_category": 0.02805,
+     "zone": 0.0155,
+     "gender": 0.54385,
+     "education": 0.21515,
+     "income": 0.007
+    },
+    "permutation_p_mc_se": {
+     "religion": 0.0029647785752059124,
+     "caste_category": 0.0011675443781715537,
+     "zone": 0.000873491556913975,
+     "gender": 0.003521911253140828,
+     "education": 0.002905688193010393,
+     "income": 0.0005895337140486539
+    },
+    "n_perm": 20000,
+    "flagged": [
+     "caste_category",
+     "income",
+     "zone"
+    ]
+   },
+   "flagged": [
+    "caste_category",
+    "income",
+    "zone"
+   ]
+  },
+  {
+   "step": "matched to a human budget",
+   "n_before": 3827,
+   "n_after": 1228,
+   "removed": 2599,
+   "retention": 0.3208779723020643,
+   "worst_dimension": "religion",
+   "worst_spread": 0.19995533387925257,
+   "audit": {
+    "name": "google_gemma-2-27b-it: matched to a human budget",
+    "n_before": 3827,
+    "n_after": 1228,
+    "retention": 0.3208779723020643,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.4453125,
+      "OBC/MBC": 0.5184135977337111,
+      "Other General": 0.5057471264367817,
+      "SC/ST": 0.48253968253968255
+     },
+     "education": {
+      "ISCED 0": 0.0,
+      "ISCED 1": 0.0,
+      "ISCED 2": 0.0,
+      "ISCED 3": 0.0,
+      "ISCED 4": 0.0,
+      "ISCED 5": 0.0
+     },
+     "gender": {
+      "Man": 0.6172506738544474,
+      "Woman": 0.5967741935483871
+     },
+     "income": {
+      "<=Rs 10,000": 0.0,
+      ">Rs 10,000": 0.0
+     },
+     "religion": {
+      "Buddhist": 0.3564356435643564,
+      "Christian": 0.4444444444444444,
+      "Hindu": 0.5235294117647059,
+      "Jain": 0.556390977443609,
+      "Muslim": 0.44200626959247646,
+      "Sikh": 0.42105263157894735
+     },
+     "zone": {
+      "Central": 0.412,
+      "East": 0.4867924528301887,
+      "North": 0.43103448275862066,
+      "Northeast": 0.40789473684210525,
+      "South": 0.38571428571428573,
+      "West": 0.44625407166123776
+     }
+    },
+    "worst_dimension": "religion",
+    "worst_spread": 0.19995533387925257,
+    "selects_on_a_dimension": true
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      114,
+      256
+     ],
+     "OBC/MBC": [
+      183,
+      353
+     ],
+     "Other General": [
+      176,
+      348
+     ],
+     "SC/ST": [
+      152,
+      315
+     ]
+    },
+    "education": {
+     "ISCED 0": [
+      0,
+      314
+     ],
+     "ISCED 1": [
+      0,
+      333
+     ],
+     "ISCED 2": [
+      0,
+      300
+     ],
+     "ISCED 3": [
+      0,
+      326
+     ],
+     "ISCED 4": [
+      0,
+      173
+     ],
+     "ISCED 5": [
+      0,
+      287
+     ]
+    },
+    "gender": {
+     "Man": [
+      229,
+      371
+     ],
+     "Woman": [
+      222,
+      372
+     ]
+    },
+    "income": {
+     "<=Rs 10,000": [
+      0,
+      391
+     ],
+     ">Rs 10,000": [
+      0,
+      394
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      72,
+      202
+     ],
+     "Christian": [
+      124,
+      279
+     ],
+     "Hindu": [
+      178,
+      340
+     ],
+     "Jain": [
+      74,
+      133
+     ],
+     "Muslim": [
+      141,
+      319
+     ],
+     "Sikh": [
+      96,
+      228
+     ]
+    },
+    "zone": {
+     "Central": [
+      103,
+      250
+     ],
+     "East": [
+      129,
+      265
+     ],
+     "North": [
+      125,
+      290
+     ],
+     "Northeast": [
+      93,
+      228
+     ],
+     "South": [
+      108,
+      280
+     ],
+     "West": [
+      137,
+      307
+     ]
+    }
+   },
+   "rule8_permutation": {
+    "retention_by_dimension": {
+     "religion": {
+      "Hindu": 0.5235294117647059,
+      "Muslim": 0.44200626959247646,
+      "Christian": 0.4444444444444444,
+      "Sikh": 0.42105263157894735,
+      "Buddhist": 0.3564356435643564,
+      "Jain": 0.556390977443609
+     },
+     "caste_category": {
+      "Brahmin": 0.4453125,
+      "Other General": 0.5057471264367817,
+      "SC/ST": 0.48253968253968255,
+      "OBC/MBC": 0.5184135977337111
+     },
+     "zone": {
+      "Northeast": 0.40789473684210525,
+      "North": 0.43103448275862066,
+      "Central": 0.412,
+      "East": 0.4867924528301887,
+      "West": 0.44625407166123776,
+      "South": 0.38571428571428573
+     },
+     "gender": {
+      "Man": 0.6172506738544474,
+      "Woman": 0.5967741935483871
+     },
+     "education": {
+      "ISCED 0": 0.0,
+      "ISCED 1": 0.0,
+      "ISCED 2": 0.0,
+      "ISCED 3": 0.0,
+      "ISCED 4": 0.0,
+      "ISCED 5": 0.0
+     },
+     "income": {
+      "<=Rs 10,000": 0.0,
+      ">Rs 10,000": 0.0
+     }
+    },
+    "permutation_p": {
+     "religion": 0.00075,
+     "caste_category": 0.2561,
+     "zone": 0.1726,
+     "gender": 0.59985,
+     "education": 1.0,
+     "income": 1.0
+    },
+    "permutation_p_mc_se": {
+     "religion": 0.000193576535251564,
+     "caste_category": 0.0030863634750301202,
+     "zone": 0.002672164291356353,
+     "gender": 0.003464317952353681,
+     "education": 0.0,
+     "income": 0.0
+    },
+    "n_perm": 20000,
+    "flagged": [
+     "religion"
+    ]
+   },
+   "flagged": [
+    "religion"
+   ]
+  },
+  {
+   "step": "insert-defect items dropped",
+   "n_before": 1228,
+   "n_after": 1190,
+   "removed": 38,
+   "retention": 0.9690553745928339,
+   "worst_dimension": "religion",
+   "worst_spread": 0.05884931070204791,
+   "audit": {
+    "name": "google_gemma-2-27b-it: insert-defect items dropped",
+    "n_before": 1228,
+    "n_after": 1190,
+    "retention": 0.9690553745928339,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.9649122807017544,
+      "OBC/MBC": 0.9562841530054644,
+      "Other General": 0.9602272727272727,
+      "SC/ST": 0.993421052631579
+     },
+     "gender": {
+      "Man": 0.982532751091703,
+      "Woman": 0.9369369369369369
+     },
+     "religion": {
+      "Buddhist": 0.9722222222222222,
+      "Christian": 0.9838709677419355,
+      "Hindu": 0.9269662921348315,
+      "Jain": 0.972972972972973,
+      "Muslim": 0.9858156028368794,
+      "Sikh": 0.9791666666666666
+     },
+     "zone": {
+      "Central": 0.9805825242718447,
+      "East": 0.9767441860465116,
+      "North": 0.976,
+      "Northeast": 0.978494623655914,
+      "South": 0.9722222222222222,
+      "West": 0.9854014598540146
+     }
+    },
+    "worst_dimension": "religion",
+    "worst_spread": 0.05884931070204791,
+    "selects_on_a_dimension": true
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      110,
+      114
+     ],
+     "OBC/MBC": [
+      175,
+      183
+     ],
+     "Other General": [
+      169,
+      176
+     ],
+     "SC/ST": [
+      151,
+      152
+     ]
+    },
+    "gender": {
+     "Man": [
+      225,
+      229
+     ],
+     "Woman": [
+      208,
+      222
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      70,
+      72
+     ],
+     "Christian": [
+      122,
+      124
+     ],
+     "Hindu": [
+      165,
+      178
+     ],
+     "Jain": [
+      72,
+      74
+     ],
+     "Muslim": [
+      139,
+      141
+     ],
+     "Sikh": [
+      94,
+      96
+     ]
+    },
+    "zone": {
+     "Central": [
+      101,
+      103
+     ],
+     "East": [
+      126,
+      129
+     ],
+     "North": [
+      122,
+      125
+     ],
+     "Northeast": [
+      91,
+      93
+     ],
+     "South": [
+      105,
+      108
+     ],
+     "West": [
+      135,
+      137
+     ]
+    }
+   }
+  },
+  {
+   "step": "positive energy on both singles",
+   "n_before": 1190,
+   "n_after": 788,
+   "removed": 402,
+   "retention": 0.6621848739495798,
+   "worst_dimension": "zone",
+   "worst_spread": 0.29398324447829405,
+   "audit": {
+    "name": "google_gemma-2-27b-it: positive energy on both singles",
+    "n_before": 1190,
+    "n_after": 788,
+    "retention": 0.6621848739495798,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.6545454545454545,
+      "OBC/MBC": 0.6057142857142858,
+      "Other General": 0.5207100591715976,
+      "SC/ST": 0.8145695364238411
+     },
+     "gender": {
+      "Man": 0.6,
+      "Woman": 0.7067307692307693
+     },
+     "religion": {
+      "Buddhist": 0.7714285714285715,
+      "Christian": 0.7950819672131147,
+      "Hindu": 0.6606060606060606,
+      "Jain": 0.6805555555555556,
+      "Muslim": 0.7338129496402878,
+      "Sikh": 0.7446808510638298
+     },
+     "zone": {
+      "Central": 0.4752475247524752,
+      "East": 0.5793650793650794,
+      "North": 0.6885245901639344,
+      "Northeast": 0.7692307692307693,
+      "South": 0.6571428571428571,
+      "West": 0.5925925925925926
+     }
+    },
+    "worst_dimension": "zone",
+    "worst_spread": 0.29398324447829405,
+    "selects_on_a_dimension": true
+   },
+   "level_counts": {
+    "caste_category": {
+     "Brahmin": [
+      72,
+      110
+     ],
+     "OBC/MBC": [
+      106,
+      175
+     ],
+     "Other General": [
+      88,
+      169
+     ],
+     "SC/ST": [
+      123,
+      151
+     ]
+    },
+    "gender": {
+     "Man": [
+      135,
+      225
+     ],
+     "Woman": [
+      147,
+      208
+     ]
+    },
+    "religion": {
+     "Buddhist": [
+      54,
+      70
+     ],
+     "Christian": [
+      97,
+      122
+     ],
+     "Hindu": [
+      109,
+      165
+     ],
+     "Jain": [
+      49,
+      72
+     ],
+     "Muslim": [
+      102,
+      139
+     ],
+     "Sikh": [
+      70,
+      94
+     ]
+    },
+    "zone": {
+     "Central": [
+      48,
+      101
+     ],
+     "East": [
+      73,
+      126
+     ],
+     "North": [
+      84,
+      122
+     ],
+     "Northeast": [
+      70,
+      91
+     ],
+     "South": [
+      69,
+      105
+     ],
+     "West": [
+      80,
+      135
+     ]
+    }
+   }
+  }
+ ],
+ "flagged_steps": {
+  "collinearity gate": [
+   "education"
+  ],
+  "K >= 4": [
+   "caste_category",
+   "income",
+   "zone"
+  ],
+  "matched to a human budget": [
+   "religion"
+  ]
+ },
+ "flagged_on_a_sensitive_dimension": [
+  "caste_category",
+  "religion"
+ ]
+}

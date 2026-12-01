@@ -1,0 +1,72 @@
+{
+  "_amended": "docs/PILOT.md, second review F1, AMENDED, POST-HOC AND LABELLED (2026-11-26, night)",
+  "arm": "gemma27_c",
+  "n_cells": 1202,
+  "n_stems": 22,
+  "means": {
+    "i": {
+      "point": 0.0030443959150992525,
+      "ci": [
+        -0.005362490604473279,
+        0.010590813349578464
+      ],
+      "se": 0.004072291297684311,
+      "mde": 0.01140241563351607,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "ii": {
+      "point": 0.0004366125426931204,
+      "ci": [
+        -0.0028666956639491225,
+        0.004155926125114702
+      ],
+      "se": 0.0017929181688180105,
+      "mde": 0.005020170872690429,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "iii": {
+      "point": -0.004247725278506351,
+      "ci": [
+        -0.012679554206245473,
+        0.0032379116837463586
+      ],
+      "se": 0.004030403886523644,
+      "mde": 0.011285130882266202,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "ii_reference": {
+      "point": -0.010098584260860135,
+      "ci": [
+        -0.012723302804288022,
+        -0.0076975397745722525
+      ],
+      "se": 0.0012902448159051222,
+      "mde": 0.003612685484534342,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii_reference_survey_nearer": {
+      "point": -0.0025464727277426094,
+      "ci": [
+        -0.003657717977858749,
+        -0.0016945194699132388
+      ],
+      "se": 0.0005018054447147057,
+      "mde": 0.0014050552452011759,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": true
+    }
+  },
+  "ii_excludes_reference": true,
+  "reading": "no closer than one of its own singles, while a correct model would be",
+  "_post_amendment_note": "The amendment's reference uses the model's choice of nearer single, but a model equal to the survey would choose the survey's own. Both are reported; the second is the one a correct model scores.",
+  "ii_excludes_reference_survey_nearer": false
+}

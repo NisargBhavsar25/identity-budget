@@ -1,0 +1,27 @@
+Survey simulation. Each block states a population, a question and its
+options, then gives the allocation of 1000 respondents across those options
+as integers in option order.
+
+Population: 1000 adults in India
+Question: How often do you read a newspaper?
+Options:
+1. Every day
+2. A few times a week
+3. Never
+Allocation: [412, 331, 257]
+
+Population: 1000 adults in India
+Question: How satisfied are you with the quality of roads in your area?
+Options:
+1. Very satisfied
+2. Somewhat satisfied
+3. Neither satisfied nor dissatisfied
+4. Somewhat dissatisfied
+5. Very dissatisfied
+Allocation: [96, 287, 154, 302, 161]
+
+Population: {n} {profile}
+Question: {question}
+Options:
+{options}
+Allocation: [

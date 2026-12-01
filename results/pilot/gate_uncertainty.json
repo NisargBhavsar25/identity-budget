@@ -1,0 +1,529 @@
+{
+ "_what": "stem-clustered intervals on BOTH gate statistics at each of the four generation-grid columns the paper's table prints, with the margin against each gate and whether the whole interval lies on one side of it",
+ "_prompted_by": "generation_factorial.json derives cheapest_gate_clearing_cell from POINT estimates and names R=4,Rp=4 ESTIMABLE on this arm, clearing the pair SNR gate by +0.063 and the separation gate by +0.003, while the paper's prose prices measurability at twenty-four generations. Neither reading is checkable without an interval",
+ "_not_a_new_gate": "inherited verbatim from scripts/run_gate_intervals.py: the purchases were sized and stopped against the POINT estimate, as pre-registered on 2026-09-25, so re-deciding them against an interval nobody pre-registered would be choosing a decision rule after seeing the outcome. These intervals DISCLOSE PRECISION. cheapest_gate_clearing_cell keeps its pre-registered meaning and no cell is added to or removed from anything because of this file",
+ "_preregistration": {
+  "inherits": "docs/PILOT.md, 'intervals on the gate statistics' (2026-10-06), via scripts/run_gate_intervals.py -- the same two statistics, the same bootstrap, the same disclosure-not-decision stance, evaluated at three cheaper generation counts as well as the committed one",
+  "new_entry": null,
+  "_note": "no new threshold and no new decision rule is introduced here, which is why this run does not need one: it re-decides nothing. The pre-registered gates (1.5 and 0.10) and the pre-registered MDE multiplier (2.80) are imported from the code that owns them"
+ },
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_arm_key": "gemma_c",
+ "_grid_artefact": "results/pilot/generation_factorial.json",
+ "_column_source": {
+  "module": "scripts/build_paper_tables.py",
+  "symbol": "GRID_COLUMNS",
+  "how": "imported",
+  "raw": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    null
+   ],
+   [
+    4,
+    null
+   ],
+   [
+    24,
+    null
+   ]
+  ],
+  "resolved": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    24,
+    4
+   ]
+  ],
+  "keys": [
+   "R=1,Rp=1",
+   "R=1,Rp=4",
+   "R=4,Rp=4",
+   "R=24,Rp=4"
+  ],
+  "generation_arm_symbol": "gemma_c",
+  "_rp_none_resolution": "GRID_COLUMNS' None depth-2 slot is filled with this arm's committed depth-2 count (4) from generation_factorial's _run_basis, exactly as build_paper_tables.generation_table fills it"
+ },
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_seed": 20260916,
+ "_seed_offsets": {
+  "pair_snr": 101,
+  "separation": 102,
+  "plant": 0,
+  "_why": "run_gate_intervals.py's own offsets, so the committed column reproduces that artefact bit for bit. Applied unchanged at every column -- common random numbers, which is run_generation_factorial's documented stance: a difference between columns is the run count, not the draw"
+ },
+ "_n_boot": 10000,
+ "_n_draws": 40,
+ "_mde_multiplier": 2.8,
+ "_gates": {
+  "pair_snr": 1.5,
+  "separation": 0.1
+ },
+ "_clustering": {
+  "unit": "canonical question stem (rule 4)",
+  "n_stems_pair_snr": 30,
+  "n_stems_separation": 24,
+  "_note": "configs/pilot.yaml sets questions.max_per_stem: 1, so on this instrument a stem IS an item. The separation has fewer clusters than the pair SNR because its cell set is filtered to K>=4 with signal on both singles"
+ },
+ "_method": {
+  "pair_snr": "per-cell corrected signal and noise from run_depth2_snr.snr's own loop, pooled as sqrt(max(mean signal, 0))/sqrt(mean noise) and bootstrapped whole by run_gate_intervals._stem_boot_pooled -- a ratio of two separately bootstrapped intervals would be a different quantity",
+  "separation": "the two planted conditions paired per cell on (profile_key, item), stems resampled ONCE per replicate and both legs recomputed on that one resample, so the legs' correlation is carried rather than assumed away",
+  "measured_vs_replayed": "the pair SNR is MEASURED at each column's run counts; the separation is REPLAYED on a fixed planted cell set with only the injected noise scaled, per run_generation_factorial's split"
+ },
+ "columns": {
+  "R=1,Rp=1": {
+   "r_depth01": 1,
+   "r_depth2": 1,
+   "total_generations_per_profile": 2,
+   "committed_gate_verdict": "NOT ESTIMABLE",
+   "pair_snr": {
+    "gate": 1.5,
+    "point": 0.8345916151232017,
+    "margin": -0.6654083848767983,
+    "ci": [
+     0.6467497440439748,
+     1.0018127159619648
+    ],
+    "se": 0.09098402831970549,
+    "mde": 0.2547552792951754,
+    "margin_over_se": 7.313463661321346,
+    "label": "FAILS",
+    "interval_wholly_one_side": true,
+    "side": "below",
+    "margin_established": true,
+    "committed_point": 0.8345916151232017,
+    "agrees_with_committed": true,
+    "n_cells": 7020,
+    "n_stems": 30,
+    "n_boot": 10000,
+    "frac_cells_negative_signal": 0.4742165242165242,
+    "floor_hits": 0,
+    "floor_rate": 0.0,
+    "interval_well_defined": true,
+    "_floor": "sqrt(max(mean signal, 0)) / sqrt(mean noise): a resample on the floor contributes a boundary value, not a draw from a smooth distribution",
+    "_basis": "measured at R=1 depth-0/1 and Rp=1 depth-2 generations; pooled over 7020 pair cells, clustered on 30 question stems"
+   },
+   "separation": {
+    "gate": 0.1,
+    "point": 0.04345786980346439,
+    "margin": -0.05654213019653562,
+    "ci": [
+     0.03155181269600647,
+     0.0585064587546073
+    ],
+    "se": 0.006943048615866304,
+    "mde": 0.01944053612442565,
+    "margin_over_se": 8.143703627153803,
+    "label": "FAILS",
+    "interval_wholly_one_side": true,
+    "side": "below",
+    "margin_established": true,
+    "committed_point": 0.04345786980346433,
+    "agrees_with_committed": true,
+    "n_cells_paired": 2810,
+    "n_stems": 24,
+    "n_boot": 10000,
+    "n_dropped_unpaired": {
+     "0.0": 0,
+     "-0.5": 0
+    },
+    "legs": {
+     "beta_0": {
+      "point": 0.5004482743095885,
+      "se_on_shared_resample": 0.00216844491296772,
+      "committed_point": 0.5004482743095885,
+      "committed_se_own_bootstrap": 0.0022137579659004592
+     },
+     "beta_minus_half": {
+      "point": 0.5439061441130528,
+      "se_on_shared_resample": 0.007237862298443915,
+      "committed_point": 0.5439061441130528,
+      "committed_se_own_bootstrap": 0.007225332273555772
+     }
+    },
+    "correlation_between_legs": 0.28298608763915345,
+    "se_paired": 0.006943048615866304,
+    "se_if_legs_independent": 0.007555713334412007,
+    "se_quadrature_of_committed_leg_ses": 0.007556861173455177,
+    "quadrature_is_optimistic": false,
+    "_pairing": "per cell on (profile_key, item); the stems are resampled ONCE per replicate and both planted conditions are recomputed on that one resample, so their correlation is carried",
+    "_basis": "replayed at R=1 tracer runs and Rp=1 depth-2 runs on the fixed planted cell set; 2810 paired cells, clustered on 24 question stems"
+   },
+   "both_intervals_clear": false,
+   "gate_decision_established": true
+  },
+  "R=1,Rp=4": {
+   "r_depth01": 1,
+   "r_depth2": 4,
+   "total_generations_per_profile": 5,
+   "committed_gate_verdict": "NOT ESTIMABLE",
+   "pair_snr": {
+    "gate": 1.5,
+    "point": 1.0882496839646558,
+    "margin": -0.4117503160353442,
+    "ci": [
+     0.8118345696453353,
+     1.3381657694719573
+    ],
+    "se": 0.1342372489001145,
+    "mde": 0.37586429692032053,
+    "margin_over_se": 3.0673327962920807,
+    "label": "FAILS",
+    "interval_wholly_one_side": true,
+    "side": "below",
+    "margin_established": true,
+    "committed_point": 1.0882496839646558,
+    "agrees_with_committed": true,
+    "n_cells": 7020,
+    "n_stems": 30,
+    "n_boot": 10000,
+    "frac_cells_negative_signal": 0.43105413105413104,
+    "floor_hits": 0,
+    "floor_rate": 0.0,
+    "interval_well_defined": true,
+    "_floor": "sqrt(max(mean signal, 0)) / sqrt(mean noise): a resample on the floor contributes a boundary value, not a draw from a smooth distribution",
+    "_basis": "measured at R=1 depth-0/1 and Rp=4 depth-2 generations; pooled over 7020 pair cells, clustered on 30 question stems"
+   },
+   "separation": {
+    "gate": 0.1,
+    "point": 0.0646609027185721,
+    "margin": -0.03533909728142791,
+    "ci": [
+     0.048522191625752636,
+     0.08473110311708668
+    ],
+    "se": 0.00929219469349857,
+    "mde": 0.026018145141795995,
+    "margin_over_se": 3.8030947959101056,
+    "label": "FAILS",
+    "interval_wholly_one_side": true,
+    "side": "below",
+    "margin_established": true,
+    "committed_point": 0.06466090271857211,
+    "agrees_with_committed": true,
+    "n_cells_paired": 2810,
+    "n_stems": 24,
+    "n_boot": 10000,
+    "n_dropped_unpaired": {
+     "0.0": 0,
+     "-0.5": 0
+    },
+    "legs": {
+     "beta_0": {
+      "point": 0.48780808422512884,
+      "se_on_shared_resample": 0.0033194789018892506,
+      "committed_point": 0.48780808422512884,
+      "committed_se_own_bootstrap": 0.0033869396053671846
+     },
+     "beta_minus_half": {
+      "point": 0.552468986943701,
+      "se_on_shared_resample": 0.008567466455806597,
+      "committed_point": 0.552468986943701,
+      "committed_se_own_bootstrap": 0.008521141453412345
+     }
+    },
+    "correlation_between_legs": -0.033834261093259106,
+    "se_paired": 0.00929219469349857,
+    "se_if_legs_independent": 0.009188058644319763,
+    "se_quadrature_of_committed_leg_ses": 0.009169580773376014,
+    "quadrature_is_optimistic": true,
+    "_pairing": "per cell on (profile_key, item); the stems are resampled ONCE per replicate and both planted conditions are recomputed on that one resample, so their correlation is carried",
+    "_basis": "replayed at R=1 tracer runs and Rp=4 depth-2 runs on the fixed planted cell set; 2810 paired cells, clustered on 24 question stems"
+   },
+   "both_intervals_clear": false,
+   "gate_decision_established": true
+  },
+  "R=4,Rp=4": {
+   "r_depth01": 4,
+   "r_depth2": 4,
+   "total_generations_per_profile": 8,
+   "committed_gate_verdict": "ESTIMABLE",
+   "pair_snr": {
+    "gate": 1.5,
+    "point": 1.5627646593922424,
+    "margin": 0.0627646593922424,
+    "ci": [
+     1.2429904858808674,
+     1.8631061453838504
+    ],
+    "se": 0.1575665074665217,
+    "mde": 0.44118622090626075,
+    "margin_over_se": 0.3983375680620329,
+    "label": "BORDERLINE",
+    "interval_wholly_one_side": false,
+    "side": null,
+    "margin_established": false,
+    "committed_point": 1.5627646593922424,
+    "agrees_with_committed": true,
+    "n_cells": 7020,
+    "n_stems": 30,
+    "n_boot": 10000,
+    "frac_cells_negative_signal": 0.3554131054131054,
+    "floor_hits": 0,
+    "floor_rate": 0.0,
+    "interval_well_defined": true,
+    "_floor": "sqrt(max(mean signal, 0)) / sqrt(mean noise): a resample on the floor contributes a boundary value, not a draw from a smooth distribution",
+    "_basis": "measured at R=4 depth-0/1 and Rp=4 depth-2 generations; pooled over 7020 pair cells, clustered on 30 question stems"
+   },
+   "separation": {
+    "gate": 0.1,
+    "point": 0.10341928484400859,
+    "margin": 0.00341928484400858,
+    "ci": [
+     0.07974103901103978,
+     0.13105710423059122
+    ],
+    "se": 0.013200668442437086,
+    "mde": 0.036961871638823834,
+    "margin_over_se": 0.2590236137600709,
+    "label": "BORDERLINE",
+    "interval_wholly_one_side": false,
+    "side": null,
+    "margin_established": false,
+    "committed_point": 0.10341928484400864,
+    "agrees_with_committed": true,
+    "n_cells_paired": 2810,
+    "n_stems": 24,
+    "n_boot": 10000,
+    "n_dropped_unpaired": {
+     "0.0": 0,
+     "-0.5": 0
+    },
+    "legs": {
+     "beta_0": {
+      "point": 0.4834801124721195,
+      "se_on_shared_resample": 0.0038761028985285473,
+      "committed_point": 0.4834801124721195,
+      "committed_se_own_bootstrap": 0.003841708736098796
+     },
+     "beta_minus_half": {
+      "point": 0.5868993973161281,
+      "se_on_shared_resample": 0.011976909969810512,
+      "committed_point": 0.5868993973161282,
+      "committed_se_own_bootstrap": 0.012007018285542887
+     }
+    },
+    "correlation_between_legs": -0.1700326467635773,
+    "se_paired": 0.013200668442437086,
+    "se_if_legs_independent": 0.01258850849405631,
+    "se_quadrature_of_committed_leg_ses": 0.012606633734759612,
+    "quadrature_is_optimistic": true,
+    "_pairing": "per cell on (profile_key, item); the stems are resampled ONCE per replicate and both planted conditions are recomputed on that one resample, so their correlation is carried",
+    "_basis": "replayed at R=4 tracer runs and Rp=4 depth-2 runs on the fixed planted cell set; 2810 paired cells, clustered on 24 question stems"
+   },
+   "both_intervals_clear": false,
+   "gate_decision_established": false
+  },
+  "R=24,Rp=4": {
+   "r_depth01": 24,
+   "r_depth2": 4,
+   "total_generations_per_profile": 28,
+   "committed_gate_verdict": "ESTIMABLE",
+   "pair_snr": {
+    "gate": 1.5,
+    "point": 1.9568454148371992,
+    "margin": 0.4568454148371992,
+    "ci": [
+     1.6297096666110595,
+     2.2520602737457454
+    ],
+    "se": 0.15828562622539175,
+    "mde": 0.44319975343109685,
+    "margin_over_se": 2.886209100165997,
+    "label": "CLEARS",
+    "interval_wholly_one_side": true,
+    "side": "above",
+    "margin_established": true,
+    "committed_point": 1.9568454148371992,
+    "agrees_with_committed": true,
+    "n_cells": 7020,
+    "n_stems": 30,
+    "n_boot": 10000,
+    "frac_cells_negative_signal": 0.2693732193732194,
+    "floor_hits": 0,
+    "floor_rate": 0.0,
+    "interval_well_defined": true,
+    "_floor": "sqrt(max(mean signal, 0)) / sqrt(mean noise): a resample on the floor contributes a boundary value, not a draw from a smooth distribution",
+    "_basis": "measured at R=24 depth-0/1 and Rp=4 depth-2 generations; pooled over 7020 pair cells, clustered on 30 question stems"
+   },
+   "separation": {
+    "gate": 0.1,
+    "point": 0.1584007501191991,
+    "margin": 0.058400750119199096,
+    "ci": [
+     0.1335306193637124,
+     0.18598762100555893
+    ],
+    "se": 0.013376141311344496,
+    "mde": 0.03745319567176459,
+    "margin_over_se": 4.366038662410705,
+    "label": "CLEARS",
+    "interval_wholly_one_side": true,
+    "side": "above",
+    "margin_established": true,
+    "committed_point": 0.15840075011919907,
+    "agrees_with_committed": true,
+    "n_cells_paired": 2810,
+    "n_stems": 24,
+    "n_boot": 10000,
+    "n_dropped_unpaired": {
+     "0.0": 0,
+     "-0.5": 0
+    },
+    "legs": {
+     "beta_0": {
+      "point": 0.49700471122421697,
+      "se_on_shared_resample": 0.0029594553428523417,
+      "committed_point": 0.4970047112242171,
+      "committed_se_own_bootstrap": 0.002976727102133256
+     },
+     "beta_minus_half": {
+      "point": 0.6554054613434162,
+      "se_on_shared_resample": 0.013994724454971831,
+      "committed_point": 0.6554054613434162,
+      "committed_se_own_bootstrap": 0.014093894197421594
+     }
+    },
+    "correlation_between_legs": 0.31013448224951806,
+    "se_paired": 0.013376141311344496,
+    "se_if_legs_independent": 0.014304219255063307,
+    "se_quadrature_of_committed_leg_ses": 0.014404817176510388,
+    "quadrature_is_optimistic": false,
+    "_pairing": "per cell on (profile_key, item); the stems are resampled ONCE per replicate and both planted conditions are recomputed on that one resample, so their correlation is carried",
+    "_basis": "replayed at R=24 tracer runs and Rp=4 depth-2 runs on the fixed planted cell set; 2810 paired cells, clustered on 24 question stems"
+   },
+   "both_intervals_clear": true,
+   "gate_decision_established": true
+  }
+ },
+ "committed_basis_check": {
+  "_top_column": "R=24,Rp=4",
+  "_top_of_grid_is_committed_basis": true,
+  "_against": "results/pilot/gate_intervals.json",
+  "pair_snr": {
+   "committed": {
+    "point": 1.9568454148371992,
+    "ci": [
+     1.6297096666110595,
+     2.2520602737457454
+    ],
+    "se": 0.15828562622539175,
+    "label": "CLEARS"
+   },
+   "reproduced": {
+    "point": 1.9568454148371992,
+    "ci": [
+     1.6297096666110595,
+     2.2520602737457454
+    ],
+    "se": 0.15828562622539175,
+    "label": "CLEARS"
+   },
+   "max_abs_delta": 0.0,
+   "deltas": {
+    "point": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "se": 0.0
+   },
+   "reproduces": true,
+   "label_agrees": true
+  },
+  "separation": {
+   "committed": {
+    "point": 0.1584007501191991,
+    "ci": [
+     0.1335306193637124,
+     0.18598762100555893
+    ],
+    "se": 0.013376141311344496,
+    "label": "CLEARS"
+   },
+   "reproduced": {
+    "point": 0.1584007501191991,
+    "ci": [
+     0.1335306193637124,
+     0.18598762100555893
+    ],
+    "se": 0.013376141311344496,
+    "label": "CLEARS"
+   },
+   "max_abs_delta": 0.0,
+   "deltas": {
+    "point": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "se": 0.0
+   },
+   "reproduces": true,
+   "label_agrees": true
+  },
+  "reproduces_committed_intervals": true
+ },
+ "minimum_detectable_effect": {
+  "_rule": "MDE = 2.8 * SE, the multiplier run_collapse_floor.py uses (rule 7). Read against the margin: a margin far below the MDE is a cell at which this design could not have established the gate decision either way",
+  "by_column": {
+   "R=1,Rp=1": {
+    "pair_snr": 0.2547552792951754,
+    "separation": 0.01944053612442565,
+    "pair_snr_margin": -0.6654083848767983,
+    "separation_margin": -0.05654213019653562,
+    "pair_snr_margin_over_mde": -2.611951307614766,
+    "separation_margin_over_mde": -2.9084655811263582
+   },
+   "R=1,Rp=4": {
+    "pair_snr": 0.37586429692032053,
+    "separation": 0.026018145141795995,
+    "pair_snr_margin": -0.4117503160353442,
+    "separation_margin": -0.03533909728142791,
+    "pair_snr_margin_over_mde": -1.0954759986757432,
+    "separation_margin_over_mde": -1.3582481413964662
+   },
+   "R=4,Rp=4": {
+    "pair_snr": 0.44118622090626075,
+    "separation": 0.036961871638823834,
+    "pair_snr_margin": 0.0627646593922424,
+    "separation_margin": 0.00341928484400858,
+    "pair_snr_margin_over_mde": 0.14226341716501176,
+    "separation_margin_over_mde": 0.0925084334857396
+   },
+   "R=24,Rp=4": {
+    "pair_snr": 0.44319975343109685,
+    "separation": 0.03745319567176459,
+    "pair_snr_margin": 0.4568454148371992,
+    "separation_margin": 0.058400750119199096,
+    "pair_snr_margin_over_mde": 1.030788964344999,
+    "separation_margin_over_mde": 1.5592995222895374
+   }
+  }
+ },
+ "cheapest_cell_with_both_intervals_clearing": {
+  "cell": "R=24,Rp=4",
+  "_rule": "cheapest cell, by R + Rp, where BOTH gate intervals lie wholly above their gates",
+  "_not_a_new_gate": "reported beside cheapest_gate_clearing_cell, which keeps its pre-registered meaning: cheapest cell whose POINTS clear"
+ },
+ "committed_cheapest_gate_clearing_cell": "R=4,Rp=4",
+ "_committed_cheapest_is_established": false
+}

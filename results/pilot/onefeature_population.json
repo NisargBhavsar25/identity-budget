@@ -1,0 +1,144 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: work for the second review of the rewrite (2026-11-26, night)', block F2",
+ "_basis": "primary 'headline_survey_cells': human_contest_cells.csv, insert-defect items dropped, K >= 4 (question_set.json k): the committed plant's cell set restricted to the 22 headline stems, arm-independent; secondary 'common_to_six_arms': the (profile, item) cells every reported arm's headline CSV (planted_replay.ARMS) contains. Cells are scored whether or not the real survey identifies them, as in run_dependence_bound; the budget is the median over cells the synthetic population identifies",
+ "_variants": {
+  "collapse": "run_dependence_bound.collapse_population",
+  "mixture": "equal mixture of the four one-feature distributions Pi(mu + e_d), the '(missing)' level's effect included as in collapse"
+ },
+ "_streams": "derive_seed(20260916, 'onefeature_population', variant): the draw, then the primary-basis bootstrap, then the secondary; the survey's own budget on derive_seed(20260916, 'onefeature_population', 'human')",
+ "_data_basis": {
+  "cells_source": "results/pilot/human_contest_cells.csv",
+  "cells_sha256": "b6769d3afdf07a4e1df27fdf2c417b1e3352b729bbd0ce93d538e8445f308ce5",
+  "arm_csvs": {
+   "gemma_c": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+   "gemma27_c": "results/pilot/depth2_budget_cells_gemma27_c_r4.csv",
+   "mistral_c": "results/pilot/depth2_budget_cells_mistral_c_rerun.csv",
+   "mistral24_c": "results/pilot/depth2_budget_cells_mistral24_c.csv",
+   "qwen7_c": "results/pilot/depth2_budget_cells_qwen7_c_rerun.csv",
+   "qwen32_c": "results/pilot/depth2_budget_cells_qwen32_c.csv"
+  },
+  "items_dropped": [
+   "Q29a",
+   "Q30a",
+   "Q37a"
+  ],
+  "min_k": 4,
+  "n_items": 22,
+  "collinearity_gate": 0.95,
+  "n_boot": 10000,
+  "seed": 20260916
+ },
+ "clipped_component_distributions": {
+  "collapse": 302,
+  "mixture": 488
+ },
+ "bases": {
+  "headline_survey_cells": {
+   "n_cells": 2002,
+   "n_stems": 22,
+   "collapse": {
+    "point": 1.705066375504062,
+    "estimator": "median",
+    "ci": [
+     1.6245607280451397,
+     1.8229874878119576
+    ],
+    "se": 0.05138889762307699,
+    "mde": 0.14388891334461557,
+    "n_cells": 2002,
+    "n_identified": 1569,
+    "n_stems": 22,
+    "noise_free_point": 1.1408082434249014
+   },
+   "mixture": {
+    "point": 1.6937718423099986,
+    "estimator": "median",
+    "ci": [
+     1.6305391505214821,
+     1.7720530208941976
+    ],
+    "se": 0.04092624997188661,
+    "mde": 0.1145934999212825,
+    "n_cells": 2002,
+    "n_identified": 1721,
+    "n_stems": 22,
+    "noise_free_point": 1.9653738876094464
+   },
+   "survey_observed": {
+    "point": 1.7557547220616483,
+    "estimator": "median",
+    "ci": [
+     1.6567810255747903,
+     1.8147714868666405
+    ],
+    "se": 0.04110293888137411,
+    "mde": 0.1150882288678475,
+    "n_cells": 2002,
+    "n_identified": 1598,
+    "n_stems": 22
+   }
+  },
+  "common_to_six_arms": {
+   "n_cells": 414,
+   "n_stems": 21,
+   "collapse": {
+    "point": 1.732443883545479,
+    "estimator": "median",
+    "ci": [
+     1.5136817844741228,
+     1.9545172925878864
+    ],
+    "se": 0.10202208861196756,
+    "mde": 0.28566184811350914,
+    "n_cells": 414,
+    "n_identified": 355,
+    "n_stems": 21,
+    "noise_free_point": 1.0587420873211635
+   },
+   "mixture": {
+    "point": 1.715947695555342,
+    "estimator": "median",
+    "ci": [
+     1.5112516843245904,
+     1.9201911461314518
+    ],
+    "se": 0.1140639868669701,
+    "mde": 0.31937916322751625,
+    "n_cells": 414,
+    "n_identified": 392,
+    "n_stems": 21,
+    "noise_free_point": 1.9535137596196075
+   },
+   "survey_observed": {
+    "point": 1.7490911334404693,
+    "estimator": "median",
+    "ci": [
+     1.5923899515468707,
+     1.9973631184760696
+    ],
+    "se": 0.10698307181504838,
+    "mde": 0.29955260108213544,
+    "n_cells": 414,
+    "n_identified": 414,
+    "n_stems": 21
+   }
+  }
+ },
+ "committed_27_stems": {
+  "source": "results/pilot/dependence_bound.json: plants/collapse",
+  "collapse": {
+   "point": 1.6006172160256829,
+   "estimator": "median",
+   "ci": [
+    1.505348601897069,
+    1.7154043461376274
+   ],
+   "se": 0.05460841216137762,
+   "mde": 0.15290355405185732,
+   "n_cells": 2457,
+   "n_identified": 1797,
+   "n_stems": 27
+  },
+  "noise_free_collapse": 1.130797638854154
+ }
+}

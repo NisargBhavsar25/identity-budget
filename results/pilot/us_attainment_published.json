@@ -1,0 +1,95 @@
+{
+ "_what": "the source study's PUBLISHED US attainment figures (Kish effective n, nested singles), read from its repository at a pinned commit, beside our own recomputation",
+ "_why": "the paper cites the published note rather than a personal communication; the figures it quotes beside ours must be the note's, and this records exactly what was read",
+ "_prompted_by": "docs/external/rennard-reply-2026-10-24.md: the communicated 82.8 / 85.1 corrected to 82.9 / 84.9 and published",
+ "source": {
+  "repository": "https://github.com/VRennard/Intersectionality-and-Synthetic-Identities",
+  "commit": "f0fe43c7fa6d702bd8ee087430de9d4ea801b785",
+  "note": "https://github.com/VRennard/Intersectionality-and-Synthetic-Identities/blob/f0fe43c7fa6d702bd8ee087430de9d4ea801b785/verification/HUMAN_CEILING_KISH_NESTED.md",
+  "json": "https://github.com/VRennard/Intersectionality-and-Synthetic-Identities/blob/f0fe43c7fa6d702bd8ee087430de9d4ea801b785/verification/human_ceiling_kish_nested.json",
+  "note_sha256": "9861e5167fdabf674ddaa0f2b22095e6aec3d52eb20aba43cc45b54962a46bdc",
+  "json_sha256": "5c5ba276da115a338b893123c6a4cc730263dc8cb692131138c0caf81f16a238",
+  "note_bytes": 2553,
+  "json_bytes": 1465,
+  "published_field": "human_over_both"
+ },
+ "his_json": {
+  "n100": {
+   "human": 0.4444777657633304,
+   "base": 0.4940486247212273,
+   "kish": 0.4134495167939447,
+   "nested": 0.5465634925998514,
+   "both": 0.5364558694329932,
+   "cells": 236752,
+   "human_over_base": 0.899664007797071,
+   "human_over_kish": 1.0750472493231855,
+   "human_over_nested": 0.8132225656877897,
+   "human_over_both": 0.8285448833528861
+  },
+  "n200": {
+   "human": 0.47773516529178955,
+   "base": 0.5254051402919598,
+   "kish": 0.44146838236796754,
+   "nested": 0.5683340031743653,
+   "both": 0.5624416727406489,
+   "cells": 146801,
+   "human_over_base": 0.9092700635291068,
+   "human_over_kish": 1.0821503518084186,
+   "human_over_nested": 0.8405887429283727,
+   "human_over_both": 0.8493950367580267
+  },
+  "neff_over_n_median": 0.5324839319248681,
+  "note": "Human additivity contest: published reference vs three variants.\nScratch reimplementation of the human side of human_and_llm_steering_contest()\nin code/verification/human_additivity_calibration.py (weighted basis).\nVariants of the additive-truth reference draw:\n  base   : multinomial at the cell's RAW n (published construction)\n  kish   : multinomial at the Kish effective n of the pair cell on that question\n  nested : synthetic singles inherit the synthetic pair draw in proportion to the\n           pair's weight share inside each single (real singles inherit the real pair)\n  both   : kish + nested\nReal human shares are recomputed for verification against the published 44.4% / 47.8%.\n"
+ },
+ "note_simulation_noise_points": 0.1,
+ "_note_simulation_noise": "the note reports a second independent run at 83.0 / 84.8, so about 0.1 points of Monte Carlo noise on its attainment",
+ "comparison": {
+  "per_gate": {
+   "100": {
+    "published_attainment": 0.8285448833528861,
+    "published_ceiling_kish_nested": 0.5364558694329932,
+    "published_real_share": 0.4444777657633304,
+    "published_cells": 236752,
+    "ours_attainment": 0.8294971523798116,
+    "ours_ci_wave_cluster": [
+     0.825253638843212,
+     0.8335813943214768
+    ],
+    "ours_ceiling_kish_nested": 0.5358400140231129,
+    "ours_real_share": 0.4444777657633304,
+    "ours_cells": 236752,
+    "cells_agree": true,
+    "difference_points": 0.09522690269254674,
+    "within_tolerance": true,
+    "published_inside_our_interval": true,
+    "communicated_attainment": 0.828,
+    "published_minus_communicated_points": 0.054488335288616074
+   },
+   "200": {
+    "published_attainment": 0.8493950367580267,
+    "published_ceiling_kish_nested": 0.5624416727406489,
+    "published_real_share": 0.47773516529178955,
+    "published_cells": 146801,
+    "ours_attainment": 0.8312195401779123,
+    "ours_ci_wave_cluster": [
+     0.825529817991044,
+     0.8364271061489165
+    ],
+    "ours_ceiling_kish_nested": 0.5747400562666467,
+    "ours_real_share": 0.47773516529178955,
+    "ours_cells": 146801,
+    "cells_agree": true,
+    "difference_points": -1.8175496580114414,
+    "within_tolerance": true,
+    "published_inside_our_interval": false,
+    "communicated_attainment": 0.851,
+    "published_minus_communicated_points": -0.1604963241973234
+   }
+  },
+  "tolerance_points": 2.0,
+  "primary_basis": "his14",
+  "registered_outcome_against_published": 1,
+  "registered_outcome_as_judged": 1
+ },
+ "_ours": "results/pilot/us_attainment.json"
+}

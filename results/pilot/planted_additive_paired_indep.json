@@ -1,0 +1,229 @@
+{
+ "_preregistered": "docs/PILOT.md, 'Item 21 -- calibration linearity, and plant reliability' (2026-10-09), limb (b)",
+ "_supersedes": "results/pilot/planted_additive.json results/depth0/calibration/gap_deattenuated, which is a difference of medians; this is per cell then aggregated",
+ "_basis": "depth0/independent-half",
+ "_calibration": {
+  "model": {
+   "slope": 0.3500527992920841,
+   "intercept": 0.5171749597305606,
+   "_basis": "plant truth on depth-0/1 runs 0-11, scored on runs 12-23",
+   "_points": {
+    "collapse": {
+     "planted_budget": 1.0,
+     "planted_alpha": 1.0,
+     "planted_beta": 0.0,
+     "recovered": 0.8672277590226447,
+     "bias": -0.1327722409773553,
+     "n_fits": 28950,
+     "n_stems": 22,
+     "clip_rate": 0.0
+    },
+    "additive": {
+     "planted_budget": 2.0,
+     "planted_alpha": 1.0,
+     "planted_beta": 1.0,
+     "recovered": 1.2172805583147288,
+     "bias": -0.7827194416852712,
+     "n_fits": 28950,
+     "n_stems": 22,
+     "clip_rate": 0.004088307440719542
+    }
+   }
+  },
+  "human": {
+   "slope": 0.8828226898787279,
+   "intercept": -0.012215156355726675,
+   "measured": 1.7433,
+   "deattenuated": 1.9885251891258926,
+   "_basis": "UNCHANGED: the human instrument is one sample of respondents and has no run index to split"
+  }
+ },
+ "_n_cells": 1223,
+ "model_budget": {
+  "measured": {
+   "point": 0.9212078697111583,
+   "ci": [
+    0.8331300896513224,
+    1.0326828345436376
+   ],
+   "se": 0.04954776795963794,
+   "mde": 0.13873375028698623,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 1.1542056249733703,
+   "ci": [
+    0.9025891283669499,
+    1.472336161183021
+   ],
+   "se": 0.14081143049078995,
+   "mde": 0.39427200537421186,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "human_budget": {
+  "measured": {
+   "point": 1.7433489927023669,
+   "ci": [
+    1.6076910956687849,
+    1.8147714868666405
+   ],
+   "se": 0.05125350274985836,
+   "mde": 0.1435098076996034,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 1.988580684643768,
+   "ci": [
+    1.8345737067224026,
+    2.0694831070476196
+   ],
+   "se": 0.05871963313471252,
+   "mde": 0.16441497277719505,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "gap": {
+  "measured": {
+   "point": 0.8319441265313342,
+   "ci": [
+    0.6596141296143123,
+    0.9859531720332269
+   ],
+   "se": 0.0854419193651599,
+   "mde": 0.23923737422244767,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 0.8003064763277304,
+   "ci": [
+    0.47860625396962697,
+    1.1065540948026409
+   ],
+   "se": 0.15795326271079455,
+   "mde": 0.4422691355902247,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "gap_in_mdes_deattenuated": 1.8095462964190154,
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, weakness 6",
+ "_arm": "google_gemma-2-9b-it",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_reps": 25,
+ "_runs": {
+  "plant_truth": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "scoring": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "disjoint": true
+ },
+ "_headline_note": "A DISCLOSED SENSITIVITY, NOT THE HEADLINE. The committed basis stays in results/pilot/planted_additive_paired.json: each half here has half the runs, so switching the headline onto this basis would halve the effective run count behind it.",
+ "_human_side_note": "The human limb of the calibration is the committed one. The human instrument is one sample of respondents and has no run index to split, so the gap moves through the model limb alone.",
+ "independent_half": {
+  "committed_gap_deattenuated": {
+   "point": 0.9857724186948249,
+   "ci": [
+    0.8015074170316692,
+    1.1586501130212392
+   ],
+   "se": 0.09703794876618352,
+   "mde": 0.27170625654531383,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "independent_gap_deattenuated": {
+   "point": 0.8003064763277304,
+   "ci": [
+    0.47860625396962697,
+    1.1065540948026409
+   ],
+   "se": 0.15795326271079455,
+   "mde": 0.4422691355902247,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "gap_movement": -0.18546594236709446,
+  "gate": 0.25,
+  "predicted_direction": "down",
+  "_prediction": "pre-registered: treating noisy vectors as truth biases the de-attenuated gap UPWARD, towards our own conclusion, so removing the shared noise should move it DOWN",
+  "direction_as_predicted": true,
+  "_brackets_rather_than_replaces": "The two bases err in OPPOSITE directions and neither is the deployed pipeline. The committed plant's regressor differs from its own truth by one 24-run noise draw, which is the real pipeline's error -- but the truth is that same estimate, so the shared term makes the plant too reliable and the correction too small. Here truth and regressor are two independent 12-run means, so they differ by sqrt(2) times a 12-run noise -- TWICE the deployed pipeline's error -- and the correction is correspondingly too large. The honest reading is a bracket: the committed gap under-corrects, this one over-corrects, and the pre-registered question is only whether the bracket is wider than the 0.25 the paper can resolve.",
+  "model_calibration_committed": {
+   "slope": 0.8640646028292623,
+   "intercept": 0.05591550453271443,
+   "measured": 0.9212,
+   "deattenuated": 1.001411807212133
+  },
+  "model_calibration_independent": {
+   "slope": 0.3500527992920841,
+   "intercept": 0.5171749597305606
+  },
+  "model_plant_points": {
+   "collapse": {
+    "planted_budget": 1.0,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.0,
+    "recovered": 0.8672277590226447,
+    "bias": -0.1327722409773553,
+    "n_fits": 28950,
+    "n_stems": 22,
+    "clip_rate": 0.0
+   },
+   "additive": {
+    "planted_budget": 2.0,
+    "planted_alpha": 1.0,
+    "planted_beta": 1.0,
+    "recovered": 1.2172805583147288,
+    "bias": -0.7827194416852712,
+    "n_fits": 28950,
+    "n_stems": 22,
+    "clip_rate": 0.004088307440719542
+   }
+  },
+  "verdict": "WITHIN TOLERANCE"
+ }
+}

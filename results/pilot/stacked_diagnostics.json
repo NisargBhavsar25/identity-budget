@@ -1,0 +1,318 @@
+{
+ "_preregistered": "docs/PILOT.md, 'the three diagnostics that decide whether the stacked split can be quoted' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answer 3; Phase A item 3 of docs/reviews/2026-10-06-answers-plan.md",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_n_stems": 22,
+ "_n_cells": 1223,
+ "_thresholds": {
+  "cross_moment_tolerance": 0.05,
+  "budget_move_to_explain": 0.18,
+  "fold_shortfall_to_explain": 0.107
+ },
+ "_reproduces_committed": {
+  "model_budget": 1.0987436960668304,
+  "human_budget": 2.1608476423843106,
+  "n_pairs": 87
+ },
+ "diagnostic_1_cross_moment": {
+  "_source": "results/pilot/estimator_2x2.json",
+  "_what": "the planted budget the stacked estimator recovers under both corrections. If the numerator correction were missing, the full correction would overshoot and the naive one would undershoot",
+  "collapse": {
+   "truth": 1.0,
+   "shared_baseline": {
+    "recovered": 1.0039948900379039,
+    "bias": 0.003994890037903875
+   },
+   "naive": {
+    "recovered": 1.0586820907136039,
+    "bias": 0.05868209071360386
+   }
+  },
+  "additive": {
+   "truth": 2.0,
+   "shared_baseline": {
+    "recovered": 2.0055547142378294,
+    "bias": 0.0055547142378293834
+   },
+   "naive": {
+    "recovered": 2.0034007036296586,
+    "bias": 0.003400703629658608
+   }
+  },
+  "worst_abs_bias_full_correction": 0.0055547142378293834,
+  "tolerance": 0.05,
+  "verdict": "CROSS-MOMENT PRESENT"
+ },
+ "diagnostic_2_lambda": {
+  "lambda_hat": {
+   "median": 1.073209725424267,
+   "q25": 0.8411154462678907,
+   "q75": 1.5861795252653113,
+   "share_below_one": 0.4065934065934066,
+   "min": 0.37870369493317874,
+   "max": 3.796316161495645,
+   "n_pairs": 91
+  },
+  "lambda_hat_on_plants": {
+   "collapse": 0.8607513528389076,
+   "additive": 0.8765206866186042
+  },
+  "planted_bias": {
+   "ols": {
+    "by_plant": {
+     "collapse": {
+      "recovered": 0.9473666935840441,
+      "truth": 1.0,
+      "bias": -0.05263330641595587
+     },
+     "additive": {
+      "recovered": 1.7731037979670927,
+      "truth": 2.0,
+      "bias": -0.22689620203290728
+     }
+    },
+    "total_abs_bias": 0.27952950844886315
+   },
+   "current": {
+    "by_plant": {
+     "collapse": {
+      "recovered": 1.0054222787607245,
+      "truth": 1.0,
+      "bias": 0.0054222787607245415
+     },
+     "additive": {
+      "recovered": 2.0106924900865746,
+      "truth": 2.0,
+      "bias": 0.01069249008657458
+     }
+    },
+    "total_abs_bias": 0.01611476884729912
+   },
+   "ml": {
+    "by_plant": {
+     "collapse": {
+      "recovered": 1.0022707533212771,
+      "truth": 1.0,
+      "bias": 0.0022707533212771303
+     },
+     "additive": {
+      "recovered": 1.9888417432420953,
+      "truth": 2.0,
+      "bias": -0.011158256757904716
+     }
+    },
+    "total_abs_bias": 0.013429010079181847
+   },
+   "fuller_1": {
+    "by_plant": {
+     "collapse": {
+      "recovered": 1.0009727444867016,
+      "truth": 1.0,
+      "bias": 0.0009727444867015933
+     },
+     "additive": {
+      "recovered": 1.9856828506351907,
+      "truth": 2.0,
+      "bias": -0.014317149364809323
+     }
+    },
+    "total_abs_bias": 0.015289893851510916
+   },
+   "fuller_4": {
+    "by_plant": {
+     "collapse": {
+      "recovered": 0.994567771788555,
+      "truth": 1.0,
+      "bias": -0.005432228211444956
+     },
+     "additive": {
+      "recovered": 1.9706227321057266,
+      "truth": 2.0,
+      "bias": -0.029377267894273418
+     }
+    },
+    "total_abs_bias": 0.034809496105718374
+   }
+  },
+  "chosen_setting": "ml",
+  "_choice_rule": "the setting with the smallest summed |bias| on the collapse and additive anchors, chosen before its effect on any real budget was read",
+  "real_model": {
+   "ols": {
+    "n_pairs": 91,
+    "budget": 0.9875798628542454,
+    "alpha": 0.647954206438192,
+    "beta": 0.3711853537838317,
+    "absdiff": 0.4691856563754555,
+    "signed_diff": 0.26346050760463047
+   },
+   "current": {
+    "n_pairs": 91,
+    "budget": 1.0987436960668304,
+    "alpha": 0.7347299576699778,
+    "beta": 0.39725959358092455,
+    "absdiff": 0.5508268080456376,
+    "signed_diff": 0.29321412123828094
+   },
+   "ml": {
+    "n_pairs": 91,
+    "budget": 1.1120518152764356,
+    "alpha": 0.7527303069609449,
+    "beta": 0.39713164410042384,
+    "absdiff": 0.5430505620993087,
+    "signed_diff": 0.3242674103108356
+   },
+   "fuller_1": {
+    "n_pairs": 91,
+    "budget": 1.1108856286505673,
+    "alpha": 0.7585518043207211,
+    "beta": 0.39644843820889475,
+    "absdiff": 0.5251285599844748,
+    "signed_diff": 0.32542010929876497
+   },
+   "fuller_4": {
+    "n_pairs": 91,
+    "budget": 1.0949696897568557,
+    "alpha": 0.7500622363648127,
+    "beta": 0.3944526507712819,
+    "absdiff": 0.5378539275261653,
+    "signed_diff": 0.328726522305262
+   }
+  },
+  "real_human": {
+   "ols": {
+    "n_pairs": 91,
+    "budget": 1.8462800859597182,
+    "alpha": 0.996502647742689,
+    "beta": 0.9575217931107654,
+    "absdiff": 0.3465465706878894,
+    "signed_diff": 0.09708307295555274
+   },
+   "current": {
+    "n_pairs": 87,
+    "budget": 2.1608476423843106,
+    "alpha": 1.0470347565146407,
+    "beta": 1.0521572605750287,
+    "absdiff": 0.516728977604761,
+    "signed_diff": -0.048630724421444116
+   },
+   "ml": {
+    "n_pairs": 91,
+    "budget": 2.116210968868514,
+    "alpha": 1.0344364856053516,
+    "beta": 1.0286317759689603,
+    "absdiff": 0.44610400127400096,
+    "signed_diff": 0.12356084450125338
+   },
+   "fuller_1": {
+    "n_pairs": 91,
+    "budget": 2.111298953061854,
+    "alpha": 1.0320576388802063,
+    "beta": 1.0164910873781292,
+    "absdiff": 0.44684191693607733,
+    "signed_diff": 0.12373658291783951
+   },
+   "fuller_4": {
+    "n_pairs": 91,
+    "budget": 2.0957354659607565,
+    "alpha": 1.029235957651011,
+    "beta": 1.0050523244372795,
+    "absdiff": 0.44902724819204576,
+    "signed_diff": 0.13127071450829875
+   }
+  },
+  "budget_move_from_current": 0.013308119209605174,
+  "conditioning": {
+   "ols": {
+    "median_min_eig_ratio": 1.0,
+    "share_not_positive_definite": 0.0,
+    "share_degenerate": 0.0
+   },
+   "current": {
+    "median_min_eig_ratio": 0.7830799492286088,
+    "share_not_positive_definite": 0.0,
+    "share_degenerate": 0.0
+   },
+   "ml": {
+    "median_min_eig_ratio": 0.7656856863863901,
+    "share_not_positive_definite": 0.0,
+    "share_degenerate": 0.0
+   },
+   "fuller_1": {
+    "median_min_eig_ratio": 0.7687521582948296,
+    "share_not_positive_definite": 0.0,
+    "share_degenerate": 0.0
+   },
+   "fuller_4": {
+    "median_min_eig_ratio": 0.7782973553841612,
+    "share_not_positive_definite": 0.0,
+    "share_degenerate": 0.0
+   }
+  },
+  "verdict": "NOT EXPLAINED",
+  "_verdict_basis": "the chosen setting moves the stacked model budget by 0.013308119209605174 against a pre-registered 0.18 downward; the threshold was set from Mistral B's excess and is applied to every arm"
+ },
+ "diagnostic_3_folded": {
+  "model": {
+   "_n_boot": 2000,
+   "median_distinct_stems_per_replicate": 14.0,
+   "n_stems": 22,
+   "median_items_per_pair_in_replicate": 13.0,
+   "median_items_per_pair_full": 14.0,
+   "absdiff": {
+    "point": 0.5508268080456376,
+    "ci": [
+     0.49826055077754083,
+     0.8476291570664
+    ],
+    "bootstrap_mean": 0.6308498795203427,
+    "bootstrap_bias": 0.08002307147470511,
+    "point_inside_own_interval": true,
+    "shortfall_below_lower": 0.0,
+    "n_boot": 2000
+   },
+   "signed": {
+    "point": 0.29321412123828094,
+    "ci": [
+     0.17253620657661328,
+     0.5443054897664704
+    ],
+    "bootstrap_mean": 0.360369969035077,
+    "bootstrap_bias": 0.06715584779679606,
+    "point_inside_own_interval": true,
+    "shortfall_below_lower": 0.0,
+    "n_boot": 2000
+   },
+   "debiased": {
+    "point": 0.4456292710127795,
+    "ci": [
+     0.3942129978011959,
+     0.7881926353047743
+    ],
+    "bootstrap_mean": 0.5502714284103181,
+    "bootstrap_bias": 0.10464215739753857,
+    "point_inside_own_interval": true,
+    "shortfall_below_lower": 0.0,
+    "n_boot": 2000
+   }
+  },
+  "_variance_source": "per group pair, the across-replication variance of (alpha - beta) under the blend plant at 100 replications -- a planted variance, not a bootstrap one",
+  "_n_pairs_with_variance": 91,
+  "verdict": "NO ANOMALY ON THIS ARM",
+  "_verdict_basis": {
+   "signed_point_inside_own_interval": true,
+   "folded_bootstrap_bias": 0.08002307147470511,
+   "folded_shortfall_below_lower": 0.0,
+   "threshold": 0.107
+  }
+ }
+}

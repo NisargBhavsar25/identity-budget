@@ -1,0 +1,1818 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: items 17-23, the third review's critical changes (2026-10-09)', item 17",
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, requested change 2",
+ "_arm": "google_gemma-2-9b-it",
+ "_arms": {
+  "gemma_c": "google_gemma-2-9b-it"
+ },
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_seed": 20260916,
+ "_scope": "the pre-registered grid, as registered",
+ "_grid_source": "pre-registered",
+ "_design": {
+  "r_grid": [
+   1,
+   2,
+   4,
+   8,
+   24
+  ],
+  "rp_grid": [
+   1,
+   4
+  ],
+  "run_subsets": "leading prefixes of the run index, range(R)",
+  "drop_rule": "a cell that does not hold every requested run is DROPPED, never averaged over the subset it has; run_endpoints.build does this at depth 0/1 via tracer_runs and at depth 2 via pair_runs",
+  "measured_at_r": [
+   "pair SNR",
+   "tracer SNR",
+   "naive budget"
+  ],
+  "replayed_at_r": [
+   "planted separation",
+   "de-attenuation calibration"
+  ],
+  "_why_split": "a replay holds the planted truth at the best available estimate and scales only the injected noise, per run_depth2_snr.snr's doctrine that the true steering does not depend on how many runs were bought",
+  "reps": 20,
+  "n_boot": 10000,
+  "n_draws": 40,
+  "rng": "every cell replays from the config seed -- common random numbers, so a difference between rows is the run count and not the draw"
+ },
+ "_thresholds": {
+  "material": 0.25,
+  "sharp": 0.5,
+  "pair_snr_gate": 1.5,
+  "separation_gate": 0.1,
+  "collapse_truth": 1.0,
+  "additive_truth": 2.0
+ },
+ "arms": {
+  "gemma_c": {
+   "_slug": "google_gemma-2-9b-it",
+   "_label": "Gemma C instruct+chat",
+   "_cells_csv": "results/pilot/depth2_budget_cells_gemma_c_rerun.csv",
+   "_run_basis": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 4
+   },
+   "_grid_cells": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     24,
+     1
+    ],
+    [
+     24,
+     4
+    ]
+   ],
+   "_reference_cells": {
+    "primary_r1": "R=1,Rp=1",
+    "all_r1": [
+     "R=1,Rp=1",
+     "R=1,Rp=4"
+    ],
+    "top_of_grid": "R=24,Rp=4"
+   },
+   "_top_of_grid_is_committed_basis": true,
+   "n_headline_cells": 1214,
+   "n_planted_cells": 2730,
+   "grid": {
+    "R=1,Rp=1": {
+     "r_depth01": 1,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 0.7455880822132187,
+      "unbiased_signal_l2": 0.11353716549443842,
+      "noise_l2": 0.15227867532084527,
+      "n_cells": 7020,
+      "frac_negative": 0.48903133903133905
+     },
+     "tracer_snr": {
+      "snr": 0.638630189421036,
+      "unbiased_signal_l2": 0.09408208622939523,
+      "noise_l2": 0.14731856994528772,
+      "n_cells": 780,
+      "frac_negative": 0.5461538461538461
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.007321101741894,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.12234722873350137,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.4982929972477405,
+       "ci": [
+        0.4927747144079435,
+        0.5030164544328257
+       ],
+       "se": 0.0026554840002309377,
+       "mde": 0.0074353552006466254,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5441253880885579,
+       "ci": [
+        0.5322370355246215,
+        0.5573159282629354
+       ],
+       "se": 0.006402235358457544,
+       "mde": 0.01792625900368112,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.045832390840817416
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 383,
+      "identified": 831,
+      "identified_share": 0.6845140032948929
+     },
+     "budget_naive": {
+      "point": 0.9190071988825612,
+      "ci": [
+       0.818181818181818,
+       0.9999999999999997
+      ],
+      "se": 0.05323425499404964,
+      "mde": 0.14905591398333898,
+      "n": 831,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9999999999999993,
+      "ci": [
+       0.9075118002799355,
+       0.9999999999999997
+      ],
+      "se": 0.02697391287289605,
+      "mde": 0.07552695604410893,
+      "n": 3572,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 3572,
+     "calibration": {
+      "exact": {
+       "slope": 0.4079633481120663,
+       "intercept": 0.016713826889931283,
+       "additive_recovered": 0.8326405231140639,
+       "collapse_recovered": 0.4246771750019976,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.0048134777376654635,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 16068,
+        "1.0": 16068
+       },
+       "n_cells_replayed": 831
+      },
+      "shared": {
+       "slope": 0.16880809540350195,
+       "intercept": 0.5950241556104022,
+       "additive_recovered": 0.9326403464174061,
+       "collapse_recovered": 0.7638322510139042,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.0048134777376654635,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 15505,
+        "1.0": 15505
+       },
+       "n_cells_replayed": 831
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 2.2117020466867348,
+       "ci": [
+        1.964558813924936,
+        2.4102316486528164
+       ],
+       "se": 0.1313480136386619,
+       "mde": 0.3677744381882533,
+       "n": 831,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      },
+      "shared": {
+       "point": 1.9192387811600053,
+       "ci": [
+        1.3204131693518084,
+        2.399030943519526
+       ],
+       "se": 0.31734164379000035,
+       "mde": 0.8885566026120009,
+       "n": 831,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=1,Rp=4": {
+     "r_depth01": 1,
+     "r_depth2": 4,
+     "pair_snr": {
+      "snr": 1.0179064826835618,
+      "unbiased_signal_l2": 0.11257053306404596,
+      "noise_l2": 0.11059025065570875,
+      "n_cells": 7020,
+      "frac_negative": 0.4386039886039886
+     },
+     "tracer_snr": {
+      "snr": 0.638630189421036,
+      "unbiased_signal_l2": 0.09408208622939523,
+      "noise_l2": 0.14731856994528772,
+      "n_cells": 780,
+      "frac_negative": 0.5461538461538461
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.9461494344777641,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.06332655810470664,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.48449612870392295,
+       "ci": [
+        0.4745999398793018,
+        0.4923533968682703
+       ],
+       "se": 0.00457036906617895,
+       "mde": 0.01279703338530106,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5537246267309739,
+       "ci": [
+        0.5368337515723514,
+        0.5719435098865295
+       ],
+       "se": 0.008915935637529654,
+       "mde": 0.02496461978508303,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.06922849802705094
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 327,
+      "identified": 887,
+      "identified_share": 0.7306425041186162
+     },
+     "budget_naive": {
+      "point": 0.7808684634876772,
+      "ci": [
+       0.6731456802964312,
+       0.8594827586206895
+      ],
+      "se": 0.04483467001521907,
+      "mde": 0.12553707604261338,
+      "n": 887,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.7967974971558591,
+      "ci": [
+       0.7445900934119961,
+       0.8571428571428569
+      ],
+      "se": 0.03145561751356804,
+      "mde": 0.0880757290379905,
+      "n": 3838,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 3838,
+     "calibration": {
+      "exact": {
+       "slope": 0.403468057775412,
+       "intercept": 0.006622693125148182,
+       "additive_recovered": 0.8135588086759722,
+       "collapse_recovered": 0.4100907509005602,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.004509582863585118,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 17173,
+        "1.0": 17173
+       },
+       "n_cells_replayed": 887
+      },
+      "shared": {
+       "slope": 0.16509185651733793,
+       "intercept": 0.5951464654882682,
+       "additive_recovered": 0.9253301785229441,
+       "collapse_recovered": 0.7602383220056061,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.004509582863585118,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 16489,
+        "1.0": 16489
+       },
+       "n_cells_replayed": 887
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.9189766214244106,
+       "ci": [
+        1.657881938564213,
+        2.1138230128995255
+       ],
+       "se": 0.11021135331097197,
+       "mde": 0.3085917892707215,
+       "n": 887,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.1249615936077655,
+       "ci": [
+        0.47245949287614614,
+        1.6011467719164008
+       ],
+       "se": 0.27278925173621676,
+       "mde": 0.7638099048614069,
+       "n": 887,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=2,Rp=1": {
+     "r_depth01": 2,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 0.8850072922865229,
+      "unbiased_signal_l2": 0.12166878985733304,
+      "noise_l2": 0.13747772579702375,
+      "n_cells": 7020,
+      "frac_negative": 0.46780626780626783
+     },
+     "tracer_snr": {
+      "snr": 0.9873395644489317,
+      "unbiased_signal_l2": 0.10285112274057419,
+      "noise_l2": 0.10416995980301767,
+      "n_cells": 780,
+      "frac_negative": 0.49230769230769234
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.007321101741894,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.12234722873350137,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5017934776242367,
+       "ci": [
+        0.49579159644014226,
+        0.506745266767375
+       ],
+       "se": 0.0027954709293839574,
+       "mde": 0.00782731860227508,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5586318844972089,
+       "ci": [
+        0.5427514068812563,
+        0.5759104902182687
+       ],
+       "se": 0.008531290706998726,
+       "mde": 0.02388761397959643,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.05683840687297226
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 161,
+      "identified": 1053,
+      "identified_share": 0.8673805601317958
+     },
+     "budget_naive": {
+      "point": 0.8662711237599092,
+      "ci": [
+       0.7170989527780337,
+       0.9983798671491062
+      ],
+      "se": 0.07364249960445836,
+      "mde": 0.2061989988924834,
+      "n": 1053,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9054356086769874,
+      "ci": [
+       0.8292414803957503,
+       0.9874485944681538
+      ],
+      "se": 0.039950675424920395,
+      "mde": 0.1118618911897771,
+      "n": 4430,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4430,
+     "calibration": {
+      "exact": {
+       "slope": 0.5079244405295198,
+       "intercept": 0.05393694734746268,
+       "additive_recovered": 1.0697858284065023,
+       "collapse_recovered": 0.5618613878769825,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.003798670465337132,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 20332,
+        "1.0": 20332
+       },
+       "n_cells_replayed": 1053
+      },
+      "shared": {
+       "slope": 0.26036476441857315,
+       "intercept": 0.5275085078118624,
+       "additive_recovered": 1.0482380366490087,
+       "collapse_recovered": 0.7878732722304356,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.003798670465337132,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 19669,
+        "1.0": 19669
+       },
+       "n_cells_replayed": 1053
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.5993209060103004,
+       "ci": [
+        1.3050891626684717,
+        1.8487345041930245
+       ],
+       "se": 0.1447616481915906,
+       "mde": 0.4053326149364537,
+       "n": 1053,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.30110776204509,
+       "ci": [
+        0.7271149871138956,
+        1.7855761175219174
+       ],
+       "se": 0.28267268437805565,
+       "mde": 0.7914835162585557,
+       "n": 1053,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=2,Rp=4": {
+     "r_depth01": 2,
+     "r_depth2": 4,
+     "pair_snr": {
+      "snr": 1.3578689969673625,
+      "unbiased_signal_l2": 0.121006880008508,
+      "noise_l2": 0.08911528304922076,
+      "n_cells": 7020,
+      "frac_negative": 0.39871794871794874
+     },
+     "tracer_snr": {
+      "snr": 0.9873395644489317,
+      "unbiased_signal_l2": 0.10285112274057419,
+      "noise_l2": 0.10416995980301767,
+      "n_cells": 780,
+      "frac_negative": 0.49230769230769234
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.9461494344777641,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.06332655810470664,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.483199258638034,
+       "ci": [
+        0.47368583861692426,
+        0.4903949243463578
+       ],
+       "se": 0.004223314240980534,
+       "mde": 0.011825279874745494,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5679185484934692,
+       "ci": [
+        0.5472850955211366,
+        0.5910043803470699
+       ],
+       "se": 0.011166374386092106,
+       "mde": 0.0312658482810579,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.08471928985543525
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 154,
+      "identified": 1060,
+      "identified_share": 0.8731466227347611
+     },
+     "budget_naive": {
+      "point": 0.7755952380952389,
+      "ci": [
+       0.6923076923076911,
+       0.877906916252279
+      ],
+      "se": 0.047614606685781526,
+      "mde": 0.13332089872018826,
+      "n": 1060,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.8407415010872956,
+      "ci": [
+       0.7692307692307692,
+       0.903710213595201
+      ],
+      "se": 0.03345413560379708,
+      "mde": 0.0936715796906318,
+      "n": 4563,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4563,
+     "calibration": {
+      "exact": {
+       "slope": 0.5176040818162155,
+       "intercept": 0.03666998361431517,
+       "additive_recovered": 1.0718781472467462,
+       "collapse_recovered": 0.5542740654305307,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.0037735849056603774,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 20452,
+        "1.0": 20452
+       },
+       "n_cells_replayed": 1060
+      },
+      "shared": {
+       "slope": 0.2435153347771133,
+       "intercept": 0.5524271381564099,
+       "additive_recovered": 1.0394578077106364,
+       "collapse_recovered": 0.7959424729335232,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.0037735849056603774,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 19819,
+        "1.0": 19819
+       },
+       "n_cells_replayed": 1060
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.427587765320777,
+       "ci": [
+        1.27225091824485,
+        1.621458849542287
+       ],
+       "se": 0.09170676936489525,
+       "mde": 0.25677895422170666,
+       "n": 1060,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 0.9164437227047411,
+       "ci": [
+        0.5956904066954586,
+        1.354544785108507
+       ],
+       "se": 0.19577493189418457,
+       "mde": 0.5481698093037167,
+       "n": 1060,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      }
+     }
+    },
+    "R=4,Rp=1": {
+     "r_depth01": 4,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 0.9438922289616521,
+      "unbiased_signal_l2": 0.12218133524513705,
+      "noise_l2": 0.12944415844968352,
+      "n_cells": 7020,
+      "frac_negative": 0.4202279202279202
+     },
+     "tracer_snr": {
+      "snr": 1.4458481344444516,
+      "unbiased_signal_l2": 0.10650013976220934,
+      "noise_l2": 0.07365928497264386,
+      "n_cells": 780,
+      "frac_negative": 0.38846153846153847
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.007321101741894,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.12234722873350137,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5063472561719996,
+       "ci": [
+        0.5001960498370362,
+        0.5118343045768933
+       ],
+       "se": 0.0029741565511343434,
+       "mde": 0.008327638343176161,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5781317165408363,
+       "ci": [
+        0.5602207111799593,
+        0.5972890063071288
+       ],
+       "se": 0.009516181036753902,
+       "mde": 0.026645306902910924,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.07178446036883668
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 104,
+      "identified": 1110,
+      "identified_share": 0.914332784184514
+     },
+     "budget_naive": {
+      "point": 0.8656010163189092,
+      "ci": [
+       0.7186385743329455,
+       1.0000000000000002
+      ],
+      "se": 0.067153160721417,
+      "mde": 0.18802885001996758,
+      "n": 1110,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9090909090909071,
+      "ci": [
+       0.8333333333333315,
+       0.994718177595306
+      ],
+      "se": 0.03989666576113617,
+      "mde": 0.11171066413118128,
+      "n": 4831,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4831,
+     "calibration": {
+      "exact": {
+       "slope": 0.6191591939693095,
+       "intercept": 0.07972162154277718,
+       "additive_recovered": 1.3180400094813962,
+       "collapse_recovered": 0.6988808155120867,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.0045045045045045045,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21403,
+        "1.0": 21403
+       },
+       "n_cells_replayed": 1110
+      },
+      "shared": {
+       "slope": 0.34930995203193915,
+       "intercept": 0.4840757476185056,
+       "additive_recovered": 1.1826956516823839,
+       "collapse_recovered": 0.8333856996504447,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.0045045045045045045,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 20865,
+        "1.0": 20865
+       },
+       "n_cells_replayed": 1110
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.2692687154300524,
+       "ci": [
+        1.0346198052902622,
+        1.486335642627701
+       ],
+       "se": 0.10953716065387527,
+       "mde": 0.30670404983085076,
+       "n": 1110,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.0922255907141143,
+       "ci": [
+        0.7017382398537,
+        1.4769812579926755
+       ],
+       "se": 0.19020528033864,
+       "mde": 0.532574784948192,
+       "n": 1110,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=4,Rp=4": {
+     "r_depth01": 4,
+     "r_depth2": 4,
+     "pair_snr": {
+      "snr": 1.5947599448298704,
+      "unbiased_signal_l2": 0.12142396592671847,
+      "noise_l2": 0.07613933766042263,
+      "n_cells": 7020,
+      "frac_negative": 0.3274928774928775
+     },
+     "tracer_snr": {
+      "snr": 1.4458481344444516,
+      "unbiased_signal_l2": 0.10650013976220934,
+      "noise_l2": 0.07365928497264386,
+      "n_cells": 780,
+      "frac_negative": 0.38846153846153847
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.9461494344777641,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.06332655810470664,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.4793353166608878,
+       "ci": [
+        0.4702636201196875,
+        0.48735085854006444
+       ],
+       "se": 0.004410501095684591,
+       "mde": 0.012349403067916855,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5914623049597484,
+       "ci": [
+        0.5677216832393196,
+        0.6169366998886248
+       ],
+       "se": 0.012654805216530436,
+       "mde": 0.03543345460628522,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.11212698829886059
+     },
+     "gate_verdict": "ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 102,
+      "identified": 1112,
+      "identified_share": 0.9159802306425041
+     },
+     "budget_naive": {
+      "point": 0.7943348599997104,
+      "ci": [
+       0.7001707859729885,
+       0.9055139162760093
+      ],
+      "se": 0.04904310863571758,
+      "mde": 0.13732070418000922,
+      "n": 1112,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.8692465707357644,
+      "ci": [
+       0.8033613445378147,
+       0.9295532646048117
+      ],
+      "se": 0.03281009632451977,
+      "mde": 0.09186826970865535,
+      "n": 4844,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4844,
+     "calibration": {
+      "exact": {
+       "slope": 0.6248649984754208,
+       "intercept": 0.05921262481847944,
+       "additive_recovered": 1.308942621769321,
+       "collapse_recovered": 0.6840776232939002,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.0044964028776978415,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21426,
+        "1.0": 21426
+       },
+       "n_cells_replayed": 1112
+      },
+      "shared": {
+       "slope": 0.34948867055079225,
+       "intercept": 0.4813165881891135,
+       "additive_recovered": 1.180293929290698,
+       "collapse_recovered": 0.8308052587399057,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.0044964028776978415,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 20851,
+        "1.0": 20851
+       },
+       "n_cells_replayed": 1112
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.1764496922932501,
+       "ci": [
+        1.0257568211709542,
+        1.354405061253639
+       ],
+       "se": 0.07886338714183096,
+       "mde": 0.22081748399712667,
+       "n": 1112,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 0.8956464062691414,
+       "ci": [
+        0.6260593142444628,
+        1.219187449528591
+       ],
+       "se": 0.14218395879302145,
+       "mde": 0.39811508462046,
+       "n": 1112,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      }
+     }
+    },
+    "R=8,Rp=1": {
+     "r_depth01": 8,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 1.0073115929675325,
+      "unbiased_signal_l2": 0.12614993324460788,
+      "noise_l2": 0.12523427122780462,
+      "n_cells": 7020,
+      "frac_negative": 0.41381766381766383
+     },
+     "tracer_snr": {
+      "snr": 2.095109507272084,
+      "unbiased_signal_l2": 0.10912373657772657,
+      "noise_l2": 0.052084979901508836,
+      "n_cells": 780,
+      "frac_negative": 0.2923076923076923
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.007321101741894,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.12234722873350137,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5155901247975359,
+       "ci": [
+        0.5083750527645754,
+        0.5218684435892521
+       ],
+       "se": 0.003412967011670574,
+       "mde": 0.009556307632677606,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.5997667636574177,
+       "ci": [
+        0.5797834743723032,
+        0.6206764725456583
+       ],
+       "se": 0.010361383773260954,
+       "mde": 0.029011874565130668,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.0841766388598818
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 79,
+      "identified": 1135,
+      "identified_share": 0.9349258649093904
+     },
+     "budget_naive": {
+      "point": 0.9699226582641071,
+      "ci": [
+       0.8703543548286439,
+       1.0465171785158738
+      ],
+      "se": 0.049086933738726204,
+      "mde": 0.13744341446843336,
+      "n": 1135,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9376819789493054,
+      "ci": [
+       0.8691307164277761,
+       0.9900456673796174
+      ],
+      "se": 0.03228946942670742,
+      "mde": 0.09041051439478077,
+      "n": 4682,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4682,
+     "calibration": {
+      "exact": {
+       "slope": 0.7342228466862192,
+       "intercept": 0.07778075093395631,
+       "additive_recovered": 1.5462264443063947,
+       "collapse_recovered": 0.8120035976201755,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.004405286343612335,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21836,
+        "1.0": 21836
+       },
+       "n_cells_replayed": 1135
+      },
+      "shared": {
+       "slope": 0.5215644461740083,
+       "intercept": 0.350034576878397,
+       "additive_recovered": 1.3931634692264137,
+       "collapse_recovered": 0.8715990230524053,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.004405286343612335,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21380,
+        "1.0": 21380
+       },
+       "n_cells_replayed": 1135
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.2150832834427183,
+       "ci": [
+        1.0798720323942983,
+        1.321063070904259
+       ],
+       "se": 0.06737963539706414,
+       "mde": 0.18866297911177957,
+       "n": 1135,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.1885167517321498,
+       "ci": [
+        0.9983720623543757,
+        1.357113754743192
+       ],
+       "se": 0.09510847176264729,
+       "mde": 0.2663037209354124,
+       "n": 1135,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=8,Rp=4": {
+     "r_depth01": 8,
+     "r_depth2": 4,
+     "pair_snr": {
+      "snr": 1.8202659509336678,
+      "unbiased_signal_l2": 0.12512301164005873,
+      "noise_l2": 0.06873886289851187,
+      "n_cells": 7020,
+      "frac_negative": 0.3076923076923077
+     },
+     "tracer_snr": {
+      "snr": 2.095109507272084,
+      "unbiased_signal_l2": 0.10912373657772657,
+      "noise_l2": 0.052084979901508836,
+      "n_cells": 780,
+      "frac_negative": 0.2923076923076923
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.9461494344777641,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.06332655810470664,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.4855999926838316,
+       "ci": [
+        0.4766235421475068,
+        0.4939422030009885
+       ],
+       "se": 0.004432812687342685,
+       "mde": 0.012411875524559517,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.6202273120833275,
+       "ci": [
+        0.594250536405335,
+        0.6482408077191947
+       ],
+       "se": 0.01377621452367663,
+       "mde": 0.03857340066629456,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.1346273193994959
+     },
+     "gate_verdict": "ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 79,
+      "identified": 1135,
+      "identified_share": 0.9349258649093904
+     },
+     "budget_naive": {
+      "point": 0.8377057593342161,
+      "ci": [
+       0.7239260201585282,
+       0.9482911983182596
+      ],
+      "se": 0.05562315406970332,
+      "mde": 0.1557448313951693,
+      "n": 1135,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.8750867952865664,
+      "ci": [
+       0.8155581508515518,
+       0.9317597278193129
+      ],
+      "se": 0.031022706175748406,
+      "mde": 0.08686357729209553,
+      "n": 4681,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4681,
+     "calibration": {
+      "exact": {
+       "slope": 0.7446571559182673,
+       "intercept": 0.05798332421435992,
+       "additive_recovered": 1.5472976360508945,
+       "collapse_recovered": 0.8026404801326272,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.004405286343612335,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21836,
+        "1.0": 21836
+       },
+       "n_cells_replayed": 1135
+      },
+      "shared": {
+       "slope": 0.521441954967121,
+       "intercept": 0.3482643800189913,
+       "additive_recovered": 1.3911482899532333,
+       "collapse_recovered": 0.8697063349861123,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.004405286343612335,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 21380,
+        "1.0": 21380
+       },
+       "n_cells_replayed": 1135
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.0470891589812878,
+       "ci": [
+        0.8942943617092715,
+        1.1955943309320978
+       ],
+       "se": 0.07510928223214497,
+       "mde": 0.2103059902500059,
+       "n": 1135,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 0.9386306081682401,
+       "ci": [
+        0.7204284898080822,
+        1.1507068286001314
+       ],
+       "se": 0.10704808003693386,
+       "mde": 0.2997346241034148,
+       "n": 1135,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      }
+     }
+    },
+    "R=24,Rp=1": {
+     "r_depth01": 24,
+     "r_depth2": 1,
+     "pair_snr": {
+      "snr": 1.0144467170629858,
+      "unbiased_signal_l2": 0.12411474453045468,
+      "noise_l2": 0.12234722873350137,
+      "n_cells": 7020,
+      "frac_negative": 0.3904558404558405
+     },
+     "tracer_snr": {
+      "snr": 3.526343718082989,
+      "unbiased_signal_l2": 0.10604165933213283,
+      "noise_l2": 0.030071277166872377,
+      "n_cells": 780,
+      "frac_negative": 0.1576923076923077
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.007321101741894,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.12234722873350137,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.5298703804323566,
+       "ci": [
+        0.5201254580455408,
+        0.538920602423047
+       ],
+       "se": 0.004869541822709536,
+       "mde": 0.0136347171035867,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.6330732293259398,
+       "ci": [
+        0.6110293306344401,
+        0.6552820325207344
+       ],
+       "se": 0.011329184582554276,
+       "mde": 0.03172171683115197,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.10320284889358322
+     },
+     "gate_verdict": "NOT ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 0,
+      "identified": 1214,
+      "identified_share": 1.0
+     },
+     "budget_naive": {
+      "point": 0.9539114317745562,
+      "ci": [
+       0.7800410585487136,
+       1.1151776738721237
+      ],
+      "se": 0.08884047947597333,
+      "mde": 0.2487533425327253,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9564909270584796,
+      "ci": [
+       0.8590518239174174,
+       1.0485271381326355
+      ],
+      "se": 0.04782738580356952,
+      "mde": 0.13391668024999465,
+      "n": 4279,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4279,
+     "calibration": {
+      "exact": {
+       "slope": 0.8767886326092786,
+       "intercept": 0.0547239886321218,
+       "additive_recovered": 1.808301253850679,
+       "collapse_recovered": 0.9315126212414004,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.004118616144975288,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 23174,
+        "1.0": 23174
+       },
+       "n_cells_replayed": 1214
+      },
+      "shared": {
+       "slope": 0.7306733982751806,
+       "intercept": 0.21211558741057246,
+       "additive_recovered": 1.6734623839609337,
+       "collapse_recovered": 0.9427889856857531,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.004118616144975288,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 22957,
+        "1.0": 22957
+       },
+       "n_cells_replayed": 1214
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.025546419855488,
+       "ci": [
+        0.8284746943559212,
+        1.2108642263000056
+       ],
+       "se": 0.1019799621772074,
+       "mde": 0.2855438940961807,
+       "n": 1214,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 1.0152221856099573,
+       "ci": [
+        0.7721632829517292,
+        1.233989773650436
+       ],
+       "se": 0.12225158990360732,
+       "mde": 0.3423044517301005,
+       "n": 1214,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      }
+     }
+    },
+    "R=24,Rp=4": {
+     "r_depth01": 24,
+     "r_depth2": 4,
+     "pair_snr": {
+      "snr": 1.9461494344777641,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.06332655810470664,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "tracer_snr": {
+      "snr": 3.526343718082989,
+      "unbiased_signal_l2": 0.10604165933213283,
+      "noise_l2": 0.030071277166872377,
+      "n_cells": 780,
+      "frac_negative": 0.1576923076923077
+     },
+     "pair_snr_noise_only": {
+      "snr": 1.9461494344777641,
+      "unbiased_signal_l2": 0.1232429452428981,
+      "noise_l2": 0.06332655810470664,
+      "n_cells": 7020,
+      "frac_negative": 0.2705128205128205
+     },
+     "separation": {
+      "beta_0": {
+       "point": 0.493626340822434,
+       "ci": [
+        0.4871362255132148,
+        0.49976609391421867
+       ],
+       "se": 0.0031652683253690977,
+       "mde": 0.008862751311033474,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "beta_minus_half": {
+       "point": 0.6606778554797642,
+       "ci": [
+        0.6330292867789133,
+        0.6904242594351325
+       ],
+       "se": 0.014660989779052622,
+       "mde": 0.04105077138134734,
+       "n": 2730,
+       "n_stems": 24,
+       "excludes_zero": true
+      },
+      "separation": 0.1670515146573302
+     },
+     "gate_verdict": "ESTIMABLE",
+     "attrition": {
+      "attempted": 1214,
+      "no_population": 0,
+      "no_pair": 0,
+      "no_single": 0,
+      "wrong_k": 0,
+      "unidentified": 0,
+      "identified": 1214,
+      "identified_share": 1.0
+     },
+     "budget_naive": {
+      "point": 0.9335105904054546,
+      "ci": [
+       0.8236959897097235,
+       1.0118863228624821
+      ],
+      "se": 0.049797156421440454,
+      "mde": 0.13943203798003326,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "budget_naive_unfiltered_k4": {
+      "point": 0.9459972769177435,
+      "ci": [
+       0.8974227760817501,
+       0.9943719776408506
+      ],
+      "se": 0.025048839016689216,
+      "mde": 0.0701367492467298,
+      "n": 4279,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "n_cells_identified_k4": 4279,
+     "calibration": {
+      "exact": {
+       "slope": 0.8786921295856738,
+       "intercept": 0.04686277515061499,
+       "additive_recovered": 1.8042470343219625,
+       "collapse_recovered": 0.9255549047362888,
+       "invertible": true,
+       "variant": "exact",
+       "clip_rate": {
+        "2.0": 0.004118616144975288,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 23174,
+        "1.0": 23174
+       },
+       "n_cells_replayed": 1214
+      },
+      "shared": {
+       "slope": 0.7310998878498148,
+       "intercept": 0.20698838796403218,
+       "additive_recovered": 1.6691881636636619,
+       "collapse_recovered": 0.938088275813847,
+       "invertible": true,
+       "variant": "shared",
+       "clip_rate": {
+        "2.0": 0.004118616144975288,
+        "1.0": 0.0
+       },
+       "n_fits": {
+        "2.0": 22957,
+        "1.0": 22957
+       },
+       "n_cells_replayed": 1214
+      }
+     },
+     "budget_deattenuated": {
+      "exact": {
+       "point": 1.009054008111939,
+       "ci": [
+        0.8849534902716389,
+        1.0991811991535028
+       ],
+       "se": 0.05656931765111723,
+       "mde": 0.15839408942312824,
+       "n": 1214,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "shared": {
+       "point": 0.9937386320467705,
+       "ci": [
+        0.8420931545123544,
+        1.1020884112912723
+       ],
+       "se": 0.06851663852092726,
+       "mde": 0.19184658785859632,
+       "n": 1214,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      }
+     }
+    }
+   },
+   "verdicts": {
+    "R=1,Rp=1|exact": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        1.964558813924936,
+        2.4102316486528164
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": true,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 0.44567283472788044,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": false,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 1.2026480385747957,
+       "material_threshold": 0.25,
+       "r1_point": 2.2117020466867348,
+       "rmax_point": 1.009054008111939,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": false,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=24,Rp=4"
+     },
+     "_calibration_variant": "exact"
+    },
+    "R=1,Rp=1|shared": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        1.3204131693518084,
+        2.399030943519526
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": true,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 1.0786177741677174,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": false,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 0.9255001491132349,
+       "material_threshold": 0.25,
+       "r1_point": 1.9192387811600053,
+       "rmax_point": 0.9937386320467705,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": true,
+     "_cells": {
+      "r1": "R=1,Rp=1",
+      "top_of_grid": "R=24,Rp=4"
+     },
+     "_calibration_variant": "shared"
+    },
+    "R=1,Rp=4|exact": {
+     "fired": [
+      "CHEAP ESTIMATE MISLEADING"
+     ],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        1.657881938564213,
+        2.1138230128995255
+       ],
+       "contains_collapse_truth": false,
+       "contains_additive_truth": true,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 0.4559410743353125,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": false,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": true,
+       "difference": 0.9099226133124716,
+       "material_threshold": 0.25,
+       "r1_point": 1.9189766214244106,
+       "rmax_point": 1.009054008111939,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": true,
+     "_cells": {
+      "r1": "R=1,Rp=4",
+      "top_of_grid": "R=24,Rp=4"
+     },
+     "_calibration_variant": "exact"
+    },
+    "R=1,Rp=4|shared": {
+     "fired": [],
+     "evaluated": {
+      "AGREEMENT UNINFORMATIVE": {
+       "fires": false,
+       "ci": [
+        0.47245949287614614,
+        1.6011467719164008
+       ],
+       "contains_collapse_truth": true,
+       "contains_additive_truth": false,
+       "_rule": "the R=1 de-attenuated budget's 95% interval contains both 1.0 and 2.0"
+      },
+      "GATE TOO STRICT": {
+       "fires": false,
+       "width": 1.1286872790402547,
+       "sharp_threshold": 0.5,
+       "excludes_additive_truth": true,
+       "_rule": "at R=1 the interval excludes 2.0 AND its width is below 0.5"
+      },
+      "CHEAP ESTIMATE MISLEADING": {
+       "fires": false,
+       "difference": 0.131222961560995,
+       "material_threshold": 0.25,
+       "r1_point": 1.1249615936077655,
+       "rmax_point": 0.9937386320467705,
+       "_rule": "the R=1 and top-of-grid points differ by more than 0.25"
+      }
+     },
+     "unevaluable": [],
+     "r1_measured_within_calibrated_range": true,
+     "_cells": {
+      "r1": "R=1,Rp=4",
+      "top_of_grid": "R=24,Rp=4"
+     },
+     "_calibration_variant": "shared"
+    }
+   },
+   "cheapest_gate_clearing_cell": "R=4,Rp=4",
+   "naive_r1_vs_top_of_grid": {
+    "R=1,Rp=1": 0.014503391522893372,
+    "R=1,Rp=4": 0.15264212691777734
+   }
+  }
+ },
+ "reconciliation_pair_snr_at_one_run": {
+  "gemma_c": {
+   "_source": "results/pilot/depth2_snr_gemma_c_rerun.json",
+   "committed_pair_snr_at_one_run": 1.007321101741894,
+   "reproduced_noise_only_at_rp1": 1.007321101741894,
+   "abs_difference": 0.0,
+   "agrees": true,
+   "measured_r1_rp1": 0.7455880822132187,
+   "measured_top_r_rp1": 1.0144467170629858,
+   "_why_they_differ": "the committed field holds the pair mean at every run and scales only the noise, and it leaves the population baseline at its full run count; the measured Rp=1 figure averages one depth-2 run and restricts the baseline to R, so it is lower"
+  }
+ },
+ "verdicts_fired": [
+  "CHEAP ESTIMATE MISLEADING"
+ ]
+}

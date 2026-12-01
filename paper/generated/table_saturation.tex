@@ -1,0 +1,15 @@
+% shift_accuracy_<arm>.json sizes; shift_accuracy_means_<arm>.json means/<ii|ii_reference_survey_nearer>
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{2}{c}{model} & \multicolumn{2}{c}{survey} & \multicolumn{2}{c}{ratio} & \multicolumn{2}{c}{intersection minus nearer single, $\times 10^3$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+model & single & intersection & single & intersection & model & survey & model & correct model \\
+\midrule
+Gemma 2 9B & 0.044 & 0.059 & 0.036 & 0.083 & 0.97 & 1.10 & +0.2 {\scriptsize [-2.8, +2.8]} & -2.4 \\
+Gemma 2 27B & 0.046 & 0.070 & 0.037 & 0.088 & 0.92 & 1.11 & +0.4 {\scriptsize [-2.9, +4.2]} & -2.5 \\
+Mistral 7B & 0.063 & 0.089 & 0.036 & 0.086 & 0.99 & 1.10 & +8.9 {\scriptsize [+2.7, +16.1]} & -2.3 \\
+Mistral Small 24B & 0.054 & 0.097 & 0.035 & 0.082 & 1.29 & 1.09 & +1.6 {\scriptsize [-1.6, +4.7]} & -2.2 \\
+Qwen 2.5 7B & 0.065 & 0.076 & 0.036 & 0.086 & 0.91 & 1.10 & +1.8 {\scriptsize [-3.7, +7.3]} & -2.4 \\
+Qwen 2.5 32B & 0.041 & 0.064 & 0.036 & 0.085 & 0.95 & 1.11 & +2.0 {\scriptsize [-0.9, +5.1]} & -2.4 \\
+\bottomrule
+\end{tabular}

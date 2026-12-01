@@ -1,0 +1,17 @@
+% planted_curve_<arm>.json fit_quality; copy_chance_<arm>.json per_generation/rates/<per_single|chance|per_single_difference>
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{median $R^2$} & \multicolumn{3}{c}{repeats a generation} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+model & observed & plant $(1, 0)$ & plant $(1, 1)$ & own single & chance & difference (points) \\
+\midrule
+Gemma 2 9B & 0.89 & 0.89 & 0.93 & 57.3\% & 50.2\% & +7.1 [+5.2, +9.1] \\
+Gemma 2 27B & 0.93 & 0.94 & 0.95 & 57.3\% & 40.7\% & +16.6 [+13.7, +19.8] \\
+Mistral 7B & 0.93 & 0.95 & 0.96 & 21.1\% & 18.1\% & +3.0 [+1.7, +4.7] \\
+Mistral Small 24B & 0.79 & 0.81 & 0.84 & 20.1\% & 16.0\% & +4.1 [+2.8, +5.6] \\
+Qwen 2.5 7B & 0.94 & 0.95 & 0.96 & 57.5\% & 47.1\% & +10.4 [+8.2, +13.0] \\
+Qwen 2.5 32B & 0.96 & 0.96 & 0.96 & 66.2\% & 42.3\% & +23.9 [+20.6, +27.3] \\
+\midrule
+Respondents & 0.98 & 0.97 & 0.99 & -- & -- & -- \\
+\bottomrule
+\end{tabular}

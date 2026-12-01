@@ -1,0 +1,5147 @@
+{
+ "_preregistered": "docs/PILOT.md, 'the 2x2, and a plant where the kept feature varies by item' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answers 1 and 2; Phase A items 1 and 2 of docs/reviews/2026-10-06-answers-plan.md",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_reps": 200,
+ "_stem_reps": 20,
+ "_n_cells": 1223,
+ "_stacked_observed_from": "results/pilot/stacked_eiv.json",
+ "_primary": {
+  "correction": "shared_baseline",
+  "baseline": "shared",
+  "separation_gate": 0.1
+ },
+ "_plants": {
+  "additive": [
+   1.0,
+   1.0
+  ],
+  "collapse": [
+   1.0,
+   0.0
+  ],
+  "blend": [
+   0.5,
+   0.5
+  ],
+  "item_varying_coin": "(1,0) or (0,1) by sha256(key:item) parity",
+  "item_varying_observed": "(1,0) or (0,1) by the committed CSV's own winner -- borrows the answer"
+ },
+ "observed": {
+  "per_cell": {
+   "model": {
+    "absdiff": {
+     "point": 1.1198921673618314,
+     "ci": [
+      0.9650276112175512,
+      1.2500059397942187
+     ],
+     "se": 0.07466871939822287,
+     "mde": 0.20907241431502402,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "budget": {
+     "point": 0.9212078697111583,
+     "ci": [
+      0.8331300896513224,
+      1.03242082481888
+     ],
+     "se": 0.04967015256148061,
+     "mde": 0.1390764271721457,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "dominant_share": 0.9810775837803674,
+    "negative_coefficient_share": 0.5380212591986917,
+    "n_cells": 1223
+   },
+   "human": {
+    "absdiff": {
+     "point": 0.9426500088027886,
+     "ci": [
+      0.8385909673911373,
+      1.0401267267566834
+     ],
+     "se": 0.05395029527966591,
+     "mde": 0.15106082678306454,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "budget": {
+     "point": 1.7433489927023669,
+     "ci": [
+      1.6109992608938393,
+      1.8147714868666405
+     ],
+     "se": 0.05101768717700242,
+     "mde": 0.14284952409560675,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "dominant_share": 0.7527870283413356,
+    "negative_coefficient_share": 0.29517579721995096,
+    "n_cells": 1223
+   }
+  },
+  "stacked_absdiff": {
+   "model": 0.5608058571766936,
+   "human": 0.5167289776047617
+  }
+ },
+ "plants": {
+  "shared": {
+   "additive": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.7750392508746023,
+        "ci": [
+         0.6852204789789926,
+         0.8626251080594899
+        ],
+        "se": 0.046151461926655556,
+        "mde": 0.12922409339463556,
+        "n": 23127,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 1.6358251683451803,
+        "ci": [
+         1.5169143102093638,
+         1.7352660742685144
+        ],
+        "se": 0.05511667176789427,
+        "mde": 0.15432668095010393,
+        "n": 23127,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23127,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.7680332049516378,
+        "ci": [
+         0.7119452053340802,
+         0.8236293208790622
+        ],
+        "se": 0.029234365457342818,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 1.6419033801862009,
+        "ci": [
+         1.5932515444025244,
+         1.6929661011962933
+        ],
+        "se": 0.026811752827883232,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.7389442843162514,
+      "clip_rate": 0.003270645952575634
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.21880428694470044,
+         "ci": [
+          0.16968558730031477,
+          0.2749214027893674
+         ],
+         "se": 0.027360734876903027,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.0055547142378294,
+         "ci": [
+          1.9444700144915277,
+          2.0781955400269623
+         ],
+         "se": 0.03388198314370357,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0136754075969783,
+         "ci": [
+          0.9750515343676823,
+          1.0602763297122615
+         ],
+         "se": 0.021623477709080133,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.9959474909558456,
+         "ci": [
+          0.9416434408765014,
+          1.0565374233807845
+         ],
+         "se": 0.0282585018137424,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.21764466422862483,
+       "pooled_median_budget": 2.0050865310331187,
+       "pooled_median_alpha": 1.0151789520410166,
+       "pooled_median_beta": 0.9965043434072582,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18199
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.24653919061665425,
+         "ci": [
+          0.1927094889238689,
+          0.3134024159567693
+         ],
+         "se": 0.030944104913471257,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.0034007036296586,
+         "ci": [
+          1.9540139614193137,
+          2.07084251693095
+         ],
+         "se": 0.03221741746151888,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0138584957952865,
+         "ci": [
+          0.9700751720759401,
+          1.062204998092155
+         ],
+         "se": 0.02249275058760219,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.9943003847506352,
+         "ci": [
+          0.9404125050267921,
+          1.05167140900546
+         ],
+         "se": 0.029864820980279743,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.24578654237775155,
+       "pooled_median_budget": 2.0057344564884763,
+       "pooled_median_alpha": 1.015741423441922,
+       "pooled_median_beta": 0.9937972228608999,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18199
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       198.59520170235956,
+       201.03521339556883,
+       85.88873562303421,
+       86.32114499646248,
+       85.69086985698699
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9289124994949387,
+       1.0693647316504704,
+       0.9955916459354186,
+       1.0006039814493426,
+       0.9932980564179547
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.8264070057992146,
+        "ci": [
+         0.766647939535835,
+         0.9038195286832572
+        ],
+        "se": 0.03454766522658829,
+        "mde": 0.0967334626344472,
+        "n": 22712,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 1.692052743766706,
+        "ci": [
+         1.6262135153365544,
+         1.7533748358069317
+        ],
+        "se": 0.03348485981858639,
+        "mde": 0.09375760749204189,
+        "n": 22712,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22712,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.8106371899783436,
+        "ci": [
+         0.7552533127356904,
+         0.884659685818929
+        ],
+        "se": 0.03284775618015038,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 1.692300780718519,
+        "ci": [
+         1.6194970511612954,
+         1.761335421595968
+        ],
+        "se": 0.03602823971309103,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.7294628011788962,
+      "clip_rate": 0.07686017988552739
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.1946588660365925,
+         "ci": [
+          0.15317441977161558,
+          0.24243414872556018
+         ],
+         "se": 0.023672266835931825,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.0159506264189577,
+         "ci": [
+          1.954161313674119,
+          2.075132929689045
+         ],
+         "se": 0.03083033750048953,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.004541301437377,
+         "ci": [
+          0.9812591144668675,
+          1.028349730524784
+         ],
+         "se": 0.011574179767497979,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 1.003864669733638,
+         "ci": [
+          0.9764759797883397,
+          1.0426860604570498
+         ],
+         "se": 0.01703228140366571,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.19402451757420103,
+       "pooled_median_budget": 2.0161570922936165,
+       "pooled_median_alpha": 1.0046121232089027,
+       "pooled_median_beta": 1.0051176041433492,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18165
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.19768045064321899,
+         "ci": [
+          0.1547560645726035,
+          0.2459812896117131
+         ],
+         "se": 0.023741133120137297,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.016052528867701,
+         "ci": [
+          1.9574008892666794,
+          2.0759526031004865
+         ],
+         "se": 0.030503942721683393,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0046642084404631,
+         "ci": [
+          0.9839598944874542,
+          1.0288612209211345
+         ],
+         "se": 0.011687660536149256,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 1.0044163811111824,
+         "ci": [
+          0.9747624315312376,
+          1.0439610709229759
+         ],
+         "se": 0.01728219867073307,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.197067505653855,
+       "pooled_median_budget": 2.0164896915588,
+       "pooled_median_alpha": 1.0046190605396599,
+       "pooled_median_beta": 1.0050312703893851,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18165
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.45454545454545453,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       225.10915502055673,
+       48.765834099811244,
+       9.624474105830277,
+       9.740495250499592,
+       9.61655245044985
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9975519052010599,
+       1.0010510791872702,
+       1.0209938535527752,
+       1.0333017338885713,
+       1.0201534999537687
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "collapse": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0215884317949222,
+        "ci": [
+         1.0000000000000004,
+         1.0553362147989296
+        ],
+        "se": 0.014786558077871914,
+        "mde": 0.04140236261804136,
+        "n": 23088,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.9395306862014443,
+        "ci": [
+         0.9164390924927553,
+         0.9607744166825836
+        ],
+        "se": 0.01167449392539131,
+        "mde": 0.032688582991095665,
+        "n": 23088,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23088,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.0139742218513708,
+        "ci": [
+         0.9883447135428832,
+         1.0650465367586641
+        ],
+        "se": 0.022976686940202065,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.9347873468800714,
+        "ci": [
+         0.883690115332136,
+         0.9826483977529655
+        ],
+        "se": 0.025010056079566537,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 1.008078770289821,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 1.017697471751295,
+         "ci": [
+          0.9541177361482985,
+          1.079191124065637
+         ],
+         "se": 0.03121029770385428,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0039948900379039,
+         "ci": [
+          0.959504886340332,
+          1.06083383205448
+         ],
+         "se": 0.026294492950279736,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0118585571779297,
+         "ci": [
+          0.9769664334028606,
+          1.0495507007385398
+         ],
+         "se": 0.018781604379273,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.001822132704388955,
+         "ci": [
+          -0.03700353700350891,
+          0.03525153187322513
+         ],
+         "se": 0.01953797641343132,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.0158999235587645,
+       "pooled_median_budget": 1.0073093676432676,
+       "pooled_median_alpha": 1.0127695238622771,
+       "pooled_median_beta": -0.0018094896446637875,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 1.1241458887929305,
+         "ci": [
+          1.051230209712098,
+          1.2118678419636832
+         ],
+         "se": 0.038549347115981195,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0586820907136039,
+         "ci": [
+          1.0090713607670874,
+          1.1127980743961867
+         ],
+         "se": 0.02695168194405898,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.081745656810476,
+         "ci": [
+          1.0405897776819095,
+          1.1207105268617485
+         ],
+         "se": 0.020696248431551288,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.035743220076168265,
+         "ci": [
+          -0.08136261700652267,
+          0.0015724822071491507
+         ],
+         "se": 0.021432638521016914,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.125591959510091,
+       "pooled_median_budget": 1.0589320528374901,
+       "pooled_median_alpha": 1.0840225263891479,
+       "pooled_median_beta": -0.03623864181554165,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.7272727272727273,
+      "share_of_pairs_where_winner_varies": 0.978021978021978,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       200.53183751144724,
+       198.89469494611814,
+       86.38381444072829,
+       86.27319278409956,
+       86.06578370008451
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9379709520386572,
+       1.0579786918685454,
+       1.0013304233362077,
+       1.000048136475187,
+       0.997643924213374
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.086725550314123,
+        "ci": [
+         1.0532083423214071,
+         1.126359938762636
+        ],
+        "se": 0.01855598455314005,
+        "mde": 0.05195675674879213,
+        "n": 22792,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.872056735507067,
+        "ci": [
+         0.8450972704790184,
+         0.9033920543795706
+        ],
+        "se": 0.014965006939836404,
+        "mde": 0.04190201943154193,
+        "n": 22792,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22792,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.0862583216231072,
+        "ci": [
+         1.0425807989489275,
+         1.138779134789169
+        ],
+        "se": 0.02676114925508556,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8729858190150817,
+        "ci": [
+         0.8207172878175749,
+         0.9465280271962904
+        ],
+        "se": 0.03255459201706194,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.9999398736141233,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 1.0102970493459171,
+         "ci": [
+          0.9517192061670668,
+          1.0724892124502425
+         ],
+         "se": 0.031696108794788735,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0066929244716956,
+         "ci": [
+          0.9606118494653433,
+          1.0531911197252168
+         ],
+         "se": 0.024894792714881923,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.005392833969877,
+         "ci": [
+          0.985538997198964,
+          1.0248088880520498
+         ],
+         "se": 0.010140688929928383,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.0001290119549954291,
+         "ci": [
+          -0.025164851662892836,
+          0.029959275468233605
+         ],
+         "se": 0.0144374322728216,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.0094820438859515,
+       "pooled_median_budget": 1.0075624068674358,
+       "pooled_median_alpha": 1.0050074178195971,
+       "pooled_median_beta": 0.000979309947545172,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18171
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 1.0409209041843632,
+         "ci": [
+          0.9819112732996724,
+          1.1109856139550307
+         ],
+         "se": 0.032638280422495516,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.032130002308326,
+         "ci": [
+          0.9828769248032049,
+          1.0840115135786779
+         ],
+         "se": 0.026570785641281743,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0174057669372227,
+         "ci": [
+          0.9982501660879525,
+          1.0401022466045053
+         ],
+         "se": 0.010763795938945346,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.0002943431624395261,
+         "ci": [
+          -0.027292130231160353,
+          0.027104714380491154
+         ],
+         "se": 0.014677062941574904,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.0382280095409733,
+       "pooled_median_budget": 1.0339529003642267,
+       "pooled_median_alpha": 1.0174056107064806,
+       "pooled_median_beta": 0.0004369235322402388,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18171
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.7333333333333333,
+      "share_of_pairs_where_winner_varies": 0.9010989010989011,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       226.12815565381692,
+       48.71325751499604,
+       9.363092469694228,
+       9.68084600110176,
+       9.36011552768342
+      ],
+      "ratio_realised_over_subtracted": [
+       1.0020675190729922,
+       0.9999718021085368,
+       0.9932656846167903,
+       1.0269739578111927,
+       0.9929498814402221
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "blend": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.6130170746545897,
+        "ci": [
+         0.5289404281010418,
+         0.691698810450025
+        ],
+        "se": 0.04143542866942829,
+        "mde": 0.1160192002743992,
+        "n": 23165,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.9100918010804302,
+        "ci": [
+         0.8819112801471475,
+         0.9376993686386107
+        ],
+        "se": 0.014395469511375892,
+        "mde": 0.0403073146318525,
+        "n": 23165,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23165,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.6163359044750008,
+        "ci": [
+         0.574488584026005,
+         0.6613968704597355
+        ],
+        "se": 0.02374675348217822,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.9118363008220693,
+        "ci": [
+         0.8802949003990639,
+         0.9471077604726119
+        ],
+        "se": 0.018409067470235074,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.8174789852312963,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.17054304492261516,
+         "ci": [
+          0.13050231527887007,
+          0.22141850942757832
+         ],
+         "se": 0.022822233223873143,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0026581110142012,
+         "ci": [
+          0.9498872636256278,
+          1.04825863467279
+         ],
+         "se": 0.02414152382552857,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5086204934863692,
+         "ci": [
+          0.475336225294507,
+          0.5354854548854397
+         ],
+         "se": 0.014927582695706614,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.49690905603337077,
+         "ci": [
+          0.4634045943374785,
+          0.5480646021970251
+         ],
+         "se": 0.020159559102045824,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.17201734507401262,
+       "pooled_median_budget": 1.0016977141601835,
+       "pooled_median_alpha": 0.5077152193234227,
+       "pooled_median_beta": 0.4987673360181246,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.1961519444494868,
+         "ci": [
+          0.14735663570878396,
+          0.2563754795847455
+         ],
+         "se": 0.026688086221168045,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.065547986707129,
+         "ci": [
+          1.0219141022344278,
+          1.1077473572212773
+         ],
+         "se": 0.02228285729663707,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5267045015461311,
+         "ci": [
+          0.4933443576029744,
+          0.5605639405348166
+         ],
+         "se": 0.016924710840931785,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5291927825374594,
+         "ci": [
+          0.49217770456011234,
+          0.5806618243751875
+         ],
+         "se": 0.021751523524661566,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.1963033907038537,
+       "pooled_median_budget": 1.0646055161675976,
+       "pooled_median_alpha": 0.5264583419708806,
+       "pooled_median_beta": 0.5313463402247514,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       200.39826515592372,
+       200.3268865138877,
+       86.29729092354576,
+       86.48385091255852,
+       86.74133646519265
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9373461784813448,
+       1.0655969350890822,
+       1.0003274735284242,
+       1.0024900105034953,
+       1.0054746913617247
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.6784720024574741,
+        "ci": [
+         0.6307871987969316,
+         0.7358703376866879
+        ],
+        "se": 0.02702906135117952,
+        "mde": 0.07568137178330266,
+        "n": 22685,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8913552406194726,
+        "ci": [
+         0.8664266979226191,
+         0.9148284353716233
+        ],
+        "se": 0.012268833754578018,
+        "mde": 0.03435273451281845,
+        "n": 22685,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22685,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.6846831621736893,
+        "ci": [
+         0.6329667952766072,
+         0.736947566586324
+        ],
+        "se": 0.027097128298676706,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8869894358701031,
+        "ci": [
+         0.8299068956224259,
+         0.9544548199632031
+        ],
+        "se": 0.03167076210805822,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.8212925360795058,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.16671363947062565,
+         "ci": [
+          0.1231908023761582,
+          0.21368037799119877
+         ],
+         "se": 0.022144820166284582,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.005277586180393,
+         "ci": [
+          0.9558429303197622,
+          1.0580832250718213
+         ],
+         "se": 0.027962753785601337,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5018685264130531,
+         "ci": [
+          0.4797456875056231,
+          0.5224938375202172
+         ],
+         "se": 0.010638335601413269,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5000280534115642,
+         "ci": [
+          0.4758965071301898,
+          0.5308191848208126
+         ],
+         "se": 0.014541001511719784,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.1663181501673324,
+       "pooled_median_budget": 1.0060365889812608,
+       "pooled_median_alpha": 0.5025765515165159,
+       "pooled_median_beta": 0.5025345079658314,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18168
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.1690292904271207,
+         "ci": [
+          0.12837806541233465,
+          0.2119434543709469
+         ],
+         "se": 0.02184148340366946,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0369620334301062,
+         "ci": [
+          0.9853263842548852,
+          1.0871610260151865
+         ],
+         "se": 0.027030415480298543,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5081213426121938,
+         "ci": [
+          0.4882558488027949,
+          0.5299668841892314
+         ],
+         "se": 0.010692580028013803,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5109131004141308,
+         "ci": [
+          0.48745784805464465,
+          0.5404084247420392
+         ],
+         "se": 0.01424098308149857,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.16944603987111748,
+       "pooled_median_budget": 1.0380447540369824,
+       "pooled_median_alpha": 0.5082903924999078,
+       "pooled_median_beta": 0.5131349954123186,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18168
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.4444444444444444,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       225.18898851917206,
+       48.92204468047511,
+       9.798839484962327,
+       10.40714879663818,
+       9.131192507018842
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9979056805001378,
+       1.0042577252590665,
+       1.039491069962592,
+       1.10402239514988,
+       0.968665022395957
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "item_varying_coin": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0000000000000002,
+        "ci": [
+         0.9974004665746057,
+         1.0127503311003976
+        ],
+        "se": 0.00408598582274895,
+        "mde": 0.01144076030369706,
+        "n": 23126,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.920132837219837,
+        "ci": [
+         0.8905519466421282,
+         0.9467832187743233
+        ],
+        "se": 0.014185777814226745,
+        "mde": 0.03972017787983488,
+        "n": 23126,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23126,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.003621162149287,
+        "ci": [
+         0.9765065879755667,
+         1.0628561559932805
+        ],
+        "se": 0.020847583699023623,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.9245721768510936,
+        "ci": [
+         0.8761856616038626,
+         0.9676637263869502
+        ],
+        "se": 0.022821898239662262,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 1.009222092508832,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.4288088821630851,
+         "ci": [
+          0.3510392798110611,
+          0.5068573257799286
+         ],
+         "se": 0.0428222761012277,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0263459327868456,
+         "ci": [
+          0.9693215928551865,
+          1.0972279144450345
+         ],
+         "se": 0.032325254080240166,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.478039525843882,
+         "ci": [
+          0.4087327995372644,
+          0.5670590077862314
+         ],
+         "se": 0.0385266749047311,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5443707617072634,
+         "ci": [
+          0.46722197851822417,
+          0.6044077695626399
+         ],
+         "se": 0.03527637309211801,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.43132447877691693,
+       "pooled_median_budget": 1.0254631928099531,
+       "pooled_median_alpha": 0.4751882132219525,
+       "pooled_median_beta": 0.5432855996947514,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5061310018957812,
+         "ci": [
+          0.4159269909353979,
+          0.6146736384310583
+         ],
+         "se": 0.04950163891738965,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0962061076134653,
+         "ci": [
+          1.0381024686806388,
+          1.146968121754602
+         ],
+         "se": 0.030350514875241742,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5030999291042558,
+         "ci": [
+          0.42662452000591755,
+          0.5954004930712924
+         ],
+         "se": 0.04085018670187113,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5895614973053193,
+         "ci": [
+          0.5072090423126239,
+          0.6645350705742745
+         ],
+         "se": 0.040128120100546096,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5093483827383325,
+       "pooled_median_budget": 1.0953992270716701,
+       "pooled_median_alpha": 0.5051030357448951,
+       "pooled_median_beta": 0.5894967618781086,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       198.6739013499301,
+       200.41996304170448,
+       86.12427002430036,
+       86.74087545131502,
+       86.0040598566487
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9292806105354244,
+       1.0660920361935633,
+       0.9983218768618602,
+       1.0054693474529817,
+       0.9969284433946851
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0838341552296982,
+        "ci": [
+         1.0564853487386652,
+         1.1256971116208536
+        ],
+        "se": 0.018085428414574098,
+        "mde": 0.05063919956080747,
+        "n": 22679,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8930841608366449,
+        "ci": [
+         0.8668766607076835,
+         0.9174267109865225
+        ],
+        "se": 0.013183417897727966,
+        "mde": 0.0369135701136383,
+        "n": 22679,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22679,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.0859866351015972,
+        "ci": [
+         1.0255616569512618,
+         1.1483974979232858
+        ],
+        "se": 0.032560231249147704,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8944303140066414,
+        "ci": [
+         0.8354759699592574,
+         0.9574371334197628
+        ],
+        "se": 0.02992977171000147,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.9969914916225218,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.4746993683977462,
+         "ci": [
+          0.3881203404965017,
+          0.5740298724375853
+         ],
+         "se": 0.04611570516140121,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0516783863563635,
+         "ci": [
+          0.9444507039712392,
+          1.1479996027126262
+         ],
+         "se": 0.0516779719485106,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.49260344303592996,
+         "ci": [
+          0.43295586040538714,
+          0.5651603811282826
+         ],
+         "se": 0.033844892389004275,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5115274324109192,
+         "ci": [
+          0.42816944757416986,
+          0.6030835946949912
+         ],
+         "se": 0.04396596099679554,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.47436137198487405,
+       "pooled_median_budget": 1.055176809277629,
+       "pooled_median_alpha": 0.4932205870040319,
+       "pooled_median_beta": 0.5153859703268369,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18183
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.48973616772101,
+         "ci": [
+          0.40929669283205494,
+          0.585786270324202
+         ],
+         "se": 0.05044289667200329,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0885742784038692,
+         "ci": [
+          0.9682425407808642,
+          1.1991489185091497
+         ],
+         "se": 0.055131339957268675,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5018049620750598,
+         "ci": [
+          0.4470780012058355,
+          0.578896135209525
+         ],
+         "se": 0.03419204701465261,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5388808576258042,
+         "ci": [
+          0.4483016596267621,
+          0.6288373964243186
+         ],
+         "se": 0.04432946707354353,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.48965212988622403,
+       "pooled_median_budget": 1.0866868832524152,
+       "pooled_median_alpha": 0.503567799217356,
+       "pooled_median_beta": 0.5388535826844023,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18183
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.4444444444444444,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       225.72370143557671,
+       48.76026616846643,
+       9.328693800188116,
+       10.864207493594975,
+       9.320013160704574
+      ],
+      "ratio_realised_over_subtracted": [
+       1.0002752149086622,
+       1.0009367822869002,
+       0.989616567818309,
+       1.152508589322613,
+       0.9886956988482076
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "item_varying_observed": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0000000000000002,
+        "ci": [
+         0.9917812550625194,
+         1.018950349184655
+        ],
+        "se": 0.00604953501411569,
+        "mde": 0.01693869803952393,
+        "n": 23136,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.9073887777380272,
+        "ci": [
+         0.8754039994587585,
+         0.9332008375577425
+        ],
+        "se": 0.014739170197796615,
+        "mde": 0.04126967655383052,
+        "n": 23136,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23136,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.0000000000000002,
+        "ci": [
+         0.9740029187947515,
+         1.044596267811293
+        ],
+        "se": 0.017398847556197576,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.9084856061482545,
+        "ci": [
+         0.854327270094578,
+         0.9542015134167517
+        ],
+        "se": 0.025657490728828142,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 1.011064441111373,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.4724514475934549,
+         "ci": [
+          0.38204576541579477,
+          0.5604178422410405
+         ],
+         "se": 0.04409022835892039,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 0.9290787550873116,
+         "ci": [
+          0.8718762387441302,
+          0.9890606436056449
+         ],
+         "se": 0.03071673576547776,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5555517599501639,
+         "ci": [
+          0.5001798276383966,
+          0.6260398713527761
+         ],
+         "se": 0.033089174109431276,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.3649028341565508,
+         "ci": [
+          0.2897952245257119,
+          0.4295560110984226
+         ],
+         "se": 0.03509808838425783,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.4723158148359172,
+       "pooled_median_budget": 0.9283007603158416,
+       "pooled_median_alpha": 0.55850063764586,
+       "pooled_median_beta": 0.3656771707230313,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18199
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5397628614128378,
+         "ci": [
+          0.4510893213940342,
+          0.6522075215928933
+         ],
+         "se": 0.04917222655069661,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 0.9931925108362896,
+         "ci": [
+          0.9403184979909869,
+          1.0481268985789884
+         ],
+         "se": 0.029264248668826747,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5969542795195306,
+         "ci": [
+          0.5381571102923015,
+          0.6754730235421282
+         ],
+         "se": 0.035210878766795496,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.3890370290934497,
+         "ci": [
+          0.3100603436360425,
+          0.45438167598962687
+         ],
+         "se": 0.0387705277192078,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5396458484040558,
+       "pooled_median_budget": 0.9933185761692502,
+       "pooled_median_alpha": 0.6012940710469592,
+       "pooled_median_beta": 0.39064585847924843,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18199
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5333333333333333,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       199.85726744233116,
+       200.20603024350999,
+       86.37823510153522,
+       86.80748199296298,
+       86.72889013165322
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9348157067778669,
+       1.0649540654596386,
+       1.0012657496225925,
+       1.0062414267710473,
+       1.0053304178943778
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0706326996672058,
+        "ci": [
+         1.0392887724330375,
+         1.1113197601973441
+        ],
+        "se": 0.01894624114528057,
+        "mde": 0.053049475206785594,
+        "n": 22679,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8934089681607529,
+        "ci": [
+         0.8679320352087704,
+         0.9178078076100774
+        ],
+        "se": 0.012516776050635668,
+        "mde": 0.035046972941779865,
+        "n": 22679,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22679,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.0884098454713054,
+        "ci": [
+         1.027701661502135,
+         1.1636875164323761
+        ],
+        "se": 0.03210231887549869,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8929245630283262,
+        "ci": [
+         0.8337719064110641,
+         0.9625063745648327
+        ],
+        "se": 0.03353855664905673,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.9991255189233808,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5075303249001701,
+         "ci": [
+          0.4189289344240612,
+          0.5966347679037265
+         ],
+         "se": 0.04758430168901008,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0809084469980133,
+         "ci": [
+          0.9860962689053573,
+          1.194562494696161
+         ],
+         "se": 0.054548665174692285,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.686513040638989,
+         "ci": [
+          0.6282873134865327,
+          0.7356128082639943
+         ],
+         "se": 0.026941327317346584,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.40066016250232117,
+         "ci": [
+          0.34161408015441924,
+          0.47056351893919474
+         ],
+         "se": 0.033489652134023364,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5035584362487537,
+       "pooled_median_budget": 1.0809863983594428,
+       "pooled_median_alpha": 0.6871922597642965,
+       "pooled_median_beta": 0.40217666702551524,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18166
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5201751437941584,
+         "ci": [
+          0.4367251622903349,
+          0.6027095555727524
+         ],
+         "se": 0.04792474174801703,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.1099671321089222,
+         "ci": [
+          1.0102831802318442,
+          1.2308444430260943
+         ],
+         "se": 0.055345620490742674,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.7006226755352112,
+         "ci": [
+          0.6485626221257975,
+          0.7445034235553744
+         ],
+         "se": 0.026088129660249874,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.41051480857943423,
+         "ci": [
+          0.35408805021233974,
+          0.4795156201978879
+         ],
+         "se": 0.03388828186520134,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5166221464474441,
+       "pooled_median_budget": 1.1112538763135702,
+       "pooled_median_alpha": 0.7011974593524878,
+       "pooled_median_beta": 0.4115388985421635,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.02197802197802198,
+       "_pair_draws": 18166
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       225.71279702201457,
+       48.92258731977898,
+       9.52074907819981,
+       8.599185114246366,
+       9.523469316933
+      ],
+      "ratio_realised_over_subtracted": [
+       1.0002268929356044,
+       1.0042688644033213,
+       1.009990383180701,
+       0.9122280397522724,
+       1.0102789544830124
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   }
+  },
+  "exact": {
+   "additive": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.7499026044998209,
+        "ci": [
+         0.6582626283327927,
+         0.8564049771981495
+        ],
+        "se": 0.05070659487949446,
+        "mde": 0.14197846566258446,
+        "n": 23319,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 1.7764587232891607,
+        "ci": [
+         1.6815222454106162,
+         1.8488833119434402
+        ],
+        "se": 0.041959192709452406,
+        "mde": 0.11748573958646673,
+        "n": 23319,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23319,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.7536081592996271,
+        "ci": [
+         0.7020413419083333,
+         0.8102364057000543
+        ],
+        "se": 0.029045080573547516,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 1.7759737715467818,
+        "ci": [
+         1.7131935738603261,
+         1.8312689570742504
+        ],
+        "se": 0.0301496311759141,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.7149448575868583,
+      "clip_rate": 0.003270645952575634
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.2138460804124812,
+         "ci": [
+          0.16719364996465116,
+          0.2692346824283511
+         ],
+         "se": 0.027260025492161662,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.1477837983030206,
+         "ci": [
+          2.080243897973171,
+          2.215978037787532
+         ],
+         "se": 0.03288550042536302,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.059218616773876,
+         "ci": [
+          1.0166629175678863,
+          1.1139182331491824
+         ],
+         "se": 0.024659380311637894,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 1.0712559337088114,
+         "ci": [
+          1.0179551344494309,
+          1.1192364468066764
+         ],
+         "se": 0.025582247827486863,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.21498402267247302,
+       "pooled_median_budget": 2.1451467700987092,
+       "pooled_median_alpha": 1.0605001809517143,
+       "pooled_median_beta": 1.0716038108311152,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18198
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.2413266750501748,
+         "ci": [
+          0.1779298099566192,
+          0.29973125699514713
+         ],
+         "se": 0.031032095159667022,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.139586286292631,
+         "ci": [
+          2.0744157489313766,
+          2.2048932782543558
+         ],
+         "se": 0.031951824714168665,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0544402171846752,
+         "ci": [
+          1.0098067365473593,
+          1.1161217916630215
+         ],
+         "se": 0.02623418494512982,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 1.0654055420310335,
+         "ci": [
+          1.0095358703989372,
+          1.1158256509965008
+         ],
+         "se": 0.026150232722441036,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.2416923639507355,
+       "pooled_median_budget": 2.1378395955794858,
+       "pooled_median_alpha": 1.055735809630927,
+       "pooled_median_beta": 1.0650759721716199,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18198
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       114.03601075421027,
+       113.03495701799531,
+       -0.27468797718897253,
+       0.1380057690678422,
+       0.5603223736033969
+      ],
+      "ratio_realised_over_subtracted": [
+       0.5333939333583939,
+       0.6012657903908059,
+       -0.003184085239402418,
+       0.0015997137433466672,
+       0.006495057473411425
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.8305100460114154,
+        "ci": [
+         0.7673325496931995,
+         0.8952547437301389
+        ],
+        "se": 0.034106798688231736,
+        "mde": 0.09549903632704886,
+        "n": 22804,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 1.738882439831627,
+        "ci": [
+         1.6881559284977012,
+         1.7804550913233037
+        ],
+        "se": 0.024839982341511704,
+        "mde": 0.06955195055623277,
+        "n": 22804,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22804,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.8192820974518418,
+        "ci": [
+         0.7634031402955884,
+         0.8818594792078734
+        ],
+        "se": 0.032493102565244146,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 1.7502223293664905,
+        "ci": [
+         1.6807091494741915,
+         1.8086329579663383
+        ],
+        "se": 0.034193992949781996,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.7255861150993885,
+      "clip_rate": 0.07686017988552739
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.205185616236214,
+         "ci": [
+          0.16180636147206662,
+          0.27812879127892803
+         ],
+         "se": 0.028554105933281827,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.07643618480831,
+         "ci": [
+          2.0028209294413597,
+          2.1615838420376203
+         ],
+         "se": 0.039737559002406955,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0154664101371875,
+         "ci": [
+          0.9955160956086622,
+          1.0397483565300312
+         ],
+         "se": 0.011793990130931591,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 1.0269382535167706,
+         "ci": [
+          0.9908137436942454,
+          1.067374313687967
+         ],
+         "se": 0.019288031676947086,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.2070454730999408,
+       "pooled_median_budget": 2.0748621581243407,
+       "pooled_median_alpha": 1.0149218504457473,
+       "pooled_median_beta": 1.0268042863370845,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18074
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.20596556112907768,
+         "ci": [
+          0.16459626201730138,
+          0.2820354903562773
+         ],
+         "se": 0.029131500476899136,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 2.0761889219540928,
+         "ci": [
+          2.0057913167029113,
+          2.154343816890257
+         ],
+         "se": 0.039318404231908535,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0147598411367205,
+         "ci": [
+          0.9945253677039643,
+          1.0400785396494454
+         ],
+         "se": 0.011903394667292662,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 1.0282363906787202,
+         "ci": [
+          0.9906739293945538,
+          1.0641128726924574
+         ],
+         "se": 0.01949025845621219,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.2090509598773334,
+       "pooled_median_budget": 2.0746636731654884,
+       "pooled_median_alpha": 1.0143224659998844,
+       "pooled_median_beta": 1.026538660274206,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18074
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.45454545454545453,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       217.82777238786736,
+       39.382733274475406,
+       0.022636366865033786,
+       -0.9693571353012455,
+       -0.14431653450225101
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9652850828362658,
+       0.8084374721258099,
+       0.002401335510058128,
+       -0.10283239023320309,
+       -0.015309542430331485
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "collapse": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0230353496510227,
+        "ci": [
+         1.0000000000000004,
+         1.0506605742086312
+        ],
+        "se": 0.013497468768343235,
+        "mde": 0.03779291255136105,
+        "n": 23359,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.9224042048942094,
+        "ci": [
+         0.8804519813691614,
+         0.9580891082421713
+        ],
+        "se": 0.018399913377536565,
+        "mde": 0.051519757457102376,
+        "n": 23359,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23359,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.021406559989522,
+        "ci": [
+         0.9932457126270497,
+         1.0695165982937649
+        ],
+        "se": 0.023218606371126153,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.917333029277617,
+        "ci": [
+         0.858581244468543,
+         0.960162408899951
+        ],
+        "se": 0.026533458637646667,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 1.0051635692758185,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 1.0119607339740953,
+         "ci": [
+          0.9609656689917442,
+          1.0764538202162253
+         ],
+         "se": 0.031065658543366043,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0102817104356154,
+         "ci": [
+          0.9580238954184143,
+          1.0637753730981478
+         ],
+         "se": 0.028609370616628133,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0138321173483351,
+         "ci": [
+          0.981196165506296,
+          1.0488659106740439
+         ],
+         "se": 0.017554613202779352,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.0008270105798821818,
+         "ci": [
+          -0.040869691334184055,
+          0.037978353278552174
+         ],
+         "se": 0.020613728817781195,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.0139141154573224,
+       "pooled_median_budget": 1.0104209961458166,
+       "pooled_median_alpha": 1.0136508493044851,
+       "pooled_median_beta": 0.00018064999358065293,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 1.1245193381681426,
+         "ci": [
+          1.064267067535316,
+          1.2001812506189031
+         ],
+         "se": 0.03735517011834894,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0703545860673116,
+         "ci": [
+          1.0188767925002227,
+          1.1221607628068395
+         ],
+         "se": 0.028353084829459755,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0876607118133705,
+         "ci": [
+          1.0441429734563459,
+          1.1237154978512285
+         ],
+         "se": 0.020427007530899762,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.0300239006666028,
+         "ci": [
+          -0.07195816730260661,
+          0.014302202715794141
+         ],
+         "se": 0.022566507120141764,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.1265318072855823,
+       "pooled_median_budget": 1.0700346682911097,
+       "pooled_median_alpha": 1.087260124264514,
+       "pooled_median_beta": -0.031614901532227194,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.7142857142857143,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       113.00731353134734,
+       114.1289988748853,
+       -0.28397533448362433,
+       0.31585504477360077,
+       -0.6899747225595645
+      ],
+      "ratio_realised_over_subtracted": [
+       0.5285822878587949,
+       0.6070853170147587,
+       -0.003291740978752864,
+       0.0036612792308799557,
+       -0.007997941344740024
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0915079741915346,
+        "ci": [
+         1.0609099926226617,
+         1.1341201233309828
+        ],
+        "se": 0.01819971613748106,
+        "mde": 0.05095920518494696,
+        "n": 22832,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8436557338121329,
+        "ci": [
+         0.8048968160126658,
+         0.8785835437975671
+        ],
+        "se": 0.01992163745562087,
+        "mde": 0.055780584875738434,
+        "n": 22832,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22832,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.094235787429034,
+        "ci": [
+         1.0427516461948134,
+         1.1531114236358775
+        ],
+        "se": 0.03241723671976696,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8586729870002165,
+        "ci": [
+         0.7869750995573283,
+         0.920772055902135
+        ],
+        "se": 0.0354300692952337,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.9989544012287416,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 1.0111708832765354,
+         "ci": [
+          0.9521650339122738,
+          1.0670119052093634
+         ],
+         "se": 0.030680355633575164,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0077063094846772,
+         "ci": [
+          0.942878748966596,
+          1.0610106517260725
+         ],
+         "se": 0.03212016259973226,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0047747899957158,
+         "ci": [
+          0.9833019671904368,
+          1.0248621879090685
+         ],
+         "se": 0.010024794158397217,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.0008966129711936403,
+         "ci": [
+          -0.02705305412114913,
+          0.03045234351968244
+         ],
+         "se": 0.015178846395263193,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.010948480789817,
+       "pooled_median_budget": 1.007406983680561,
+       "pooled_median_alpha": 1.0047857216176066,
+       "pooled_median_beta": -0.0009870834903207937,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18070
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 1.039800718277902,
+         "ci": [
+          0.9801344358675861,
+          1.1012021226240751
+         ],
+         "se": 0.03139866057508911,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0344113017381686,
+         "ci": [
+          0.9677446729672717,
+          1.0929124816457279
+         ],
+         "se": 0.03215408100814609,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 1.0173382004502542,
+         "ci": [
+          0.9959979163157455,
+          1.0369500941788503
+         ],
+         "se": 0.010817844792250318,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": -0.0013411894470291975,
+         "ci": [
+          -0.03102715252514079,
+          0.029769832311198927
+         ],
+         "se": 0.01520036497257489,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 1.0386695102699668,
+       "pooled_median_budget": 1.0341650448151205,
+       "pooled_median_alpha": 1.0167499534873325,
+       "pooled_median_beta": -0.0011819120835517972,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18070
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.7272727272727273,
+      "share_of_pairs_where_winner_varies": 0.9010989010989011,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       214.9455417057887,
+       39.10848206847375,
+       0.08122410831991271,
+       -0.30253075701253535,
+       -0.1430355304474784
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9525127248756402,
+       0.8028077218958751,
+       0.00861650355573185,
+       -0.03209339440513984,
+       -0.015173649575104546
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "blend": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.6191954547962868,
+        "ci": [
+         0.5440862943174007,
+         0.6994283879409122
+        ],
+        "se": 0.04000189247681932,
+        "mde": 0.11200529893509407,
+        "n": 23356,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8997080473247814,
+        "ci": [
+         0.8619751577699064,
+         0.9320178080408111
+        ],
+        "se": 0.018652424044802503,
+        "mde": 0.052226787325447006,
+        "n": 23356,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23356,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.633242660623135,
+        "ci": [
+         0.5793356198272259,
+         0.685625983443832
+        ],
+        "se": 0.02675515142897396,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8926951728783925,
+        "ci": [
+         0.8428866128432153,
+         0.9390689623706883
+        ],
+        "se": 0.023649873588796434,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.8207968416232909,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.17330598838938507,
+         "ci": [
+          0.141374669181654,
+          0.2273186417357275
+         ],
+         "se": 0.022038931632810597,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0033721963641444,
+         "ci": [
+          0.9568464892820546,
+          1.054014211012502
+         ],
+         "se": 0.02595082317420925,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5074517144313968,
+         "ci": [
+          0.4753459873429169,
+          0.5363944188813062
+         ],
+         "se": 0.01557021960837097,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5002838246771456,
+         "ci": [
+          0.4520106249367902,
+          0.5412301163667719
+         ],
+         "se": 0.02331788785821516,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.17633573812238515,
+       "pooled_median_budget": 1.0023024208333187,
+       "pooled_median_alpha": 0.5071413871423494,
+       "pooled_median_beta": 0.49789265547987577,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.19933780910465296,
+         "ci": [
+          0.16206836292218874,
+          0.2580528839597066
+         ],
+         "se": 0.02546918164994606,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.076116792377308,
+         "ci": [
+          1.0270061423574488,
+          1.1260201101059708
+         ],
+         "se": 0.027019669430098106,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5292846667262018,
+         "ci": [
+          0.49465375889703234,
+          0.5715716618967439
+         ],
+         "se": 0.018326817496797515,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5334252545638767,
+         "ci": [
+          0.48429193924352676,
+          0.5738298619493027
+         ],
+         "se": 0.025278344738055836,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.20131679953414028,
+       "pooled_median_budget": 1.0739601593467518,
+       "pooled_median_alpha": 0.5285035291604891,
+       "pooled_median_beta": 0.5333249061753449,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.0,
+       "_pair_draws": 18200
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       113.16928459629304,
+       113.46153513380182,
+       -0.03146913810416824,
+       -0.15658365403509186,
+       0.4478055253953415
+      ],
+      "ratio_realised_over_subtracted": [
+       0.5293398940118885,
+       0.6035348833752264,
+       -0.0003647790455177624,
+       -0.001815061971940017,
+       0.005190802226313795
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 0.6970572282808278,
+        "ci": [
+         0.6379715821176938,
+         0.7708954630777776
+        ],
+        "se": 0.033400103404109024,
+        "mde": 0.09352028953150526,
+        "n": 22807,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8752559357929826,
+        "ci": [
+         0.8474719655523187,
+         0.9021530302646528
+        ],
+        "se": 0.013723129015606262,
+        "mde": 0.03842476124369753,
+        "n": 22807,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22807,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 0.7019312442806414,
+        "ci": [
+         0.6473281259809716,
+         0.748919769518887
+        ],
+        "se": 0.026147487340370434,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8801860922363263,
+        "ci": [
+         0.8040670942248371,
+         0.9503852804688004
+        ],
+        "se": 0.033735178116025555,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.8315340589749516,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.16682983335434964,
+         "ci": [
+          0.12812256686755047,
+          0.21716843783816417
+         ],
+         "se": 0.02208375973301318,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.009170254565744,
+         "ci": [
+          0.95171996661657,
+          1.059583125224311
+         ],
+         "se": 0.027514150458028852,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5028119138173212,
+         "ci": [
+          0.48378853713472725,
+          0.5198024506996723
+         ],
+         "se": 0.00993076093039673,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5030938412898458,
+         "ci": [
+          0.4732466981390821,
+          0.5341658537180358
+         ],
+         "se": 0.015854900997269567,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.16732483309705076,
+       "pooled_median_budget": 1.009918732169932,
+       "pooled_median_alpha": 0.5022802413730262,
+       "pooled_median_beta": 0.5024435411063353,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18054
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.17366692203339162,
+         "ci": [
+          0.13605238466846098,
+          0.2225716409884736
+         ],
+         "se": 0.022518813107548847,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0404690048025587,
+         "ci": [
+          0.9832614359836567,
+          1.0984482164269316
+         ],
+         "se": 0.028804487017903346,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5081225895046357,
+         "ci": [
+          0.4895045207278036,
+          0.5269838055038727
+         ],
+         "se": 0.009934922095191041,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5147855265561849,
+         "ci": [
+          0.48178408365729386,
+          0.5488101359733336
+         ],
+         "se": 0.016814123043048464,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.1723136550582759,
+       "pooled_median_budget": 1.0422572955642113,
+       "pooled_median_alpha": 0.5089309829384263,
+       "pooled_median_beta": 0.5142588827605158,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18054
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.4444444444444444,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       216.2237791936589,
+       39.33718704084334,
+       0.044561743097112916,
+       1.0766864899066142,
+       -0.013665224405611838
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9581771246252102,
+       0.8075025120831502,
+       0.004727246944140972,
+       0.11421821871098821,
+       -0.0014496490896159413
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "item_varying_coin": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.004449476009538,
+        "ci": [
+         0.999999999999998,
+         1.0405454868097836
+        ],
+        "se": 0.012273267983648662,
+        "mde": 0.03436515035421625,
+        "n": 23413,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8979950874760209,
+        "ci": [
+         0.8571935117258906,
+         0.9354917677489366
+        ],
+        "se": 0.020151898873614568,
+        "mde": 0.05642531684612079,
+        "n": 23413,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23413,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.013072131550822,
+        "ci": [
+         0.9869956228963439,
+         1.0673466983824247
+        ],
+        "se": 0.022291362498257524,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.9032117841263874,
+        "ci": [
+         0.8570509110663227,
+         0.9522822443394066
+        ],
+        "se": 0.02787198202456303,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 1.0061817117517757,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.4323057652930399,
+         "ci": [
+          0.3477725693679519,
+          0.5155317010597813
+         ],
+         "se": 0.041820858271839095,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0346565453533048,
+         "ci": [
+          0.9649322789486735,
+          1.1081549512298388
+         ],
+         "se": 0.0367249854166173,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.4819677793356315,
+         "ci": [
+          0.420341708137184,
+          0.5478199420525159
+         ],
+         "se": 0.036239203719914716,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5382173422328838,
+         "ci": [
+          0.4634473162161819,
+          0.596908080435174
+         ],
+         "se": 0.03516806094371543,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.4361001420453464,
+       "pooled_median_budget": 1.0321815193133292,
+       "pooled_median_alpha": 0.4799861696133938,
+       "pooled_median_beta": 0.5356425018268174,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18197
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5208498751638033,
+         "ci": [
+          0.42631846481460367,
+          0.608732136431184
+         ],
+         "se": 0.04666632211801448,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.1066752361994359,
+         "ci": [
+          1.0348519824895772,
+          1.1735541852616964
+         ],
+         "se": 0.03598344176528802,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5121827010866673,
+         "ci": [
+          0.44074257677296746,
+          0.5845108096288385
+         ],
+         "se": 0.038219829068908494,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5858939279099296,
+         "ci": [
+          0.5096418475919413,
+          0.6670554422543831
+         ],
+         "se": 0.04030583271306938,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.519853263469378,
+       "pooled_median_budget": 1.1080972773903548,
+       "pooled_median_alpha": 0.512618873209159,
+       "pooled_median_beta": 0.5860680159099311,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18197
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       114.42924932604953,
+       113.67255032193387,
+       0.04162683333802605,
+       0.4383989625271757,
+       -0.3649982068530397
+      ],
+      "ratio_realised_over_subtracted": [
+       0.5352332739946923,
+       0.6046573344932153,
+       0.000482523432408873,
+       0.005081764698393771,
+       -0.0042309292701572625
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.1022083407973007,
+        "ci": [
+         1.0752312868238758,
+         1.1454807121739137
+        ],
+        "se": 0.01814308358245424,
+        "mde": 0.050800634030871865,
+        "n": 22824,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.86996867326568,
+        "ci": [
+         0.8387918755084323,
+         0.8955224353855338
+        ],
+        "se": 0.014791962074758108,
+        "mde": 0.0414174938093227,
+        "n": 22824,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22824,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.1069520604720269,
+        "ci": [
+         1.0507769511966958,
+         1.1586670288210907
+        ],
+        "se": 0.029234748241234974,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8805022110637925,
+        "ci": [
+         0.823618203160679,
+         0.948412293679622
+        ],
+        "se": 0.03408114621392487,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.9979273394581225,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.4763874741840893,
+         "ci": [
+          0.3758929065669453,
+          0.5814607976418533
+         ],
+         "se": 0.04870448992560507,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0541835324498614,
+         "ci": [
+          0.9725682544843551,
+          1.1707279631031697
+         ],
+         "se": 0.050162823282152456,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.4953478611399386,
+         "ci": [
+          0.44134390444077476,
+          0.5590718426141673
+         ],
+         "se": 0.03275992354839504,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5125843171478925,
+         "ci": [
+          0.4397800570909091,
+          0.5879367239605638
+         ],
+         "se": 0.04114960191547274,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.47757687795618303,
+       "pooled_median_budget": 1.0553669052642132,
+       "pooled_median_alpha": 0.49427920166131145,
+       "pooled_median_beta": 0.5121663285503604,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.04395604395604396,
+       "_pair_draws": 18048
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.49783151999271513,
+         "ci": [
+          0.40386344211089653,
+          0.5919447685874972
+         ],
+         "se": 0.047849760037847244,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0904070695129937,
+         "ci": [
+          1.006994288826313,
+          1.2037970008692445
+         ],
+         "se": 0.051895876580575824,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.505491015524675,
+         "ci": [
+          0.4466190047567685,
+          0.5650088999912496
+         ],
+         "se": 0.0328011056415756,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.5368871574902715,
+         "ci": [
+          0.4601951315799971,
+          0.6203893485217898
+         ],
+         "se": 0.0421394141513683,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.4939938665653686,
+       "pooled_median_budget": 1.0901060575405546,
+       "pooled_median_alpha": 0.5051065197169143,
+       "pooled_median_beta": 0.5360123572958164,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.04395604395604396,
+       "_pair_draws": 18048
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.4444444444444444,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       214.60181753278124,
+       39.32107390297412,
+       -0.012996189773606127,
+       0.075585019307041,
+       -0.21404165646670548
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9509895406958767,
+       0.8071717462026761,
+       -0.0013786758354328394,
+       0.008018291626594728,
+       -0.022706198100151516
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   },
+   "item_varying_observed": {
+    "model": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.0000000000000009,
+        "ci": [
+         0.999614712194037,
+         1.0242388244820264
+        ],
+        "se": 0.007486751152506067,
+        "mde": 0.020962903227016987,
+        "n": 23414,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8735284659165168,
+        "ci": [
+         0.825913124850416,
+         0.9167146290116858
+        ],
+        "se": 0.023829796648132194,
+        "mde": 0.06672343061477014,
+        "n": 23414,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 23414,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.0000000000000004,
+        "ci": [
+         0.9709967661343955,
+         1.0388619051420984
+        ],
+        "se": 0.015648003526488832,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8816395623408492,
+        "ci": [
+         0.8313418226385344,
+         0.92962063673469
+        ],
+        "se": 0.02716545904195134,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 1.0037930089621359,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.47153193754262146,
+         "ci": [
+          0.3935528865162619,
+          0.5514696616192157
+         ],
+         "se": 0.04150204776927836,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 0.9210692080475926,
+         "ci": [
+          0.8539183715006339,
+          0.9893756822839547
+         ],
+         "se": 0.03542310275333614,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5544364812861337,
+         "ci": [
+          0.4932833595674148,
+          0.6165195599886554
+         ],
+         "se": 0.031806809051531985,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.357299279119463,
+         "ci": [
+          0.29225284727306594,
+          0.4313849878457332
+         ],
+         "se": 0.03683943065805405,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.4731124199756953,
+       "pooled_median_budget": 0.9215628792503243,
+       "pooled_median_alpha": 0.5536707977440852,
+       "pooled_median_beta": 0.3581454383028843,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18199
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5414337665567237,
+         "ci": [
+          0.4602819948880829,
+          0.6199054773873569
+         ],
+         "se": 0.04466446361960975,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 0.9935363559394106,
+         "ci": [
+          0.9284230973028089,
+          1.0600798170478807
+         ],
+         "se": 0.03490897111303317,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.5984154335907256,
+         "ci": [
+          0.5382005547500215,
+          0.665215641265227
+         ],
+         "se": 0.03351243078312459,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.3865711218550816,
+         "ci": [
+          0.3170393642514138,
+          0.4646774335412239
+         ],
+         "se": 0.037123141983444505,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5416052143722708,
+       "pooled_median_budget": 0.9950763550189113,
+       "pooled_median_alpha": 0.5996115517080345,
+       "pooled_median_beta": 0.3879158883680494,
+       "median_n_pairs": 91.0,
+       "median_degenerate_share": 0.0,
+       "max_degenerate_share": 0.01098901098901099,
+       "_pair_draws": 18199
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5333333333333333,
+      "share_of_pairs_where_winner_varies": 1.0,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       213.79322789857844,
+       187.99499127420134,
+       86.26904009659155,
+       86.26904009659155,
+       86.26904009659155
+      ],
+      "realised": [
+       112.91589252918693,
+       114.53596924892908,
+       0.19838800122594685,
+       0.006787716096880012,
+       0.21557487471820114
+      ],
+      "ratio_realised_over_subtracted": [
+       0.5281546737427679,
+       0.6092501107216834,
+       0.00229964308173385,
+       7.868078848773688e-05,
+       0.002498867200525608
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    },
+    "human": {
+     "per_cell": {
+      "stem": {
+       "absdiff": {
+        "point": 1.1039649201808228,
+        "ci": [
+         1.069135109456897,
+         1.1480762318845306
+        ],
+        "se": 0.019591500271376003,
+        "mde": 0.054856200759852806,
+        "n": 22805,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "budget": {
+        "point": 0.8891198047190525,
+        "ci": [
+         0.8602915789074295,
+         0.9173556913607345
+        ],
+        "se": 0.014788822197259266,
+        "mde": 0.04140870215232594,
+        "n": 22805,
+        "n_stems": 22,
+        "excludes_zero": true
+       },
+       "n_cells": 22805,
+       "_reps": 20,
+       "_what": "stem-clustered percentile bootstrap over the first 20 replications -- rule 4, and the interval the committed planted_blend artefacts use"
+      },
+      "mc": {
+       "absdiff": {
+        "point": 1.1020130691313579,
+        "ci": [
+         1.0566682882115659,
+         1.1604886645935355
+        ],
+        "se": 0.02887098226615863,
+        "n_reps": 200
+       },
+       "budget": {
+        "point": 0.8768693273940802,
+        "ci": [
+         0.8083499354118374,
+         0.9442938781791531
+        ],
+        "se": 0.03361206191390993,
+        "n_reps": 200
+       }
+      },
+      "dominant_share": 0.9996552561455427,
+      "clip_rate": 0.0
+     },
+     "stacked": {
+      "shared_baseline": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5036166261821822,
+         "ci": [
+          0.42158271706196204,
+          0.5825449877801251
+         ],
+         "se": 0.041882978207845,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.0849644788103157,
+         "ci": [
+          0.9895310820983187,
+          1.180160194186777
+         ],
+         "se": 0.05026376838202883,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.6863770316705025,
+         "ci": [
+          0.6384168282313749,
+          0.745106640873726
+         ],
+         "se": 0.027230710064557576,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.4062004547789233,
+         "ci": [
+          0.3553928032351554,
+          0.4702371859825266
+         ],
+         "se": 0.032456477724966036,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5017272667827819,
+       "pooled_median_budget": 1.0847009802887406,
+       "pooled_median_alpha": 0.6872192811376515,
+       "pooled_median_beta": 0.4071011298021118,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18049
+      },
+      "naive": {
+       "mc": {
+        "absdiff": {
+         "point": 0.5139203466511564,
+         "ci": [
+          0.4351608718734137,
+          0.5887151341957402
+         ],
+         "se": 0.043449768624784425,
+         "n_reps": 200
+        },
+        "budget": {
+         "point": 1.1161030941443988,
+         "ci": [
+          1.0135122552960472,
+          1.206487080816127
+         ],
+         "se": 0.05163156431014104,
+         "n_reps": 200
+        },
+        "alpha": {
+         "point": 0.7004036881575569,
+         "ci": [
+          0.6472212557123965,
+          0.7608105994775267
+         ],
+         "se": 0.027791539353829598,
+         "n_reps": 200
+        },
+        "beta": {
+         "point": 0.41704696798476726,
+         "ci": [
+          0.3677728766454201,
+          0.48681725455417707
+         ],
+         "se": 0.034054166586518234,
+         "n_reps": 200
+        }
+       },
+       "pooled_median_absdiff": 0.5149546526220334,
+       "pooled_median_budget": 1.1183356854795161,
+       "pooled_median_alpha": 0.7002284006759523,
+       "pooled_median_beta": 0.4186836846171379,
+       "median_n_pairs": 90.0,
+       "median_degenerate_share": 0.01098901098901099,
+       "max_degenerate_share": 0.03296703296703297,
+       "_pair_draws": 18049
+      }
+     },
+     "win_share": {
+      "median_share_first_feature_wins": 0.5,
+      "share_of_pairs_where_winner_varies": 0.989010989010989,
+      "_no_threshold": "a symmetric blend seen through noise produces the same near-even share, so this is reported and decides nothing"
+     },
+     "noise_moments": {
+      "subtracted": [
+       225.66159600004497,
+       48.7146311648783,
+       9.426573991939108,
+       9.426573991939108,
+       9.426573991939108
+      ],
+      "realised": [
+       215.61316893402216,
+       39.249427625590776,
+       -0.08538589010073504,
+       0.9776903894201587,
+       -0.11402357033949022
+      ],
+      "ratio_realised_over_subtracted": [
+       0.9554712576524504,
+       0.8057010119351651,
+       -0.009057998184043384,
+       0.10371640749398514,
+       -0.012095971498976673
+      ],
+      "_order": [
+       "Var(du)",
+       "Var(dv)",
+       "Cov(du,dv)",
+       "Cov(du,dt)",
+       "Cov(dv,dt)"
+      ],
+      "_what": "what the correction subtracts against what the plant actually injected, summed over cells and coordinates. The estimator uses the measured per-option variance over each cell's run count, which is what it uses in production; the plant injects a draw from the measured run-to-run delta pool. They are two estimators of one quantity and they do not agree exactly"
+     }
+    }
+   }
+  }
+ },
+ "reading_one": {
+  "shared": {
+   "model": {
+    "verdict": "BEYOND BOTH",
+    "per_cell": {
+     "gap": 0.40857135714033255,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0215884317949222,
+     "blend_point": 0.6130170746545897,
+     "collapse_ci": [
+      1.0000000000000004,
+      1.0553362147989296
+     ],
+     "blend_ci": [
+      0.5289404281010418,
+      0.691698810450025
+     ],
+     "governing_interval": "stem",
+     "observed": 1.1198921673618314,
+     "names": "BEYOND COLLAPSE"
+    },
+    "stacked": {
+     "gap": 0.8471544268286798,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.017697471751295,
+     "blend_point": 0.17054304492261516,
+     "collapse_ci": [
+      0.9541177361482985,
+      1.079191124065637
+     ],
+     "blend_ci": [
+      0.13050231527887007,
+      0.22141850942757832
+     ],
+     "governing_interval": "mc",
+     "observed": 0.5608058571766936,
+     "names": "BETWEEN"
+    },
+    "per_cell_mc_alternative": {
+     "gap": 0.39763831737637,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0139742218513708,
+     "blend_point": 0.6163359044750008,
+     "collapse_ci": [
+      0.9883447135428832,
+      1.0650465367586641
+     ],
+     "blend_ci": [
+      0.574488584026005,
+      0.6613968704597355
+     ],
+     "names": "BEYOND COLLAPSE"
+    },
+    "interval_choice_changes_verdict": false,
+    "_statistic": "median |alpha - beta|, over cells and over group pairs"
+   },
+   "human": {
+    "verdict": "BEYOND BOTH",
+    "per_cell": {
+     "gap": 0.408253547856649,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.086725550314123,
+     "blend_point": 0.6784720024574741,
+     "collapse_ci": [
+      1.0532083423214071,
+      1.126359938762636
+     ],
+     "blend_ci": [
+      0.6307871987969316,
+      0.7358703376866879
+     ],
+     "governing_interval": "stem",
+     "observed": 0.9426500088027886,
+     "names": "BETWEEN"
+    },
+    "stacked": {
+     "gap": 0.8435834098752915,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0102970493459171,
+     "blend_point": 0.16671363947062565,
+     "collapse_ci": [
+      0.9517192061670668,
+      1.0724892124502425
+     ],
+     "blend_ci": [
+      0.1231908023761582,
+      0.21368037799119877
+     ],
+     "governing_interval": "mc",
+     "observed": 0.5167289776047617,
+     "names": "BETWEEN"
+    },
+    "per_cell_mc_alternative": {
+     "gap": 0.4015751594494179,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0862583216231072,
+     "blend_point": 0.6846831621736893,
+     "collapse_ci": [
+      1.0425807989489275,
+      1.138779134789169
+     ],
+     "blend_ci": [
+      0.6329667952766072,
+      0.736947566586324
+     ],
+     "names": "BETWEEN"
+    },
+    "interval_choice_changes_verdict": false,
+    "_statistic": "median |alpha - beta|, over cells and over group pairs"
+   }
+  },
+  "exact": {
+   "model": {
+    "verdict": "BEYOND BOTH",
+    "per_cell": {
+     "gap": 0.4038398948547359,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0230353496510227,
+     "blend_point": 0.6191954547962868,
+     "collapse_ci": [
+      1.0000000000000004,
+      1.0506605742086312
+     ],
+     "blend_ci": [
+      0.5440862943174007,
+      0.6994283879409122
+     ],
+     "governing_interval": "stem",
+     "observed": 1.1198921673618314,
+     "names": "BEYOND COLLAPSE"
+    },
+    "stacked": {
+     "gap": 0.8386547455847102,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0119607339740953,
+     "blend_point": 0.17330598838938507,
+     "collapse_ci": [
+      0.9609656689917442,
+      1.0764538202162253
+     ],
+     "blend_ci": [
+      0.141374669181654,
+      0.2273186417357275
+     ],
+     "governing_interval": "mc",
+     "observed": 0.5608058571766936,
+     "names": "BETWEEN"
+    },
+    "per_cell_mc_alternative": {
+     "gap": 0.38816389936638696,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.021406559989522,
+     "blend_point": 0.633242660623135,
+     "collapse_ci": [
+      0.9932457126270497,
+      1.0695165982937649
+     ],
+     "blend_ci": [
+      0.5793356198272259,
+      0.685625983443832
+     ],
+     "names": "BEYOND COLLAPSE"
+    },
+    "interval_choice_changes_verdict": false,
+    "_statistic": "median |alpha - beta|, over cells and over group pairs"
+   },
+   "human": {
+    "verdict": "BEYOND BOTH",
+    "per_cell": {
+     "gap": 0.3944507459107067,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0915079741915346,
+     "blend_point": 0.6970572282808278,
+     "collapse_ci": [
+      1.0609099926226617,
+      1.1341201233309828
+     ],
+     "blend_ci": [
+      0.6379715821176938,
+      0.7708954630777776
+     ],
+     "governing_interval": "stem",
+     "observed": 0.9426500088027886,
+     "names": "BETWEEN"
+    },
+    "stacked": {
+     "gap": 0.8443410499221857,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.0111708832765354,
+     "blend_point": 0.16682983335434964,
+     "collapse_ci": [
+      0.9521650339122738,
+      1.0670119052093634
+     ],
+     "blend_ci": [
+      0.12812256686755047,
+      0.21716843783816417
+     ],
+     "governing_interval": "mc",
+     "observed": 0.5167289776047617,
+     "names": "BETWEEN"
+    },
+    "per_cell_mc_alternative": {
+     "gap": 0.3923045431483927,
+     "gate": 0.1,
+     "intervals_disjoint": true,
+     "separates": true,
+     "collapse_point": 1.094235787429034,
+     "blend_point": 0.7019312442806414,
+     "collapse_ci": [
+      1.0427516461948134,
+      1.1531114236358775
+     ],
+     "blend_ci": [
+      0.6473281259809716,
+      0.748919769518887
+     ],
+     "names": "BETWEEN"
+    },
+    "interval_choice_changes_verdict": false,
+    "_statistic": "median |alpha - beta|, over cells and over group pairs"
+   }
+  }
+ },
+ "reading_two": {
+  "shared": {
+   "model": {
+    "item_varying_coin": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.0000000000000002,
+      "collapse_ci": [
+       1.0000000000000004,
+       1.0553362147989296
+      ],
+      "pass": true,
+      "margin": -2.220446049250313e-16
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 1.1198921673618314,
+      "ci": [
+       0.9974004665746057,
+       1.0127503311003976
+      ],
+      "pass": false,
+      "margin": -0.10714183626143381
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5608058571766936,
+      "ci": [
+       0.3510392798110611,
+       0.5068573257799286
+      ],
+      "pass": false,
+      "margin": -0.05394853139676503
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5608058571766936,
+      "blend_ci": [
+       0.13050231527887007,
+       0.22141850942757832
+      ],
+      "pass": true,
+      "margin": -0.3393873477491153
+     },
+     "stacked_alpha": 0.478039525843882,
+     "stacked_beta": 0.5443707617072634
+    },
+    "item_varying_observed": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.0000000000000002,
+      "collapse_ci": [
+       1.0000000000000004,
+       1.0553362147989296
+      ],
+      "pass": true,
+      "margin": -2.220446049250313e-16
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 1.1198921673618314,
+      "ci": [
+       0.9917812550625194,
+       1.018950349184655
+      ],
+      "pass": false,
+      "margin": -0.1009418181771764
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5608058571766936,
+      "ci": [
+       0.38204576541579477,
+       0.5604178422410405
+      ],
+      "pass": false,
+      "margin": -0.00038801493565310263
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5608058571766936,
+      "blend_ci": [
+       0.13050231527887007,
+       0.22141850942757832
+      ],
+      "pass": true,
+      "margin": -0.3393873477491153
+     },
+     "stacked_alpha": 0.5555517599501639,
+     "stacked_beta": 0.3649028341565508
+    }
+   },
+   "human": {
+    "item_varying_coin": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.0838341552296982,
+      "collapse_ci": [
+       1.0532083423214071,
+       1.126359938762636
+      ],
+      "pass": true,
+      "margin": 0.030625812908291028
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 0.9426500088027886,
+      "ci": [
+       1.0564853487386652,
+       1.1256971116208536
+      ],
+      "pass": false,
+      "margin": -0.11383533993587658
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5167289776047617,
+      "ci": [
+       0.3881203404965017,
+       0.5740298724375853
+      ],
+      "pass": true,
+      "margin": 0.057300894832823634
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5167289776047617,
+      "blend_ci": [
+       0.1231908023761582,
+       0.21368037799119877
+      ],
+      "pass": true,
+      "margin": -0.3030485996135629
+     },
+     "stacked_alpha": 0.49260344303592996,
+     "stacked_beta": 0.5115274324109192
+    },
+    "item_varying_observed": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.0706326996672058,
+      "collapse_ci": [
+       1.0532083423214071,
+       1.126359938762636
+      ],
+      "pass": true,
+      "margin": 0.017424357345798613
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 0.9426500088027886,
+      "ci": [
+       1.0392887724330375,
+       1.1113197601973441
+      ],
+      "pass": false,
+      "margin": -0.09663876363024893
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5167289776047617,
+      "ci": [
+       0.4189289344240612,
+       0.5966347679037265
+      ],
+      "pass": true,
+      "margin": 0.07990579029896483
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5167289776047617,
+      "blend_ci": [
+       0.1231908023761582,
+       0.21368037799119877
+      ],
+      "pass": true,
+      "margin": -0.3030485996135629
+     },
+     "stacked_alpha": 0.686513040638989,
+     "stacked_beta": 0.40066016250232117
+    }
+   }
+  },
+  "exact": {
+   "model": {
+    "item_varying_coin": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.004449476009538,
+      "collapse_ci": [
+       1.0000000000000004,
+       1.0506605742086312
+      ],
+      "pass": true,
+      "margin": 0.00444947600953749
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 1.1198921673618314,
+      "ci": [
+       0.999999999999998,
+       1.0405454868097836
+      ],
+      "pass": false,
+      "margin": -0.07934668055204774
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5608058571766936,
+      "ci": [
+       0.3477725693679519,
+       0.5155317010597813
+      ],
+      "pass": false,
+      "margin": -0.04527415611691232
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5608058571766936,
+      "blend_ci": [
+       0.141374669181654,
+       0.2273186417357275
+      ],
+      "pass": true,
+      "margin": -0.33348721544096616
+     },
+     "stacked_alpha": 0.4819677793356315,
+     "stacked_beta": 0.5382173422328838
+    },
+    "item_varying_observed": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.0000000000000009,
+      "collapse_ci": [
+       1.0000000000000004,
+       1.0506605742086312
+      ],
+      "pass": true,
+      "margin": 4.440892098500626e-16
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 1.1198921673618314,
+      "ci": [
+       0.999614712194037,
+       1.0242388244820264
+      ],
+      "pass": false,
+      "margin": -0.09565334287980498
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5608058571766936,
+      "ci": [
+       0.3935528865162619,
+       0.5514696616192157
+      ],
+      "pass": false,
+      "margin": -0.009336195557477889
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5608058571766936,
+      "blend_ci": [
+       0.141374669181654,
+       0.2273186417357275
+      ],
+      "pass": true,
+      "margin": -0.33348721544096616
+     },
+     "stacked_alpha": 0.5544364812861337,
+     "stacked_beta": 0.357299279119463
+    }
+   },
+   "human": {
+    "item_varying_coin": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.1022083407973007,
+      "collapse_ci": [
+       1.0609099926226617,
+       1.1341201233309828
+      ],
+      "pass": true,
+      "margin": 0.0319117825336821
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 0.9426500088027886,
+      "ci": [
+       1.0752312868238758,
+       1.1454807121739137
+      ],
+      "pass": false,
+      "margin": -0.1325812780210872
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5167289776047617,
+      "ci": [
+       0.3758929065669453,
+       0.5814607976418533
+      ],
+      "pass": true,
+      "margin": 0.06473182003709166
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5167289776047617,
+      "blend_ci": [
+       0.12812256686755047,
+       0.21716843783816417
+      ],
+      "pass": true,
+      "margin": -0.29956053976659747
+     },
+     "stacked_alpha": 0.4953478611399386,
+     "stacked_beta": 0.5125843171478925
+    },
+    "item_varying_observed": {
+     "name": "NOT RECONCILED",
+     "reconciled": false,
+     "discriminated": true,
+     "leg1_per_cell_inside_collapse": {
+      "value": 1.1039649201808228,
+      "collapse_ci": [
+       1.0609099926226617,
+       1.1341201233309828
+      ],
+      "pass": true,
+      "margin": 0.03015520315015996
+     },
+     "leg2_observed_inside_per_cell": {
+      "observed": 0.9426500088027886,
+      "ci": [
+       1.069135109456897,
+       1.1480762318845306
+      ],
+      "pass": false,
+      "margin": -0.12648510065410845
+     },
+     "leg3_observed_inside_stacked": {
+      "observed": 0.5167289776047617,
+      "ci": [
+       0.42158271706196204,
+       0.5825449877801251
+      ],
+      "pass": true,
+      "margin": 0.06581601017536343
+     },
+     "leg4_outside_blend_stacked": {
+      "observed": 0.5167289776047617,
+      "blend_ci": [
+       0.12812256686755047,
+       0.21716843783816417
+      ],
+      "pass": true,
+      "margin": -0.29956053976659747
+     },
+     "stacked_alpha": 0.6863770316705025,
+     "stacked_beta": 0.4062004547789233
+    }
+   }
+  }
+ },
+ "calibration": {
+  "shared": {
+   "model": {
+    "per_cell": {
+     "slope": 0.696294482143736,
+     "intercept": 0.2432362040577083,
+     "collapse_recovered": 0.9395306862014443,
+     "additive_recovered": 1.6358251683451803
+    },
+    "stacked": {
+     "slope": 1.0015598241999255,
+     "intercept": 0.0024350658379783674,
+     "collapse_recovered": 1.0039948900379039,
+     "additive_recovered": 2.0055547142378294
+    }
+   },
+   "human": {
+    "per_cell": {
+     "slope": 0.8199960082596389,
+     "intercept": 0.05206072724742805,
+     "collapse_recovered": 0.872056735507067,
+     "additive_recovered": 1.692052743766706
+    },
+    "stacked": {
+     "slope": 1.0092577019472622,
+     "intercept": -0.002564777475566604,
+     "collapse_recovered": 1.0066929244716956,
+     "additive_recovered": 2.0159506264189577
+    }
+   }
+  },
+  "exact": {
+   "model": {
+    "per_cell": {
+     "slope": 0.8540545183949513,
+     "intercept": 0.0683496864992581,
+     "collapse_recovered": 0.9224042048942094,
+     "additive_recovered": 1.7764587232891607
+    },
+    "stacked": {
+     "slope": 1.1375020878674051,
+     "intercept": -0.1272203774317897,
+     "collapse_recovered": 1.0102817104356154,
+     "additive_recovered": 2.1477837983030206
+    }
+   },
+   "human": {
+    "per_cell": {
+     "slope": 0.8952267060194941,
+     "intercept": -0.051570972207361176,
+     "collapse_recovered": 0.8436557338121329,
+     "additive_recovered": 1.738882439831627
+    },
+    "stacked": {
+     "slope": 1.068729875323633,
+     "intercept": -0.06102356583895574,
+     "collapse_recovered": 1.0077063094846772,
+     "additive_recovered": 2.07643618480831
+    }
+   }
+  }
+ },
+ "containment": {
+  "shared": {
+   "model": {
+    "per_cell": {
+     "observed": 1.1198921673618314,
+     "by_plant": {
+      "additive": {
+       "point": 0.7750392508746023,
+       "ci": [
+        0.6852204789789926,
+        0.8626251080594899
+       ],
+       "contains_observed": false,
+       "distance": 0.34485291648722904,
+       "standardised_distance": 7.472199191333816,
+       "mc_ci": [
+        0.7119452053340802,
+        0.8236293208790622
+       ],
+       "mc_contains_observed": false
+      },
+      "collapse": {
+       "point": 1.0215884317949222,
+       "ci": [
+        1.0000000000000004,
+        1.0553362147989296
+       ],
+       "contains_observed": false,
+       "distance": 0.09830373556690919,
+       "standardised_distance": 6.648182426850285,
+       "mc_ci": [
+        0.9883447135428832,
+        1.0650465367586641
+       ],
+       "mc_contains_observed": false
+      },
+      "blend": {
+       "point": 0.6130170746545897,
+       "ci": [
+        0.5289404281010418,
+        0.691698810450025
+       ],
+       "contains_observed": false,
+       "distance": 0.5068750927072417,
+       "standardised_distance": 12.232891247514043,
+       "mc_ci": [
+        0.574488584026005,
+        0.6613968704597355
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_coin": {
+       "point": 1.0000000000000002,
+       "ci": [
+        0.9974004665746057,
+        1.0127503311003976
+       ],
+       "contains_observed": false,
+       "distance": 0.11989216736183117,
+       "standardised_distance": 29.342286675182514,
+       "mc_ci": [
+        0.9765065879755667,
+        1.0628561559932805
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_observed": {
+       "point": 1.0000000000000002,
+       "ci": [
+        0.9917812550625194,
+        1.018950349184655
+       ],
+       "contains_observed": false,
+       "distance": 0.11989216736183117,
+       "standardised_distance": 19.818410354197574,
+       "mc_ci": [
+        0.9740029187947515,
+        1.044596267811293
+       ],
+       "mc_contains_observed": false
+      }
+     },
+     "nearest_plant": "collapse",
+     "nearest_distance": 0.09830373556690919
+    },
+    "stacked": {
+     "observed": 0.5608058571766936,
+     "by_plant": {
+      "additive": {
+       "point": 0.21880428694470044,
+       "ci": [
+        0.16968558730031477,
+        0.2749214027893674
+       ],
+       "contains_observed": false,
+       "distance": 0.3420015702319932,
+       "standardised_distance": 12.499721654797325
+      },
+      "collapse": {
+       "point": 1.017697471751295,
+       "ci": [
+        0.9541177361482985,
+        1.079191124065637
+       ],
+       "contains_observed": false,
+       "distance": 0.45689161457460137,
+       "standardised_distance": 14.639130293146101
+      },
+      "blend": {
+       "point": 0.17054304492261516,
+       "ci": [
+        0.13050231527887007,
+        0.22141850942757832
+       ],
+       "contains_observed": false,
+       "distance": 0.39026281225407844,
+       "standardised_distance": 17.10011498111609
+      },
+      "item_varying_coin": {
+       "point": 0.4288088821630851,
+       "ci": [
+        0.3510392798110611,
+        0.5068573257799286
+       ],
+       "contains_observed": false,
+       "distance": 0.13199697501360852,
+       "standardised_distance": 3.0824371572772193
+      },
+      "item_varying_observed": {
+       "point": 0.4724514475934549,
+       "ci": [
+        0.38204576541579477,
+        0.5604178422410405
+       ],
+       "contains_observed": false,
+       "distance": 0.0883544095832387,
+       "standardised_distance": 2.0039453836342567
+      }
+     },
+     "nearest_plant": "item_varying_observed",
+     "nearest_distance": 0.0883544095832387
+    }
+   },
+   "human": {
+    "per_cell": {
+     "observed": 0.9426500088027886,
+     "by_plant": {
+      "additive": {
+       "point": 0.8264070057992146,
+       "ci": [
+        0.766647939535835,
+        0.9038195286832572
+       ],
+       "contains_observed": false,
+       "distance": 0.11624300300357404,
+       "standardised_distance": 3.364713714839174,
+       "mc_ci": [
+        0.7552533127356904,
+        0.884659685818929
+       ],
+       "mc_contains_observed": false
+      },
+      "collapse": {
+       "point": 1.086725550314123,
+       "ci": [
+        1.0532083423214071,
+        1.126359938762636
+       ],
+       "contains_observed": false,
+       "distance": 0.1440755415113345,
+       "standardised_distance": 7.764370631950865,
+       "mc_ci": [
+        1.0425807989489275,
+        1.138779134789169
+       ],
+       "mc_contains_observed": false
+      },
+      "blend": {
+       "point": 0.6784720024574741,
+       "ci": [
+        0.6307871987969316,
+        0.7358703376866879
+       ],
+       "contains_observed": false,
+       "distance": 0.2641780063453145,
+       "standardised_distance": 9.773850557107343,
+       "mc_ci": [
+        0.6329667952766072,
+        0.736947566586324
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_coin": {
+       "point": 1.0838341552296982,
+       "ci": [
+        1.0564853487386652,
+        1.1256971116208536
+       ],
+       "contains_observed": false,
+       "distance": 0.14118414642690957,
+       "standardised_distance": 7.8065137961087325,
+       "mc_ci": [
+        1.0255616569512618,
+        1.1483974979232858
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_observed": {
+       "point": 1.0706326996672058,
+       "ci": [
+        1.0392887724330375,
+        1.1113197601973441
+       ],
+       "contains_observed": false,
+       "distance": 0.12798269086441716,
+       "standardised_distance": 6.7550439099260124,
+       "mc_ci": [
+        1.027701661502135,
+        1.1636875164323761
+       ],
+       "mc_contains_observed": false
+      }
+     },
+     "nearest_plant": "additive",
+     "nearest_distance": 0.11624300300357404
+    },
+    "stacked": {
+     "observed": 0.5167289776047617,
+     "by_plant": {
+      "additive": {
+       "point": 0.1946588660365925,
+       "ci": [
+        0.15317441977161558,
+        0.24243414872556018
+       ],
+       "contains_observed": false,
+       "distance": 0.32207011156816917,
+       "standardised_distance": 13.605376865695986
+      },
+      "collapse": {
+       "point": 1.0102970493459171,
+       "ci": [
+        0.9517192061670668,
+        1.0724892124502425
+       ],
+       "contains_observed": false,
+       "distance": 0.49356807174115547,
+       "standardised_distance": 15.571882180764872
+      },
+      "blend": {
+       "point": 0.16671363947062565,
+       "ci": [
+        0.1231908023761582,
+        0.21368037799119877
+       ],
+       "contains_observed": false,
+       "distance": 0.350015338134136,
+       "standardised_distance": 15.805743081491952
+      },
+      "item_varying_coin": {
+       "point": 0.4746993683977462,
+       "ci": [
+        0.3881203404965017,
+        0.5740298724375853
+       ],
+       "contains_observed": true,
+       "distance": 0.042029609207015484,
+       "standardised_distance": 0.9113946986154776
+      },
+      "item_varying_observed": {
+       "point": 0.5075303249001701,
+       "ci": [
+        0.4189289344240612,
+        0.5966347679037265
+       ],
+       "contains_observed": true,
+       "distance": 0.009198652704591526,
+       "standardised_distance": 0.19331276026093322
+      }
+     },
+     "nearest_plant": "item_varying_observed",
+     "nearest_distance": 0.009198652704591526
+    }
+   }
+  },
+  "exact": {
+   "model": {
+    "per_cell": {
+     "observed": 1.1198921673618314,
+     "by_plant": {
+      "additive": {
+       "point": 0.7499026044998209,
+       "ci": [
+        0.6582626283327927,
+        0.8564049771981495
+       ],
+       "contains_observed": false,
+       "distance": 0.36998956286201046,
+       "standardised_distance": 7.296675387911578,
+       "mc_ci": [
+        0.7020413419083333,
+        0.8102364057000543
+       ],
+       "mc_contains_observed": false
+      },
+      "collapse": {
+       "point": 1.0230353496510227,
+       "ci": [
+        1.0000000000000004,
+        1.0506605742086312
+       ],
+       "contains_observed": false,
+       "distance": 0.09685681771080867,
+       "standardised_distance": 7.175924565795272,
+       "mc_ci": [
+        0.9932457126270497,
+        1.0695165982937649
+       ],
+       "mc_contains_observed": false
+      },
+      "blend": {
+       "point": 0.6191954547962868,
+       "ci": [
+        0.5440862943174007,
+        0.6994283879409122
+       ],
+       "contains_observed": false,
+       "distance": 0.5006967125655446,
+       "standardised_distance": 12.516825619080226,
+       "mc_ci": [
+        0.5793356198272259,
+        0.685625983443832
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_coin": {
+       "point": 1.004449476009538,
+       "ci": [
+        0.999999999999998,
+        1.0405454868097836
+       ],
+       "contains_observed": false,
+       "distance": 0.11544269135229346,
+       "standardised_distance": 9.406027107539295,
+       "mc_ci": [
+        0.9869956228963439,
+        1.0673466983824247
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_observed": {
+       "point": 1.0000000000000009,
+       "ci": [
+        0.999614712194037,
+        1.0242388244820264
+       ],
+       "contains_observed": false,
+       "distance": 0.1198921673618305,
+       "standardised_distance": 16.01391109703153,
+       "mc_ci": [
+        0.9709967661343955,
+        1.0388619051420984
+       ],
+       "mc_contains_observed": false
+      }
+     },
+     "nearest_plant": "collapse",
+     "nearest_distance": 0.09685681771080867
+    },
+    "stacked": {
+     "observed": 0.5608058571766936,
+     "by_plant": {
+      "additive": {
+       "point": 0.2138460804124812,
+       "ci": [
+        0.16719364996465116,
+        0.2692346824283511
+       ],
+       "contains_observed": false,
+       "distance": 0.3469597767642124,
+       "standardised_distance": 12.727786218100826
+      },
+      "collapse": {
+       "point": 1.0119607339740953,
+       "ci": [
+        0.9609656689917442,
+        1.0764538202162253
+       ],
+       "contains_observed": false,
+       "distance": 0.4511548767974016,
+       "standardised_distance": 14.522623950418206
+      },
+      "blend": {
+       "point": 0.17330598838938507,
+       "ci": [
+        0.141374669181654,
+        0.2273186417357275
+       ],
+       "contains_observed": false,
+       "distance": 0.3874998687873086,
+       "standardised_distance": 17.582516033146348
+      },
+      "item_varying_coin": {
+       "point": 0.4323057652930399,
+       "ci": [
+        0.3477725693679519,
+        0.5155317010597813
+       ],
+       "contains_observed": false,
+       "distance": 0.12850009188365374,
+       "standardised_distance": 3.0726316291356897
+      },
+      "item_varying_observed": {
+       "point": 0.47153193754262146,
+       "ci": [
+        0.3935528865162619,
+        0.5514696616192157
+       ],
+       "contains_observed": false,
+       "distance": 0.08927391963407216,
+       "standardised_distance": 2.1510726441830337
+      }
+     },
+     "nearest_plant": "item_varying_observed",
+     "nearest_distance": 0.08927391963407216
+    }
+   },
+   "human": {
+    "per_cell": {
+     "observed": 0.9426500088027886,
+     "by_plant": {
+      "additive": {
+       "point": 0.8305100460114154,
+       "ci": [
+        0.7673325496931995,
+        0.8952547437301389
+       ],
+       "contains_observed": false,
+       "distance": 0.11213996279137317,
+       "standardised_distance": 3.2879064322758067,
+       "mc_ci": [
+        0.7634031402955884,
+        0.8818594792078734
+       ],
+       "mc_contains_observed": false
+      },
+      "collapse": {
+       "point": 1.0915079741915346,
+       "ci": [
+        1.0609099926226617,
+        1.1341201233309828
+       ],
+       "contains_observed": false,
+       "distance": 0.14885796538874596,
+       "standardised_distance": 8.179136655993402,
+       "mc_ci": [
+        1.0427516461948134,
+        1.1531114236358775
+       ],
+       "mc_contains_observed": false
+      },
+      "blend": {
+       "point": 0.6970572282808278,
+       "ci": [
+        0.6379715821176938,
+        0.7708954630777776
+       ],
+       "contains_observed": false,
+       "distance": 0.24559278052196076,
+       "standardised_distance": 7.35305449658419,
+       "mc_ci": [
+        0.6473281259809716,
+        0.748919769518887
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_coin": {
+       "point": 1.1022083407973007,
+       "ci": [
+        1.0752312868238758,
+        1.1454807121739137
+       ],
+       "contains_observed": false,
+       "distance": 0.15955833199451208,
+       "standardised_distance": 8.794443969205835,
+       "mc_ci": [
+        1.0507769511966958,
+        1.1586670288210907
+       ],
+       "mc_contains_observed": false
+      },
+      "item_varying_observed": {
+       "point": 1.1039649201808228,
+       "ci": [
+        1.069135109456897,
+        1.1480762318845306
+       ],
+       "contains_observed": false,
+       "distance": 0.16131491137803422,
+       "standardised_distance": 8.233923341425875,
+       "mc_ci": [
+        1.0566682882115659,
+        1.1604886645935355
+       ],
+       "mc_contains_observed": false
+      }
+     },
+     "nearest_plant": "additive",
+     "nearest_distance": 0.11213996279137317
+    },
+    "stacked": {
+     "observed": 0.5167289776047617,
+     "by_plant": {
+      "additive": {
+       "point": 0.205185616236214,
+       "ci": [
+        0.16180636147206662,
+        0.27812879127892803
+       ],
+       "contains_observed": false,
+       "distance": 0.31154336136854766,
+       "standardised_distance": 10.910632680865062
+      },
+      "collapse": {
+       "point": 1.0111708832765354,
+       "ci": [
+        0.9521650339122738,
+        1.0670119052093634
+       ],
+       "contains_observed": false,
+       "distance": 0.4944419056717737,
+       "standardised_distance": 16.11591180940156
+      },
+      "blend": {
+       "point": 0.16682983335434964,
+       "ci": [
+        0.12812256686755047,
+        0.21716843783816417
+       ],
+       "contains_observed": false,
+       "distance": 0.349899144250412,
+       "standardised_distance": 15.844183620932315
+      },
+      "item_varying_coin": {
+       "point": 0.4763874741840893,
+       "ci": [
+        0.3758929065669453,
+        0.5814607976418533
+       ],
+       "contains_observed": true,
+       "distance": 0.04034150342067239,
+       "standardised_distance": 0.8282912618999411
+      },
+      "item_varying_observed": {
+       "point": 0.5036166261821822,
+       "ci": [
+        0.42158271706196204,
+        0.5825449877801251
+       ],
+       "contains_observed": true,
+       "distance": 0.013112351422579493,
+       "standardised_distance": 0.31307113256151997
+      }
+     },
+     "nearest_plant": "item_varying_observed",
+     "nearest_distance": 0.013112351422579493
+    }
+   }
+  }
+ }
+}

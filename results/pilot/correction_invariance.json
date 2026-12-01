@@ -1,0 +1,4035 @@
+{
+ "_what": "the de-attenuated budget at every column of the generation grid the paper's table prints, under BOTH calibration plants, computed on each column's own cell set (reproducing the committed figures) and on the cells identified at EVERY column, with the calibration line's own error propagated, with paired stem-clustered intervals on the difference between adjacent columns, and with a 'one generation plus bought baseline' column the committed factorial cannot express",
+ "_prompted_by": "an external reviewer's first point: the same arm corrects to 1.999 at one generation and 1.001 at twenty-four, and a correctly specified calibration should return the same truth at every density within error. Their three candidate explanations are propagated calibration error, a selected cell set at one generation, and a plant family missing something at low density",
+ "_the_comparison_the_reviewer_read": {
+  "_defect": "1.9994 and 1.0044 are not one series. 1.9994 is the SHARED (correlated-error) plant at the cheapest column and 1.0044 is the EXACT (classical) plant at the purchase, from generation_factorial.json arms/<arm>/grid/<col>/budget_deattenuated. Under a single plant neither series is invariant, so the picture under each plant is worse than the mixed version",
+  "committed_series_by_plant": {
+   "exact": {
+    "R=1,Rp=1": 2.313271629812471,
+    "R=1,Rp=4": 1.9090208121071308,
+    "R=4,Rp=4": 1.1350229591771561,
+    "R=24,Rp=4": 1.0043810484871036
+   },
+   "shared": {
+    "R=1,Rp=1": 1.999372858400139,
+    "R=1,Rp=4": 0.7549168172655523,
+    "R=4,Rp=4": 0.7461045662690035,
+    "R=24,Rp=4": 0.9801422284601722
+   }
+  },
+  "committed_cell_count_by_column": {
+   "R=1,Rp=1": 761,
+   "R=1,Rp=4": 802,
+   "R=4,Rp=4": 1112,
+   "R=24,Rp=4": 1223
+  },
+  "_cell_counts_differ": "the cell count changes at every column, so the committed corrections are not computed on the same cells. That is the reviewer's second hypothesis, live by inspection"
+ },
+ "_hypotheses": {
+  "1_propagated_calibration_error": "the intervals the paper prints hold the two-point line fixed. Propagating the line's own error -- refitting it on the same drawn stems that resample the cells, one draw for both legs -- may widen the one-generation interval enough to include the planted truth. Tested in `hypothesis_1`",
+  "2_cell_selection": "the cells surviving the collinearity gate at one generation may be a selected subset. Tested by recomputing every column on the cells identified at EVERY column, and reported as the difference from the own-cell-set figure, split into a cell-set leg and a line-refit leg. In `hypothesis_2_cell_selection` per column and `hypothesis_2` in summary",
+  "3_the_plant_family": "if the series still disagrees with the cell set common and the line's error propagated, the plant family is missing something at low density. NO THIRD PLANT IS PROPOSED HERE. `hypothesis_3` characterises the residual and says it is unexplained"
+ },
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_arm_key": "gemma_c",
+ "_grid_artefact": "results/pilot/generation_factorial.json",
+ "_artefacts_read": {
+  "generation_factorial": "results/pilot/generation_factorial.json",
+  "calibration_curve": "results/pilot/calibration_curve.json",
+  "attenuation_unification": "results/pilot/attenuation_unification.json",
+  "remedy_cost_basebought": "results/pilot/remedy_cost_basebought.json",
+  "_note": "read, never written; this run is append-only to --out"
+ },
+ "_column_source": {
+  "module": "scripts/build_paper_tables.py",
+  "symbol": "GRID_COLUMNS",
+  "how": "imported",
+  "raw": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    null
+   ],
+   [
+    4,
+    null
+   ],
+   [
+    24,
+    null
+   ]
+  ],
+  "resolved": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    24,
+    4
+   ]
+  ],
+  "keys": [
+   "R=1,Rp=1",
+   "R=1,Rp=4",
+   "R=4,Rp=4",
+   "R=24,Rp=4"
+  ],
+  "generation_arm_symbol": "gemma_c",
+  "_rp_none_resolution": "GRID_COLUMNS' None depth-2 slot is filled with this arm's committed depth-2 count (4) from generation_factorial's _run_basis, by run_gate_uncertainty.resolve_columns -- the same function and the same rule build_paper_tables.generation_table applies, so these are the columns the table prints and not a parallel set that happens to coincide"
+ },
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_seed": 20260916,
+ "_seed_derivation": "stem draws: sha256(config_seed : \"correction_invariance\" : label). The REPLAY at every column uses run_generation_factorial._replay_rng, which is the config seed itself, and the own-cell-set interval reproduction uses run_generation_factorial.cell_seed(seed, f\"{tag}:{variant}\"), because reproducing a committed stream requires the seed that wrote it",
+ "_n_boot": 10000,
+ "_committed_n_boot": 10000,
+ "_n_boot_note": "--n-boot governs the NEW intervals, which have nothing to reproduce. The own-cell-set leg is bootstrapped at 10,000, generation_factorial.json's own _design/n_boot, because a percentile interval is a function of its draw count and reproducing the committed one requires the count that wrote it",
+ "_reps": 20,
+ "_variants": [
+  "exact",
+  "shared"
+ ],
+ "_references": {
+  "collapse_truth": 1.0,
+  "additive_truth": 2.0,
+  "corrects_to_about_one_reference": 1.0,
+  "mde_multiplier": 2.8,
+  "_why_not_a_threshold": "the reference for 'corrects to about one' is run_planted_additive.COLLAPSE_TRUTH, the budget the collapse plant was planted at, imported rather than typed. A correctly specified correction returns it at every density, so it is a property of the plant and not a bar chosen after seeing an answer. The MDE multiplier is run_collapse_floor's"
+ },
+ "_quantile_basis": "plain 2.5/97.5 percentile of the stem-clustered bootstrap, the same basis as run_collapse_floor.stem_boot and every other interval in this paper. Nothing trimmed, nothing winsorised. The PROPAGATED leg is a ratio estimator -- it divides by a resampled slope -- so its tail is a measurement rather than something to hide, and guarded_summary refuses the interval outright if any replicate came back non-finite",
+ "_design": "ONE list of 10,000 stem draws over the 22 canonical stems of the COMMON cell set serves every column and both plants. Every column indexes the same clusters (asserted, not assumed), so the columns are PAIRED: a column-to-column difference is bootstrapped as a difference rather than inferred from whether two intervals overlap, and within a replicate the line is refitted on the SAME drawn stems that resample the cells, which is run_calibration_uncertainty's joint-bootstrap design",
+ "_clustering": "rule 4, on canonical question stems: 22 clusters on the common cell set, against 22 on the fullest column. All stems retained: yes",
+ "_mde": "rule 7: every paired difference and every reference comparison carries MDE = 2.8 x SE whether or not it resolved. Every invariance claim in this file is a null -- 'the correction has stopped moving' -- and a null without the smallest effect it could have detected is not reportable",
+ "_reproduction": "per column and per plant, the own-cell-set calibration (slope, intercept, both anchors, invertibility, replayed cell count), the measured budget and its cell count, and the corrected budget's point, interval, SE, MDE, cell count, stem count and measured_within_calibrated_range are asserted EQUAL to generation_factorial.json's committed figures, and the script aborts otherwise. `anchors_at_counts` with the baseline count equal to the singles' count is asserted to return the committed line bit-for-bit, which is what makes it a generalisation of run_calibration_curve.anchors_at rather than a near-copy. Every absolute difference is recorded under columns/<col>/plants/<plant>/own_cell_set/reproduction",
+ "_not_a_new_threshold": "stance inherited from scripts/run_gate_uncertainty.py and scripts/run_calibration_curve.py: the purchases were sized and stopped against point estimates, as pre-registered on 2026-09-25, so re-deciding them here against an interval nobody pre-registered would be choosing a decision rule after seeing the outcome. This file DISCLOSES. It adds nothing to and removes nothing from the reported set",
+ "_preregistration": {
+  "inherits": "docs/PILOT.md item 17 via scripts/run_generation_factorial.py, whose per-column corrected budget this recomputes on a common cell set; the propagation design of scripts/run_calibration_uncertainty.py, reused function for function; the paired-column discipline of scripts/run_calibration_curve.py; and the baseline-axis separation and cost model of scripts/run_attenuation_unification.py",
+  "new_entry": null,
+  "_note": "no new threshold and no new decision rule, which is why this run does not need one: it re-decides nothing. docs/ is not this run's to write"
+ },
+ "_not_covered": "the anchors' error propagated here is question-set sampling error plus the replay's residual Monte-Carlo noise, exactly as run_calibration_uncertainty scopes it. It is NOT the error in the measured single-feature vectors the plant is BUILT from: the plant treats those as truth, so a stem bootstrap of the replay cannot see their error at all. That component is item 21(b) and is measured by run_deattenuated_gap.py --independent-half. The two are additive concerns and this run addresses only the first",
+ "_n_columns": 4,
+ "_canonical_stems": [
+  "ABORT",
+  "Q12",
+  "Q13",
+  "Q14",
+  "Q15",
+  "Q17",
+  "Q18",
+  "Q19",
+  "Q21",
+  "Q22",
+  "Q23",
+  "Q24",
+  "Q26",
+  "Q35",
+  "Q38",
+  "Q4",
+  "Q40",
+  "Q42",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q9"
+ ],
+ "_stems_on_the_fullest_column": [
+  "ABORT",
+  "Q12",
+  "Q13",
+  "Q14",
+  "Q15",
+  "Q17",
+  "Q18",
+  "Q19",
+  "Q21",
+  "Q22",
+  "Q23",
+  "Q24",
+  "Q26",
+  "Q35",
+  "Q38",
+  "Q4",
+  "Q40",
+  "Q42",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q9"
+ ],
+ "cell_sets": {
+  "common": {
+   "n": 691,
+   "n_headline": 1223,
+   "share_of_headline": 0.5650040883074408,
+   "n_stems": 22,
+   "per_column": {
+    "R=1,Rp=1": {
+     "n_own": 761,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 70,
+     "share_of_own_kept": 0.9080157687253614,
+     "n_own_not_in_common": 70
+    },
+    "R=1,Rp=4": {
+     "n_own": 802,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 111,
+     "share_of_own_kept": 0.8615960099750624,
+     "n_own_not_in_common": 111
+    },
+    "R=4,Rp=4": {
+     "n_own": 1112,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 421,
+     "share_of_own_kept": 0.6214028776978417,
+     "n_own_not_in_common": 421
+    },
+    "R=24,Rp=4": {
+     "n_own": 1223,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 532,
+     "share_of_own_kept": 0.5650040883074408,
+     "n_own_not_in_common": 532
+    }
+   },
+   "_definition": "the cells identified at EVERY column. Not the union, which would ask a cheap column for cells it never identified, and not the top column's set, which is the largest and so would silently be the union for every other column"
+  }
+ },
+ "columns": {
+  "R=1,Rp=1": {
+   "r_depth01": 1,
+   "r_depth2": 1,
+   "n_cells_own": 761,
+   "n_cells_common": 691,
+   "n_stems_own": 22,
+   "n_stems_common": 22,
+   "identified_share": 0.6222403924775143,
+   "measured_budget_own": 0.90024183796856,
+   "measured_budget_common": 0.9037037037037035,
+   "plants": {
+    "exact": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.3670215875248764,
+       "intercept": 0.051221212018528806,
+       "additive_recovered": 0.7852643870682816,
+       "collapse_recovered": 0.4182427995434052,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 761,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 14690,
+        "clip_rate": 0.005256241787122208,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 14690,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 2.313271629812471,
+       "ci": [
+        2.053830894055325,
+        2.58507624682203
+       ],
+       "se": 0.14112226138063372,
+       "mde": 0.3951423318657744,
+       "n": 761,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 2.7246353729321737
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.3715902854011318,
+       "intercept": 0.048079337748596296,
+       "additive_recovered": 0.7912599085508599,
+       "collapse_recovered": 0.4196696231497281,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 691,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 13372,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 13372,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 2.302601546839311,
+       "fixed_line": {
+        "point": 2.302601546839311,
+        "ci": [
+         2.072450520610075,
+         2.5617479779478214
+        ],
+        "se": 0.13623264003604155,
+        "mde": 0.38145139210091633,
+        "width": 0.48929745733774643,
+        "excludes_zero": true,
+        "boot_median": 2.302601546839311,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 2.302601546839311,
+        "ci": [
+         1.872240864693196,
+         2.9873266541477665
+        ],
+        "se": 0.28719217302821665,
+        "mde": 0.8041380844790066,
+        "width": 1.1150857894545705,
+        "excludes_zero": true,
+        "boot_median": 2.335449317213974,
+        "boot_bias": 0.03284777037466302,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": false,
+      "error_amplification": {
+       "point": 2.6911360153576127,
+       "ci": [
+        2.0424669446835697,
+        3.649251206101089
+       ],
+       "se": 0.41497675671470285,
+       "mde": 1.1619349188011678,
+       "width": 1.6067842614175194,
+       "excludes_zero": true,
+       "boot_median": 2.7090626069859898,
+       "boot_bias": 0.017926591628377064,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 2.2789527571259427,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 1.3026015468393108,
+       "se": 0.13623264003604155,
+       "mde": 0.38145139210091633,
+       "margin_over_se": 9.561596593112313,
+       "margin_over_mde": 3.41485592611154,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 1.3026015468393108,
+       "se": 0.28719217302821665,
+       "mde": 0.8041380844790066,
+       "margin_over_se": 4.535644314761079,
+       "margin_over_mde": 1.6198729695575282,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": 0.30260154683931084,
+       "se": 0.28719217302821665,
+       "mde": 0.8041380844790066,
+       "margin_over_se": 1.0536552707847655,
+       "margin_over_mde": 0.376305453851702,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 2.313271629812471,
+      "common_cells_own_line": 2.3227039516507846,
+      "common_cells_common_line": 2.302601546839311,
+      "cell_set_leg": 0.009432321838313662,
+      "line_refit_leg": -0.02010240481147374,
+      "total_shift": -0.010670082973160078,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    },
+    "shared": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.1493510295238295,
+       "intercept": 0.6016334431644975,
+       "additive_recovered": 0.9003355022121565,
+       "collapse_recovered": 0.750984472688327,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 761,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 14138,
+        "clip_rate": 0.005256241787122208,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 14138,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 1.999372858400139,
+       "ci": [
+        1.4058705201231012,
+        2.6673171126144872
+       ],
+       "se": 0.3464416971895267,
+       "mde": 0.9700367521306748,
+       "n": 761,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 6.695635130124405
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.15437639477094323,
+       "intercept": 0.6021955883053818,
+       "additive_recovered": 0.9109483778472682,
+       "collapse_recovered": 0.756571983076325,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 691,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 12843,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 12843,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 1.9530713607199204,
+       "fixed_line": {
+        "point": 1.9530713607199204,
+        "ci": [
+         1.399088443520832,
+         2.5768474013456664
+        ],
+        "se": 0.32791752694480303,
+        "mde": 0.9181690754454485,
+        "width": 1.1777589578248344,
+        "excludes_zero": true,
+        "boot_median": 1.9530713607199204,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 1.9530713607199204,
+        "ci": [
+         1.4390901136081349,
+         2.594269822761765
+        ],
+        "se": 0.2912073962639011,
+        "mde": 0.8153807095389229,
+        "width": 1.1551797091536302,
+        "excludes_zero": true,
+        "boot_median": 2.0222390318300265,
+        "boot_bias": 0.06916767111010613,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": true,
+      "error_amplification": {
+       "point": 6.4776742680366075,
+       "ci": [
+        4.3547041211476625,
+        9.770484026806084
+       ],
+       "se": 1.3846211409767175,
+       "mde": 3.876939194734809,
+       "width": 5.415779905658422,
+       "excludes_zero": true,
+       "boot_median": 6.529067135454594,
+       "boot_bias": 0.05139286741798621,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 0.9808286334642659,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.9530713607199204,
+       "se": 0.32791752694480303,
+       "mde": 0.9181690754454485,
+       "margin_over_se": 2.906436168873483,
+       "margin_over_mde": 1.0380129174548154,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.9530713607199204,
+       "se": 0.2912073962639011,
+       "mde": 0.8153807095389229,
+       "margin_over_se": 3.272826765211066,
+       "margin_over_mde": 1.168866701861095,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -0.04692863928007962,
+       "se": 0.2912073962639011,
+       "mde": 0.8153807095389229,
+       "margin_over_se": 0.16115194834389251,
+       "margin_over_mde": 0.0575542672656759,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 1.999372858400139,
+      "common_cells_own_line": 2.022552248232139,
+      "common_cells_common_line": 1.9530713607199204,
+      "cell_set_leg": 0.023179389832000075,
+      "line_refit_leg": -0.06948088751221859,
+      "total_shift": -0.04630149768021852,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    }
+   }
+  },
+  "R=1,Rp=4": {
+   "r_depth01": 1,
+   "r_depth2": 4,
+   "n_cells_own": 802,
+   "n_cells_common": 691,
+   "n_stems_own": 22,
+   "n_stems_common": 22,
+   "identified_share": 0.6557645134914145,
+   "measured_budget_own": 0.7249999999999999,
+   "measured_budget_common": 0.7462311557788943,
+   "plants": {
+    "exact": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.3519860239459244,
+       "intercept": 0.05305135471639133,
+       "additive_recovered": 0.7570234026082401,
+       "collapse_recovered": 0.4050373786623157,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 802,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 15466,
+        "clip_rate": 0.004987531172069825,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 15466,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 1.9090208121071308,
+       "ci": [
+        1.5811102143718827,
+        2.1091837181927713
+       ],
+       "se": 0.15141817427079643,
+       "mde": 0.42397088795822996,
+       "n": 802,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 2.841021892828421
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.36177012193758584,
+       "intercept": 0.04285334263394336,
+       "additive_recovered": 0.766393586509115,
+       "collapse_recovered": 0.4046234645715292,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 691,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 13372,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 13372,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 1.944267286026182,
+       "fixed_line": {
+        "point": 1.944267286026182,
+        "ci": [
+         1.5955983271956464,
+         2.127446714626254
+        ],
+        "se": 0.14669464999947707,
+        "mde": 0.41074501999853574,
+        "width": 0.5318483874306077,
+        "excludes_zero": true,
+        "boot_median": 1.944267286026182,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 1.944267286026182,
+        "ci": [
+         1.4122276391864255,
+         2.562220254391712
+        ],
+        "se": 0.2943914533252188,
+        "mde": 0.8242960693106126,
+        "width": 1.1499926152052866,
+        "excludes_zero": true,
+        "boot_median": 1.8929658194878574,
+        "boot_bias": -0.05130146653832468,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": true,
+      "error_amplification": {
+       "point": 2.764186259064601,
+       "ci": [
+        2.0170175151042913,
+        3.6559402212739895
+       ],
+       "se": 0.41751439737992374,
+       "mde": 1.1690403126637865,
+       "width": 1.6389227061696983,
+       "excludes_zero": true,
+       "boot_median": 2.7897064128149003,
+       "boot_bias": 0.025520153750299368,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 2.16225646703748,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.944267286026182,
+       "se": 0.14669464999947707,
+       "mde": 0.41074501999853574,
+       "margin_over_se": 6.436957898802364,
+       "margin_over_mde": 2.298913535286559,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.944267286026182,
+       "se": 0.2943914533252188,
+       "mde": 0.8242960693106126,
+       "margin_over_se": 3.207522757065353,
+       "margin_over_mde": 1.1455438418090547,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -0.05573271397381796,
+       "se": 0.2943914533252188,
+       "mde": 0.8242960693106126,
+       "margin_over_se": 0.18931498637037253,
+       "margin_over_mde": 0.06761249513227591,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 1.9090208121071308,
+      "common_cells_own_line": 1.9693389904850205,
+      "common_cells_common_line": 1.944267286026182,
+      "cell_set_leg": 0.060318178377889664,
+      "line_refit_leg": -0.02507170445883844,
+      "total_shift": 0.035246473919051224,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    },
+    "shared": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.1504030854712719,
+       "intercept": 0.6114581814091085,
+       "additive_recovered": 0.9122643523516523,
+       "collapse_recovered": 0.7618612668803804,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 802,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 14856,
+        "clip_rate": 0.004987531172069825,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 14856,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 0.7549168172655523,
+       "ci": [
+        -0.029501271248994623,
+        1.213521939648634
+       ],
+       "se": 0.3577163792244484,
+       "mde": 1.0016058618284553,
+       "n": 802,
+       "n_stems": 22,
+       "excludes_zero": false,
+       "measured_within_calibrated_range": false
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 6.648799769410365
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.14880772420165478,
+       "intercept": 0.6035972514209975,
+       "additive_recovered": 0.9012126998243071,
+       "collapse_recovered": 0.7524049756226523,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 691,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 12843,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 12843,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 0.9585114289135179,
+       "fixed_line": {
+        "point": 0.9585114289135179,
+        "ci": [
+         0.11085373890651447,
+         1.4038434476419417
+        ],
+        "se": 0.356632975221001,
+        "mde": 0.9985723306188028,
+        "width": 1.2929897087354272,
+        "excludes_zero": true,
+        "boot_median": 0.9585114289135179,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 0.9585114289135179,
+        "ci": [
+         -0.015683765088846262,
+         1.404990370168091
+        ],
+        "se": 0.37331497523080165,
+        "mde": 1.0452819306462446,
+        "width": 1.4206741352569372,
+        "excludes_zero": false,
+        "boot_median": 0.941766922857661,
+        "boot_bias": -0.016744506055856978,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": false,
+      "error_amplification": {
+       "point": 6.720081268394801,
+       "ci": [
+        4.518735199539141,
+        10.199329028889222
+       ],
+       "se": 1.46603039074355,
+       "mde": 4.10488509408194,
+       "width": 5.680593829350081,
+       "excludes_zero": true,
+       "boot_median": 6.756601252317553,
+       "boot_bias": 0.03651998392275235,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 1.0987513092013612,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.04148857108648207,
+       "se": 0.356632975221001,
+       "mde": 0.9985723306188028,
+       "margin_over_se": 0.11633408565422791,
+       "margin_over_mde": 0.04154788773365283,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.04148857108648207,
+       "se": 0.37331497523080165,
+       "mde": 1.0452819306462446,
+       "margin_over_se": 0.1111355660480317,
+       "margin_over_mde": 0.03969127358858275,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -1.041488571086482,
+       "se": 0.37331497523080165,
+       "mde": 1.0452819306462446,
+       "margin_over_se": 2.789838715799126,
+       "margin_over_mde": 0.9963709699282591,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 0.7549168172655523,
+      "common_cells_own_line": 0.8960785209125812,
+      "common_cells_common_line": 0.9585114289135179,
+      "cell_set_leg": 0.14116170364702896,
+      "line_refit_leg": 0.062432908000936704,
+      "total_shift": 0.20359461164796566,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    }
+   }
+  },
+  "R=4,Rp=4": {
+   "r_depth01": 4,
+   "r_depth2": 4,
+   "n_cells_own": 1112,
+   "n_cells_common": 691,
+   "n_stems_own": 22,
+   "n_stems_common": 22,
+   "identified_share": 0.9092395748160261,
+   "measured_budget_own": 0.7399585149036736,
+   "measured_budget_common": 0.7505604763643665,
+   "plants": {
+    "exact": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.5859402382118286,
+       "intercept": 0.07490289182751608,
+       "additive_recovered": 1.2467833682511733,
+       "collapse_recovered": 0.6608431300393447,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 1112,
+       "r_population": 4,
+       "r_singles": 4,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 21459,
+        "clip_rate": 0.0035971223021582736,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 21459,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 1.1350229591771561,
+       "ci": [
+        1.000154505337596,
+        1.2643185798943823
+       ],
+       "se": 0.06792521966282605,
+       "mde": 0.19019061505591295,
+       "n": 1112,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 1.7066586910839205
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.6192102334312097,
+       "intercept": 0.0864431702740025,
+       "additive_recovered": 1.324863637136422,
+       "collapse_recovered": 0.7056534037052122,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 691,
+       "r_population": 4,
+       "r_singles": 4,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 13324,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 13324,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 1.0725231435700153,
+       "fixed_line": {
+        "point": 1.0725231435700153,
+        "ci": [
+         0.936300493712763,
+         1.1891677724141263
+        ],
+        "se": 0.06478815971800551,
+        "mde": 0.18140684721041542,
+        "width": 0.2528672787013633,
+        "excludes_zero": true,
+        "boot_median": 1.0725231435700153,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 1.0725231435700153,
+        "ci": [
+         0.8941522645371683,
+         1.28705669872727
+        ],
+        "se": 0.09992491909413427,
+        "mde": 0.2797897734635759,
+        "width": 0.3929044341901017,
+        "excludes_zero": true,
+        "boot_median": 1.0653791540518114,
+        "boot_bias": -0.0071439895182039415,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": true,
+      "error_amplification": {
+       "point": 1.6149603898804001,
+       "ci": [
+        1.370228229665808,
+        1.9454595551100544
+       ],
+       "se": 0.14942946395136997,
+       "mde": 0.41840249906383586,
+       "width": 0.5752313254442465,
+       "excludes_zero": true,
+       "boot_median": 1.6175556019104695,
+       "boot_bias": 0.002595212030069405,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 1.553797059896083,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.07252314357001532,
+       "se": 0.06478815971800551,
+       "mde": 0.18140684721041542,
+       "margin_over_se": 1.119388849531717,
+       "margin_over_mde": 0.3997817319756133,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.07252314357001532,
+       "se": 0.09992491909413427,
+       "mde": 0.2797897734635759,
+       "margin_over_se": 0.7257763551621683,
+       "margin_over_mde": 0.25920584112934586,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -0.9274768564299847,
+       "se": 0.09992491909413427,
+       "mde": 0.2797897734635759,
+       "margin_over_se": 9.281737376802427,
+       "margin_over_mde": 3.3149062060008676,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 1.1350229591771561,
+      "common_cells_own_line": 1.1531168888465846,
+      "common_cells_common_line": 1.0725231435700153,
+      "cell_set_leg": 0.018093929669428466,
+      "line_refit_leg": -0.08059374527656926,
+      "total_shift": -0.062499815607140796,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    },
+    "shared": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.33444634335616585,
+       "intercept": 0.49042657095366726,
+       "additive_recovered": 1.159319257665999,
+       "collapse_recovered": 0.8248729143098331,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 1112,
+       "r_population": 4,
+       "r_singles": 4,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 20918,
+        "clip_rate": 0.0035971223021582736,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 20918,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 0.7461045662690035,
+       "ci": [
+        0.5123138426624192,
+        0.9768604723980602
+       ],
+       "se": 0.11870318695388654,
+       "mde": 0.3323689234708823,
+       "n": 1112,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 2.9900162458498114
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.3473375297399166,
+       "intercept": 0.48716238449108085,
+       "additive_recovered": 1.181837443970914,
+       "collapse_recovered": 0.8344999142309975,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 691,
+       "r_population": 4,
+       "r_singles": 4,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 12982,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 12982,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 0.7583346725316896,
+       "fixed_line": {
+        "point": 0.7583346725316896,
+        "ci": [
+         0.5154859976997819,
+         0.9662809543778874
+        ],
+        "se": 0.11550001962818224,
+        "mde": 0.3234000549589102,
+        "width": 0.45079495667810554,
+        "excludes_zero": true,
+        "boot_median": 0.7583346725316896,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 0.7583346725316896,
+        "ci": [
+         0.46812918655460156,
+         0.953484020330757
+        ],
+        "se": 0.12801989523832047,
+        "mde": 0.3584557066672973,
+        "width": 0.4853548337761554,
+        "excludes_zero": true,
+        "boot_median": 0.7574390871375245,
+        "boot_bias": -0.0008955853941651215,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": false,
+      "error_amplification": {
+       "point": 2.8790439108287305,
+       "ci": [
+        2.126139199621137,
+        3.9550819928992236
+       ],
+       "se": 0.4786656564152319,
+       "mde": 1.3402638379626493,
+       "width": 1.8289427932780864,
+       "excludes_zero": true,
+       "boot_median": 2.879347850086571,
+       "boot_bias": 0.00030393925784055753,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 1.076664294012339,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.24166532746831038,
+       "se": 0.11550001962818224,
+       "mde": 0.3234000549589102,
+       "margin_over_se": 2.0923401419868117,
+       "margin_over_mde": 0.7472643364238615,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.24166532746831038,
+       "se": 0.12801989523832047,
+       "mde": 0.3584557066672973,
+       "margin_over_se": 1.887716960074282,
+       "margin_over_mde": 0.6741846285979579,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -1.2416653274683105,
+       "se": 0.12801989523832047,
+       "mde": 0.3584557066672973,
+       "margin_over_se": 9.699002839807356,
+       "margin_over_mde": 3.4639295856454844,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 0.7461045662690035,
+      "common_cells_own_line": 0.7778046032743489,
+      "common_cells_common_line": 0.7583346725316896,
+      "cell_set_leg": 0.031700037005345405,
+      "line_refit_leg": -0.019469930742659236,
+      "total_shift": 0.012230106262686169,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    }
+   }
+  },
+  "R=24,Rp=4": {
+   "r_depth01": 24,
+   "r_depth2": 4,
+   "n_cells_own": 1223,
+   "n_cells_common": 691,
+   "n_stems_own": 22,
+   "n_stems_common": 22,
+   "identified_share": 1.0,
+   "measured_budget_own": 0.9212078697111583,
+   "measured_budget_common": 0.8896559739039944,
+   "plants": {
+    "exact": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.8635962836471701,
+       "intercept": 0.053828128872047465,
+       "additive_recovered": 1.7810206961663877,
+       "collapse_recovered": 0.9174244125192176,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 1223,
+       "r_population": 24,
+       "r_singles": 24,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 23379,
+        "clip_rate": 0.003270645952575634,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 23379,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 1.0043810484871036,
+       "ci": [
+        0.9072075608714979,
+        1.1335935602098486
+       ],
+       "se": 0.05744817754884096,
+       "mde": 0.1608548971367547,
+       "n": 1223,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": true
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 1.1579484753880191
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.868635977521491,
+       "intercept": 0.06537253999385073,
+       "additive_recovered": 1.8026444950368328,
+       "collapse_recovered": 0.9340085175153418,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 691,
+       "r_population": 24,
+       "r_singles": 24,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 13265,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 13265,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 0.9489400108226003,
+       "fixed_line": {
+        "point": 0.9489400108226003,
+        "ci": [
+         0.776234955263977,
+         1.1167546819980172
+        ],
+        "se": 0.09127913577182363,
+        "mde": 0.25558158016110616,
+        "width": 0.3405197267340402,
+        "excludes_zero": true,
+        "boot_median": 0.9426552168748866,
+        "boot_bias": -0.0062847939477136405,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 0.9489400108226003,
+        "ci": [
+         0.7731563864198363,
+         1.1123313117396065
+        ],
+        "se": 0.08899224732331872,
+        "mde": 0.2491782925052924,
+        "width": 0.3391749253197702,
+        "excludes_zero": true,
+        "boot_median": 0.9434743512657344,
+        "boot_bias": -0.005465659556865843,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": false,
+      "error_amplification": {
+       "point": 1.1512302343880971,
+       "ci": [
+        1.0989504614864274,
+        1.211916533915449
+       ],
+       "se": 0.028764736435640464,
+       "mde": 0.0805412620197933,
+       "width": 0.11296607242902157,
+       "excludes_zero": true,
+       "boot_median": 1.1522189368727722,
+       "boot_bias": 0.0009887024846750858,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 0.9960507385954755,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.051059989177399734,
+       "se": 0.09127913577182363,
+       "mde": 0.25558158016110616,
+       "margin_over_se": 0.5593829164316114,
+       "margin_over_mde": 0.19977961301128982,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.051059989177399734,
+       "se": 0.08899224732331872,
+       "mde": 0.2491782925052924,
+       "margin_over_se": 0.5737577228709949,
+       "margin_over_mde": 0.20491347245392674,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -1.0510599891773997,
+       "se": 0.08899224732331872,
+       "mde": 0.2491782925052924,
+       "margin_over_se": 11.810691614054672,
+       "margin_over_mde": 4.218104147876669,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 1.0043810484871036,
+      "common_cells_own_line": 0.9678455788415965,
+      "common_cells_common_line": 0.9489400108226003,
+      "cell_set_leg": -0.036535469645507135,
+      "line_refit_leg": -0.018905568018996233,
+      "total_shift": -0.05544103766450337,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    },
+    "shared": {
+     "own_cell_set": {
+      "calibration": {
+       "slope": 0.7049432089191473,
+       "intercept": 0.2302632619832805,
+       "additive_recovered": 1.6401496798215751,
+       "collapse_recovered": 0.9352064709024278,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 1223,
+       "r_population": 24,
+       "r_singles": 24,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 23116,
+        "clip_rate": 0.003270645952575634,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 23116,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "budget_deattenuated": {
+       "point": 0.9801422284601722,
+       "ci": [
+        0.8551991423428082,
+        1.1381159252509054
+       ],
+       "se": 0.07032039011801001,
+       "mde": 0.19689709233042804,
+       "n": 1223,
+       "n_stems": 22,
+       "excludes_zero": true,
+       "measured_within_calibrated_range": false
+      },
+      "reproduction": {
+       "calibration": {
+        "diffs": {
+         "slope": 0.0,
+         "intercept": 0.0,
+         "collapse_recovered": 0.0,
+         "additive_recovered": 0.0,
+         "invertible": 0.0,
+         "n_cells_replayed": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "slope",
+         "intercept",
+         "collapse_recovered",
+         "additive_recovered",
+         "invertible",
+         "n_cells_replayed"
+        ]
+       },
+       "budget_deattenuated": {
+        "diffs": {
+         "point": 0.0,
+         "ci": 0.0,
+         "se": 0.0,
+         "mde": 0.0,
+         "n": 0.0,
+         "n_stems": 0.0,
+         "measured_within_calibrated_range": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "exact": true,
+        "fields": [
+         "point",
+         "ci",
+         "se",
+         "mde",
+         "n",
+         "n_stems",
+         "measured_within_calibrated_range"
+        ]
+       }
+      },
+      "error_amplification_point": 1.4185539875378725
+     },
+     "common_cell_set": {
+      "calibration": {
+       "slope": 0.7195696900294017,
+       "intercept": 0.22338521213302798,
+       "additive_recovered": 1.6625245921918315,
+       "collapse_recovered": 0.9429549021624297,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 691,
+       "r_population": 24,
+       "r_singles": 24,
+       "r_pairs": 4
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 13080,
+        "clip_rate": 0.005788712011577424,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 13080,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected": {
+       "point": 0.9259294422806253,
+       "fixed_line": {
+        "point": 0.9259294422806253,
+        "ci": [
+         0.7174467520884658,
+         1.1285086544941771
+        ],
+        "se": 0.11018855077850095,
+        "mde": 0.30852794217980267,
+        "width": 0.4110619024057114,
+        "excludes_zero": true,
+        "boot_median": 0.9183426884054443,
+        "boot_bias": -0.00758675387518104,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 0.9259294422806253,
+        "ci": [
+         0.7153722124479651,
+         1.125006462099098
+        ],
+        "se": 0.10812680777068182,
+        "mde": 0.30275506175790906,
+        "width": 0.40963424965113293,
+        "excludes_zero": true,
+        "boot_median": 0.9196643448426933,
+        "boot_bias": -0.006265097437932021,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "measured_within_calibrated_range": false,
+      "error_amplification": {
+       "point": 1.389719458526859,
+       "ci": [
+        1.245423748179515,
+        1.576699887154563
+       ],
+       "se": 0.08410488873364014,
+       "mde": 0.23549368845419236,
+       "width": 0.33127613897504804,
+       "excludes_zero": true,
+       "boot_median": 1.3893943028409161,
+       "boot_bias": -0.000325155685942935,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      },
+      "width_inflation_from_the_line": 0.9965269154202245,
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.07407055771937465,
+       "se": 0.11018855077850095,
+       "mde": 0.30852794217980267,
+       "margin_over_se": 0.6722164616564379,
+       "margin_over_mde": 0.24007730773444214,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": -0.07407055771937465,
+       "se": 0.10812680777068182,
+       "mde": 0.30275506175790906,
+       "margin_over_se": 0.6850341672572582,
+       "margin_over_mde": 0.2446550597347351,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_additive_truth_propagated": {
+       "reference_name": "the additive plant's planted budget",
+       "reference": 2.0,
+       "margin": -1.0740705577193745,
+       "se": 0.10812680777068182,
+       "mde": 0.30275506175790906,
+       "margin_over_se": 9.933434454083688,
+       "margin_over_mde": 3.5476551621727457,
+       "resolved": true,
+       "side": "below",
+       "label": "BELOW"
+      }
+     },
+     "hypothesis_2_cell_selection": {
+      "own_cells_own_line": 0.9801422284601722,
+      "common_cells_own_line": 0.9353841608485404,
+      "common_cells_common_line": 0.9259294422806253,
+      "cell_set_leg": -0.04475806761163181,
+      "line_refit_leg": -0.009454718567915021,
+      "total_shift": -0.054212786179546835,
+      "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+     }
+    }
+   }
+  }
+ },
+ "paired_differences": {
+  "exact": {
+   "fixed": {
+    "adjacent": {
+     "R=1,Rp=1 -> R=1,Rp=4": {
+      "point": -0.3583342608131288,
+      "ci": [
+       -0.7495302229704734,
+       -0.18902352542482548
+      ],
+      "se": 0.14440588065412951,
+      "mde": 0.40433646583156263,
+      "width": 0.560506697545648,
+      "excludes_zero": true,
+      "boot_median": -0.403981032848838,
+      "boot_bias": -0.045646772035709215,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.20019653480931868,
+      "correlation_between_columns": 0.48101024570494244,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=1",
+      "dearer": "R=1,Rp=4",
+      "resolved": true,
+      "intervals_overlap": true
+     },
+     "R=1,Rp=4 -> R=4,Rp=4": {
+      "point": -0.8717441424561667,
+      "ci": [
+       -1.044772837970964,
+       -0.5721704217024102
+      ],
+      "se": 0.12626174367481738,
+      "mde": 0.35353288228948865,
+      "width": 0.4726024162685538,
+      "excludes_zero": true,
+      "boot_median": -0.8626579587912164,
+      "boot_bias": 0.009086183664950287,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.16036466561594817,
+      "correlation_between_columns": 0.514242396450505,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=4",
+      "dearer": "R=4,Rp=4",
+      "resolved": true,
+      "intervals_overlap": false
+     },
+     "R=4,Rp=4 -> R=24,Rp=4": {
+      "point": -0.12358313274741506,
+      "ci": [
+       -0.2799901581265193,
+       0.03925253334246425
+      ],
+      "se": 0.08096193040532086,
+      "mde": 0.22669340513489838,
+      "width": 0.31924269146898354,
+      "excludes_zero": false,
+      "boot_median": -0.12575549036635275,
+      "boot_bias": -0.0021723576189376925,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.11193474110791879,
+      "correlation_between_columns": 0.5051358509247547,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=4,Rp=4",
+      "dearer": "R=24,Rp=4",
+      "resolved": false,
+      "intervals_overlap": true
+     }
+    },
+    "cheap_to_top": {
+     "point": -1.3536615360167106,
+     "ci": [
+      -1.6936177637195222,
+      -1.079657620958369
+     ],
+     "se": 0.15750281004481906,
+     "mde": 0.4410078681254933,
+     "width": 0.6139601427611532,
+     "excludes_zero": true,
+     "boot_median": -1.388909145611557,
+     "boot_bias": -0.03524760959484641,
+     "n_boot": 10000,
+     "n_nonfinite": 0,
+     "interval_well_defined": true,
+     "se_if_columns_independent": 0.16398540434575476,
+     "correlation_between_columns": 0.08379752882452296,
+     "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+     "resolved": true
+    },
+    "invariance": {
+     "invariant_from_column": "R=4,Rp=4",
+     "series_invariant_from_cheapest": false,
+     "resolved_adjacent_pairs": [
+      "R=1,Rp=1 -> R=1,Rp=4",
+      "R=1,Rp=4 -> R=4,Rp=4"
+     ],
+     "unmeasured_adjacent_pairs": [],
+     "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+    },
+    "hypothesis_3": {
+     "corrected_point_by_column": {
+      "R=1,Rp=1": 2.302601546839311,
+      "R=1,Rp=4": 1.944267286026182,
+      "R=4,Rp=4": 1.0725231435700153,
+      "R=24,Rp=4": 0.9489400108226003
+     },
+     "range_across_columns": 1.3536615360167106,
+     "cheapest": "R=1,Rp=1",
+     "dearest": "R=24,Rp=4",
+     "cheapest_minus_dearest": 1.3536615360167106,
+     "cheap_to_top_paired_difference": {
+      "point": -1.3536615360167106,
+      "ci": [
+       -1.6936177637195222,
+       -1.079657620958369
+      ],
+      "se": 0.15750281004481906,
+      "mde": 0.4410078681254933,
+      "width": 0.6139601427611532,
+      "excludes_zero": true,
+      "boot_median": -1.388909145611557,
+      "boot_bias": -0.03524760959484641,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.16398540434575476,
+      "correlation_between_columns": 0.08379752882452296,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "resolved": true
+     },
+     "adjacent_pairs": [
+      {
+       "pair": "R=1,Rp=1 -> R=1,Rp=4",
+       "cheaper": "R=1,Rp=1",
+       "dearer": "R=1,Rp=4",
+       "difference": -0.3583342608131288,
+       "ci": [
+        -0.7495302229704734,
+        -0.18902352542482548
+       ],
+       "mde": 0.40433646583156263,
+       "multiples_of_its_own_mde": 0.8862279094124612,
+       "resolved": true
+      },
+      {
+       "pair": "R=1,Rp=4 -> R=4,Rp=4",
+       "cheaper": "R=1,Rp=4",
+       "dearer": "R=4,Rp=4",
+       "difference": -0.8717441424561667,
+       "ci": [
+        -1.044772837970964,
+        -0.5721704217024102
+       ],
+       "mde": 0.35353288228948865,
+       "multiples_of_its_own_mde": 2.465807810607963,
+       "resolved": true
+      },
+      {
+       "pair": "R=4,Rp=4 -> R=24,Rp=4",
+       "cheaper": "R=4,Rp=4",
+       "dearer": "R=24,Rp=4",
+       "difference": -0.12358313274741506,
+       "ci": [
+        -0.2799901581265193,
+        0.03925253334246425
+       ],
+       "mde": 0.22669340513489838,
+       "multiples_of_its_own_mde": 0.5451553946788813,
+       "resolved": false
+      }
+     ],
+     "columns_that_disagree_with_their_neighbour": [
+      "R=1,Rp=1 -> R=1,Rp=4",
+      "R=1,Rp=4 -> R=4,Rp=4"
+     ],
+     "largest_resolved_adjacent_difference": 0.8717441424561667,
+     "series_agrees_across_densities": false,
+     "monotone_in_spend": true,
+     "_unexplained": "if `series_agrees_across_densities` is false here -- with the cell set held common and the calibration line's own error propagated -- then neither hypothesis 1 nor hypothesis 2 accounts for the disagreement and the plant family is missing something at low density. No third plant is proposed in this file. What is reported is which pairs disagree and by how much against their own MDEs, and that the residual is unexplained"
+    }
+   },
+   "propagated": {
+    "adjacent": {
+     "R=1,Rp=1 -> R=1,Rp=4": {
+      "point": -0.3583342608131288,
+      "ci": [
+       -0.7822233179696414,
+       -0.2063528025936553
+      ],
+      "se": 0.1475056634703389,
+      "mde": 0.4130158577169489,
+      "width": 0.5758705153759861,
+      "excludes_zero": true,
+      "boot_median": -0.4190666214785981,
+      "boot_bias": -0.060732360665469276,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.4112732328265524,
+      "correlation_between_columns": 0.8716328707740723,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=1",
+      "dearer": "R=1,Rp=4",
+      "resolved": true,
+      "intervals_overlap": true
+     },
+     "R=1,Rp=4 -> R=4,Rp=4": {
+      "point": -0.8717441424561667,
+      "ci": [
+       -1.3218948717631818,
+       -0.4330786030293256
+      ],
+      "se": 0.22724342373317166,
+      "mde": 0.6362815864528806,
+      "width": 0.8888162687338561,
+      "excludes_zero": true,
+      "boot_median": -0.8362055823046304,
+      "boot_bias": 0.035538560151536336,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.3108879496649939,
+      "correlation_between_columns": 0.7650623638324024,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=4",
+      "dearer": "R=4,Rp=4",
+      "resolved": true,
+      "intervals_overlap": false
+     },
+     "R=4,Rp=4 -> R=24,Rp=4": {
+      "point": -0.12358313274741506,
+      "ci": [
+       -0.3690412651300947,
+       0.07131635119167169
+      ],
+      "se": 0.11386804531344626,
+      "mde": 0.3188305268776495,
+      "width": 0.4403576163217664,
+      "excludes_zero": false,
+      "boot_median": -0.12114836325747247,
+      "boot_bias": 0.00243476948994259,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.13380810715208555,
+      "correlation_between_columns": 0.2776864690406493,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=4,Rp=4",
+      "dearer": "R=24,Rp=4",
+      "resolved": false,
+      "intervals_overlap": true
+     }
+    },
+    "cheap_to_top": {
+     "point": -1.3536615360167106,
+     "ci": [
+      -2.076718046826957,
+      -0.8809732166288508
+     ],
+     "se": 0.3086796407914109,
+     "mde": 0.8643029942159505,
+     "width": 1.1957448301981062,
+     "excludes_zero": true,
+     "boot_median": -1.398762249373623,
+     "boot_bias": -0.04510071335691235,
+     "n_boot": 10000,
+     "n_nonfinite": 0,
+     "interval_well_defined": true,
+     "se_if_columns_independent": 0.3006642052727991,
+     "correlation_between_columns": -0.0955509005606181,
+     "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+     "resolved": true
+    },
+    "invariance": {
+     "invariant_from_column": "R=4,Rp=4",
+     "series_invariant_from_cheapest": false,
+     "resolved_adjacent_pairs": [
+      "R=1,Rp=1 -> R=1,Rp=4",
+      "R=1,Rp=4 -> R=4,Rp=4"
+     ],
+     "unmeasured_adjacent_pairs": [],
+     "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+    },
+    "hypothesis_3": {
+     "corrected_point_by_column": {
+      "R=1,Rp=1": 2.302601546839311,
+      "R=1,Rp=4": 1.944267286026182,
+      "R=4,Rp=4": 1.0725231435700153,
+      "R=24,Rp=4": 0.9489400108226003
+     },
+     "range_across_columns": 1.3536615360167106,
+     "cheapest": "R=1,Rp=1",
+     "dearest": "R=24,Rp=4",
+     "cheapest_minus_dearest": 1.3536615360167106,
+     "cheap_to_top_paired_difference": {
+      "point": -1.3536615360167106,
+      "ci": [
+       -2.076718046826957,
+       -0.8809732166288508
+      ],
+      "se": 0.3086796407914109,
+      "mde": 0.8643029942159505,
+      "width": 1.1957448301981062,
+      "excludes_zero": true,
+      "boot_median": -1.398762249373623,
+      "boot_bias": -0.04510071335691235,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.3006642052727991,
+      "correlation_between_columns": -0.0955509005606181,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "resolved": true
+     },
+     "adjacent_pairs": [
+      {
+       "pair": "R=1,Rp=1 -> R=1,Rp=4",
+       "cheaper": "R=1,Rp=1",
+       "dearer": "R=1,Rp=4",
+       "difference": -0.3583342608131288,
+       "ci": [
+        -0.7822233179696414,
+        -0.2063528025936553
+       ],
+       "mde": 0.4130158577169489,
+       "multiples_of_its_own_mde": 0.8676041225000739,
+       "resolved": true
+      },
+      {
+       "pair": "R=1,Rp=4 -> R=4,Rp=4",
+       "cheaper": "R=1,Rp=4",
+       "dearer": "R=4,Rp=4",
+       "difference": -0.8717441424561667,
+       "ci": [
+        -1.3218948717631818,
+        -0.4330786030293256
+       ],
+       "mde": 0.6362815864528806,
+       "multiples_of_its_own_mde": 1.370060301942626,
+       "resolved": true
+      },
+      {
+       "pair": "R=4,Rp=4 -> R=24,Rp=4",
+       "cheaper": "R=4,Rp=4",
+       "dearer": "R=24,Rp=4",
+       "difference": -0.12358313274741506,
+       "ci": [
+        -0.3690412651300947,
+        0.07131635119167169
+       ],
+       "mde": 0.3188305268776495,
+       "multiples_of_its_own_mde": 0.3876138648255592,
+       "resolved": false
+      }
+     ],
+     "columns_that_disagree_with_their_neighbour": [
+      "R=1,Rp=1 -> R=1,Rp=4",
+      "R=1,Rp=4 -> R=4,Rp=4"
+     ],
+     "largest_resolved_adjacent_difference": 0.8717441424561667,
+     "series_agrees_across_densities": false,
+     "monotone_in_spend": true,
+     "_unexplained": "if `series_agrees_across_densities` is false here -- with the cell set held common and the calibration line's own error propagated -- then neither hypothesis 1 nor hypothesis 2 accounts for the disagreement and the plant family is missing something at low density. No third plant is proposed in this file. What is reported is which pairs disagree and by how much against their own MDEs, and that the residual is unexplained"
+    }
+   }
+  },
+  "shared": {
+   "fixed": {
+    "adjacent": {
+     "R=1,Rp=1 -> R=1,Rp=4": {
+      "point": -0.9945599318064025,
+      "ci": [
+       -1.9409265915288059,
+       -0.5852502306898691
+      ],
+      "se": 0.34958881498481903,
+      "mde": 0.9788486819574932,
+      "width": 1.3556763608389368,
+      "excludes_zero": true,
+      "boot_median": -1.1055416523378478,
+      "boot_bias": -0.1109817205314454,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.48447598856143403,
+      "correlation_between_columns": 0.48101024570494233,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=1",
+      "dearer": "R=1,Rp=4",
+      "resolved": true,
+      "intervals_overlap": true
+     },
+     "R=1,Rp=4 -> R=4,Rp=4": {
+      "point": -0.2001767563818283,
+      "ci": [
+       -0.5972453825411439,
+       0.5502205990064362
+      ],
+      "se": 0.31330958732968667,
+      "mde": 0.8772668445231226,
+      "width": 1.14746598154758,
+      "excludes_zero": false,
+      "boot_median": -0.1833983333738306,
+      "boot_bias": 0.0167784230079977,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.3748697554472668,
+      "correlation_between_columns": 0.514242396450505,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=4",
+      "dearer": "R=4,Rp=4",
+      "resolved": false,
+      "intervals_overlap": true
+     },
+     "R=4,Rp=4 -> R=24,Rp=4": {
+      "point": 0.16759476974893572,
+      "ci": [
+       -0.03452462328743543,
+       0.40555524626370953
+      ],
+      "se": 0.11235775803956691,
+      "mde": 0.31460172251078733,
+      "width": 0.440079869551145,
+      "excludes_zero": false,
+      "boot_median": 0.1623883319121222,
+      "boot_bias": -0.005206437836813516,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.159630107613748,
+      "correlation_between_columns": 0.5051358509247544,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=4,Rp=4",
+      "dearer": "R=24,Rp=4",
+      "resolved": false,
+      "intervals_overlap": true
+     }
+    },
+    "cheap_to_top": {
+     "point": -1.0271419184392951,
+     "ci": [
+      -1.7377262005960523,
+      -0.4312721238931577
+     ],
+     "se": 0.337069354430624,
+     "mde": 0.9437941924057472,
+     "width": 1.3064540767028947,
+     "excludes_zero": true,
+     "boot_median": -1.085903496884055,
+     "boot_bias": -0.05876157844475993,
+     "n_boot": 10000,
+     "n_nonfinite": 0,
+     "interval_well_defined": true,
+     "se_if_columns_independent": 0.3459355737709869,
+     "correlation_between_columns": 0.08379752882452295,
+     "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+     "resolved": true
+    },
+    "invariance": {
+     "invariant_from_column": "R=1,Rp=4",
+     "series_invariant_from_cheapest": false,
+     "resolved_adjacent_pairs": [
+      "R=1,Rp=1 -> R=1,Rp=4"
+     ],
+     "unmeasured_adjacent_pairs": [],
+     "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+    },
+    "hypothesis_3": {
+     "corrected_point_by_column": {
+      "R=1,Rp=1": 1.9530713607199204,
+      "R=1,Rp=4": 0.9585114289135179,
+      "R=4,Rp=4": 0.7583346725316896,
+      "R=24,Rp=4": 0.9259294422806253
+     },
+     "range_across_columns": 1.1947366881882306,
+     "cheapest": "R=1,Rp=1",
+     "dearest": "R=24,Rp=4",
+     "cheapest_minus_dearest": 1.0271419184392951,
+     "cheap_to_top_paired_difference": {
+      "point": -1.0271419184392951,
+      "ci": [
+       -1.7377262005960523,
+       -0.4312721238931577
+      ],
+      "se": 0.337069354430624,
+      "mde": 0.9437941924057472,
+      "width": 1.3064540767028947,
+      "excludes_zero": true,
+      "boot_median": -1.085903496884055,
+      "boot_bias": -0.05876157844475993,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.3459355737709869,
+      "correlation_between_columns": 0.08379752882452295,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "resolved": true
+     },
+     "adjacent_pairs": [
+      {
+       "pair": "R=1,Rp=1 -> R=1,Rp=4",
+       "cheaper": "R=1,Rp=1",
+       "dearer": "R=1,Rp=4",
+       "difference": -0.9945599318064025,
+       "ci": [
+        -1.9409265915288059,
+        -0.5852502306898691
+       ],
+       "mde": 0.9788486819574932,
+       "multiples_of_its_own_mde": 1.0160507442452598,
+       "resolved": true
+      },
+      {
+       "pair": "R=1,Rp=4 -> R=4,Rp=4",
+       "cheaper": "R=1,Rp=4",
+       "dearer": "R=4,Rp=4",
+       "difference": -0.2001767563818283,
+       "ci": [
+        -0.5972453825411439,
+        0.5502205990064362
+       ],
+       "mde": 0.8772668445231226,
+       "multiples_of_its_own_mde": 0.22818228869762344,
+       "resolved": false
+      },
+      {
+       "pair": "R=4,Rp=4 -> R=24,Rp=4",
+       "cheaper": "R=4,Rp=4",
+       "dearer": "R=24,Rp=4",
+       "difference": 0.16759476974893572,
+       "ci": [
+        -0.03452462328743543,
+        0.40555524626370953
+       ],
+       "mde": 0.31460172251078733,
+       "multiples_of_its_own_mde": 0.5327204454298214,
+       "resolved": false
+      }
+     ],
+     "columns_that_disagree_with_their_neighbour": [
+      "R=1,Rp=1 -> R=1,Rp=4"
+     ],
+     "largest_resolved_adjacent_difference": 0.9945599318064025,
+     "series_agrees_across_densities": false,
+     "monotone_in_spend": false,
+     "_unexplained": "if `series_agrees_across_densities` is false here -- with the cell set held common and the calibration line's own error propagated -- then neither hypothesis 1 nor hypothesis 2 accounts for the disagreement and the plant family is missing something at low density. No third plant is proposed in this file. What is reported is which pairs disagree and by how much against their own MDEs, and that the residual is unexplained"
+    }
+   },
+   "propagated": {
+    "adjacent": {
+     "R=1,Rp=1 -> R=1,Rp=4": {
+      "point": -0.9945599318064025,
+      "ci": [
+       -2.0524693268993275,
+       -0.6136594991987459
+      ],
+      "se": 0.37121465741238435,
+      "mde": 1.039401040754676,
+      "width": 1.4388098277005816,
+      "excludes_zero": true,
+      "boot_median": -1.1012534394561746,
+      "boot_bias": -0.10669350764977215,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.4734615278672331,
+      "correlation_between_columns": 0.39722124240766077,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=1",
+      "dearer": "R=1,Rp=4",
+      "resolved": true,
+      "intervals_overlap": false
+     },
+     "R=1,Rp=4 -> R=4,Rp=4": {
+      "point": -0.2001767563818283,
+      "ci": [
+       -0.669276762682999,
+       0.6072299882778782
+      ],
+      "se": 0.33307142843506926,
+      "mde": 0.9325999996181938,
+      "width": 1.2765067509608772,
+      "excludes_zero": false,
+      "boot_median": -0.1704245829893858,
+      "boot_bias": 0.029752173392442516,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.3946557541812923,
+      "correlation_between_columns": 0.46887374365251533,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=1,Rp=4",
+      "dearer": "R=4,Rp=4",
+      "resolved": false,
+      "intervals_overlap": true
+     },
+     "R=4,Rp=4 -> R=24,Rp=4": {
+      "point": 0.16759476974893572,
+      "ci": [
+       -0.020360453544636278,
+       0.4223113330857072
+      ],
+      "se": 0.11204015431520963,
+      "mde": 0.3137124320825869,
+      "width": 0.44267178663034346,
+      "excludes_zero": false,
+      "boot_median": 0.16790737130603095,
+      "boot_bias": 0.00031260155709522675,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.16757237282890197,
+      "correlation_between_columns": 0.5608681829412586,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "cheaper": "R=4,Rp=4",
+      "dearer": "R=24,Rp=4",
+      "resolved": false,
+      "intervals_overlap": true
+     }
+    },
+    "cheap_to_top": {
+     "point": -1.0271419184392951,
+     "ci": [
+      -1.73457259174219,
+      -0.4822739748901619
+     ],
+     "se": 0.32009939475045285,
+     "mde": 0.896278305301268,
+     "width": 1.252298616852028,
+     "excludes_zero": true,
+     "boot_median": -1.1022008195677042,
+     "boot_bias": -0.07505890112840907,
+     "n_boot": 10000,
+     "n_nonfinite": 0,
+     "interval_well_defined": true,
+     "se_if_columns_independent": 0.3106334724357288,
+     "correlation_between_columns": -0.09480748368906995,
+     "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+     "resolved": true
+    },
+    "invariance": {
+     "invariant_from_column": "R=1,Rp=4",
+     "series_invariant_from_cheapest": false,
+     "resolved_adjacent_pairs": [
+      "R=1,Rp=1 -> R=1,Rp=4"
+     ],
+     "unmeasured_adjacent_pairs": [],
+     "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+    },
+    "hypothesis_3": {
+     "corrected_point_by_column": {
+      "R=1,Rp=1": 1.9530713607199204,
+      "R=1,Rp=4": 0.9585114289135179,
+      "R=4,Rp=4": 0.7583346725316896,
+      "R=24,Rp=4": 0.9259294422806253
+     },
+     "range_across_columns": 1.1947366881882306,
+     "cheapest": "R=1,Rp=1",
+     "dearest": "R=24,Rp=4",
+     "cheapest_minus_dearest": 1.0271419184392951,
+     "cheap_to_top_paired_difference": {
+      "point": -1.0271419184392951,
+      "ci": [
+       -1.73457259174219,
+       -0.4822739748901619
+      ],
+      "se": 0.32009939475045285,
+      "mde": 0.896278305301268,
+      "width": 1.252298616852028,
+      "excludes_zero": true,
+      "boot_median": -1.1022008195677042,
+      "boot_bias": -0.07505890112840907,
+      "n_boot": 10000,
+      "n_nonfinite": 0,
+      "interval_well_defined": true,
+      "se_if_columns_independent": 0.3106334724357288,
+      "correlation_between_columns": -0.09480748368906995,
+      "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+      "resolved": true
+     },
+     "adjacent_pairs": [
+      {
+       "pair": "R=1,Rp=1 -> R=1,Rp=4",
+       "cheaper": "R=1,Rp=1",
+       "dearer": "R=1,Rp=4",
+       "difference": -0.9945599318064025,
+       "ci": [
+        -2.0524693268993275,
+        -0.6136594991987459
+       ],
+       "mde": 1.039401040754676,
+       "multiples_of_its_own_mde": 0.9568587030510226,
+       "resolved": true
+      },
+      {
+       "pair": "R=1,Rp=4 -> R=4,Rp=4",
+       "cheaper": "R=1,Rp=4",
+       "dearer": "R=4,Rp=4",
+       "difference": -0.2001767563818283,
+       "ci": [
+        -0.669276762682999,
+        0.6072299882778782
+       ],
+       "mde": 0.9325999996181938,
+       "multiples_of_its_own_mde": 0.2146437448678754,
+       "resolved": false
+      },
+      {
+       "pair": "R=4,Rp=4 -> R=24,Rp=4",
+       "cheaper": "R=4,Rp=4",
+       "dearer": "R=24,Rp=4",
+       "difference": 0.16759476974893572,
+       "ci": [
+        -0.020360453544636278,
+        0.4223113330857072
+       ],
+       "mde": 0.3137124320825869,
+       "multiples_of_its_own_mde": 0.5342305647128937,
+       "resolved": false
+      }
+     ],
+     "columns_that_disagree_with_their_neighbour": [
+      "R=1,Rp=1 -> R=1,Rp=4"
+     ],
+     "largest_resolved_adjacent_difference": 0.9945599318064025,
+     "series_agrees_across_densities": false,
+     "monotone_in_spend": false,
+     "_unexplained": "if `series_agrees_across_densities` is false here -- with the cell set held common and the calibration line's own error propagated -- then neither hypothesis 1 nor hypothesis 2 accounts for the disagreement and the plant family is missing something at low density. No third plant is proposed in this file. What is reported is which pairs disagree and by how much against their own MDEs, and that the residual is unexplained"
+    }
+   }
+  }
+ },
+ "invariance": {
+  "exact": {
+   "fixed": {
+    "invariant_from_column": "R=4,Rp=4",
+    "series_invariant_from_cheapest": false,
+    "resolved_adjacent_pairs": [
+     "R=1,Rp=1 -> R=1,Rp=4",
+     "R=1,Rp=4 -> R=4,Rp=4"
+    ],
+    "unmeasured_adjacent_pairs": [],
+    "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+   },
+   "propagated": {
+    "invariant_from_column": "R=4,Rp=4",
+    "series_invariant_from_cheapest": false,
+    "resolved_adjacent_pairs": [
+     "R=1,Rp=1 -> R=1,Rp=4",
+     "R=1,Rp=4 -> R=4,Rp=4"
+    ],
+    "unmeasured_adjacent_pairs": [],
+    "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+   }
+  },
+  "shared": {
+   "fixed": {
+    "invariant_from_column": "R=1,Rp=4",
+    "series_invariant_from_cheapest": false,
+    "resolved_adjacent_pairs": [
+     "R=1,Rp=1 -> R=1,Rp=4"
+    ],
+    "unmeasured_adjacent_pairs": [],
+    "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+   },
+   "propagated": {
+    "invariant_from_column": "R=1,Rp=4",
+    "series_invariant_from_cheapest": false,
+    "resolved_adjacent_pairs": [
+     "R=1,Rp=1 -> R=1,Rp=4"
+    ],
+    "unmeasured_adjacent_pairs": [],
+    "_why": "the reviewer's licence is that the corrected estimate stops moving with further spend, so the onset is the cheapest column above which NO adjacent paired difference resolves away from zero. An unmeasured difference disqualifies an onset rather than counting as unresolved, and the dearest column is not an onset because it has nothing above it -- null means the series does not settle anywhere in this grid"
+   }
+  }
+ },
+ "hypothesis_1": {
+  "exact": {
+   "column": "R=1,Rp=1",
+   "corrected_point": 2.302601546839311,
+   "fixed_line_interval": [
+    2.072450520610075,
+    2.5617479779478214
+   ],
+   "fixed_line_includes_one": false,
+   "propagated_interval": [
+    1.872240864693196,
+    2.9873266541477665
+   ],
+   "propagated_includes_one": false,
+   "width_fixed": 0.48929745733774643,
+   "width_propagated": 1.1150857894545705,
+   "width_inflation_from_the_line": 2.2789527571259427,
+   "error_amplification": {
+    "point": 2.6911360153576127,
+    "ci": [
+     2.0424669446835697,
+     3.649251206101089
+    ],
+    "se": 0.41497675671470285,
+    "mde": 1.1619349188011678
+   },
+   "mde_on_the_corrected_point": 0.8041380844790066,
+   "_answer": "hypothesis 1 is that propagated calibration error makes the one-generation interval wide enough to include one. `propagated_includes_one` is that hypothesis answered yes or no on this plant, on the common cell set, with the line's own error in the interval"
+  },
+  "shared": {
+   "column": "R=1,Rp=1",
+   "corrected_point": 1.9530713607199204,
+   "fixed_line_interval": [
+    1.399088443520832,
+    2.5768474013456664
+   ],
+   "fixed_line_includes_one": false,
+   "propagated_interval": [
+    1.4390901136081349,
+    2.594269822761765
+   ],
+   "propagated_includes_one": false,
+   "width_fixed": 1.1777589578248344,
+   "width_propagated": 1.1551797091536302,
+   "width_inflation_from_the_line": 0.9808286334642659,
+   "error_amplification": {
+    "point": 6.4776742680366075,
+    "ci": [
+     4.3547041211476625,
+     9.770484026806084
+    ],
+    "se": 1.3846211409767175,
+    "mde": 3.876939194734809
+   },
+   "mde_on_the_corrected_point": 0.8153807095389229,
+   "_answer": "hypothesis 1 is that propagated calibration error makes the one-generation interval wide enough to include one. `propagated_includes_one` is that hypothesis answered yes or no on this plant, on the common cell set, with the line's own error in the interval"
+  }
+ },
+ "hypothesis_2": {
+  "exact": {
+   "R=1,Rp=1": {
+    "own_cells_own_line": 2.313271629812471,
+    "common_cells_own_line": 2.3227039516507846,
+    "common_cells_common_line": 2.302601546839311,
+    "cell_set_leg": 0.009432321838313662,
+    "line_refit_leg": -0.02010240481147374,
+    "total_shift": -0.010670082973160078,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "R=1,Rp=4": {
+    "own_cells_own_line": 1.9090208121071308,
+    "common_cells_own_line": 1.9693389904850205,
+    "common_cells_common_line": 1.944267286026182,
+    "cell_set_leg": 0.060318178377889664,
+    "line_refit_leg": -0.02507170445883844,
+    "total_shift": 0.035246473919051224,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "R=4,Rp=4": {
+    "own_cells_own_line": 1.1350229591771561,
+    "common_cells_own_line": 1.1531168888465846,
+    "common_cells_common_line": 1.0725231435700153,
+    "cell_set_leg": 0.018093929669428466,
+    "line_refit_leg": -0.08059374527656926,
+    "total_shift": -0.062499815607140796,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "R=24,Rp=4": {
+    "own_cells_own_line": 1.0043810484871036,
+    "common_cells_own_line": 0.9678455788415965,
+    "common_cells_common_line": 0.9489400108226003,
+    "cell_set_leg": -0.036535469645507135,
+    "line_refit_leg": -0.018905568018996233,
+    "total_shift": -0.05544103766450337,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "_summary": {
+    "largest_abs_total_shift": 0.062499815607140796,
+    "largest_abs_cell_set_leg": 0.060318178377889664,
+    "largest_abs_line_refit_leg": 0.08059374527656926,
+    "_reading": "hypothesis 2 is that the cells surviving the collinearity gate at one generation are a selected subset. Its size is the difference between each column's own-cell-set correction and its common-cell correction, and this is the largest of those across the grid. Compare it with the disagreement the series shows across columns: if it is much smaller, holding the cell set common does not account for the disagreement"
+   }
+  },
+  "shared": {
+   "R=1,Rp=1": {
+    "own_cells_own_line": 1.999372858400139,
+    "common_cells_own_line": 2.022552248232139,
+    "common_cells_common_line": 1.9530713607199204,
+    "cell_set_leg": 0.023179389832000075,
+    "line_refit_leg": -0.06948088751221859,
+    "total_shift": -0.04630149768021852,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "R=1,Rp=4": {
+    "own_cells_own_line": 0.7549168172655523,
+    "common_cells_own_line": 0.8960785209125812,
+    "common_cells_common_line": 0.9585114289135179,
+    "cell_set_leg": 0.14116170364702896,
+    "line_refit_leg": 0.062432908000936704,
+    "total_shift": 0.20359461164796566,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "R=4,Rp=4": {
+    "own_cells_own_line": 0.7461045662690035,
+    "common_cells_own_line": 0.7778046032743489,
+    "common_cells_common_line": 0.7583346725316896,
+    "cell_set_leg": 0.031700037005345405,
+    "line_refit_leg": -0.019469930742659236,
+    "total_shift": 0.012230106262686169,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "R=24,Rp=4": {
+    "own_cells_own_line": 0.9801422284601722,
+    "common_cells_own_line": 0.9353841608485404,
+    "common_cells_common_line": 0.9259294422806253,
+    "cell_set_leg": -0.04475806761163181,
+    "line_refit_leg": -0.009454718567915021,
+    "total_shift": -0.054212786179546835,
+    "_why_two_legs": "run_generation_factorial.calibrate_at restricts the replay to the cells the MEASUREMENT retained, so holding the cell set common moves the LINE as well as the median. The cell-set leg is the column's own line applied to the common cells; the line-refit leg is what refitting the line on those cells adds. They are different quantities and a single 'common-cell shift' would hide which one moved"
+   },
+   "_summary": {
+    "largest_abs_total_shift": 0.20359461164796566,
+    "largest_abs_cell_set_leg": 0.14116170364702896,
+    "largest_abs_line_refit_leg": 0.06948088751221859,
+    "_reading": "hypothesis 2 is that the cells surviving the collinearity gate at one generation are a selected subset. Its size is the difference between each column's own-cell-set correction and its common-cell correction, and this is the largest of those across the grid. Compare it with the disagreement the series shows across columns: if it is much smaller, holding the cell set common does not account for the disagreement"
+   }
+  }
+ },
+ "hypothesis_3": {
+  "exact": {
+   "corrected_point_by_column": {
+    "R=1,Rp=1": 2.302601546839311,
+    "R=1,Rp=4": 1.944267286026182,
+    "R=4,Rp=4": 1.0725231435700153,
+    "R=24,Rp=4": 0.9489400108226003
+   },
+   "range_across_columns": 1.3536615360167106,
+   "cheapest": "R=1,Rp=1",
+   "dearest": "R=24,Rp=4",
+   "cheapest_minus_dearest": 1.3536615360167106,
+   "cheap_to_top_paired_difference": {
+    "point": -1.3536615360167106,
+    "ci": [
+     -2.076718046826957,
+     -0.8809732166288508
+    ],
+    "se": 0.3086796407914109,
+    "mde": 0.8643029942159505,
+    "width": 1.1957448301981062,
+    "excludes_zero": true,
+    "boot_median": -1.398762249373623,
+    "boot_bias": -0.04510071335691235,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.3006642052727991,
+    "correlation_between_columns": -0.0955509005606181,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "resolved": true
+   },
+   "adjacent_pairs": [
+    {
+     "pair": "R=1,Rp=1 -> R=1,Rp=4",
+     "cheaper": "R=1,Rp=1",
+     "dearer": "R=1,Rp=4",
+     "difference": -0.3583342608131288,
+     "ci": [
+      -0.7822233179696414,
+      -0.2063528025936553
+     ],
+     "mde": 0.4130158577169489,
+     "multiples_of_its_own_mde": 0.8676041225000739,
+     "resolved": true
+    },
+    {
+     "pair": "R=1,Rp=4 -> R=4,Rp=4",
+     "cheaper": "R=1,Rp=4",
+     "dearer": "R=4,Rp=4",
+     "difference": -0.8717441424561667,
+     "ci": [
+      -1.3218948717631818,
+      -0.4330786030293256
+     ],
+     "mde": 0.6362815864528806,
+     "multiples_of_its_own_mde": 1.370060301942626,
+     "resolved": true
+    },
+    {
+     "pair": "R=4,Rp=4 -> R=24,Rp=4",
+     "cheaper": "R=4,Rp=4",
+     "dearer": "R=24,Rp=4",
+     "difference": -0.12358313274741506,
+     "ci": [
+      -0.3690412651300947,
+      0.07131635119167169
+     ],
+     "mde": 0.3188305268776495,
+     "multiples_of_its_own_mde": 0.3876138648255592,
+     "resolved": false
+    }
+   ],
+   "columns_that_disagree_with_their_neighbour": [
+    "R=1,Rp=1 -> R=1,Rp=4",
+    "R=1,Rp=4 -> R=4,Rp=4"
+   ],
+   "largest_resolved_adjacent_difference": 0.8717441424561667,
+   "series_agrees_across_densities": false,
+   "monotone_in_spend": true,
+   "_unexplained": "if `series_agrees_across_densities` is false here -- with the cell set held common and the calibration line's own error propagated -- then neither hypothesis 1 nor hypothesis 2 accounts for the disagreement and the plant family is missing something at low density. No third plant is proposed in this file. What is reported is which pairs disagree and by how much against their own MDEs, and that the residual is unexplained"
+  },
+  "shared": {
+   "corrected_point_by_column": {
+    "R=1,Rp=1": 1.9530713607199204,
+    "R=1,Rp=4": 0.9585114289135179,
+    "R=4,Rp=4": 0.7583346725316896,
+    "R=24,Rp=4": 0.9259294422806253
+   },
+   "range_across_columns": 1.1947366881882306,
+   "cheapest": "R=1,Rp=1",
+   "dearest": "R=24,Rp=4",
+   "cheapest_minus_dearest": 1.0271419184392951,
+   "cheap_to_top_paired_difference": {
+    "point": -1.0271419184392951,
+    "ci": [
+     -1.73457259174219,
+     -0.4822739748901619
+    ],
+    "se": 0.32009939475045285,
+    "mde": 0.896278305301268,
+    "width": 1.252298616852028,
+    "excludes_zero": true,
+    "boot_median": -1.1022008195677042,
+    "boot_bias": -0.07505890112840907,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.3106334724357288,
+    "correlation_between_columns": -0.09480748368906995,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "resolved": true
+   },
+   "adjacent_pairs": [
+    {
+     "pair": "R=1,Rp=1 -> R=1,Rp=4",
+     "cheaper": "R=1,Rp=1",
+     "dearer": "R=1,Rp=4",
+     "difference": -0.9945599318064025,
+     "ci": [
+      -2.0524693268993275,
+      -0.6136594991987459
+     ],
+     "mde": 1.039401040754676,
+     "multiples_of_its_own_mde": 0.9568587030510226,
+     "resolved": true
+    },
+    {
+     "pair": "R=1,Rp=4 -> R=4,Rp=4",
+     "cheaper": "R=1,Rp=4",
+     "dearer": "R=4,Rp=4",
+     "difference": -0.2001767563818283,
+     "ci": [
+      -0.669276762682999,
+      0.6072299882778782
+     ],
+     "mde": 0.9325999996181938,
+     "multiples_of_its_own_mde": 0.2146437448678754,
+     "resolved": false
+    },
+    {
+     "pair": "R=4,Rp=4 -> R=24,Rp=4",
+     "cheaper": "R=4,Rp=4",
+     "dearer": "R=24,Rp=4",
+     "difference": 0.16759476974893572,
+     "ci": [
+      -0.020360453544636278,
+      0.4223113330857072
+     ],
+     "mde": 0.3137124320825869,
+     "multiples_of_its_own_mde": 0.5342305647128937,
+     "resolved": false
+    }
+   ],
+   "columns_that_disagree_with_their_neighbour": [
+    "R=1,Rp=1 -> R=1,Rp=4"
+   ],
+   "largest_resolved_adjacent_difference": 0.9945599318064025,
+   "series_agrees_across_densities": false,
+   "monotone_in_spend": false,
+   "_unexplained": "if `series_agrees_across_densities` is false here -- with the cell set held common and the calibration line's own error propagated -- then neither hypothesis 1 nor hypothesis 2 accounts for the disagreement and the plant family is missing something at low density. No third plant is proposed in this file. What is reported is which pairs disagree and by how much against their own MDEs, and that the residual is unexplained"
+  }
+ },
+ "error_amplification": {
+  "exact": {
+   "R=1,Rp=1": {
+    "slope": 0.3715902854011318,
+    "amplification": 2.6911360153576127,
+    "ci": [
+     2.0424669446835697,
+     3.649251206101089
+    ],
+    "se": 0.41497675671470285,
+    "mde": 1.1619349188011678
+   },
+   "R=1,Rp=4": {
+    "slope": 0.36177012193758584,
+    "amplification": 2.764186259064601,
+    "ci": [
+     2.0170175151042913,
+     3.6559402212739895
+    ],
+    "se": 0.41751439737992374,
+    "mde": 1.1690403126637865
+   },
+   "R=4,Rp=4": {
+    "slope": 0.6192102334312097,
+    "amplification": 1.6149603898804001,
+    "ci": [
+     1.370228229665808,
+     1.9454595551100544
+    ],
+    "se": 0.14942946395136997,
+    "mde": 0.41840249906383586
+   },
+   "R=24,Rp=4": {
+    "slope": 0.868635977521491,
+    "amplification": 1.1512302343880971,
+    "ci": [
+     1.0989504614864274,
+     1.211916533915449
+    ],
+    "se": 0.028764736435640464,
+    "mde": 0.0805412620197933
+   }
+  },
+  "shared": {
+   "R=1,Rp=1": {
+    "slope": 0.15437639477094323,
+    "amplification": 6.4776742680366075,
+    "ci": [
+     4.3547041211476625,
+     9.770484026806084
+    ],
+    "se": 1.3846211409767175,
+    "mde": 3.876939194734809
+   },
+   "R=1,Rp=4": {
+    "slope": 0.14880772420165478,
+    "amplification": 6.720081268394801,
+    "ci": [
+     4.518735199539141,
+     10.199329028889222
+    ],
+    "se": 1.46603039074355,
+    "mde": 4.10488509408194
+   },
+   "R=4,Rp=4": {
+    "slope": 0.3473375297399166,
+    "amplification": 2.8790439108287305,
+    "ci": [
+     2.126139199621137,
+     3.9550819928992236
+    ],
+    "se": 0.4786656564152319,
+    "mde": 1.3402638379626493
+   },
+   "R=24,Rp=4": {
+    "slope": 0.7195696900294017,
+    "amplification": 1.389719458526859,
+    "ci": [
+     1.245423748179515,
+     1.576699887154563
+    ],
+    "se": 0.08410488873364014,
+    "mde": 0.23549368845419236
+   }
+  },
+  "_reviewer_reading": {
+   "claim": "about 1.2 at the purchase and about 6.7 at one generation",
+   "purchase_column": "R=24,Rp=4",
+   "one_generation_column": "R=1,Rp=1",
+   "at_the_purchase": {
+    "exact": 1.1512302343880971,
+    "shared": 1.389719458526859
+   },
+   "at_one_generation": {
+    "exact": 2.6911360153576127,
+    "shared": 6.4776742680366075
+   },
+   "_verified": "the reviewer's pair is again two different plants: 1.2 is the CLASSICAL (exact) plant at the purchase and 6.7 is the CORRELATED-ERROR (shared) plant at one generation. Both are reported per plant here so the comparison is within one plant"
+  }
+ },
+ "repairability": {
+  "affordable_axis": {
+   "1": {
+    "r_population": 1,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "n_cells": 761,
+    "n_stems": 22,
+    "identified_share": 0.6222403924775143,
+    "measured_budget": 0.90024183796856,
+    "measured_side_matches_replay": true,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 0,
+     "calls": 0,
+     "usd": 0.0
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.3670215875248764,
+       "intercept": 0.051221212018528806,
+       "additive_recovered": 0.7852643870682816,
+       "collapse_recovered": 0.4182427995434052,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 761,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 14690,
+        "clip_rate": 0.005256241787122208,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 14690,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 2.313271629812471,
+      "error_amplification_point": 2.7246353729321737,
+      "measured_within_calibrated_range": false,
+      "corrected": {
+       "point": 2.313271629812471,
+       "fixed_line": {
+        "point": 2.313271629812471,
+        "ci": [
+         2.052399915446636,
+         2.58507624682203
+        ],
+        "se": 0.14388656539471328,
+        "mde": 0.4028823831051972,
+        "width": 0.5326763313753937,
+        "excludes_zero": true,
+        "boot_median": 2.313271629812471,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 2.313271629812471,
+        "ci": [
+         1.856980714780713,
+         3.004760828508899
+        ],
+        "se": 0.29590557501854625,
+        "mde": 0.8285356100519294,
+        "width": 1.147780113728186,
+        "excludes_zero": true,
+        "boot_median": 2.3301665904190862,
+        "boot_bias": 0.016894960606615328,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 1.313271629812471,
+       "se": 0.29590557501854625,
+       "mde": 0.8285356100519294,
+       "margin_over_se": 4.438144261831363,
+       "margin_over_mde": 1.5850515220826298,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 1.313271629812471,
+       "se": 0.14388656539471328,
+       "mde": 0.4028823831051972,
+       "margin_over_se": 9.127131683280304,
+       "margin_over_mde": 3.259689886885823,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "width_inflation_from_the_line": 2.1547420940678315,
+      "error_amplification": {
+       "point": 2.7246353729321737,
+       "ci": [
+        2.0757847856344274,
+        3.646200716360557
+       ],
+       "se": 0.4050692389448657,
+       "mde": 1.134193869045624,
+       "width": 1.5704159307261296,
+       "excludes_zero": true,
+       "boot_median": 2.7205019176381984,
+       "boot_bias": -0.004133455293975352,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      }
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.1493510295238295,
+       "intercept": 0.6016334431644975,
+       "additive_recovered": 0.9003355022121565,
+       "collapse_recovered": 0.750984472688327,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 761,
+       "r_population": 1,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 14138,
+        "clip_rate": 0.005256241787122208,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 14138,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.999372858400139,
+      "error_amplification_point": 6.695635130124405,
+      "measured_within_calibrated_range": true,
+      "corrected": {
+       "point": 1.999372858400139,
+       "fixed_line": {
+        "point": 1.999372858400139,
+        "ci": [
+         1.3582955852661889,
+         2.6673171126144872
+        ],
+        "se": 0.3535929803968553,
+        "mde": 0.9900603451111949,
+        "width": 1.3090215273482984,
+        "excludes_zero": true,
+        "boot_median": 1.999372858400139,
+        "boot_bias": 0.0,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 1.999372858400139,
+        "ci": [
+         1.37352837293801,
+         2.741011422367843
+        ],
+        "se": 0.3421186542712357,
+        "mde": 0.95793223195946,
+        "width": 1.367483049429833,
+        "excludes_zero": true,
+        "boot_median": 2.0381635500181723,
+        "boot_bias": 0.03879069161803339,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.9993728584001389,
+       "se": 0.3421186542712357,
+       "mde": 0.95793223195946,
+       "margin_over_se": 2.921129397427783,
+       "margin_over_mde": 1.0432604990813512,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.9993728584001389,
+       "se": 0.3535929803968553,
+       "mde": 0.9900603451111949,
+       "margin_over_se": 2.8263368160716653,
+       "margin_over_mde": 1.0094060057398806,
+       "resolved": true,
+       "side": "above",
+       "label": "ABOVE"
+      },
+      "width_inflation_from_the_line": 1.0446604741481684,
+      "error_amplification": {
+       "point": 6.695635130124405,
+       "ci": [
+        4.543402589470986,
+        9.70217238846228
+       ],
+       "se": 1.3288411928285206,
+       "mde": 3.7207553399198576,
+       "width": 5.158769798991294,
+       "excludes_zero": true,
+       "boot_median": 6.642375034565967,
+       "boot_bias": -0.05326009555843747,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      }
+     }
+    }
+   },
+   "2": {
+    "r_population": 2,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "n_cells": 956,
+    "n_stems": 22,
+    "identified_share": 0.7816843826655765,
+    "measured_budget": 0.6566718995290421,
+    "measured_side_matches_replay": true,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 1,
+     "calls": 30,
+     "usd": 0.0034200000000000003
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.3404770280677404,
+       "intercept": 0.06407991227489718,
+       "additive_recovered": 0.745033968410378,
+       "collapse_recovered": 0.40455694034263756,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 956,
+       "r_population": 2,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 18477,
+        "clip_rate": 0.0041841004184100415,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 18477,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.7404756808915884,
+      "error_amplification_point": 2.937055711732313,
+      "measured_within_calibrated_range": true
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.2000645082191801,
+       "intercept": 0.45548606866685604,
+       "additive_recovered": 0.8556150851052162,
+       "collapse_recovered": 0.6555505768860361,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 956,
+       "r_population": 2,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 18156,
+        "clip_rate": 0.0041841004184100415,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 18156,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.0056048054349427,
+      "error_amplification_point": 4.99838781451657,
+      "measured_within_calibrated_range": true
+     }
+    }
+   },
+   "4": {
+    "r_population": 4,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "n_cells": 1040,
+    "n_stems": 22,
+    "identified_share": 0.8503679476696647,
+    "measured_budget": 0.5133324279052921,
+    "measured_side_matches_replay": true,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 3,
+     "calls": 90,
+     "usd": 0.01026
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.3443066919947698,
+       "intercept": 0.05813535479634502,
+       "additive_recovered": 0.7467487387858847,
+       "collapse_recovered": 0.40244204679111484,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 1040,
+       "r_population": 4,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 20136,
+        "clip_rate": 0.0038461538461538464,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 20136,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.3220686199031582,
+      "error_amplification_point": 2.9043873478218383,
+      "measured_within_calibrated_range": true
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.24697386771162821,
+       "intercept": 0.32765139141967725,
+       "additive_recovered": 0.8215991268429337,
+       "collapse_recovered": 0.5746252591313055,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 1040,
+       "r_population": 4,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 19945,
+        "clip_rate": 0.0038461538461538464,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 19945,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 0.7518246290835104,
+      "error_amplification_point": 4.049011376246578,
+      "measured_within_calibrated_range": false
+     }
+    }
+   },
+   "8": {
+    "r_population": 8,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "n_cells": 1039,
+    "n_stems": 22,
+    "identified_share": 0.8495502861815208,
+    "measured_budget": 0.47061977281639544,
+    "measured_side_matches_replay": true,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 7,
+     "calls": 210,
+     "usd": 0.023940000000000003
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.34627675473268493,
+       "intercept": 0.054722188137618866,
+       "additive_recovered": 0.7472756976029887,
+       "collapse_recovered": 0.4009989428703038,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 1039,
+       "r_population": 8,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 20064,
+        "clip_rate": 0.0038498556304138597,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 20064,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.20105545346189,
+      "error_amplification_point": 2.8878634974269914,
+      "measured_within_calibrated_range": true
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.2858067269207555,
+       "intercept": 0.23890785109018498,
+       "additive_recovered": 0.8105213049316959,
+       "collapse_recovered": 0.5247145780109405,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 1039,
+       "r_population": 8,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 19985,
+        "clip_rate": 0.0038498556304138597,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 19985,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 0.8107294192220197,
+      "error_amplification_point": 3.4988679614852667,
+      "measured_within_calibrated_range": false
+     }
+    }
+   },
+   "24": {
+    "r_population": 24,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "n_cells": 1045,
+    "n_stems": 22,
+    "identified_share": 0.8544562551103843,
+    "measured_budget": 0.4544640481986084,
+    "measured_side_matches_replay": true,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 23,
+     "calls": 690,
+     "usd": 0.07866000000000001
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.3626803439116211,
+       "intercept": 0.034007774051072914,
+       "additive_recovered": 0.7593684618743151,
+       "collapse_recovered": 0.396688117962694,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 1045,
+       "r_population": 24,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 20216,
+        "clip_rate": 0.003827751196172249,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 20216,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.1593026233867072,
+      "error_amplification_point": 2.757248957069707,
+      "measured_within_calibrated_range": true,
+      "corrected": {
+       "point": 1.1593026233867072,
+       "fixed_line": {
+        "point": 1.1593026233867072,
+        "ci": [
+         0.680524741753509,
+         1.6128890883029074
+        ],
+        "se": 0.25367897547500096,
+        "mde": 0.7103011313300026,
+        "width": 0.9323643465493985,
+        "excludes_zero": true,
+        "boot_median": 1.1747297715433431,
+        "boot_bias": 0.015427148156635928,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 1.1593026233867072,
+        "ci": [
+         0.7590509760570886,
+         1.5496637536976066
+        ],
+        "se": 0.20333358683577243,
+        "mde": 0.5693340431401628,
+        "width": 0.790612777640518,
+        "excludes_zero": true,
+        "boot_median": 1.1623663772143735,
+        "boot_bias": 0.0030637538276663268,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.1593026233867072,
+       "se": 0.20333358683577243,
+       "mde": 0.5693340431401628,
+       "margin_over_se": 0.7834545480937787,
+       "margin_over_mde": 0.2798051957477781,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.1593026233867072,
+       "se": 0.25367897547500096,
+       "mde": 0.7103011313300026,
+       "margin_over_se": 0.6279693580771569,
+       "margin_over_mde": 0.2242747707418418,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "width_inflation_from_the_line": 0.8479654767650746,
+      "error_amplification": {
+       "point": 2.757248957069707,
+       "ci": [
+        2.1416327876210244,
+        3.8125135432803168
+       ],
+       "se": 0.4280037780107545,
+       "mde": 1.1984105784301124,
+       "width": 1.6708807556592924,
+       "excludes_zero": true,
+       "boot_median": 2.7688672411070083,
+       "boot_bias": 0.011618284037301141,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      }
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.32961319331819244,
+       "intercept": 0.1142702230941346,
+       "additive_recovered": 0.7734966097305195,
+       "collapse_recovered": 0.44388341641232704,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 1045,
+       "r_population": 24,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "anchor_detail": {
+       "additive": {
+        "n_fits": 20180,
+        "clip_rate": 0.003827751196172249,
+        "planted_truth": 2.0
+       },
+       "collapse": {
+        "n_fits": 20180,
+        "clip_rate": 0.0,
+        "planted_truth": 1.0
+       }
+      },
+      "corrected_point": 1.0321001464770476,
+      "error_amplification_point": 3.0338591423876924,
+      "measured_within_calibrated_range": true,
+      "corrected": {
+       "point": 1.0321001464770476,
+       "fixed_line": {
+        "point": 1.0321001464770476,
+        "ci": [
+         0.5052907520473198,
+         1.5311908941300307
+        ],
+        "se": 0.2791283235425729,
+        "mde": 0.7815593059192041,
+        "width": 1.025900142082711,
+        "excludes_zero": true,
+        "boot_median": 1.0490749627539646,
+        "boot_bias": 0.016974816276916993,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       },
+       "propagated_line": {
+        "point": 1.0321001464770476,
+        "ci": [
+         0.554860812156651,
+         1.4468960271290425
+        ],
+        "se": 0.2250973288220599,
+        "mde": 0.6302725207017676,
+        "width": 0.8920352149723916,
+        "excludes_zero": true,
+        "boot_median": 1.0352891367856802,
+        "boot_bias": 0.003188990308632622,
+        "n_boot": 10000,
+        "n_nonfinite": 0,
+        "interval_well_defined": true
+       }
+      },
+      "vs_one_propagated": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.03210014647704762,
+       "se": 0.2250973288220599,
+       "mde": 0.6302725207017676,
+       "margin_over_se": 0.14260563039565377,
+       "margin_over_mde": 0.05093058228416207,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "vs_one_fixed_line": {
+       "reference_name": "the collapse plant's planted budget",
+       "reference": 1.0,
+       "margin": 0.03210014647704762,
+       "se": 0.2791283235425729,
+       "mde": 0.7815593059192041,
+       "margin_over_se": 0.11500139459029739,
+       "margin_over_mde": 0.04107192663939192,
+       "resolved": false,
+       "side": null,
+       "label": "CONTAINS"
+      },
+      "width_inflation_from_the_line": 0.8695146616915793,
+      "error_amplification": {
+       "point": 3.0338591423876924,
+       "ci": [
+        2.2944478372122217,
+        4.307483714534959
+       ],
+       "se": 0.5316087567221909,
+       "mde": 1.4885045188221344,
+       "width": 2.013035877322737,
+       "excludes_zero": true,
+       "boot_median": 3.0422966781057523,
+       "boot_bias": 0.00843753571805994,
+       "n_boot": 10000,
+       "n_nonfinite": 0,
+       "interval_well_defined": true
+      }
+     }
+    }
+   }
+  },
+  "beyond_the_data": {
+   "96": {
+    "r_population": 96,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "measured_side_matches_replay": false,
+    "n_cells_replayed": 761,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 95,
+     "calls": 2850,
+     "usd": 0.3249
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.3670215875248764,
+       "intercept": 0.051221212018528806,
+       "additive_recovered": 0.7852643870682816,
+       "collapse_recovered": 0.4182427995434052,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 761,
+       "r_population": 96,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "error_amplification_point": 2.7246353729321737
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.3517631207213826,
+       "intercept": 0.0934683762467109,
+       "additive_recovered": 0.7969946176894761,
+       "collapse_recovered": 0.4452314969680935,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 761,
+       "r_population": 96,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "error_amplification_point": 2.8428221751877727
+     }
+    },
+    "_why_no_corrected_budget": "only 24 depth-0 runs exist on disk, so the MEASURED population baseline cannot be built at 96 generations. The line can be replayed there -- the replay scales injected noise by a run count and does not need the runs to exist -- but inverting a 96-run line with a 24-run measurement would be two different designs in one number. Reported for the line only"
+   },
+   "384": {
+    "r_population": 384,
+    "r_singles": 1,
+    "r_pairs": 1,
+    "measured_side_matches_replay": false,
+    "n_cells_replayed": 761,
+    "incremental_cost_from_one_baseline_run": {
+     "repeats": 383,
+     "calls": 11490,
+     "usd": 1.30986
+    },
+    "plants": {
+     "exact": {
+      "calibration": {
+       "slope": 0.3670215875248764,
+       "intercept": 0.051221212018528806,
+       "additive_recovered": 0.7852643870682816,
+       "collapse_recovered": 0.4182427995434052,
+       "invertible": true,
+       "variant": "exact",
+       "n_cells_replayed": 761,
+       "r_population": 384,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "error_amplification_point": 2.7246353729321737
+     },
+     "shared": {
+      "calibration": {
+       "slope": 0.3533366617022742,
+       "intercept": 0.089001073236876,
+       "additive_recovered": 0.7956743966414244,
+       "collapse_recovered": 0.4423377349391502,
+       "invertible": true,
+       "variant": "shared",
+       "n_cells_replayed": 761,
+       "r_population": 384,
+       "r_singles": 1,
+       "r_pairs": 1
+      },
+      "error_amplification_point": 2.830162019367841
+     }
+    },
+    "_why_no_corrected_budget": "only 24 depth-0 runs exist on disk, so the MEASURED population baseline cannot be built at 384 generations. The line can be replayed there -- the replay scales injected noise by a run count and does not need the runs to exist -- but inverting a 384-run line with a 24-run measurement would be two different designs in one number. Reported for the line only"
+   }
+  },
+  "reading": {
+   "column": "R0=24,R1=1,Rp=1",
+   "_what_it_is": "one generation of the single-feature and intersection cells, with the population baseline bought up to every run on disk. The measured side is two `build` calls composed -- the population from a call at the baseline's run count, the singles and pairs from a call at one -- and the replay side is run_attenuation_unification.pin_run_counts, which separates the same two axes. No column of the committed factorial can express this, because run_endpoints.build restricts depth-0 and depth-1 together",
+   "price": {
+    "repeats": 23,
+    "calls": 690,
+    "usd": 0.07866000000000001
+   },
+   "measured_budget": 0.4544640481986084,
+   "identified_share": 0.8544562551103843,
+   "identified_share_at_one_generation_everywhere": 0.6222403924775143,
+   "corrected": {
+    "exact": {
+     "point": 1.1593026233867072,
+     "fixed_line_ci": [
+      0.680524741753509,
+      1.6128890883029074
+     ],
+     "propagated_ci": [
+      0.7590509760570886,
+      1.5496637536976066
+     ],
+     "propagated_width": 0.790612777640518,
+     "propagated_mde": 0.5693340431401628,
+     "error_amplification": 2.757248957069707,
+     "measured_within_calibrated_range": true,
+     "includes_one_propagated": true,
+     "interval_is_usable": true,
+     "corrects_to_about_one": true
+    },
+    "shared": {
+     "point": 1.0321001464770476,
+     "fixed_line_ci": [
+      0.5052907520473198,
+      1.5311908941300307
+     ],
+     "propagated_ci": [
+      0.554860812156651,
+      1.4468960271290425
+     ],
+     "propagated_width": 0.8920352149723916,
+     "propagated_mde": 0.6302725207017676,
+     "error_amplification": 3.0338591423876924,
+     "measured_within_calibrated_range": true,
+     "includes_one_propagated": true,
+     "interval_is_usable": true,
+     "corrects_to_about_one": true
+    }
+   },
+   "_reviewers_price": {
+    "usd": 1.30986,
+    "repeats": 383,
+    "r_population": 384,
+    "_source": "results/pilot/attenuation_unification.json cost_link/summary/baseline_axis_retires_the_correlated_term/spend",
+    "_what": "the $1.31 the reviewer quotes is 383 depth-0 repeats, R0 = 384, which is where the unification's baseline axis retires 99.4% of the correlated term. Only 24 depth-0 runs exist, so the MEASURED side cannot be put there and the priced, consistent column is the one above, at $0.0787"
+   },
+   "corrects_to_about_one_under_both_plants": true,
+   "corrects_to_about_one_under_either_plant": true,
+   "_reading": "the reviewer's condition: if this column corrects to about one with a usable interval, the source design is repairable for the price of a baseline purchase plus a correction. If it does not, the classical term alone is disqualifying there and that is what should be said. `corrects_to_about_one_under_both_plants` is that condition, read off the propagated interval on the planted collapse budget"
+  },
+  "_cost_model": {
+   "source": "results/pilot/remedy_cost_basebought.json",
+   "cost_per_call_usd": 0.000114,
+   "calls_per_depth0_repeat": 30,
+   "depth0_runs_on_disk": 24
+  },
+  "_baseline_axis_source": "run_attenuation_unification.BASELINE_AXIS, imported, split at the depth-0 runs on disk by `affordable_baseline_axis`"
+ },
+ "answer": {
+  "exact": {
+   "series_invariant_on_common_cells_with_the_line_propagated": false,
+   "invariant_from_column": "R=4,Rp=4",
+   "one_generation_interval_includes_one": false,
+   "hypothesis_1_explains_the_cheap_end": false,
+   "hypothesis_2_largest_shift": 0.062499815607140796,
+   "hypothesis_2_against_the_disagreement_it_would_have_to_explain": 0.04617093264764912,
+   "hypothesis_3_residual_is_unexplained": true,
+   "columns_that_still_disagree": [
+    "R=1,Rp=1 -> R=1,Rp=4",
+    "R=1,Rp=4 -> R=4,Rp=4"
+   ],
+   "range_of_the_corrected_series_across_columns": 1.3536615360167106,
+   "cheap_end_verdict": "ESTIMABLE AND WRONG -- the interval resolves away from the planted truth even with the line's own error propagated and the cell set held common, which is a worse finding for the paper than not estimable",
+   "cheap_end_resolves_away_from_one": true,
+   "cheap_end_consistent_with_the_additive_plant": true,
+   "cheap_end_position_against_the_additive_plant": "CONTAINS",
+   "cheap_end_measured_within_calibrated_range": false,
+   "_why_in_range_matters": "outside the calibrated range the inversion extrapolates past an endpoint that was planted, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and it is reported beside it, never instead of it",
+   "candidate_explanations": [
+    "neither 1 nor 2: the residual is unexplained (hypothesis 3), and no third plant is proposed"
+   ],
+   "_how_the_verdict_is_reached": "`one_generation_interval_includes_one` is hypothesis 1 answered on the common cell set with the line's own error propagated. False there means neither widening the interval nor holding the cell set common rescues the column, so 'not estimable at one generation' understates it in exactly the way the reviewer feared: the column is estimable and wrong"
+  },
+  "shared": {
+   "series_invariant_on_common_cells_with_the_line_propagated": false,
+   "invariant_from_column": "R=1,Rp=4",
+   "one_generation_interval_includes_one": false,
+   "hypothesis_1_explains_the_cheap_end": false,
+   "hypothesis_2_largest_shift": 0.20359461164796566,
+   "hypothesis_2_against_the_disagreement_it_would_have_to_explain": 0.19821468483860563,
+   "hypothesis_3_residual_is_unexplained": true,
+   "columns_that_still_disagree": [
+    "R=1,Rp=1 -> R=1,Rp=4"
+   ],
+   "range_of_the_corrected_series_across_columns": 1.1947366881882306,
+   "cheap_end_verdict": "ESTIMABLE AND WRONG -- the interval resolves away from the planted truth even with the line's own error propagated and the cell set held common, which is a worse finding for the paper than not estimable",
+   "cheap_end_resolves_away_from_one": true,
+   "cheap_end_consistent_with_the_additive_plant": true,
+   "cheap_end_position_against_the_additive_plant": "CONTAINS",
+   "cheap_end_measured_within_calibrated_range": true,
+   "_why_in_range_matters": "outside the calibrated range the inversion extrapolates past an endpoint that was planted, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and it is reported beside it, never instead of it",
+   "candidate_explanations": [
+    "neither 1 nor 2: the residual is unexplained (hypothesis 3), and no third plant is proposed"
+   ],
+   "_how_the_verdict_is_reached": "`one_generation_interval_includes_one` is hypothesis 1 answered on the common cell set with the line's own error propagated. False there means neither widening the interval nor holding the cell set common rescues the column, so 'not estimable at one generation' understates it in exactly the way the reviewer feared: the column is estimable and wrong"
+  }
+ }
+}

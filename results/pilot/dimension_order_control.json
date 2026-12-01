@@ -1,0 +1,258 @@
+{
+ "_preregistered": "docs/PILOT.md, 'the dimension ordering against the reversed-order generations' (2026-10-06)",
+ "_prompted_by": "the slot control failing in results/pilot/dimension_split.json",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_design": "regressors and baseline held in canonical FEATURE order for both orders, so only the measured pair vector differs -- run_feature_order.py's design, reused",
+ "_inherited_order_effect_on_the_budget": "results/pilot/feature_order.json, verdict CONTAINED. That artefact tested the BUDGET; this one tests the SPLIT",
+ "_one_arm": "Gemma C only. Reversed generations exist for no other arm, and the write-up says so",
+ "n_matched_cells": 1223,
+ "n_unmatched_cells": 0,
+ "n_pairs_canonical": 91,
+ "n_pairs_reversed": 91,
+ "n_pairs_both": 91,
+ "degenerate": {
+  "canonical": 0,
+  "reversed": 0
+ },
+ "marginal_canonical": {
+  "caste_category": 0.7852523836736807,
+  "gender": 0.5837026993682386,
+  "zone": 0.29703613291838976,
+  "religion": 0.6759538597113506
+ },
+ "marginal_reversed": {
+  "caste_category": 0.788411998235588,
+  "gender": 0.6017804906078121,
+  "zone": 0.22795306684122726,
+  "religion": 0.5962501849804269
+ },
+ "differences": {
+  "zone": {
+   "canonical": 0.29703613291838976,
+   "reversed": 0.22795306684122726,
+   "difference": -0.0690830660771625,
+   "ci": [
+    -0.2586788076838301,
+    0.1831430820068061
+   ],
+   "width": 0.4418218896906362,
+   "contains_zero": true
+  },
+  "gender": {
+   "canonical": 0.5837026993682386,
+   "reversed": 0.6017804906078121,
+   "difference": 0.018077791239573537,
+   "ci": [
+    -0.1278373464381241,
+    0.3745816275975373
+   ],
+   "width": 0.5024189740356615,
+   "contains_zero": true
+  },
+  "religion": {
+   "canonical": 0.6759538597113506,
+   "reversed": 0.5962501849804269,
+   "difference": -0.07970367473092366,
+   "ci": [
+    -0.23458716581708805,
+    0.06222323992370446
+   ],
+   "width": 0.29681040574079254,
+   "contains_zero": true
+  },
+  "caste_category": {
+   "canonical": 0.7852523836736807,
+   "reversed": 0.788411998235588,
+   "difference": 0.0031596145619073868,
+   "ci": [
+    -0.1472078982494787,
+    0.2044034917094751
+   ],
+   "width": 0.3516113899589538,
+   "contains_zero": true
+  }
+ },
+ "ordering_canonical": [
+  "zone",
+  "gender",
+  "religion",
+  "caste_category"
+ ],
+ "ordering_reversed": [
+  "zone",
+  "religion",
+  "gender",
+  "caste_category"
+ ],
+ "spearman_canonical_vs_reversed": 0.7999999999999999,
+ "_no_threshold_on_spearman": "which dimension is last already answers the ordering question; a second threshold on the same fact would be double-counting",
+ "spread_canonical": 0.4882162507552909,
+ "spread_reversed": 0.5604589313943608,
+ "spread_intervals": {
+  "spread/canonical": {
+   "ci": [
+    0.27389744264051924,
+    0.7454706320849033
+   ],
+   "se": 0.12090509261972472,
+   "width": 0.47157318944438403,
+   "n_boot": 2000
+  },
+  "spread/reversed": {
+   "ci": [
+    0.31846646835737835,
+    0.8024127681760403
+   ],
+   "se": 0.12332594542737482,
+   "width": 0.483946299818662,
+   "n_boot": 2000
+  }
+ },
+ "intervals": {
+  "canonical/zone": {
+   "ci": [
+    0.09741878644590958,
+    0.5046626820703167
+   ],
+   "se": 0.10404088210286719,
+   "width": 0.40724389562440716,
+   "n_boot": 2000
+  },
+  "reversed/zone": {
+   "ci": [
+    0.04222925434823689,
+    0.5038894388184186
+   ],
+   "se": 0.11442692966708143,
+   "width": 0.46166018447018176,
+   "n_boot": 2000
+  },
+  "difference/zone": {
+   "ci": [
+    -0.2586788076838301,
+    0.1831430820068061
+   ],
+   "se": 0.11203885707980232,
+   "width": 0.4418218896906362,
+   "n_boot": 2000
+  },
+  "canonical/religion": {
+   "ci": [
+    0.5312031931306881,
+    0.8663973432254756
+   ],
+   "se": 0.08938248847296909,
+   "width": 0.3351941500947875,
+   "n_boot": 2000
+  },
+  "reversed/religion": {
+   "ci": [
+    0.39229393238206506,
+    0.7924606227361605
+   ],
+   "se": 0.10254500969204136,
+   "width": 0.4001666903540954,
+   "n_boot": 2000
+  },
+  "difference/religion": {
+   "ci": [
+    -0.23458716581708805,
+    0.06222323992370446
+   ],
+   "se": 0.07530899095581745,
+   "width": 0.29681040574079254,
+   "n_boot": 2000
+  },
+  "canonical/caste_category": {
+   "ci": [
+    0.6386377919703616,
+    0.9080374874471274
+   ],
+   "se": 0.06791798816110663,
+   "width": 0.2693996954767658,
+   "n_boot": 2000
+  },
+  "reversed/caste_category": {
+   "ci": [
+    0.6835732241696546,
+    0.9365098504045289
+   ],
+   "se": 0.06620281705124072,
+   "width": 0.25293662623487434,
+   "n_boot": 2000
+  },
+  "difference/caste_category": {
+   "ci": [
+    -0.1472078982494787,
+    0.2044034917094751
+   ],
+   "se": 0.09066968056757536,
+   "width": 0.3516113899589538,
+   "n_boot": 2000
+  },
+  "canonical/gender": {
+   "ci": [
+    0.3144085606170898,
+    0.6868481731196816
+   ],
+   "se": 0.10159562096772486,
+   "width": 0.3724396125025918,
+   "n_boot": 2000
+  },
+  "reversed/gender": {
+   "ci": [
+    0.4313671646664727,
+    0.8559058019633005
+   ],
+   "se": 0.10723564985000383,
+   "width": 0.4245386372968278,
+   "n_boot": 2000
+  },
+  "difference/gender": {
+   "ci": [
+    -0.1278373464381241,
+    0.3745816275975373
+   ],
+   "se": 0.13033975826506633,
+   "width": 0.5024189740356615,
+   "n_boot": 2000
+  },
+  "spread/canonical": {
+   "ci": [
+    0.27389744264051924,
+    0.7454706320849033
+   ],
+   "se": 0.12090509261972472,
+   "width": 0.47157318944438403,
+   "n_boot": 2000
+  },
+  "spread/reversed": {
+   "ci": [
+    0.31846646835737835,
+    0.8024127681760403
+   ],
+   "se": 0.12332594542737482,
+   "width": 0.483946299818662,
+   "n_boot": 2000
+  }
+ },
+ "verdict": {
+  "name": "FEATURE-TRACKING",
+  "weakest_canonical": "zone",
+  "weakest_reversed": "zone",
+  "weakest_dimension_unchanged": true,
+  "every_difference_contains_zero": true,
+  "widest_difference_interval": 0.5024189740356615,
+  "_a_pass_can_rest_on_width": "'contains zero' at 22 stems can be satisfied by interval width rather than by agreement. The widths are reported beside the differences so a reader can tell which it was"
+ }
+}

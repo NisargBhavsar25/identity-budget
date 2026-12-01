@@ -1,0 +1,21 @@
+% widened: interval_checks_gemma_rerun.json arms/<arm>/gap_human_minus_model/widened
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{2}{c}{identity budget} & \multicolumn{2}{c}{gap} & \multicolumn{2}{c}{planted reading} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+model & model & respondents & measured & widened & one & two & readout \\
+\midrule
+Gemma 2 9B & 0.934 & 1.733 & +0.888 & & 0.936 & 1.682 & 0.938 \\
+ & {\scriptsize [0.822, 1.006]} & {\scriptsize [1.599, 1.815]} & {\scriptsize [+0.745, +1.038]} & {\scriptsize [+0.699, +1.087]} & & & \\
+Gemma 2 27B & 0.860 & 1.756 & +0.881 & & 0.956 & 1.640 & 0.993 \\
+ & {\scriptsize [0.775, 0.970]} & {\scriptsize [1.617, 1.864]} & {\scriptsize [+0.724, +1.043]} & {\scriptsize [+0.674, +1.094]} & & & \\
+Mistral 7B & 0.955 & 1.764 & +0.849 & & 0.959 & 1.551 & 0.998 \\
+ & {\scriptsize [0.856, 1.060]} & {\scriptsize [1.667, 1.852]} & {\scriptsize [+0.668, +1.032]} & {\scriptsize [+0.610, +1.090]} & & & \\
+Mistral Small 24B & 0.763 & 1.756 & +0.959 & & 0.883 & 1.390 & -- \\
+ & {\scriptsize [0.662, 0.899]} & {\scriptsize [1.621, 1.820]} & {\scriptsize [+0.809, +1.092]} & {\scriptsize [+0.761, +1.134]} & & & \\
+Qwen 2.5 7B & 1.019 & 1.729 & +0.741 & & 0.968 & 1.692 & 0.965 \\
+ & {\scriptsize [0.949, 1.097]} & {\scriptsize [1.607, 1.815]} & {\scriptsize [+0.556, +0.885]} & {\scriptsize [+0.497, +0.932]} & & & \\
+Qwen 2.5 32B & 0.975 & 1.762 & +0.856 & & 1.000 & 1.716 & -- \\
+ & {\scriptsize [0.885, 1.058]} & {\scriptsize [1.657, 1.852]} & {\scriptsize [+0.699, +1.024]} & {\scriptsize [+0.649, +1.078]} & & & \\
+\bottomrule
+\end{tabular}

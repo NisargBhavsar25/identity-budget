@@ -1,0 +1,485 @@
+{
+ "_preregistered": "docs/PILOT.md, 'Item 21 -- calibration linearity, and plant reliability' (2026-10-09), limb (a)",
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, weakness 6",
+ "_arm": "google_gemma-2-9b-it",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_basis": "depth0",
+ "_reps": 25,
+ "_n_cells": 1223,
+ "_runs": {
+  "singles": 24,
+  "pairs": 4
+ },
+ "_planted_budgets": [
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0
+ ],
+ "_plant_path": "alpha fixed at 1, beta swept from 0 to 1: the straight segment joining the two truths the committed de-attenuation is built from, (1, 0) and (1, 1). A budget of 1.5 is equally reachable as (0.75, 0.75), and that is a different curve -- the budget is degenerate between collapse and blend, which is this paper's own point. The de-attenuation line does not interpolate the blend family; it interpolates these two endpoints, so this is the path whose linearity the de-attenuation actually assumes.",
+ "_plants": {
+  "1.00": [
+   1.0,
+   0.0
+  ],
+  "1.25": [
+   1.0,
+   0.25
+  ],
+  "1.50": [
+   1.0,
+   0.5
+  ],
+  "1.75": [
+   1.0,
+   0.75
+  ],
+  "2.00": [
+   1.0,
+   1.0
+  ]
+ },
+ "_replays": "run_planted_additive.plant_fits, the loop that built the committed two-point calibration",
+ "_gates": {
+  "r2": 0.98
+ },
+ "_seed_derivation": "sha256(config_seed : \"calibration_linearity\" : side : budget), one generator per point",
+ "points": {
+  "model": {
+   "1.00": {
+    "point": 0.9215674381868665,
+    "ci": [
+     0.876167834627706,
+     0.9590076663474295
+    ],
+    "se": 0.0208936601539973,
+    "mde": 0.058502248431192436,
+    "n": 29235,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.0,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.0,
+    "bias": -0.07843256181313352,
+    "n_fits": 29235,
+    "clip_rate": 0.0
+   },
+   "1.25": {
+    "point": 1.117473262807429,
+    "ci": [
+     1.0682293257440167,
+     1.1575592985800254
+    ],
+    "se": 0.02275516603767957,
+    "mde": 0.0637144649055028,
+    "n": 29200,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.25,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.25,
+    "bias": -0.1325267371925709,
+    "n_fits": 29200,
+    "clip_rate": 0.0008176614881439084
+   },
+   "1.50": {
+    "point": 1.3405772282648138,
+    "ci": [
+     1.2787618951314705,
+     1.3887454130049774
+    ],
+    "se": 0.027769453696683235,
+    "mde": 0.07775447035071305,
+    "n": 29242,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.5,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.5,
+    "bias": -0.15942277173518615,
+    "n_fits": 29242,
+    "clip_rate": 0.001635322976287817
+   },
+   "1.75": {
+    "point": 1.5579563255846778,
+    "ci": [
+     1.485100454540789,
+     1.6213840000674402
+    ],
+    "se": 0.03511241888860033,
+    "mde": 0.09831477288808092,
+    "n": 29192,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.75,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.75,
+    "bias": -0.19204367441532222,
+    "n_fits": 29192,
+    "clip_rate": 0.003270645952575634
+   },
+   "2.00": {
+    "point": 1.7766387790685532,
+    "ci": [
+     1.6769855283372832,
+     1.8505331522597703
+    ],
+    "se": 0.044511812605598326,
+    "mde": 0.1246330752956753,
+    "n": 29229,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 2.0,
+    "planted_alpha": 1.0,
+    "planted_beta": 1.0,
+    "bias": -0.22336122093144684,
+    "n_fits": 29229,
+    "clip_rate": 0.003270645952575634
+   }
+  },
+  "human": {
+   "1.00": {
+    "point": 1.048816476595984,
+    "ci": [
+     1.0292812827115394,
+     1.0671080211420612
+    ],
+    "se": 0.009623142392251224,
+    "mde": 0.026944798698303424,
+    "n": 28470,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.0,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.0,
+    "bias": 0.04881647659598398,
+    "n_fits": 28470,
+    "clip_rate": 0.0
+   },
+   "1.25": {
+    "point": 1.2623438041316044,
+    "ci": [
+     1.2525874803110597,
+     1.2701413183894943
+    ],
+    "se": 0.0045410495005307515,
+    "mde": 0.012714938601486104,
+    "n": 28515,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.25,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.25,
+    "bias": 0.012343804131604408,
+    "n_fits": 28515,
+    "clip_rate": 0.038430089942763694
+   },
+   "1.50": {
+    "point": 1.471616993723036,
+    "ci": [
+     1.462047044213549,
+     1.479557384961723
+    ],
+    "se": 0.004518846925062629,
+    "mde": 0.012652771390175361,
+    "n": 28424,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.5,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.5,
+    "bias": -0.028383006276964107,
+    "n_fits": 28424,
+    "clip_rate": 0.04333605887162715
+   },
+   "1.75": {
+    "point": 1.6781106810255322,
+    "ci": [
+     1.6603247897655218,
+     1.6958785146134432
+    ],
+    "se": 0.008923526734533971,
+    "mde": 0.02498587485669512,
+    "n": 28511,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 1.75,
+    "planted_alpha": 1.0,
+    "planted_beta": 0.75,
+    "bias": -0.07188931897446782,
+    "n_fits": 28511,
+    "clip_rate": 0.0580539656582175
+   },
+   "2.00": {
+    "point": 1.8850452568157463,
+    "ci": [
+     1.8568174468870984,
+     1.9103424461726946
+    ],
+    "se": 0.013491136163290405,
+    "mde": 0.03777518125721313,
+    "n": 28512,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "planted_budget": 2.0,
+    "planted_alpha": 1.0,
+    "planted_beta": 1.0,
+    "bias": -0.1149547431842537,
+    "n_fits": 28512,
+    "clip_rate": 0.07686017988552739
+   }
+  }
+ },
+ "fit": {
+  "model": {
+   "planted": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+   ],
+   "recovered": [
+    0.9215674381868665,
+    1.117473262807429,
+    1.3405772282648138,
+    1.5579563255846778,
+    1.7766387790685532
+   ],
+   "five_point": {
+    "slope": 0.8602502978162487,
+    "intercept": 0.05246716005809536,
+    "r2": 0.9995609404819458
+   },
+   "quadratic": {
+    "x2": 0.045518159530406506,
+    "x1": 0.72369581922503,
+    "x0": 0.14919324906020734
+   },
+   "intervals": {
+    "slope": {
+     "ci": [
+      0.7998863526092831,
+      0.9075241387075865
+     ],
+     "se": 0.027600358594543982,
+     "n_boot": 10000
+    },
+    "intercept": {
+     "ci": [
+      0.015074970121302825,
+      0.09386468258628794
+     ],
+     "se": 0.020078703571377702,
+     "n_boot": 10000
+    },
+    "r2": {
+     "ci": [
+      0.9984890442239392,
+      0.9999228269286118
+     ],
+     "se": 0.0003770853697947603,
+     "n_boot": 10000
+    },
+    "curvature_x2": {
+     "ci": [
+      -0.01846364502141339,
+      0.09459393238979907
+     ],
+     "se": 0.02896842906370844,
+     "n_boot": 10000
+    }
+   },
+   "committed_two_point": {
+    "slope": 0.8640646028292623,
+    "intercept": 0.05591550453271443,
+    "measured": 0.9212,
+    "deattenuated": 1.001411807212133
+   },
+   "grid_two_point": {
+    "slope": 0.8550713408816867,
+    "intercept": 0.0664960973051798
+   }
+  },
+  "human": {
+   "planted": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+   ],
+   "recovered": [
+    1.048816476595984,
+    1.2623438041316044,
+    1.471616993723036,
+    1.6781106810255322,
+    1.8850452568157463
+   ],
+   "five_point": {
+    "slope": 0.8352897749333809,
+    "intercept": 0.21625198005830928,
+    "r2": 0.999953097418591
+   },
+   "quadratic": {
+    "x2": -0.01824572089113913,
+    "x1": 0.8900269376067994,
+    "x0": 0.1774798231646369
+   },
+   "intervals": {
+    "slope": {
+     "ci": [
+      0.7949935971963342,
+      0.8743458030573803
+     ],
+     "se": 0.02022702006757708,
+     "n_boot": 10000
+    },
+    "intercept": {
+     "ci": [
+      0.16106944633888484,
+      0.2722088228193265
+     ],
+     "se": 0.02844114768260776,
+     "n_boot": 10000
+    },
+    "r2": {
+     "ci": [
+      0.9995728873132534,
+      0.9999904790301108
+     ],
+     "se": 0.00011361567205037844,
+     "n_boot": 10000
+    },
+    "curvature_x2": {
+     "ci": [
+      -0.05152273072733877,
+      0.012602449150387232
+     ],
+     "se": 0.01620655501215782,
+     "n_boot": 10000
+    }
+   },
+   "committed_two_point": {
+    "slope": 0.8473897821381768,
+    "intercept": 0.19229640240962032,
+    "measured": 1.7433
+   },
+   "grid_two_point": {
+    "slope": 0.8362287802197623,
+    "intercept": 0.21258769637622166
+   }
+  }
+ },
+ "verdict": {
+  "model": {
+   "name": "LINEAR",
+   "r2": 0.9995609404819458,
+   "r2_gate": 0.98,
+   "r2_clears_gate": true,
+   "five_point_slope": 0.8602502978162487,
+   "five_point_slope_ci": [
+    0.7998863526092831,
+    0.9075241387075865
+   ],
+   "two_point_slope_in_use": 0.8640646028292623,
+   "interval_contains_two_point_slope": true,
+   "grid_two_point_slope": 0.8550713408816867,
+   "grid_two_point_intercept": 0.0664960973051798
+  },
+  "human": {
+   "name": "LINEAR",
+   "r2": 0.999953097418591,
+   "r2_gate": 0.98,
+   "r2_clears_gate": true,
+   "five_point_slope": 0.8352897749333809,
+   "five_point_slope_ci": [
+    0.7949935971963342,
+    0.8743458030573803
+   ],
+   "two_point_slope_in_use": 0.8473897821381768,
+   "interval_contains_two_point_slope": true,
+   "grid_two_point_slope": 0.8362287802197623,
+   "grid_two_point_intercept": 0.21258769637622166
+  },
+  "overall": {
+   "name": "LINEAR",
+   "by_side": {
+    "model": "LINEAR",
+    "human": "LINEAR"
+   },
+   "rule": "LINEAR only if both sides are: the de-attenuation is two lines and the headline gap inverts both"
+  }
+ },
+ "five_point_deattenuation": {
+  "_construction": "per cell then aggregated, exactly as run_deattenuated_gap.py does it",
+  "calibration": {
+   "model": {
+    "slope": 0.8602502978162487,
+    "intercept": 0.05246716005809536
+   },
+   "human": {
+    "slope": 0.8352897749333809,
+    "intercept": 0.21625198005830928
+   }
+  },
+  "model_budget": {
+   "point": 1.0098696993867566,
+   "ci": [
+    0.9074834749548418,
+    1.139323284027383
+   ],
+   "se": 0.05726877292302527,
+   "mde": 0.16035256418447075,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "human_budget": {
+   "point": 1.8282242384277387,
+   "ci": [
+    1.6658160525447,
+    1.9137304858494433
+   ],
+   "se": 0.06167522966865896,
+   "mde": 0.17269064307224508,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "gap": {
+   "point": 0.8199533649171615,
+   "ci": [
+    0.6280483071800254,
+    1.0180086756838618
+   ],
+   "se": 0.09765741789230649,
+   "mde": 0.27344077009845813,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "n_cells": 1223,
+  "committed_gap": {
+   "point": 0.8356710014637772,
+   "ci": [
+    0.6376927994003703,
+    1.0132481458555584
+   ],
+   "se": 0.09805105416751096,
+   "mde": 0.2745429516690307,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "gap_movement": -0.01571763654661562,
+  "_headline_note": "REPORTED, NOT ADOPTED unless the verdict is NONLINEAR. The committed headline is results/pilot/planted_additive_paired.json."
+ }
+}

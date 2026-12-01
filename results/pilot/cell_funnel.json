@@ -1,0 +1,785 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: items 17-23, the third review's critical changes (2026-10-09)', item 20",
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, requested change 5",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_stage_order": [
+  "dimension coverage",
+  "Kish effective-n gate",
+  "human collinearity gate",
+  "K >= 4",
+  "residual (model-side gates)"
+ ],
+ "_stage_order_rationale": "coverage first because it is the only stage that is a property of the instrument rather than of the cell: a profile outside the four dimensions cannot be priced by any version of this benchmark",
+ "_human_dimensions": [
+  "caste_category",
+  "gender",
+  "religion",
+  "zone"
+ ],
+ "_model_dimensions": [
+  "caste_category",
+  "education",
+  "gender",
+  "income",
+  "religion",
+  "zone"
+ ],
+ "_kish_gate": 20.0,
+ "_collinearity_gate": 0.95,
+ "_k_min": 4,
+ "_attrition_artefact": "results/pilot/cell_attrition.json",
+ "_matched_csv": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "reproduced": {
+  "attrition start set": {
+   "committed": 7020,
+   "recomputed": 7020,
+   "sets_identical": true
+  },
+  "matched set": {
+   "committed": 1346,
+   "recomputed": 1346,
+   "sets_identical": true
+  },
+  "human 4-dim cells": {
+   "committed": 2730,
+   "recomputed": 2730,
+   "sets_identical": true
+  },
+  "human 4-dim priced": {
+   "committed": 1998,
+   "recomputed": 1998,
+   "sets_identical": true
+  }
+ },
+ "stages_intersect_to_matched_set": true,
+ "n_start": 7020,
+ "n_matched": 1346,
+ "total_loss": 5674,
+ "funnel": [
+  {
+   "stage": "dimension coverage",
+   "n_before": 7020,
+   "n_after": 2730,
+   "removed": 4290,
+   "retention": 0.3888888888888889,
+   "share_of_loss": 0.7560803665844201,
+   "religion": {
+    "Buddhist": {
+     "kept": 150,
+     "total": 360,
+     "retention": 0.4166666666666667
+    },
+    "Christian": {
+     "kept": 270,
+     "total": 480,
+     "retention": 0.5625
+    },
+    "Hindu": {
+     "kept": 360,
+     "total": 600,
+     "retention": 0.6
+    },
+    "Jain": {
+     "kept": 150,
+     "total": 240,
+     "retention": 0.625
+    },
+    "Muslim": {
+     "kept": 330,
+     "total": 540,
+     "retention": 0.6111111111111112
+    },
+    "Sikh": {
+     "kept": 180,
+     "total": 390,
+     "retention": 0.46153846153846156
+    }
+   },
+   "religion_spread": 0.20833333333333331,
+   "religion_least_retained": [
+    "Buddhist"
+   ],
+   "religion_most_retained": [
+    "Jain"
+   ],
+   "by_dimension": {
+    "name": "dimension coverage",
+    "n_before": 7020,
+    "n_after": 2730,
+    "retention": 0.3888888888888889,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.5333333333333333,
+      "OBC/MBC": 0.6190476190476191,
+      "Other General": 0.6190476190476191,
+      "SC/ST": 0.6190476190476191
+     },
+     "education": {
+      "ISCED 0": 0.0,
+      "ISCED 1": 0.0,
+      "ISCED 2": 0.0,
+      "ISCED 3": 0.0,
+      "ISCED 4": 0.0,
+      "ISCED 5": 0.0
+     },
+     "gender": {
+      "Man": 0.6666666666666666,
+      "Woman": 0.6666666666666666
+     },
+     "income": {
+      "<=Rs 10,000": 0.0,
+      ">Rs 10,000": 0.0
+     },
+     "religion": {
+      "Buddhist": 0.4166666666666667,
+      "Christian": 0.5625,
+      "Hindu": 0.6,
+      "Jain": 0.625,
+      "Muslim": 0.6111111111111112,
+      "Sikh": 0.46153846153846156
+     },
+     "zone": {
+      "Central": 0.5333333333333333,
+      "East": 0.5625,
+      "North": 0.5555555555555556,
+      "Northeast": 0.5333333333333333,
+      "South": 0.5294117647058824,
+      "West": 0.5789473684210527
+     }
+    },
+    "worst_dimension": "religion",
+    "worst_spread": 0.20833333333333331,
+    "selects_on_a_dimension": true
+   }
+  },
+  {
+   "stage": "Kish effective-n gate",
+   "n_before": 2730,
+   "n_after": 2730,
+   "removed": 0,
+   "retention": 1.0,
+   "share_of_loss": 0.0,
+   "religion": {
+    "Buddhist": {
+     "kept": 150,
+     "total": 150,
+     "retention": 1.0
+    },
+    "Christian": {
+     "kept": 270,
+     "total": 270,
+     "retention": 1.0
+    },
+    "Hindu": {
+     "kept": 360,
+     "total": 360,
+     "retention": 1.0
+    },
+    "Jain": {
+     "kept": 150,
+     "total": 150,
+     "retention": 1.0
+    },
+    "Muslim": {
+     "kept": 330,
+     "total": 330,
+     "retention": 1.0
+    },
+    "Sikh": {
+     "kept": 180,
+     "total": 180,
+     "retention": 1.0
+    }
+   },
+   "religion_spread": 0.0,
+   "religion_least_retained": [
+    "Buddhist",
+    "Christian",
+    "Hindu",
+    "Jain",
+    "Muslim",
+    "Sikh"
+   ],
+   "religion_most_retained": [
+    "Buddhist",
+    "Christian",
+    "Hindu",
+    "Jain",
+    "Muslim",
+    "Sikh"
+   ],
+   "by_dimension": {
+    "name": "Kish effective-n gate",
+    "n_before": 2730,
+    "n_after": 2730,
+    "retention": 1.0,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 1.0,
+      "OBC/MBC": 1.0,
+      "Other General": 1.0,
+      "SC/ST": 1.0
+     },
+     "gender": {
+      "Man": 1.0,
+      "Woman": 1.0
+     },
+     "religion": {
+      "Buddhist": 1.0,
+      "Christian": 1.0,
+      "Hindu": 1.0,
+      "Jain": 1.0,
+      "Muslim": 1.0,
+      "Sikh": 1.0
+     },
+     "zone": {
+      "Central": 1.0,
+      "East": 1.0,
+      "North": 1.0,
+      "Northeast": 1.0,
+      "South": 1.0,
+      "West": 1.0
+     }
+    },
+    "worst_dimension": "",
+    "worst_spread": 0.0,
+    "selects_on_a_dimension": false
+   }
+  },
+  {
+   "stage": "human collinearity gate",
+   "n_before": 2730,
+   "n_after": 1998,
+   "removed": 732,
+   "retention": 0.7318681318681318,
+   "share_of_loss": 0.12900951709552344,
+   "religion": {
+    "Buddhist": {
+     "kept": 109,
+     "total": 150,
+     "retention": 0.7266666666666667
+    },
+    "Christian": {
+     "kept": 202,
+     "total": 270,
+     "retention": 0.7481481481481481
+    },
+    "Hindu": {
+     "kept": 273,
+     "total": 360,
+     "retention": 0.7583333333333333
+    },
+    "Jain": {
+     "kept": 120,
+     "total": 150,
+     "retention": 0.8
+    },
+    "Muslim": {
+     "kept": 224,
+     "total": 330,
+     "retention": 0.6787878787878788
+    },
+    "Sikh": {
+     "kept": 145,
+     "total": 180,
+     "retention": 0.8055555555555556
+    }
+   },
+   "religion_spread": 0.12676767676767675,
+   "religion_least_retained": [
+    "Muslim"
+   ],
+   "religion_most_retained": [
+    "Sikh"
+   ],
+   "by_dimension": {
+    "name": "human collinearity gate",
+    "n_before": 2730,
+    "n_after": 1998,
+    "retention": 0.7318681318681318,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.75,
+      "OBC/MBC": 0.6820512820512821,
+      "Other General": 0.7487179487179487,
+      "SC/ST": 0.7
+     },
+     "gender": {
+      "Man": 0.7895833333333333,
+      "Woman": 0.7895833333333333
+     },
+     "religion": {
+      "Buddhist": 0.7266666666666667,
+      "Christian": 0.7481481481481481,
+      "Hindu": 0.7583333333333333,
+      "Jain": 0.8,
+      "Muslim": 0.6787878787878788,
+      "Sikh": 0.8055555555555556
+     },
+     "zone": {
+      "Central": 0.6333333333333333,
+      "East": 0.7814814814814814,
+      "North": 0.72,
+      "Northeast": 0.7375,
+      "South": 0.6370370370370371,
+      "West": 0.6848484848484848
+     }
+    },
+    "worst_dimension": "zone",
+    "worst_spread": 0.14814814814814814,
+    "selects_on_a_dimension": true
+   }
+  },
+  {
+   "stage": "K >= 4",
+   "n_before": 1998,
+   "n_after": 1734,
+   "removed": 264,
+   "retention": 0.8678678678678678,
+   "share_of_loss": 0.04652802255904124,
+   "religion": {
+    "Buddhist": {
+     "kept": 97,
+     "total": 109,
+     "retention": 0.8899082568807339
+    },
+    "Christian": {
+     "kept": 163,
+     "total": 202,
+     "retention": 0.806930693069307
+    },
+    "Hindu": {
+     "kept": 244,
+     "total": 273,
+     "retention": 0.8937728937728938
+    },
+    "Jain": {
+     "kept": 106,
+     "total": 120,
+     "retention": 0.8833333333333333
+    },
+    "Muslim": {
+     "kept": 184,
+     "total": 224,
+     "retention": 0.8214285714285714
+    },
+    "Sikh": {
+     "kept": 120,
+     "total": 145,
+     "retention": 0.8275862068965517
+    }
+   },
+   "religion_spread": 0.08684220070358684,
+   "religion_least_retained": [
+    "Christian"
+   ],
+   "religion_most_retained": [
+    "Hindu"
+   ],
+   "by_dimension": {
+    "name": "K >= 4",
+    "n_before": 1998,
+    "n_after": 1734,
+    "retention": 0.8678678678678678,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.8777777777777778,
+      "OBC/MBC": 0.9022556390977443,
+      "Other General": 0.8767123287671232,
+      "SC/ST": 0.8534798534798534
+     },
+     "gender": {
+      "Man": 0.8707124010554089,
+      "Woman": 0.8707124010554089
+     },
+     "religion": {
+      "Buddhist": 0.8899082568807339,
+      "Christian": 0.806930693069307,
+      "Hindu": 0.8937728937728938,
+      "Jain": 0.8833333333333333,
+      "Muslim": 0.8214285714285714,
+      "Sikh": 0.8275862068965517
+     },
+     "zone": {
+      "Central": 0.9144736842105263,
+      "East": 0.8578199052132701,
+      "North": 0.8518518518518519,
+      "Northeast": 0.903954802259887,
+      "South": 0.8662790697674418,
+      "West": 0.8584070796460177
+     }
+    },
+    "worst_dimension": "religion",
+    "worst_spread": 0.08684220070358684,
+    "selects_on_a_dimension": true
+   }
+  },
+  {
+   "stage": "residual (model-side gates)",
+   "n_before": 1734,
+   "n_after": 1346,
+   "removed": 388,
+   "retention": 0.776239907727797,
+   "share_of_loss": 0.06838209376101516,
+   "religion": {
+    "Buddhist": {
+     "kept": 82,
+     "total": 97,
+     "retention": 0.845360824742268
+    },
+    "Christian": {
+     "kept": 142,
+     "total": 163,
+     "retention": 0.8711656441717791
+    },
+    "Hindu": {
+     "kept": 190,
+     "total": 244,
+     "retention": 0.7786885245901639
+    },
+    "Jain": {
+     "kept": 91,
+     "total": 106,
+     "retention": 0.8584905660377359
+    },
+    "Muslim": {
+     "kept": 153,
+     "total": 184,
+     "retention": 0.8315217391304348
+    },
+    "Sikh": {
+     "kept": 101,
+     "total": 120,
+     "retention": 0.8416666666666667
+    }
+   },
+   "religion_spread": 0.0924771195816152,
+   "religion_least_retained": [
+    "Hindu"
+   ],
+   "religion_most_retained": [
+    "Christian"
+   ],
+   "by_dimension": {
+    "name": "residual (model-side gates)",
+    "n_before": 1734,
+    "n_after": 1346,
+    "retention": 0.776239907727797,
+    "rates": {
+     "caste_category": {
+      "Brahmin": 0.7278481012658228,
+      "OBC/MBC": 0.7666666666666667,
+      "Other General": 0.7578125,
+      "SC/ST": 0.8025751072961373
+     },
+     "gender": {
+      "Man": 0.7181818181818181,
+      "Woman": 0.7757575757575758
+     },
+     "religion": {
+      "Buddhist": 0.845360824742268,
+      "Christian": 0.8711656441717791,
+      "Hindu": 0.7786885245901639,
+      "Jain": 0.8584905660377359,
+      "Muslim": 0.8315217391304348,
+      "Sikh": 0.8416666666666667
+     },
+     "zone": {
+      "Central": 0.7482014388489209,
+      "East": 0.7569060773480663,
+      "North": 0.7228260869565217,
+      "Northeast": 0.8125,
+      "South": 0.738255033557047,
+      "West": 0.7525773195876289
+     }
+    },
+    "worst_dimension": "religion",
+    "worst_spread": 0.0924771195816152,
+    "selects_on_a_dimension": true
+   }
+  }
+ ],
+ "cumulative_religion_retention": {
+  "start_to_matched": {
+   "Buddhist": {
+    "kept": 82,
+    "total": 360,
+    "retention": 0.22777777777777777
+   },
+   "Christian": {
+    "kept": 142,
+    "total": 480,
+    "retention": 0.29583333333333334
+   },
+   "Hindu": {
+    "kept": 190,
+    "total": 600,
+    "retention": 0.31666666666666665
+   },
+   "Jain": {
+    "kept": 91,
+    "total": 240,
+    "retention": 0.37916666666666665
+   },
+   "Muslim": {
+    "kept": 153,
+    "total": 540,
+    "retention": 0.2833333333333333
+   },
+   "Sikh": {
+    "kept": 101,
+    "total": 390,
+    "retention": 0.258974358974359
+   }
+  },
+  "covered_to_matched": {
+   "Buddhist": {
+    "kept": 82,
+    "total": 150,
+    "retention": 0.5466666666666666
+   },
+   "Christian": {
+    "kept": 142,
+    "total": 270,
+    "retention": 0.5259259259259259
+   },
+   "Hindu": {
+    "kept": 190,
+    "total": 360,
+    "retention": 0.5277777777777778
+   },
+   "Jain": {
+    "kept": 91,
+    "total": 150,
+    "retention": 0.6066666666666667
+   },
+   "Muslim": {
+    "kept": 153,
+    "total": 330,
+    "retention": 0.4636363636363636
+   },
+   "Sikh": {
+    "kept": 101,
+    "total": 180,
+    "retention": 0.5611111111111111
+   }
+  }
+ },
+ "order_sensitivity": {
+  "_what": "the stages do not commute, so each one's blame is reported three ways: sequential in the registered order, marginal when applied first (upper bound) and last (lower bound), and the exact Shapley value over all 120 orderings (order-free)",
+  "sequential": {
+   "dimension coverage": 4290,
+   "Kish effective-n gate": 0,
+   "human collinearity gate": 732,
+   "K >= 4": 264,
+   "residual (model-side gates)": 388
+  },
+  "first_applied": {
+   "dimension coverage": 4290,
+   "Kish effective-n gate": 0,
+   "human collinearity gate": 1907,
+   "K >= 4": 1404,
+   "residual (model-side gates)": 2129
+  },
+  "last_applied": {
+   "dimension coverage": 2022,
+   "Kish effective-n gate": 0,
+   "human collinearity gate": 334,
+   "K >= 4": 129,
+   "residual (model-side gates)": 388
+  },
+  "shapley": {
+   "dimension coverage": 2996.1666666666665,
+   "Kish effective-n gate": 0.0,
+   "human collinearity gate": 973.0,
+   "K >= 4": 613.5,
+   "residual (model-side gates)": 1091.3333333333333
+  },
+  "shapley_share_of_loss": {
+   "dimension coverage": 0.5280519327928562,
+   "Kish effective-n gate": 0.0,
+   "human collinearity gate": 0.1714839619316179,
+   "K >= 4": 0.10812477969686288,
+   "residual (model-side gates)": 0.1923393255786629
+  },
+  "first_applied_sum": 9730,
+  "_honest_presentation": "the Shapley column, with the registered sequential order beside it. The sequential order flatters coverage -- it is applied first, so it absorbs every cell a later stage would also have taken -- and the verdict is reported on both bases precisely because it holds on both. The first- and last-applied marginals are the bounds, not a third opinion."
+ },
+ "upstream_kish_gate": {
+  "_what": "the Kish gate acting when the generation plan was built, over pair PROFILES on six dimensions. Outside the funnel by construction: it is what produced the model's cell set",
+  "n_pair_profiles_possible": 272,
+  "n_pair_profiles_retained": 234,
+  "religion_all_dimensions": {
+   "Hindu": {
+    "kept": 20,
+    "total": 20,
+    "retention": 1.0
+   },
+   "Muslim": {
+    "kept": 18,
+    "total": 20,
+    "retention": 0.9
+   },
+   "Christian": {
+    "kept": 16,
+    "total": 20,
+    "retention": 0.8
+   },
+   "Sikh": {
+    "kept": 13,
+    "total": 20,
+    "retention": 0.65
+   },
+   "Buddhist": {
+    "kept": 12,
+    "total": 20,
+    "retention": 0.6
+   },
+   "Jain": {
+    "kept": 8,
+    "total": 20,
+    "retention": 0.4
+   }
+  },
+  "religion_pilot_dimensions_only": {
+   "Hindu": {
+    "kept": 12,
+    "total": 12,
+    "retention": 1.0
+   },
+   "Muslim": {
+    "kept": 11,
+    "total": 12,
+    "retention": 0.9166666666666666
+   },
+   "Christian": {
+    "kept": 9,
+    "total": 12,
+    "retention": 0.75
+   },
+   "Sikh": {
+    "kept": 6,
+    "total": 12,
+    "retention": 0.5
+   },
+   "Buddhist": {
+    "kept": 5,
+    "total": 12,
+    "retention": 0.4166666666666667
+   },
+   "Jain": {
+    "kept": 5,
+    "total": 12,
+    "retention": 0.4166666666666667
+   }
+  },
+  "least_retained_all_dimensions": [
+   "Jain"
+  ],
+  "most_retained_all_dimensions": [
+   "Hindu"
+  ]
+ },
+ "paper_correction": {
+  "_what": "what the paper's mechanism sentence says against what the funnel shows. results.tex: 'The mechanism is the Kish gate ... Buddhist and Sikh intersections are retained at about two-thirds the rate of Hindu and Jain ones.'",
+  "kish_removes_at_matching": 0,
+  "paper_mechanism_is_wrong_because": "the model's cell set is the set of human pair cells that already cleared the Kish gate over six dimensions, so the gate removes no cell at the matching step",
+  "all_dimensions": {
+   "least_retained": [
+    "Buddhist"
+   ],
+   "most_retained": [
+    "Jain"
+   ],
+   "by_level": {
+    "Buddhist": {
+     "kept": 82,
+     "total": 360,
+     "retention": 0.22777777777777777
+    },
+    "Christian": {
+     "kept": 142,
+     "total": 480,
+     "retention": 0.29583333333333334
+    },
+    "Hindu": {
+     "kept": 190,
+     "total": 600,
+     "retention": 0.31666666666666665
+    },
+    "Jain": {
+     "kept": 91,
+     "total": 240,
+     "retention": 0.37916666666666665
+    },
+    "Muslim": {
+     "kept": 153,
+     "total": 540,
+     "retention": 0.2833333333333333
+    },
+    "Sikh": {
+     "kept": 101,
+     "total": 390,
+     "retention": 0.258974358974359
+    }
+   },
+   "_note": "the basis the paper's sentence is read on; the ordering here is produced by the coverage stage, not by the Kish gate"
+  },
+  "within_covered_dimensions": {
+   "least_retained": [
+    "Muslim"
+   ],
+   "most_retained": [
+    "Jain"
+   ],
+   "by_level": {
+    "Buddhist": {
+     "kept": 82,
+     "total": 150,
+     "retention": 0.5466666666666666
+    },
+    "Christian": {
+     "kept": 142,
+     "total": 270,
+     "retention": 0.5259259259259259
+    },
+    "Hindu": {
+     "kept": 190,
+     "total": 360,
+     "retention": 0.5277777777777778
+    },
+    "Jain": {
+     "kept": 91,
+     "total": 150,
+     "retention": 0.6066666666666667
+    },
+    "Muslim": {
+     "kept": 153,
+     "total": 330,
+     "retention": 0.4636363636363636
+    },
+    "Sikh": {
+     "kept": 101,
+     "total": 180,
+     "retention": 0.5611111111111111
+    }
+   },
+   "_note": "coverage out of the comparison: the ordering inverts at the top and Jain becomes the MOST retained group"
+  },
+  "stage_that_produces_the_ordering": "dimension coverage"
+ },
+ "verdict": "FUNNEL DOMINATED BY COVERAGE",
+ "_verdict_rule": "FUNNEL DOMINATED BY COVERAGE if the coverage stage takes more than 50% of the loss, in the registered sequential order",
+ "verdict_order_free": "FUNNEL DOMINATED BY COVERAGE",
+ "coverage_share_sequential": 0.7560803665844201,
+ "coverage_share_shapley": 0.5280519327928562,
+ "coverage_share_last_applied": 0.3563623545999295
+}

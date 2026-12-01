@@ -1,0 +1,198 @@
+{
+ "_preregistered": "docs/PILOT.md, 'does the pipeline recover a budget of 2 from an additive truth?' (2026-09-30)",
+ "_prompted_by": "docs/reviews/2026-09-30-external-review.md, concern 2",
+ "_arm": "google_gemma-2-9b-it",
+ "_reps": 25,
+ "_runs": {
+  "singles": 24,
+  "pairs": 4
+ },
+ "_tolerances": {
+  "tight": 0.15,
+  "loose": 0.4
+ },
+ "results": {
+  "depth0": {
+   "additive": {
+    "model": {
+     "point": 1.7840447101912391,
+     "ci": [
+      1.6930541259259069,
+      1.8565148778866074
+     ],
+     "se": 0.04147282886200453,
+     "mde": 0.11612392081361267,
+     "n": 29227,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.2159552898087609,
+     "n_fits": 29227,
+     "clip_rate": 0.003270645952575634
+    },
+    "human": {
+     "point": 1.7534302234017292,
+     "ci": [
+      1.705168046723435,
+      1.7942439648960002
+     ],
+     "se": 0.022352803667877903,
+     "mde": 0.06258785027005813,
+     "n": 28550,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.24656977659827084,
+     "n_fits": 28550,
+     "clip_rate": 0.07686017988552739
+    }
+   },
+   "collapse": {
+    "model": {
+     "point": 0.9199801073619768,
+     "ci": [
+      0.8751537799082485,
+      0.9555135444589619
+     ],
+     "se": 0.020621794770927876,
+     "mde": 0.05774102535859805,
+     "n": 29285,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 1.0,
+     "bias": -0.08001989263802323,
+     "n_fits": 29285,
+     "clip_rate": 0.0
+    },
+    "human": {
+     "point": 0.8706075335230012,
+     "ci": [
+      0.8362577133309009,
+      0.9003019738533768
+     ],
+     "se": 0.01583618710176831,
+     "mde": 0.04434132388495127,
+     "n": 28502,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 1.0,
+     "bias": -0.12939246647699876,
+     "n_fits": 28502,
+     "clip_rate": 0.0
+    }
+   },
+   "calibration": {
+    "model": {
+     "slope": 0.8640646028292623,
+     "intercept": 0.05591550453271443,
+     "measured": 0.9212,
+     "deattenuated": 1.001411807212133
+    },
+    "human": {
+     "slope": 0.8828226898787279,
+     "intercept": -0.012215156355726675,
+     "measured": 1.7433,
+     "deattenuated": 1.9885251891258926
+    },
+    "gap_deattenuated": 0.9871133819137596
+   },
+   "verdict": {
+    "name": "ATTENUATED",
+    "worst_abs_bias": 0.24656977659827084,
+    "differential_attenuation": 0.030614486789509954,
+    "max_clip_rate": 0.07686017988552739
+   }
+  },
+  "mixture": {
+   "additive": {
+    "model": {
+     "point": 1.5002573827493442,
+     "ci": [
+      1.4045507588430883,
+      1.6007076099090813
+     ],
+     "se": 0.05000198823667973,
+     "mde": 0.14000556706270323,
+     "n": 28101,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.49974261725065583,
+     "n_fits": 28101,
+     "clip_rate": 0.0024529844644317253
+    },
+    "human": {
+     "point": 1.7534302234017292,
+     "ci": [
+      1.705168046723435,
+      1.7942439648960002
+     ],
+     "se": 0.022352803667877903,
+     "mde": 0.06258785027005813,
+     "n": 28550,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.24656977659827084,
+     "n_fits": 28550,
+     "clip_rate": 0.07686017988552739
+    }
+   },
+   "collapse": {
+    "model": {
+     "point": 0.8212826335332928,
+     "ci": [
+      0.7613502184465483,
+      0.8757780158664195
+     ],
+     "se": 0.029017513709601157,
+     "mde": 0.08124903838688323,
+     "n": 28133,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 1.0,
+     "bias": -0.17871736646670722,
+     "n_fits": 28133,
+     "clip_rate": 0.0
+    },
+    "human": {
+     "point": 0.8706075335230012,
+     "ci": [
+      0.8362577133309009,
+      0.9003019738533768
+     ],
+     "se": 0.01583618710176831,
+     "mde": 0.04434132388495127,
+     "n": 28502,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 1.0,
+     "bias": -0.12939246647699876,
+     "n_fits": 28502,
+     "clip_rate": 0.0
+    }
+   },
+   "calibration": {
+    "model": {
+     "slope": 0.6789747492160514,
+     "intercept": 0.1423078843172414,
+     "measured": 0.9212,
+     "deattenuated": 1.1471591787206703
+    },
+    "human": {
+     "slope": 0.8828226898787279,
+     "intercept": -0.012215156355726675,
+     "measured": 1.7433,
+     "deattenuated": 1.9885251891258926
+    },
+    "gap_deattenuated": 0.8413660104052223
+   },
+   "verdict": {
+    "name": "NOT RECOVERABLE",
+    "worst_abs_bias": 0.49974261725065583,
+    "differential_attenuation": 0.253172840652385,
+    "max_clip_rate": 0.07686017988552739
+   }
+  }
+ }
+}

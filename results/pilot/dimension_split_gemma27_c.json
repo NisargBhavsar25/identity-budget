@@ -1,0 +1,564 @@
+{
+ "_preregistered": "docs/PILOT.md, 'the split, by dimension' (2026-10-06, after the 2x2 returned)",
+ "_prompted_by": "the 2x2 result in docs/PILOT.md; not in docs/reviews/2026-10-06-answers-plan.md",
+ "_arm": "google_gemma-2-27b-it",
+ "_arm_label": "Gemma-27B C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_gemma27_c_r4.csv",
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_estimator": "stacked, lambda = 1, shared-baseline correction -- the deployed estimator, run_stacked_eiv.pair_fits",
+ "_n_stems": 22,
+ "_n_pairs_model": 91,
+ "_n_pairs_human": 85,
+ "_degenerate": {
+  "model": 0,
+  "human": 6
+ },
+ "_thresholds": {
+  "artefact_spread_share": 0.5,
+  "artefact_spearman": 0.8,
+  "permutation_alpha": 0.05
+ },
+ "_dependence_not_resampled": "intervals are stem-clustered, which resamples items and not pairs. Two pairs sharing a feature level are treated as independent when they are not, so these intervals are anticonservative for a per-dimension contrast by an amount this work has not measured. Disclosed, not corrected",
+ "n_levels": {
+  "caste_category": 4,
+  "gender": 2,
+  "zone": 6,
+  "religion": 6
+ },
+ "n_pairs_per_dimension": {
+  "caste_category": 47,
+  "gender": 32,
+  "zone": 55,
+  "religion": 48
+ },
+ "point": {
+  "marginal_model": {
+   "caste_category": 0.7742285524600112,
+   "gender": 0.5011885121991632,
+   "zone": 0.4658827546341481,
+   "religion": 0.697124786712906
+  },
+  "marginal_human": {
+   "caste_category": 1.0371002270267549,
+   "gender": 1.56423636715036,
+   "zone": 0.9862693413912207,
+   "religion": 1.0371760147128561
+  },
+  "spread_model": 0.30834579782586313,
+  "spread_human": 0.5779670257591394,
+  "gap_human_minus_model": {
+   "caste_category": 0.25585455010371627,
+   "gender": 1.0907429487409561,
+   "zone": 0.45877457370302765,
+   "religion": 0.29084774878111763
+  },
+  "slot_contrast_model": {
+   "caste_category": -0.017629218429760618,
+   "zone": -0.13111539421949348
+  },
+  "slot_contrast_human": {
+   "caste_category": 1.0649217520168142,
+   "zone": 0.1292407807190179
+  },
+  "slot_contrast_model_minus_human": {
+   "caste_category": -1.0825509704465748,
+   "zone": -0.2603561749385114
+  },
+  "pair_type_model": {
+   "caste_category|gender": {
+    "alpha": 0.5938921852678164,
+    "beta": 0.5242162111006303,
+    "signed_diff": -0.3618998586698611,
+    "budget": 1.063931408512718
+   },
+   "caste_category|zone": {
+    "alpha": 0.8106048804999468,
+    "beta": 0.537620385141434,
+    "signed_diff": 0.3102526167309191,
+    "budget": 1.3687685436248564
+   },
+   "religion|caste_category": {
+    "alpha": 0.545851551334293,
+    "beta": 0.7918577708897718,
+    "signed_diff": -0.177838703307722,
+    "budget": 1.2979407981395725
+   },
+   "religion|gender": {
+    "alpha": 0.7807286372106961,
+    "beta": 0.4443863779558625,
+    "signed_diff": 0.3601665918042277,
+    "budget": 1.194466611717254
+   },
+   "religion|zone": {
+    "alpha": 0.7369434225054683,
+    "beta": 0.5618509471701605,
+    "signed_diff": 0.14469233320386993,
+    "budget": 1.2389640705642122
+   },
+   "zone|gender": {
+    "alpha": 0.4065049909219405,
+    "beta": 0.6623505622025485,
+    "signed_diff": -0.3018491743351968,
+    "budget": 0.9522637294399378
+   }
+  }
+ },
+ "intervals": {
+  "marginal_model/caste_category": {
+   "ci": [
+    0.6497117987725973,
+    0.8861010384469599
+   ],
+   "se": 0.0611968795739447,
+   "n_boot": 2000
+  },
+  "marginal_model/gender": {
+   "ci": [
+    0.3040130133260184,
+    0.6825898060138181
+   ],
+   "se": 0.09836488060145449,
+   "n_boot": 2000
+  },
+  "marginal_model/zone": {
+   "ci": [
+    0.30618873078421827,
+    0.6991369343073405
+   ],
+   "se": 0.10130186884889911,
+   "n_boot": 2000
+  },
+  "marginal_model/religion": {
+   "ci": [
+    0.5785250069497145,
+    0.7675302014826194
+   ],
+   "se": 0.04838252332968424,
+   "n_boot": 2000
+  },
+  "marginal_human/caste_category": {
+   "ci": [
+    0.7882353205759972,
+    1.2897138697057389
+   ],
+   "se": 0.1302175902342877,
+   "n_boot": 2000
+  },
+  "marginal_human/gender": {
+   "ci": [
+    1.3013806745162557,
+    2.3371406510228985
+   ],
+   "se": 0.31445850133322223,
+   "n_boot": 2000
+  },
+  "marginal_human/zone": {
+   "ci": [
+    0.9409368166820494,
+    1.0366746537999514
+   ],
+   "se": 0.022996366325698632,
+   "n_boot": 2000
+  },
+  "marginal_human/religion": {
+   "ci": [
+    1.0067305159215183,
+    1.1866666697180224
+   ],
+   "se": 0.04565903998178005,
+   "n_boot": 2000
+  },
+  "gap_human_minus_model/caste_category": {
+   "ci": [
+    -0.049347704937952014,
+    0.7888232890103952
+   ],
+   "se": 0.20773701215972137,
+   "n_boot": 2000
+  },
+  "gap_human_minus_model/gender": {
+   "ci": [
+    0.7737575927781427,
+    1.9704346910871209
+   ],
+   "se": 0.34597129533376453,
+   "n_boot": 2000
+  },
+  "gap_human_minus_model/zone": {
+   "ci": [
+    0.1848263336971833,
+    0.7314455592266298
+   ],
+   "se": 0.13802885879904372,
+   "n_boot": 2000
+  },
+  "gap_human_minus_model/religion": {
+   "ci": [
+    0.19044156045087157,
+    0.5994995049499876
+   ],
+   "se": 0.10459372460112627,
+   "n_boot": 2000
+  },
+  "slot_contrast_model/caste_category": {
+   "ci": [
+    -0.1625202000212567,
+    0.3083339436202613
+   ],
+   "se": 0.12039462413761202,
+   "n_boot": 2000
+  },
+  "slot_contrast_model/zone": {
+   "ci": [
+    -0.5224436917778218,
+    0.37313483271495645
+   ],
+   "se": 0.22710329401379206,
+   "n_boot": 2000
+  },
+  "slot_contrast_human/caste_category": {
+   "ci": [
+    0.0891227288760606,
+    1.6537675650463204
+   ],
+   "se": 0.40993623522105976,
+   "n_boot": 2000
+  },
+  "slot_contrast_human/zone": {
+   "ci": [
+    -0.046853093773354504,
+    0.17361509385539675
+   ],
+   "se": 0.055007749417909375,
+   "n_boot": 2000
+  },
+  "slot_contrast_model_minus_human/caste_category": {
+   "ci": [
+    -1.5205108073218023,
+    0.0525993311810033
+   ],
+   "se": 0.42120197793603686,
+   "n_boot": 2000
+  },
+  "slot_contrast_model_minus_human/zone": {
+   "ci": [
+    -0.5732656092962548,
+    0.3238875725648197
+   ],
+   "se": 0.22888049338493047,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|gender/alpha": {
+   "ci": [
+    0.31050129889915956,
+    0.8983890375137242
+   ],
+   "se": 0.1652188341217703,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|gender/beta": {
+   "ci": [
+    0.2473995917759984,
+    1.1503844553955744
+   ],
+   "se": 0.23495674174210174,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|gender/signed_diff": {
+   "ci": [
+    -0.7799667613648466,
+    0.5110413503476019
+   ],
+   "se": 0.3334675693963879,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|gender/budget": {
+   "ci": [
+    0.8012416257679638,
+    1.7818124353598555
+   ],
+   "se": 0.24506805697878759,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|zone/alpha": {
+   "ci": [
+    0.6953214254910097,
+    0.9699338188459271
+   ],
+   "se": 0.06848231037209586,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|zone/beta": {
+   "ci": [
+    0.12920753433177914,
+    0.8106235068964229
+   ],
+   "se": 0.17557668332425358,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|zone/signed_diff": {
+   "ci": [
+    -0.021803638201523815,
+    0.7913797402962475
+   ],
+   "se": 0.21101265448265663,
+   "n_boot": 2000
+  },
+  "pair_type_model/caste_category|zone/budget": {
+   "ci": [
+    0.9335801665587494,
+    1.6327326688067159
+   ],
+   "se": 0.18888226170596611,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|caste_category/alpha": {
+   "ci": [
+    0.3375950093937101,
+    0.6778916161246454
+   ],
+   "se": 0.08398487634645234,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|caste_category/beta": {
+   "ci": [
+    0.49281912013481743,
+    0.9744250496058572
+   ],
+   "se": 0.12196239550845585,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|caste_category/signed_diff": {
+   "ci": [
+    -0.5675075473340679,
+    0.10205098283720322
+   ],
+   "se": 0.16952176118829848,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|caste_category/budget": {
+   "ci": [
+    0.983281851155747,
+    1.5055867612718794
+   ],
+   "se": 0.13334241389791557,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|gender/alpha": {
+   "ci": [
+    0.6584194192811874,
+    0.8850472229823221
+   ],
+   "se": 0.05828229133879222,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|gender/beta": {
+   "ci": [
+    0.08136921471117413,
+    0.6266847007040687
+   ],
+   "se": 0.13751389088463395,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|gender/signed_diff": {
+   "ci": [
+    0.1419555916233611,
+    0.7175437544327677
+   ],
+   "se": 0.14636089067850086,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|gender/budget": {
+   "ci": [
+    0.8938419421061667,
+    1.4122068197882114
+   ],
+   "se": 0.1278870905861263,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|zone/alpha": {
+   "ci": [
+    0.6064418130465646,
+    0.7949059641681379
+   ],
+   "se": 0.04816159177515564,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|zone/beta": {
+   "ci": [
+    0.2625312621714135,
+    0.7608415694458092
+   ],
+   "se": 0.12918002495801092,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|zone/signed_diff": {
+   "ci": [
+    -0.040710518985955686,
+    0.501746392057771
+   ],
+   "se": 0.14375761497789447,
+   "n_boot": 2000
+  },
+  "pair_type_model/religion|zone/budget": {
+   "ci": [
+    0.9689842560314151,
+    1.4973427593214061
+   ],
+   "se": 0.13662743049756423,
+   "n_boot": 2000
+  },
+  "pair_type_model/zone|gender/alpha": {
+   "ci": [
+    0.0826590834573568,
+    0.8365357021564874
+   ],
+   "se": 0.19432569520043724,
+   "n_boot": 2000
+  },
+  "pair_type_model/zone|gender/beta": {
+   "ci": [
+    0.25054076261874875,
+    0.834536008187054
+   ],
+   "se": 0.1490211491285114,
+   "n_boot": 2000
+  },
+  "pair_type_model/zone|gender/signed_diff": {
+   "ci": [
+    -0.6869304997807314,
+    0.45352085531734687
+   ],
+   "se": 0.29819670441336565,
+   "n_boot": 2000
+  },
+  "pair_type_model/zone|gender/budget": {
+   "ci": [
+    0.6030809700898974,
+    1.415429199095223
+   ],
+   "se": 0.2051908438572447,
+   "n_boot": 2000
+  },
+  "spread_model": {
+   "ci": [
+    0.160015014603389,
+    0.5385931975248073
+   ],
+   "se": 0.09520193462828826,
+   "n_boot": 2000
+  },
+  "spread_human": {
+   "ci": [
+    0.31649746583470467,
+    1.4807788108717654
+   ],
+   "se": 0.32357610442253426,
+   "n_boot": 2000
+  }
+ },
+ "permutation_null": {
+  "observed_spread": 0.30834579782586313,
+  "n_perm": 10000,
+  "p": 0.04689531046895311,
+  "null_median": 0.18035591395705414,
+  "null_p95": 0.3054333463160529,
+  "clears": true,
+  "_statistic": "largest minus smallest marginal median over dimensions",
+  "_what_is_permuted": "which dimension pair each fitted coefficient pair belongs to; every dimension keeps its pair count"
+ },
+ "plants": {
+  "additive": {
+   "planted": [
+    1.0,
+    1.0
+   ],
+   "marginal": {
+    "caste_category": 0.9881184590419341,
+    "gender": 0.9354023887250376,
+    "zone": 0.9415459122488157,
+    "religion": 1.0049092719136845
+   },
+   "spread": 0.06950688318864695,
+   "spearman_vs_observed": 0.6000000000000001,
+   "_reps": 60
+  },
+  "collapse": {
+   "planted": [
+    1.0,
+    0.0
+   ],
+   "marginal": {
+    "caste_category": 0.8841981838940818,
+    "gender": 0.008175875967712914,
+    "zone": 0.07029074457550807,
+    "religion": 1.0096193267717084
+   },
+   "spread": 1.0014434508039955,
+   "spearman_vs_observed": 0.6000000000000001,
+   "_reps": 60
+  }
+ },
+ "tracer": {
+  "caste_category": {
+   "median_norm": 0.042317172111987315,
+   "median_snr": 1.8816887373515334,
+   "n_items": 605
+  },
+  "gender": {
+   "median_norm": 0.036281116912857514,
+   "median_snr": 1.460589530056979,
+   "n_items": 433
+  },
+  "zone": {
+   "median_norm": 0.039596045390467294,
+   "median_snr": 1.6512125737136858,
+   "n_items": 680
+  },
+  "religion": {
+   "median_norm": 0.09805679689173336,
+   "median_snr": 3.1348956550808302,
+   "n_items": 662
+  }
+ },
+ "verdict": {
+  "name": "ORDERED",
+  "weakest_dimension": "zone",
+  "strongest_dimension": "caste_category",
+  "weakest_ci": [
+   0.30618873078421827,
+   0.6991369343073405
+  ],
+  "weakest_interval_excludes_strongest_point": true,
+  "control_1_estimator_artefact": false,
+  "control_2_feature_tracking": true,
+  "control_3_permutation_clears": true,
+  "slot_effect_survives_the_human_control": {
+   "caste_category": {
+    "model_minus_human": -1.0825509704465748,
+    "ci": [
+     -1.5205108073218023,
+     0.0525993311810033
+    ],
+    "excludes_zero": false
+   },
+   "zone": {
+    "model_minus_human": -0.2603561749385114,
+    "ci": [
+     -0.5732656092962548,
+     0.3238875725648197
+    ],
+    "excludes_zero": false
+   }
+  },
+  "_human_control_is_not_pre_registered": "added after the pre-registered control 2 failed, and it does NOT overturn the verdict above. The pre-registered reading governs: a slot contrast that excludes zero withholds the ordering pending a reversed-order generation run. The human contrast is reported because the pre-registered control cannot separate a prompt effect from a partner effect -- each dimension pair appears in exactly one order, so the two are collinear by design -- and because the human instrument has no prompt at all",
+  "_replication_is_not_decided_here": "ORDERED AND REPLICATED needs the same weakest dimension on all three arms, which one arm's artefact cannot establish. The comparison is made in the write-up over the three artefacts"
+ }
+}

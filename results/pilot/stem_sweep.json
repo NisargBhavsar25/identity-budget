@@ -1,0 +1,306 @@
+{
+  "_preregistered": "docs/PILOT.md, 'how many stems buy an honest interval (2026-09-30)'",
+  "_assumption": "S above the observed stem count reuses observed stems, so this answers 'how many stems like ours'.",
+  "_confounded_on_purpose": "S grows stems and cells together, which is the realistic design question.",
+  "nominal": 0.95,
+  "observed_stems": 22,
+  "n_cells": 1223,
+  "n_replicates": 1000,
+  "grid": [
+    8,
+    12,
+    16,
+    22,
+    30,
+    45,
+    70,
+    110
+  ],
+  "by_stem_count": {
+    "8": {
+      "model_budget": {
+        "coverage": 0.879,
+        "coverage_ci": [
+          0.8587864220287451,
+          0.8992135779712549
+        ],
+        "mc_se": 0.010313049985334114,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.3036684286289979,
+        "verdict": "MATERIAL"
+      },
+      "human_budget": {
+        "coverage": 0.834,
+        "coverage_ci": [
+          0.8109382032269816,
+          0.8570617967730183
+        ],
+        "mc_se": 0.011766222843376714,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.279196520244236,
+        "verdict": "SEVERE"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.868,
+        "coverage_ci": [
+          0.8470201248430788,
+          0.8889798751569212
+        ],
+        "mc_se": 0.010704017937204702,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.4467024804946848,
+        "verdict": "MATERIAL"
+      }
+    },
+    "12": {
+      "model_budget": {
+        "coverage": 0.92,
+        "coverage_ci": [
+          0.9031850732978107,
+          0.9368149267021894
+        ],
+        "mc_se": 0.008579044235810886,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.25204185888516867,
+        "verdict": "MILD"
+      },
+      "human_budget": {
+        "coverage": 0.909,
+        "coverage_ci": [
+          0.891173802693788,
+          0.9268261973062121
+        ],
+        "mc_se": 0.009094998625618366,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.24647773659441508,
+        "verdict": "MILD"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.906,
+        "coverage_ci": [
+          0.8879122687326465,
+          0.9240877312673536
+        ],
+        "mc_se": 0.009228434320078352,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.38547739634771316,
+        "verdict": "MILD"
+      }
+    },
+    "16": {
+      "model_budget": {
+        "coverage": 0.912,
+        "coverage_ci": [
+          0.8944412002232499,
+          0.9295587997767502
+        ],
+        "mc_se": 0.008958571314668425,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.22220885496891846,
+        "verdict": "MILD"
+      },
+      "human_budget": {
+        "coverage": 0.916,
+        "coverage_ci": [
+          0.8988073250946806,
+          0.9331926749053194
+        ],
+        "mc_se": 0.008771772910877251,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.21832254178489374,
+        "verdict": "MILD"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.921,
+        "coverage_ci": [
+          0.904281418289819,
+          0.9377185817101811
+        ],
+        "mc_se": 0.008529888627643386,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.3412885007562284,
+        "verdict": "MILD"
+      }
+    },
+    "22": {
+      "model_budget": {
+        "coverage": 0.94,
+        "coverage_ci": [
+          0.9252804130492733,
+          0.9547195869507266
+        ],
+        "mc_se": 0.007509993342207438,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.190371201764658,
+        "verdict": "ADEQUATE"
+      },
+      "human_budget": {
+        "coverage": 0.926,
+        "coverage_ci": [
+          0.9097752720084434,
+          0.9422247279915567
+        ],
+        "mc_se": 0.008277922444671728,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.19005108780814706,
+        "verdict": "MILD"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.926,
+        "coverage_ci": [
+          0.9097752720084434,
+          0.9422247279915567
+        ],
+        "mc_se": 0.008277922444671728,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.30462696590186766,
+        "verdict": "MILD"
+      }
+    },
+    "30": {
+      "model_budget": {
+        "coverage": 0.935,
+        "coverage_ci": [
+          0.9197201688491006,
+          0.9502798311508995
+        ],
+        "mc_se": 0.0077958322198467015,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.16205162360100084,
+        "verdict": "ADEQUATE"
+      },
+      "human_budget": {
+        "coverage": 0.943,
+        "coverage_ci": [
+          0.9286302455970883,
+          0.9573697544029116
+        ],
+        "mc_se": 0.007331507348424336,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.16771482069830324,
+        "verdict": "ADEQUATE"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.928,
+        "coverage_ci": [
+          0.9119787533069365,
+          0.9440212466930636
+        ],
+        "mc_se": 0.00817410545564467,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.2674418256761974,
+        "verdict": "MILD"
+      }
+    },
+    "45": {
+      "model_budget": {
+        "coverage": 0.938,
+        "coverage_ci": [
+          0.9230530240650491,
+          0.9529469759349508
+        ],
+        "mc_se": 0.00762600813007697,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.13262893338844373,
+        "verdict": "ADEQUATE"
+      },
+      "human_budget": {
+        "coverage": 0.934,
+        "coverage_ci": [
+          0.9186113161576437,
+          0.9493886838423564
+        ],
+        "mc_se": 0.007851369307324675,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.13543217762216186,
+        "verdict": "ADEQUATE"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.937,
+        "coverage_ci": [
+          0.9219409997144565,
+          0.9520590002855436
+        ],
+        "mc_se": 0.007683163410991592,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.22642869681604116,
+        "verdict": "ADEQUATE"
+      }
+    },
+    "70": {
+      "model_budget": {
+        "coverage": 0.935,
+        "coverage_ci": [
+          0.9197201688491006,
+          0.9502798311508995
+        ],
+        "mc_se": 0.0077958322198467015,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.10502781033217007,
+        "verdict": "ADEQUATE"
+      },
+      "human_budget": {
+        "coverage": 0.947,
+        "coverage_ci": [
+          0.9331142610711565,
+          0.9608857389288434
+        ],
+        "mc_se": 0.007084560677981384,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.10907448817021415,
+        "verdict": "ADEQUATE"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.948,
+        "coverage_ci": [
+          0.934238622394542,
+          0.9617613776054579
+        ],
+        "mc_se": 0.007021111023192843,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.18655101805042906,
+        "verdict": "ADEQUATE"
+      }
+    },
+    "110": {
+      "model_budget": {
+        "coverage": 0.953,
+        "coverage_ci": [
+          0.9398824885896752,
+          0.9661175114103248
+        ],
+        "mc_se": 0.00669260786241059,
+        "truth": 0.9212078697111583,
+        "median_ci_width": 0.08290187117746978,
+        "verdict": "ADEQUATE"
+      },
+      "human_budget": {
+        "coverage": 0.95,
+        "coverage_ci": [
+          0.9364916322229515,
+          0.9635083677770484
+        ],
+        "mc_se": 0.006892024376045114,
+        "truth": 1.7433489927023669,
+        "median_ci_width": 0.08573246725517225,
+        "verdict": "ADEQUATE"
+      },
+      "gap_human_minus_model": {
+        "coverage": 0.959,
+        "coverage_ci": [
+          0.9467098466079548,
+          0.9712901533920452
+        ],
+        "mc_se": 0.006270486424512857,
+        "truth": 0.8319441265313342,
+        "median_ci_width": 0.15119584404271935,
+        "verdict": "ADEQUATE"
+      }
+    }
+  },
+  "smallest_S_reaching": {
+    "0.94": 70,
+    "0.95": 110
+  },
+  "coverage_at_observed": 0.926
+}

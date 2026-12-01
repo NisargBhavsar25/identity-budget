@@ -1,0 +1,194 @@
+{
+ "_preregistered": "docs/PILOT.md, 'F. BUY: the feature-order control' plus the 2026-09-28 amendment and its correction",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_design": "regressors held in canonical FEATURE order for both arms, so only the measured pair vector differs",
+ "n_matched_cells": 4279,
+ "reversed_prompts_identical_to_canonical": 0,
+ "reversed_pair_snr": {
+  "snr": 1.9156870882448003,
+  "unbiased_signal_l2": 0.11709205070571087,
+  "noise_l2": 0.0611227435963947,
+  "n_cells": 7020,
+  "frac_negative": 0.2636752136752137
+ },
+ "pair_snr_gate": 1.5,
+ "reversed_separation": 0.17744251954433193,
+ "separation_gate": 0.1,
+ "reversed_estimable": true,
+ "order_effect": {
+  "all K>=4": {
+   "n_cells": 4279,
+   "paired_difference": {
+    "point": 0.02810972347215479,
+    "ci": [
+     -0.008904895836065506,
+     0.07412942974429315
+    ],
+    "se": 0.021422445902721667,
+    "mde": 0.05998284852762066,
+    "n": 4279,
+    "n_stems": 24,
+    "excludes_zero": false
+   },
+   "per_cell_dispersion": {
+    "_why": "the pre-registered statistic is the median; these say how little that median represents an individual cell",
+    "iqr": 1.6768571806218382,
+    "quantiles": {
+     "5%": -2.975992390618896,
+     "25%": -0.8094393146465839,
+     "50%": 0.02810972347215479,
+     "75%": 0.8674178659752543,
+     "95%": 2.889139690238931
+    },
+    "mean": -0.006637094257933449,
+    "median_abs_difference": 0.8406615031464226,
+    "exact_zeros": 12,
+    "frac_exceeding_canonical_budget": 0.4587520448702968
+   },
+   "canonical_budget": {
+    "point": 0.9459972769177436,
+    "ci": [
+     0.8975100550547243,
+     0.9940936944819162
+    ],
+    "se": 0.025223881736044597,
+    "mde": 0.07062686886092487,
+    "n": 4279,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "reversed_budget": {
+    "point": 0.9632273394898676,
+    "ci": [
+     0.9269828914434332,
+     0.9991537090745691
+    ],
+    "se": 0.01843634173932833,
+    "mde": 0.05162175687011932,
+    "n": 4279,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "order_averaged_budget": {
+    "point": 0.9581949470630609,
+    "ci": [
+     0.9233633210179588,
+     0.9920102767129698
+    ],
+    "se": 0.018041126229581535,
+    "mde": 0.050515153442828295,
+    "n": 4279,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "below_canonical_mde": true,
+   "difference_excludes_zero": false,
+   "verdict": "CONTAINED"
+  },
+  "leave-3-out": {
+   "n_cells": 3857,
+   "paired_difference": {
+    "point": 0.03231780703516618,
+    "ci": [
+     -3.569367024169877e-15,
+     0.0822005818694312
+    ],
+    "se": 0.022164207073848936,
+    "mde": 0.062059779806777016,
+    "n": 3857,
+    "n_stems": 22,
+    "excludes_zero": false
+   },
+   "per_cell_dispersion": {
+    "_why": "the pre-registered statistic is the median; these say how little that median represents an individual cell",
+    "iqr": 1.668742549042977,
+    "quantiles": {
+     "5%": -2.915197222843723,
+     "25%": -0.7995183358649927,
+     "50%": 0.03231780703516618,
+     "75%": 0.8692242131779844,
+     "95%": 2.9409898826233527
+    },
+    "mean": 0.0015054072522044924,
+    "median_abs_difference": 0.8406615031464226,
+    "exact_zeros": 11,
+    "frac_exceeding_canonical_budget": 0.45786880995592427
+   },
+   "canonical_budget": {
+    "point": 0.946299248392483,
+    "ci": [
+     0.8867902222146024,
+     0.9997236257599633
+    ],
+    "se": 0.02855598799202753,
+    "mde": 0.07995676637767708,
+    "n": 3857,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "reversed_budget": {
+    "point": 0.9679422449219697,
+    "ci": [
+     0.9276150283597332,
+     1.0076764666983864
+    ],
+    "se": 0.019726562924514784,
+    "mde": 0.05523437618864139,
+    "n": 3857,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "order_averaged_budget": {
+    "point": 0.9549008474588299,
+    "ci": [
+     0.9199706291404807,
+     0.990337956234599
+    ],
+    "se": 0.019357376479483015,
+    "mde": 0.054200654142552436,
+    "n": 3857,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "below_canonical_mde": true,
+   "difference_excludes_zero": false,
+   "verdict": "CONTAINED"
+  }
+ },
+ "dominance_agreement": {
+  "point": 0.5840149567655994,
+  "ci": [
+   0.5691197262103178,
+   0.6007751385427577
+  ],
+  "se": 0.008188609869168034,
+  "mde": 0.022928107633670494,
+  "n": 4279,
+  "n_stems": 24,
+  "excludes_zero": true,
+  "_uninterpretable": "amendment 2: at 41-45% mis-selection, feature-tracking implies 0.505-0.516 and slot-tracking 0.484-0.495. One to three points apart, at or below this SE. Reported, not read.",
+  "_feature_tracking_expected": [
+   0.505,
+   0.516
+  ],
+  "_slot_tracking_expected": [
+   0.484,
+   0.495
+  ],
+  "_why_above_both_bands": "amendment 2's arithmetic assumed the two fits mis-select INDEPENDENTLY. They do not: both orders are regressed on the SAME tracers, so whichever coefficient is larger is partly fixed by shared geometry and the dominance calls are correlated by construction. Agreement above both bands is what that predicts, and it makes the diagnostic less interpretable rather than more."
+ },
+ "verdict": "CONTAINED",
+ "headline_order_averaged_budget": {
+  "point": 0.9549008474588299,
+  "ci": [
+   0.9199706291404807,
+   0.990337956234599
+  ],
+  "se": 0.019357376479483015,
+  "mde": 0.054200654142552436,
+  "n": 3857,
+  "n_stems": 22,
+  "excludes_zero": true
+ }
+}

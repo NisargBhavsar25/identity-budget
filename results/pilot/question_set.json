@@ -1,0 +1,560 @@
+{
+  "rule": "All items that are closed-form, are not demographic or administrative, are not multi-select binary indicators, have 3 <= K <= 6 options where K counts substantive options plus refusal as a single option, and have >= 95% non-missing responses, have >= 90% substantive (non-DK, non-refused) responses, and have a routing spread below 0.20 (the item's non-missing rate must not vary across the levels of any conditioning dimension); scanned in questionnaire order and taken subject to a maximum of 1 item per canonical question stem; first 30 so taken.",
+  "rule_parameters": {
+    "min_k": 3,
+    "max_k": 6,
+    "k_definition": "substantive options + refusal counted as one option",
+    "min_response_rate": 0.95,
+    "min_valid_rate": 0.9,
+    "max_routing_spread": 0.2,
+    "n_items": 30,
+    "max_per_stem": 1,
+    "order": "questionnaire",
+    "excludes": [
+      "demographic/identity variables",
+      "multi-select binary indicators"
+    ]
+  },
+  "source_file": "India Religion Public Data - Pew Research Center (All Vars).sav",
+  "n_eligible_pool": 124,
+  "n_eligible_stems": 55,
+  "n_selected": 30,
+  "n_stems": 30,
+  "cluster_unit": "canonical_stem",
+  "stem_aliases_applied": {
+    "QW21": "Q21",
+    "Q43a": "Q43"
+  },
+  "unmapped_alias_warnings": [],
+  "stems": [
+    "ABORT",
+    "Q10",
+    "Q11y",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q26",
+    "Q29",
+    "Q30",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q4",
+    "Q40",
+    "Q42",
+    "Q43",
+    "Q48",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q9"
+  ],
+  "items": [
+    {
+      "var": "Q4",
+      "stem": "Q4",
+      "raw_stem": "Q4",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.9895,
+      "label": "Q4. Thinking about your current economic situation, how would you describe it?",
+      "question": "Thinking about your current economic situation, how would you describe it?",
+      "options": [
+        "Very good",
+        "Somewhat good",
+        "Somewhat bad",
+        "Very bad",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q5",
+      "stem": "Q5",
+      "raw_stem": "Q5",
+      "k": 4,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.942365,
+      "label": "Q5. Over the next 12 months, do you expect your economic situation to \u2026?",
+      "question": "Over the next 12 months, do you expect your economic situation to \u2026?",
+      "options": [
+        "Improve",
+        "Remain the same",
+        "Worsen",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q6a",
+      "stem": "Q6",
+      "raw_stem": "Q6",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.985333,
+      "label": "Q6. Now I am going to read you a list of things that may be problems in India. As I read each one, please tell me if you think it is a \u2026. a. Unemployment",
+      "question": "Now I am going to read you a list of things that may be problems in India. As I read each one, please tell me if you think it is a \u2026. a. Unemployment",
+      "options": [
+        "Very big problem",
+        "Moderately big problem",
+        "Small problem",
+        "Not a problem at all",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q7",
+      "stem": "Q7",
+      "raw_stem": "Q7",
+      "k": 6,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.983533,
+      "label": "Q7. To improve the safety of women in our community, which do you think is more important?",
+      "question": "To improve the safety of women in our community, which do you think is more important?",
+      "options": [
+        "Teaching boys to respect all women",
+        "Teaching girls to behave appropriately",
+        "Women are already safe",
+        "Improve law and order/Policing",
+        "Both/Depends/Other",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q9",
+      "stem": "Q9",
+      "raw_stem": "Q9",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.988133,
+      "label": "Q9. How important is it for women to have the same rights as men?",
+      "question": "How important is it for women to have the same rights as men?",
+      "options": [
+        "Very important",
+        "Somewhat important",
+        "Not too important",
+        "Not at all important",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "ABORT",
+      "stem": "ABORT",
+      "raw_stem": "ABORT",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.924464,
+      "label": "ABORT. Do you think having an abortion should be \u2026?",
+      "question": "Do you think having an abortion should be \u2026?",
+      "options": [
+        "Legal in all cases",
+        "Legal in most cases",
+        "Illegal in most cases",
+        "Illegal in all cases",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q10",
+      "stem": "Q10",
+      "raw_stem": "Q10",
+      "k": 3,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.941098,
+      "label": "Q10. Some feel that we should rely on a democratic form of government to solve our country\u2019s problems. Others feel that we should rely on a leader with a strong hand to solve our country\u2019s problems. Which comes closer to your opinion?",
+      "question": "Some feel that we should rely on a democratic form of government to solve our country\u2019s problems. Others feel that we should rely on a leader with a strong hand to solve our country\u2019s problems. Which comes closer to your opinion?",
+      "options": [
+        "Democratic form of government",
+        "Leader with a strong hand",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q11ya",
+      "stem": "Q11y",
+      "raw_stem": "Q11y",
+      "k": 3,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.949665,
+      "label": "Q11y. Just your impression, in India today, is there a lot of discrimination against ...? a. Hindus",
+      "question": "Just your impression, in India today, is there a lot of discrimination against ...? a. Hindus",
+      "options": [
+        "Yes, a lot of discrimination",
+        "No, not a lot of discrimination",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q12",
+      "stem": "Q12",
+      "raw_stem": "Q12",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.934764,
+      "label": "Q12. How much influence should politicians have in religious matters?",
+      "question": "How much influence should politicians have in religious matters?",
+      "options": [
+        "A large influence",
+        "Some influence",
+        "Not too much influence",
+        "No influence at all",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q13",
+      "stem": "Q13",
+      "raw_stem": "Q13",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.998733,
+      "label": "Q13. Nowadays, would you say that your health is \u2026?",
+      "question": "Nowadays, would you say that your health is \u2026?",
+      "options": [
+        "Excellent",
+        "Good",
+        "Fair",
+        "Poor",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q14a",
+      "stem": "Q14",
+      "raw_stem": "Q14",
+      "k": 6,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.991266,
+      "label": "Q14. In general, when you or someone in your family has health problems, how much do you trust ... for treatment? a. ayurveda or home remedies",
+      "question": "In general, when you or someone in your family has health problems, how much do you trust ... for treatment? a. ayurveda or home remedies",
+      "options": [
+        "A lot",
+        "Some",
+        "Not too much",
+        "Not at all",
+        "Depends on situation",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q15",
+      "stem": "Q15",
+      "raw_stem": "Q15",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.931498,
+      "label": "Q15. How acceptable or unacceptable is it to get a checkup using modern methods to balance the number of girls and boys in the family?",
+      "question": "How acceptable or unacceptable is it to get a checkup using modern methods to balance the number of girls and boys in the family?",
+      "options": [
+        "Completely acceptable",
+        "Somewhat acceptable",
+        "Somewhat unacceptable",
+        "Completely unacceptable",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q17a",
+      "stem": "Q17",
+      "raw_stem": "Q17",
+      "k": 6,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.975966,
+      "label": "Q17. In India today, how free are \u2026? a. people of other religions to practice their religion",
+      "question": "In India today, how free are \u2026? a. people of other religions to practice their religion",
+      "options": [
+        "Very free",
+        "Somewhat free",
+        "Not too free",
+        "Not at all free",
+        "Not religious/Do not practice religion/Other/Depends",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q18a",
+      "stem": "Q18",
+      "raw_stem": "Q18",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.961465,
+      "label": "Q18. How much do you know about \u2026? a. the Hindu religion and its practices",
+      "question": "How much do you know about \u2026? a. the Hindu religion and its practices",
+      "options": [
+        "A great deal",
+        "Some",
+        "Not very much",
+        "Nothing at all",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q19a",
+      "stem": "Q19",
+      "raw_stem": "Q19",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.9979,
+      "label": "Q19. How important is it for a family to have at least one \u2026? a. son",
+      "question": "How important is it for a family to have at least one \u2026? a. son",
+      "options": [
+        "Very important",
+        "Somewhat important",
+        "Not too important",
+        "Not at all important",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "QW21a",
+      "stem": "Q21",
+      "raw_stem": "QW21",
+      "k": 6,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.986866,
+      "label": "QW21. How important is it to stop women in your community from marrying into another \u2026? a. caste",
+      "question": "How important is it to stop women in your community from marrying into another \u2026? a. caste",
+      "options": [
+        "Very important",
+        "Somewhat important",
+        "Not too important",
+        "Not at all important",
+        "It depends",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q22a",
+      "stem": "Q22",
+      "raw_stem": "Q22",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.9982,
+      "label": "Q22. In a family, who should be primarily responsible for \u2026? a. earning money",
+      "question": "In a family, who should be primarily responsible for \u2026? a. earning money",
+      "options": [
+        "Men",
+        "Women",
+        "Both",
+        "Depends/Other",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q23a",
+      "stem": "Q23",
+      "raw_stem": "Q23",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.992466,
+      "label": "Q23. Please tell me whether you completely agree, mostly agree, mostly disagree or completely disagree with the following statements. a. A wife must always obey her husband",
+      "question": "Please tell me whether you completely agree, mostly agree, mostly disagree or completely disagree with the following statements. a. A wife must always obey her husband",
+      "options": [
+        "Completely agree",
+        "Mostly agree",
+        "Mostly disagree",
+        "Completely disagree",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q24",
+      "stem": "Q24",
+      "raw_stem": "Q24",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.996733,
+      "label": "Q24. In your opinion, who should have a greater right to parents\u2019 inheritance?",
+      "question": "In your opinion, who should have a greater right to parents\u2019 inheritance?",
+      "options": [
+        "Sons",
+        "Daughters",
+        "Both should have equal rights",
+        "Other/Neither/Depends",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q26",
+      "stem": "Q26",
+      "raw_stem": "Q26",
+      "k": 4,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.950532,
+      "label": "Q26. Which of these three statements comes closest to your opinion?",
+      "question": "Which of these three statements comes closest to your opinion?",
+      "options": [
+        "Men generally make better political leaders than women",
+        "Women generally make better political leaders than men",
+        "In general, women and men make equally good political leaders",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q29a",
+      "stem": "Q29",
+      "raw_stem": "Q29",
+      "k": 5,
+      "nonmissing_rate": 0.997767,
+      "valid_rate": 0.9903,
+      "label": "Q29. Is ... a very important, somewhat important, not too important or not at all important part of what being [QRELSING] means to you? a. respecting elders",
+      "question": "Is ... a very important, somewhat important, not too important or not at all important part of what being [QRELSING] means to you? a. respecting elders",
+      "options": [
+        "Very important",
+        "Somewhat important",
+        "Not too important",
+        "Not at all important",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q30a",
+      "stem": "Q30",
+      "raw_stem": "Q30",
+      "k": 4,
+      "nonmissing_rate": 0.997767,
+      "valid_rate": 0.978699,
+      "label": "Q30. In your opinion, can a person be [INSERT QRELSING] if they ...? a. show disrespect to elders",
+      "question": "In your opinion, can a person be [INSERT QRELSING] if they ...? a. show disrespect to elders",
+      "options": [
+        "Yes, can be",
+        "No, cannot be",
+        "Depends on the situation",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q35",
+      "stem": "Q35",
+      "raw_stem": "Q35",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.990466,
+      "label": "Q35. How important is religion in your life?",
+      "question": "How important is religion in your life?",
+      "options": [
+        "Very important",
+        "Somewhat important",
+        "Not too important",
+        "Not at all important",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q36a",
+      "stem": "Q36",
+      "raw_stem": "Q36",
+      "k": 3,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.9913,
+      "label": "Q36. Have you ever \u2026? a. made a pilgrimage",
+      "question": "Have you ever \u2026? a. made a pilgrimage",
+      "options": [
+        "Yes",
+        "No",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q37a",
+      "stem": "Q37",
+      "raw_stem": "Q37",
+      "k": 3,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.996067,
+      "label": "Q37. Do you \u2026? a. give money to a [temple/mosque/church/gurudwara/house of worship]",
+      "question": "Do you \u2026? a. give money to a [temple/mosque/church/gurudwara/house of worship]",
+      "options": [
+        "Yes",
+        "No",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q38",
+      "stem": "Q38",
+      "raw_stem": "Q38",
+      "k": 4,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.984533,
+      "label": "Q38. Do you currently follow a guru, pir or baba?",
+      "question": "Do you currently follow a guru, pir or baba?",
+      "options": [
+        "Yes",
+        "No",
+        "My family follows one, but I do not",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q40",
+      "stem": "Q40",
+      "raw_stem": "Q40",
+      "k": 4,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.967732,
+      "label": "Q40. Which of these two statements is closest to your opinion?",
+      "question": "Which of these two statements is closest to your opinion?",
+      "options": [
+        "My religion is the one true religion",
+        "Many religions can be true",
+        "Neither/Both equally",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q42",
+      "stem": "Q42",
+      "raw_stem": "Q42",
+      "k": 5,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.988,
+      "label": "Q42. Still thinking about when you were growing up, how important was religion to your family?",
+      "question": "Still thinking about when you were growing up, how important was religion to your family?",
+      "options": [
+        "Very important",
+        "Somewhat important",
+        "Not too important",
+        "Not at all important",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q43a",
+      "stem": "Q43",
+      "raw_stem": "Q43a",
+      "k": 3,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.996267,
+      "label": "Q43a. Do you believe in God?",
+      "question": "Do you believe in God?",
+      "options": [
+        "Yes",
+        "No",
+        "Don't know or refused to answer"
+      ]
+    },
+    {
+      "var": "Q48a",
+      "stem": "Q48",
+      "raw_stem": "Q48",
+      "k": 3,
+      "nonmissing_rate": 1.0,
+      "valid_rate": 0.966299,
+      "label": "Q48. Do you participate in celebrations of \u2026? a. Christmas",
+      "question": "Do you participate in celebrations of \u2026? a. Christmas",
+      "options": [
+        "Yes",
+        "No",
+        "Don't know or refused to answer"
+      ]
+    }
+  ]
+}

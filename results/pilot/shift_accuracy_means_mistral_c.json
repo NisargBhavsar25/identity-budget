@@ -1,0 +1,72 @@
+{
+  "_amended": "docs/PILOT.md, second review F1, AMENDED, POST-HOC AND LABELLED (2026-11-26, night)",
+  "arm": "mistral_c",
+  "n_cells": 1144,
+  "n_stems": 22,
+  "means": {
+    "i": {
+      "point": 0.020212080990963652,
+      "ci": [
+        0.012560540794413032,
+        0.02946261329692516
+      ],
+      "se": 0.004308719338053145,
+      "mde": 0.012064414146548807,
+      "n": 1144,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii": {
+      "point": 0.008925793099845546,
+      "ci": [
+        0.0027305162217396307,
+        0.016114525783757144
+      ],
+      "se": 0.003406135874626365,
+      "mde": 0.009537180448953821,
+      "n": 1144,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "iii": {
+      "point": -0.001061991061611452,
+      "ci": [
+        -0.017459503094689837,
+        0.017382202595830155
+      ],
+      "se": 0.008857653839216797,
+      "mde": 0.02480143074980703,
+      "n": 1144,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "ii_reference": {
+      "point": -0.011213870472917671,
+      "ci": [
+        -0.01711652067718186,
+        -0.007411097887216555
+      ],
+      "se": 0.0025971676203430955,
+      "mde": 0.007272069336960667,
+      "n": 1144,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii_reference_survey_nearer": {
+      "point": -0.0022671190380621382,
+      "ci": [
+        -0.0034166111618875576,
+        -0.0013427491098049018
+      ],
+      "se": 0.0005356443504844152,
+      "mde": 0.0014998041813563624,
+      "n": 1144,
+      "n_stems": 22,
+      "excludes_zero": true
+    }
+  },
+  "ii_excludes_reference": true,
+  "reading": "no closer than one of its own singles, while a correct model would be",
+  "_post_amendment_note": "The amendment's reference uses the model's choice of nearer single, but a model equal to the survey would choose the survey's own. Both are reported; the second is the one a correct model scores.",
+  "ii_excludes_reference_survey_nearer": true
+}

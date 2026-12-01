@@ -1,0 +1,816 @@
+{
+  "_what": "Attainment of the additive ceiling by real ATP subgroups, recomputed on public OpinionQA data with this repository's contest and nested Kish-n ceiling, on the source study's cells and gates. Aggregates only.",
+  "_registration": "docs/PILOT.md, PRE-REGISTERED 2026-10-24",
+  "_communicated": "Rennard, personal communication 2026-09-17, docs/PILOT.md 'External confirmation'",
+  "primary_basis": "his14",
+  "primary": {
+    "100": {
+      "n_cells": 236752,
+      "real_share": 0.4444777657633304,
+      "ceiling_kish_nested": 0.5358400140231129,
+      "attainment": 0.8294971523798116,
+      "ci_wave_cluster": [
+        0.825253638843212,
+        0.8335813943214768
+      ],
+      "n_waves": 14,
+      "ci_item_cluster": [
+        0.8256161367016,
+        0.8336757381451738
+      ],
+      "n_item_clusters": 1388,
+      "communicated_attainment": 0.828,
+      "difference_points": 0.14971523798116282,
+      "within_tolerance": true,
+      "seed": [
+        20260916,
+        14,
+        100,
+        1
+      ],
+      "seconds": 1848.9
+    },
+    "200": {
+      "n_cells": 146801,
+      "real_share": 0.47773516529178955,
+      "ceiling_kish_nested": 0.5747400562666467,
+      "attainment": 0.8312195401779123,
+      "ci_wave_cluster": [
+        0.825529817991044,
+        0.8364271061489165
+      ],
+      "n_waves": 14,
+      "ci_item_cluster": [
+        0.8266439199113211,
+        0.8361055710381299
+      ],
+      "n_item_clusters": 1375,
+      "communicated_attainment": 0.851,
+      "difference_points": -1.9780459822087648,
+      "within_tolerance": true,
+      "seed": [
+        20260916,
+        14,
+        200,
+        1
+      ],
+      "seconds": 1308.5
+    }
+  },
+  "registered_outcome": 1,
+  "tolerance_points": 2.0,
+  "attainment": {
+    "his14": {
+      "100": {
+        "n_cells": 236752,
+        "real_share": 0.4444777657633304,
+        "ceiling_kish_nested": 0.5358400140231129,
+        "attainment": 0.8294971523798116,
+        "ci_wave_cluster": [
+          0.825253638843212,
+          0.8335813943214768
+        ],
+        "n_waves": 14,
+        "ci_item_cluster": [
+          0.8256161367016,
+          0.8336757381451738
+        ],
+        "n_item_clusters": 1388,
+        "communicated_attainment": 0.828,
+        "difference_points": 0.14971523798116282,
+        "within_tolerance": true,
+        "seed": [
+          20260916,
+          14,
+          100,
+          1
+        ],
+        "seconds": 1848.9
+      },
+      "200": {
+        "n_cells": 146801,
+        "real_share": 0.47773516529178955,
+        "ceiling_kish_nested": 0.5747400562666467,
+        "attainment": 0.8312195401779123,
+        "ci_wave_cluster": [
+          0.825529817991044,
+          0.8364271061489165
+        ],
+        "n_waves": 14,
+        "ci_item_cluster": [
+          0.8266439199113211,
+          0.8361055710381299
+        ],
+        "n_item_clusters": 1375,
+        "communicated_attainment": 0.851,
+        "difference_points": -1.9780459822087648,
+        "within_tolerance": true,
+        "seed": [
+          20260916,
+          14,
+          200,
+          1
+        ],
+        "seconds": 1308.5
+      }
+    },
+    "all15": {
+      "100": {
+        "n_cells": 252099,
+        "real_share": 0.44370663905846514,
+        "ceiling_kish_nested": 0.5343143368279922,
+        "attainment": 0.8304224844359814,
+        "ci_wave_cluster": [
+          0.8262168238580625,
+          0.834695871608075
+        ],
+        "n_waves": 15,
+        "ci_item_cluster": [
+          0.8266122833659555,
+          0.8342767127685236
+        ],
+        "n_item_clusters": 1486,
+        "communicated_attainment": 0.828,
+        "difference_points": 0.24224844359814757,
+        "within_tolerance": true,
+        "seed": [
+          20260916,
+          15,
+          100,
+          1
+        ],
+        "seconds": 1954.2
+      },
+      "200": {
+        "n_cells": 155135,
+        "real_share": 0.47775808167080286,
+        "ceiling_kish_nested": 0.5740807039030521,
+        "attainment": 0.8322141441484232,
+        "ci_wave_cluster": [
+          0.8265932296822309,
+          0.8378833047769898
+        ],
+        "n_waves": 15,
+        "ci_item_cluster": [
+          0.8276587939653827,
+          0.8368629735009238
+        ],
+        "n_item_clusters": 1473,
+        "communicated_attainment": 0.851,
+        "difference_points": -1.8785855851576772,
+        "within_tolerance": true,
+        "seed": [
+          20260916,
+          15,
+          200,
+          1
+        ],
+        "seconds": 1350.2
+      }
+    }
+  },
+  "constructions_his14": {
+    "published": {
+      "100": {
+        "ceiling": 0.493275114888153,
+        "attainment": 0.9010747802757351,
+        "communicated_ceiling": 0.494,
+        "n_cells": 236752,
+        "seed": [
+          20260916,
+          14,
+          100,
+          2
+        ]
+      },
+      "200": {
+        "ceiling": 0.5248896465282934,
+        "attainment": 0.9101630570380054,
+        "communicated_ceiling": 0.525,
+        "n_cells": 146801,
+        "seed": [
+          20260916,
+          14,
+          200,
+          2
+        ]
+      }
+    },
+    "kish_only": {
+      "100": {
+        "ceiling": 0.41215742633641955,
+        "attainment": 1.0784174622648428,
+        "communicated_ceiling": 0.413,
+        "n_cells": 236752,
+        "seed": [
+          20260916,
+          14,
+          100,
+          3
+        ]
+      },
+      "200": {
+        "ceiling": 0.43979053276203844,
+        "attainment": 1.0862788752896646,
+        "communicated_ceiling": 0.441,
+        "n_cells": 146801,
+        "seed": [
+          20260916,
+          14,
+          200,
+          3
+        ]
+      }
+    },
+    "nested_only": {
+      "100": {
+        "ceiling": 0.6118495936676352,
+        "attainment": 0.7264493927322547,
+        "communicated_ceiling": 0.547,
+        "n_cells": 236752,
+        "seed": [
+          20260916,
+          14,
+          100,
+          4
+        ]
+      },
+      "200": {
+        "ceiling": 0.6525703162784995,
+        "attainment": 0.7320822804448632,
+        "communicated_ceiling": 0.568,
+        "n_cells": 146801,
+        "seed": [
+          20260916,
+          14,
+          200,
+          4
+        ]
+      }
+    },
+    "kish_nested": {
+      "100": {
+        "ceiling": 0.5358400140231129,
+        "attainment": 0.8294971523798116,
+        "communicated_ceiling": 0.536,
+        "n_cells": 236752,
+        "seed": [
+          20260916,
+          14,
+          100,
+          1
+        ]
+      },
+      "200": {
+        "ceiling": 0.5747400562666467,
+        "attainment": 0.8312195401779123,
+        "communicated_ceiling": 0.562,
+        "n_cells": 146801,
+        "seed": [
+          20260916,
+          14,
+          200,
+          1
+        ]
+      }
+    }
+  },
+  "cells": {
+    "his14": {
+      "100": {
+        "n_cells": 236752,
+        "n_waves": 14,
+        "n_items": 1388,
+        "n_profiles": 2968,
+        "per_wave": {
+          "W26": 10448,
+          "W27": 15686,
+          "W29": 12754,
+          "W32": 19297,
+          "W34": 10173,
+          "W36": 14077,
+          "W41": 11982,
+          "W42": 19609,
+          "W43": 23967,
+          "W45": 20531,
+          "W50": 19677,
+          "W54": 23967,
+          "W82": 14674,
+          "W92": 19910
+        },
+        "real_share": 0.4444777657633304,
+        "median_kish_ratio": 0.5324839319248681,
+        "kish_ratio_by_pairing": {
+          "Age|Education": {
+            "median_kish_ratio": 0.5872958732469219,
+            "n_cells": 17713
+          },
+          "Age|Gender": {
+            "median_kish_ratio": 0.5219715345618733,
+            "n_cells": 10418
+          },
+          "Age|Income": {
+            "median_kish_ratio": 0.5294795227196946,
+            "n_cells": 18608
+          },
+          "Age|Political Party": {
+            "median_kish_ratio": 0.5221445457940813,
+            "n_cells": 13579
+          },
+          "Age|Race": {
+            "median_kish_ratio": 0.4969684334318793,
+            "n_cells": 8608
+          },
+          "Age|Religion": {
+            "median_kish_ratio": 0.5021811039530772,
+            "n_cells": 9431
+          },
+          "Education|Gender": {
+            "median_kish_ratio": 0.5700864165687516,
+            "n_cells": 13251
+          },
+          "Education|Income": {
+            "median_kish_ratio": 0.5654712196163387,
+            "n_cells": 17662
+          },
+          "Education|Political Party": {
+            "median_kish_ratio": 0.576347007475844,
+            "n_cells": 15548
+          },
+          "Education|Race": {
+            "median_kish_ratio": 0.5824992180026324,
+            "n_cells": 10106
+          },
+          "Education|Religion": {
+            "median_kish_ratio": 0.5581508460302744,
+            "n_cells": 10542
+          },
+          "Gender|Income": {
+            "median_kish_ratio": 0.5204946905299163,
+            "n_cells": 12624
+          },
+          "Gender|Political Party": {
+            "median_kish_ratio": 0.49814670728280624,
+            "n_cells": 8134
+          },
+          "Gender|Race": {
+            "median_kish_ratio": 0.48010468382250815,
+            "n_cells": 6572
+          },
+          "Gender|Religion": {
+            "median_kish_ratio": 0.4810630921136341,
+            "n_cells": 6720
+          },
+          "Income|Political Party": {
+            "median_kish_ratio": 0.5136081058119636,
+            "n_cells": 16071
+          },
+          "Income|Race": {
+            "median_kish_ratio": 0.5072329062564027,
+            "n_cells": 9416
+          },
+          "Income|Religion": {
+            "median_kish_ratio": 0.4952627684622384,
+            "n_cells": 10460
+          },
+          "Political Party|Race": {
+            "median_kish_ratio": 0.4731696322855603,
+            "n_cells": 6686
+          },
+          "Political Party|Religion": {
+            "median_kish_ratio": 0.4869072692859157,
+            "n_cells": 8343
+          },
+          "Race|Religion": {
+            "median_kish_ratio": 0.4624013005228379,
+            "n_cells": 6260
+          }
+        },
+        "lowest_kish_ratio_pairing": "Race|Religion"
+      },
+      "200": {
+        "n_cells": 146801,
+        "n_waves": 14,
+        "n_items": 1375,
+        "n_profiles": 2089,
+        "per_wave": {
+          "W26": 5678,
+          "W27": 9247,
+          "W29": 8088,
+          "W32": 14188,
+          "W34": 4850,
+          "W36": 5826,
+          "W41": 5119,
+          "W42": 9460,
+          "W43": 16944,
+          "W45": 14985,
+          "W50": 13598,
+          "W54": 16780,
+          "W82": 6750,
+          "W92": 15288
+        },
+        "real_share": 0.47773516529178955,
+        "median_kish_ratio": 0.5283385068786192,
+        "kish_ratio_by_pairing": {
+          "Age|Education": {
+            "median_kish_ratio": 0.5872958732469219,
+            "n_cells": 9199
+          },
+          "Age|Gender": {
+            "median_kish_ratio": 0.5234308045040009,
+            "n_cells": 8547
+          },
+          "Age|Income": {
+            "median_kish_ratio": 0.5182501210760119,
+            "n_cells": 9350
+          },
+          "Age|Political Party": {
+            "median_kish_ratio": 0.5139490970928758,
+            "n_cells": 8903
+          },
+          "Age|Race": {
+            "median_kish_ratio": 0.5045789330902917,
+            "n_cells": 6076
+          },
+          "Age|Religion": {
+            "median_kish_ratio": 0.4880248836678817,
+            "n_cells": 5609
+          },
+          "Education|Gender": {
+            "median_kish_ratio": 0.5666677986362907,
+            "n_cells": 9644
+          },
+          "Education|Income": {
+            "median_kish_ratio": 0.5548931041336007,
+            "n_cells": 7256
+          },
+          "Education|Political Party": {
+            "median_kish_ratio": 0.5755538797887554,
+            "n_cells": 8386
+          },
+          "Education|Race": {
+            "median_kish_ratio": 0.584020657529148,
+            "n_cells": 6255
+          },
+          "Education|Religion": {
+            "median_kish_ratio": 0.5539367677128791,
+            "n_cells": 5774
+          },
+          "Gender|Income": {
+            "median_kish_ratio": 0.5179100916881779,
+            "n_cells": 9479
+          },
+          "Gender|Political Party": {
+            "median_kish_ratio": 0.5035037548086431,
+            "n_cells": 7227
+          },
+          "Gender|Race": {
+            "median_kish_ratio": 0.48010468382250815,
+            "n_cells": 4336
+          },
+          "Gender|Religion": {
+            "median_kish_ratio": 0.4810630921136341,
+            "n_cells": 4975
+          },
+          "Income|Political Party": {
+            "median_kish_ratio": 0.5042591512556367,
+            "n_cells": 8831
+          },
+          "Income|Race": {
+            "median_kish_ratio": 0.5271307119611939,
+            "n_cells": 6530
+          },
+          "Income|Religion": {
+            "median_kish_ratio": 0.4913350395846389,
+            "n_cells": 5529
+          },
+          "Political Party|Race": {
+            "median_kish_ratio": 0.4909373664806853,
+            "n_cells": 5201
+          },
+          "Political Party|Religion": {
+            "median_kish_ratio": 0.47788157651321267,
+            "n_cells": 5422
+          },
+          "Race|Religion": {
+            "median_kish_ratio": 0.4772534747670989,
+            "n_cells": 4272
+          }
+        },
+        "lowest_kish_ratio_pairing": "Race|Religion"
+      }
+    },
+    "all15": {
+      "100": {
+        "n_cells": 252099,
+        "n_waves": 15,
+        "n_items": 1486,
+        "n_profiles": 3172,
+        "per_wave": {
+          "W26": 10448,
+          "W27": 15686,
+          "W29": 12754,
+          "W32": 19297,
+          "W34": 10173,
+          "W36": 14077,
+          "W41": 11982,
+          "W42": 19609,
+          "W43": 23967,
+          "W45": 20531,
+          "W49": 15347,
+          "W50": 19677,
+          "W54": 23967,
+          "W82": 14674,
+          "W92": 19910
+        },
+        "real_share": 0.44370663905846514,
+        "median_kish_ratio": 0.5421905480668646,
+        "kish_ratio_by_pairing": {
+          "Age|Education": {
+            "median_kish_ratio": 0.5982216757179769,
+            "n_cells": 18845
+          },
+          "Age|Gender": {
+            "median_kish_ratio": 0.5282605990176996,
+            "n_cells": 11179
+          },
+          "Age|Income": {
+            "median_kish_ratio": 0.5358939815688273,
+            "n_cells": 19826
+          },
+          "Age|Political Party": {
+            "median_kish_ratio": 0.5321997747530542,
+            "n_cells": 14565
+          },
+          "Age|Race": {
+            "median_kish_ratio": 0.5055577380634015,
+            "n_cells": 9078
+          },
+          "Age|Religion": {
+            "median_kish_ratio": 0.5106623010498329,
+            "n_cells": 9989
+          },
+          "Education|Gender": {
+            "median_kish_ratio": 0.5800155094125072,
+            "n_cells": 14176
+          },
+          "Education|Income": {
+            "median_kish_ratio": 0.571991856123188,
+            "n_cells": 18651
+          },
+          "Education|Political Party": {
+            "median_kish_ratio": 0.586971034767064,
+            "n_cells": 16639
+          },
+          "Education|Race": {
+            "median_kish_ratio": 0.5933924912045355,
+            "n_cells": 10689
+          },
+          "Education|Religion": {
+            "median_kish_ratio": 0.5683585958911821,
+            "n_cells": 11190
+          },
+          "Gender|Income": {
+            "median_kish_ratio": 0.5315116060618303,
+            "n_cells": 13560
+          },
+          "Gender|Political Party": {
+            "median_kish_ratio": 0.5063137880751425,
+            "n_cells": 8712
+          },
+          "Gender|Race": {
+            "median_kish_ratio": 0.49202487872643796,
+            "n_cells": 6972
+          },
+          "Gender|Religion": {
+            "median_kish_ratio": 0.4918143768039377,
+            "n_cells": 7144
+          },
+          "Income|Political Party": {
+            "median_kish_ratio": 0.528104227201468,
+            "n_cells": 17148
+          },
+          "Income|Race": {
+            "median_kish_ratio": 0.5226793272510231,
+            "n_cells": 9981
+          },
+          "Income|Religion": {
+            "median_kish_ratio": 0.5079906756218437,
+            "n_cells": 11131
+          },
+          "Political Party|Race": {
+            "median_kish_ratio": 0.48417674955009427,
+            "n_cells": 7102
+          },
+          "Political Party|Religion": {
+            "median_kish_ratio": 0.5028378649993668,
+            "n_cells": 8892
+          },
+          "Race|Religion": {
+            "median_kish_ratio": 0.4772534747670989,
+            "n_cells": 6630
+          }
+        },
+        "lowest_kish_ratio_pairing": "Race|Religion"
+      },
+      "200": {
+        "n_cells": 155135,
+        "n_waves": 15,
+        "n_items": 1473,
+        "n_profiles": 2227,
+        "per_wave": {
+          "W26": 5678,
+          "W27": 9247,
+          "W29": 8088,
+          "W32": 14188,
+          "W34": 4850,
+          "W36": 5826,
+          "W41": 5119,
+          "W42": 9460,
+          "W43": 16944,
+          "W45": 14985,
+          "W49": 8334,
+          "W50": 13598,
+          "W54": 16780,
+          "W82": 6750,
+          "W92": 15288
+        },
+        "real_share": 0.47775808167080286,
+        "median_kish_ratio": 0.5370429899399077,
+        "kish_ratio_by_pairing": {
+          "Age|Education": {
+            "median_kish_ratio": 0.5922434265011959,
+            "n_cells": 9585
+          },
+          "Age|Gender": {
+            "median_kish_ratio": 0.532746808801522,
+            "n_cells": 9213
+          },
+          "Age|Income": {
+            "median_kish_ratio": 0.5259139558291344,
+            "n_cells": 9688
+          },
+          "Age|Political Party": {
+            "median_kish_ratio": 0.5245080432637804,
+            "n_cells": 9422
+          },
+          "Age|Race": {
+            "median_kish_ratio": 0.5277069433538377,
+            "n_cells": 6444
+          },
+          "Age|Religion": {
+            "median_kish_ratio": 0.5021811039530772,
+            "n_cells": 5976
+          },
+          "Education|Gender": {
+            "median_kish_ratio": 0.5715257509460634,
+            "n_cells": 10239
+          },
+          "Education|Income": {
+            "median_kish_ratio": 0.5608531354499694,
+            "n_cells": 7497
+          },
+          "Education|Political Party": {
+            "median_kish_ratio": 0.586971034767064,
+            "n_cells": 8797
+          },
+          "Education|Race": {
+            "median_kish_ratio": 0.59586535946793,
+            "n_cells": 6668
+          },
+          "Education|Religion": {
+            "median_kish_ratio": 0.5656268953284452,
+            "n_cells": 6018
+          },
+          "Gender|Income": {
+            "median_kish_ratio": 0.5269187150884431,
+            "n_cells": 10087
+          },
+          "Gender|Political Party": {
+            "median_kish_ratio": 0.5178393782089813,
+            "n_cells": 7773
+          },
+          "Gender|Race": {
+            "median_kish_ratio": 0.48574631554062797,
+            "n_cells": 4572
+          },
+          "Gender|Religion": {
+            "median_kish_ratio": 0.49464627654460763,
+            "n_cells": 5287
+          },
+          "Income|Political Party": {
+            "median_kish_ratio": 0.5064575709974463,
+            "n_cells": 9221
+          },
+          "Income|Race": {
+            "median_kish_ratio": 0.5469614558669375,
+            "n_cells": 7011
+          },
+          "Income|Religion": {
+            "median_kish_ratio": 0.5036661005394047,
+            "n_cells": 5801
+          },
+          "Political Party|Race": {
+            "median_kish_ratio": 0.5021718038602521,
+            "n_cells": 5531
+          },
+          "Political Party|Religion": {
+            "median_kish_ratio": 0.4871337827285723,
+            "n_cells": 5765
+          },
+          "Race|Religion": {
+            "median_kish_ratio": 0.48841920620353624,
+            "n_cells": 4540
+          }
+        },
+        "lowest_kish_ratio_pairing": "Gender|Race"
+      }
+    }
+  },
+  "communicated": {
+    "100": {
+      "real_share": 0.444,
+      "published": 0.494,
+      "kish_only": 0.413,
+      "nested_only": 0.547,
+      "kish_nested": 0.536,
+      "attainment": 0.828
+    },
+    "200": {
+      "real_share": 0.478,
+      "published": 0.525,
+      "kish_only": 0.441,
+      "nested_only": 0.568,
+      "kish_nested": 0.562,
+      "attainment": 0.851
+    }
+  },
+  "communicated_kish_raw_ratio": 0.53,
+  "waves": {
+    "his14": [
+      "W26",
+      "W27",
+      "W29",
+      "W32",
+      "W34",
+      "W36",
+      "W41",
+      "W42",
+      "W43",
+      "W45",
+      "W50",
+      "W54",
+      "W82",
+      "W92"
+    ],
+    "all15": [
+      "W26",
+      "W27",
+      "W29",
+      "W32",
+      "W34",
+      "W36",
+      "W41",
+      "W42",
+      "W43",
+      "W45",
+      "W49",
+      "W50",
+      "W54",
+      "W82",
+      "W92"
+    ],
+    "excluded_from_his_human_contest": [
+      "W49"
+    ]
+  },
+  "source_study": {
+    "repository": "https://github.com/VRennard/Intersectionality-and-Synthetic-Identities",
+    "commit": "fdca6cb9a14ca197e2f395e256b0ffcebfe28473"
+  },
+  "data": {
+    "release": "OpinionQA (Santurkar et al. 2023), human_resp bundle",
+    "worksheet": "https://worksheets.codalab.org/worksheets/0x6fb693719477478aac73fc07db333f69",
+    "bundle_uuid": "0x050b7e72abb04d1f9b493c1743e580cf",
+    "bundle_url": "https://worksheets.codalab.org/rest/bundles/0x050b7e72abb04d1f9b493c1743e580cf/contents/blob/",
+    "tarball_sha256": "e58f634fc5b24a8cac9b8cfc068871b0ae70027ae5c47089bc7c08d88e762103",
+    "local_root": "data/raw/atp/human_resp"
+  },
+  "settings": {
+    "n_sim": 200,
+    "n_boot": 2000,
+    "config_seed": 20260916,
+    "collinearity_gate": 0.95,
+    "seed_schedule": "default_rng([config_seed, basis_code, gate, variant_code]) per job",
+    "basis_code": {
+      "his14": 14,
+      "all15": 15
+    },
+    "variant_code": {
+      "kish_nested": 1,
+      "published": 2,
+      "kish_only": 3,
+      "nested_only": 4
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the response to the outside review' (2026-09-25), section A",
+ "_arm": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+ "_arm_label": "Mistral B instruct+base",
+ "_scope": "one arm. Item 6 costed all six to this target at 126 GPU-hours; nothing here is about the other five.",
+ "_dominant_share": "stays SUSPENDED regardless: this purchase targeted pair SNR, not the tracer SNR 5 at which mis-selection falls to ~6%",
+ "runs": {
+  "depth0": [
+   13,
+   18,
+   22,
+   24
+  ],
+  "depth1": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "depth2": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "tracer_snr": {
+  "snr": 1.604692688445776,
+  "unbiased_signal_l2": 0.1394714278120288,
+  "noise_l2": 0.0869147275464399,
+  "n_cells": 780,
+  "frac_negative": 0.28717948717948716
+ },
+ "pair_snr_now": {
+  "snr": 1.5949295561624885,
+  "unbiased_signal_l2": 0.16827435293023602,
+  "noise_l2": 0.10550582142017345,
+  "n_cells": 7012,
+  "frac_negative": 0.31018254420992586
+ },
+ "pair_snr_at_one_run": {
+  "snr": 0.560104093854092,
+  "unbiased_signal_l2": 0.16827435293023602,
+  "noise_l2": 0.3004340706962798,
+  "n_cells": 7012,
+  "frac_negative": 0.31018254420992586
+ },
+ "pair_snr_gate": 1.5,
+ "separation": 0.16408296805405326,
+ "separation_gate": 0.1,
+ "separation_idealised_at_achieved_snr": {
+  "snr": 1.5949295561624885,
+  "null": 0.5426343361261369,
+  "minus_half": 0.6881285321586504,
+  "separation": 0.14549419603251357
+ },
+ "n_cells_k4": 4578,
+ "n_cells_with_signal": 2093,
+ "verdict": "ESTIMABLE",
+ "filter_audits": [
+  {
+   "name": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt: both singles have positive corrected energy",
+   "n_before": 4578,
+   "n_after": 2093,
+   "retention": 0.45718654434250766,
+   "rates": {
+    "caste_category": {
+     "Brahmin": 0.5516014234875445,
+     "OBC/MBC": 0.44768856447688565,
+     "Other General": 0.4491725768321513,
+     "SC/ST": 0.5447761194029851
+    },
+    "education": {
+     "ISCED 0": 0.5077319587628866,
+     "ISCED 1": 0.42670157068062825,
+     "ISCED 2": 0.35526315789473684,
+     "ISCED 3": 0.5026178010471204,
+     "ISCED 4": 0.45410628019323673,
+     "ISCED 5": 0.3888888888888889
+    },
+    "gender": {
+     "Man": 0.35147392290249435,
+     "Woman": 0.4968017057569296
+    },
+    "income": {
+     "<=Rs 10,000": 0.48214285714285715,
+     ">Rs 10,000": 0.4033018867924528
+    },
+    "religion": {
+     "Buddhist": 0.3568281938325991,
+     "Christian": 0.446875,
+     "Hindu": 0.4713541666666667,
+     "Jain": 0.5321637426900585,
+     "Muslim": 0.4380165289256198,
+     "Sikh": 0.4980694980694981
+    },
+    "zone": {
+     "Central": 0.3993174061433447,
+     "East": 0.4602649006622517,
+     "North": 0.47733333333333333,
+     "Northeast": 0.4790996784565916,
+     "South": 0.5014836795252225,
+     "West": 0.49444444444444446
+    }
+   },
+   "worst_dimension": "religion",
+   "worst_spread": 0.1753355488574594,
+   "selects_on_a_dimension": true
+  }
+ ],
+ "rule8_permutation": {
+  "retention_by_dimension": {
+   "religion": {
+    "Hindu": 0.4713541666666667,
+    "Muslim": 0.4380165289256198,
+    "Christian": 0.446875,
+    "Sikh": 0.4980694980694981,
+    "Buddhist": 0.3568281938325991,
+    "Jain": 0.5321637426900585
+   },
+   "caste_category": {
+    "Brahmin": 0.5516014234875445,
+    "Other General": 0.4491725768321513,
+    "SC/ST": 0.5447761194029851,
+    "OBC/MBC": 0.44768856447688565
+   },
+   "zone": {
+    "Northeast": 0.4790996784565916,
+    "North": 0.47733333333333333,
+    "Central": 0.3993174061433447,
+    "East": 0.4602649006622517,
+    "West": 0.49444444444444446,
+    "South": 0.5014836795252225
+   },
+   "gender": {
+    "Man": 0.35147392290249435,
+    "Woman": 0.4968017057569296
+   },
+   "education": {
+    "ISCED 0": 0.5077319587628866,
+    "ISCED 1": 0.42670157068062825,
+    "ISCED 3": 0.5026178010471204,
+    "ISCED 5": 0.3888888888888889,
+    "ISCED 2": 0.35526315789473684,
+    "ISCED 4": 0.45410628019323673
+   },
+   "income": {
+    "<=Rs 10,000": 0.48214285714285715,
+    ">Rs 10,000": 0.4033018867924528
+   }
+  },
+  "permutation_p": {
+   "religion": 0.0012,
+   "caste_category": 0.02685,
+   "zone": 0.09505,
+   "gender": 0.0,
+   "education": 0.00165,
+   "income": 0.01605
+  },
+  "permutation_p_mc_se": {
+   "religion": 0.0002448019607764611,
+   "caste_category": 0.0011430021325439424,
+   "zone": 0.002073830965869687,
+   "gender": 2.2360679774997896e-07,
+   "education": 0.00028699107128968315,
+   "income": 0.0008886055789831616
+  },
+  "n_perm": 20000,
+  "flagged": [
+   "caste_category",
+   "education",
+   "gender",
+   "income",
+   "religion"
+  ]
+ },
+ "budget": {
+  "UNFILTERED, all K>=4": {
+   "median_budget": {
+    "point": 0.9525388816397922,
+    "ci": [
+     0.8639817094456198,
+     1.037268308903474
+    ],
+    "se": 0.045831873236626,
+    "mde": 0.12832924506255278,
+    "n": 4578,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "opposition": {
+    "point": 0.4801223241590214,
+    "ci": [
+     0.44880949993082,
+     0.5142192599163667
+    ],
+    "se": 0.016939266898522327,
+    "mde": 0.04742994731586252,
+    "n": 4578,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "n_cells": 4578
+  },
+  "signal-filtered": {
+   "median_budget": {
+    "point": 0.9981210226405661,
+    "ci": [
+     0.9031853840679135,
+     1.0753656785880341
+    ],
+    "se": 0.04619570229546004,
+    "mde": 0.1293479664272881,
+    "n": 2093,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "opposition": {
+    "point": 0.4271380793119924,
+    "ci": [
+     0.39270775309845424,
+     0.4654186388543977
+    ],
+    "se": 0.018628129931730113,
+    "mde": 0.052158763808844315,
+    "n": 2093,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "n_cells": 2093
+  },
+  "signal-filtered, leave-3-out": {
+   "median_budget": {
+    "point": 1.0057175819245503,
+    "ci": [
+     0.9057024346777052,
+     1.089709408046305
+    ],
+    "se": 0.04751920557658474,
+    "mde": 0.13305377561443726,
+    "n": 2031,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "opposition": {
+    "point": 0.4258985721319547,
+    "ci": [
+     0.38792686568321777,
+     0.4627746371275783
+    ],
+    "se": 0.018929496314067883,
+    "mde": 0.05300258967939007,
+    "n": 2031,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "n_cells": 2031
+  },
+  "_headline": "UNFILTERED, all K>=4 -- the signal filter selects beyond chance on four dimensions including religion"
+ },
+ "human_budget_all_human_cells": 1.7012478441939711,
+ "matched_cells_export": {
+  "path": "results/pilot/depth2_budget_cells_mistral_b.csv",
+  "n_rows": 1433,
+  "_why": "the per-cell values behind the headline gap; the generation JSONL they derive from is not in the repository",
+  "_recompute": "drop insert_defect_item == 1 for the primary column, then the paired median of human_budget - model_budget, bootstrapped on stem"
+ },
+ "matched": {
+  "UNFILTERED": {
+   "n_cells": 1433,
+   "model_budget": {
+    "point": 0.9160691312547508,
+    "ci": [
+     0.7998795642856141,
+     1.0491269855392005
+    ],
+    "se": 0.060744878215243076,
+    "mde": 0.1700856590026806,
+    "n": 1433,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "human_budget": {
+    "point": 1.7345605295299915,
+    "ci": [
+     1.6138428843663064,
+     1.8178804917534435
+    ],
+    "se": 0.052662236627721334,
+    "mde": 0.14745426255761973,
+    "n": 1433,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "gap_human_minus_model": {
+    "point": 0.8492034882227096,
+    "ci": [
+     0.746193790600719,
+     0.9803863199061498
+    ],
+    "se": 0.0561503178284767,
+    "mde": 0.15722088991973476,
+    "n": 1433,
+    "n_stems": 24,
+    "excludes_zero": true
+   },
+   "_basis": "cells present on both sides, keyed (sorted profile, item); the human contest covers the three pilot dimensions only"
+  },
+  "signal-filtered": {
+   "n_cells": 701,
+   "model_budget": {
+    "point": 0.9922286622533429,
+    "ci": [
+     0.8613378341523044,
+     1.14726594446145
+    ],
+    "se": 0.07312667915837164,
+    "mde": 0.20475470164344056,
+    "n": 701,
+    "n_stems": 23,
+    "excludes_zero": true
+   },
+   "human_budget": {
+    "point": 1.7149711157762537,
+    "ci": [
+     1.5945577335889134,
+     1.8119010047561195
+    ],
+    "se": 0.059671189708541184,
+    "mde": 0.1670793311839153,
+    "n": 701,
+    "n_stems": 23,
+    "excludes_zero": true
+   },
+   "gap_human_minus_model": {
+    "point": 0.7676565216050129,
+    "ci": [
+     0.6263175238620262,
+     0.8896430440281621
+    ],
+    "se": 0.06991156307319833,
+    "mde": 0.1957523766049553,
+    "n": 701,
+    "n_stems": 23,
+    "excludes_zero": true
+   },
+   "_basis": "cells present on both sides, keyed (sorted profile, item); the human contest covers the three pilot dimensions only"
+  },
+  "UNFILTERED, leave-3-out": {
+   "n_cells": 1337,
+   "model_budget": {
+    "point": 0.9316511116311372,
+    "ci": [
+     0.8122598528111111,
+     1.0662078867591327
+    ],
+    "se": 0.06451134719722874,
+    "mde": 0.18063177215224047,
+    "n": 1337,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "human_budget": {
+    "point": 1.758922365605838,
+    "ci": [
+     1.6263066903252323,
+     1.848815886775958
+    ],
+    "se": 0.05332901895524366,
+    "mde": 0.14932125307468225,
+    "n": 1337,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "gap_human_minus_model": {
+    "point": 0.8407886184664863,
+    "ci": [
+     0.7449920562478576,
+     0.951388775714654
+    ],
+    "se": 0.05278677200901017,
+    "mde": 0.14780296162522846,
+    "n": 1337,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "_basis": "cells present on both sides, keyed (sorted profile, item); the human contest covers the three pilot dimensions only"
+  }
+ },
+ "leave3_gate_on_headline": {
+  "_rule": "PILOT.md 'THE LEAVE-3-OUT GATE' (2026-09-23): point estimate inside the full-set 95% CI AND change below the full-set MDE, both required",
+  "per_quantity": {
+   "gap_human_minus_model": {
+    "full": 0.8492034882227096,
+    "leave_3_out": 0.8407886184664863,
+    "change": -0.008414869756223298,
+    "full_ci": [
+     0.746193790600719,
+     0.9803863199061498
+    ],
+    "full_mde": 0.15722088991973476,
+    "inside_full_ci": true,
+    "change_below_mde": true,
+    "verdict": "CAVEAT"
+   },
+   "model_budget": {
+    "full": 0.9160691312547508,
+    "leave_3_out": 0.9316511116311372,
+    "change": 0.015581980376386473,
+    "full_ci": [
+     0.7998795642856141,
+     1.0491269855392005
+    ],
+    "full_mde": 0.1700856590026806,
+    "inside_full_ci": true,
+    "change_below_mde": true,
+    "verdict": "CAVEAT"
+   },
+   "human_budget": {
+    "full": 1.7345605295299915,
+    "leave_3_out": 1.758922365605838,
+    "change": 0.02436183607584641,
+    "full_ci": [
+     1.6138428843663064,
+     1.8178804917534435
+    ],
+    "full_mde": 0.14745426255761973,
+    "inside_full_ci": true,
+    "change_below_mde": true,
+    "verdict": "CAVEAT"
+   },
+   "gap_excludes_zero_unchanged": {
+    "full": true,
+    "leave_3_out": true,
+    "verdict": "CAVEAT"
+   }
+  },
+  "verdict": "CAVEAT",
+  "consequence": "CAVEAT -> the three items stay and the defect is recorded with every model-side number. MATERIAL -> the three items are regenerated with the insert filled, or dropped, under their own pre-registration and their own re-run."
+ }
+}

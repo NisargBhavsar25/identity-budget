@@ -1,0 +1,213 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: work for the second review of the rewrite (2026-11-26, night)', block F1",
+ "_prompted_by": "review W1 (the saturation reading)",
+ "_arm": "qwen32_c",
+ "_label": "Qwen-32B C instruct+chat",
+ "_slug": "Qwen_Qwen2.5-32B-Instruct",
+ "_cells_csv": "results/pilot/depth2_budget_cells_qwen32_c.csv",
+ "_n_headline_cells": 1267,
+ "_seed": 20260916,
+ "_n_boot": 10000,
+ "_seed_derivation": "run_density_calibration.derive_seed(config_seed, 'shift_accuracy', arm), one stream, drawn in the order (i), (ii), (iii), (i) plug-in, then sizes model then survey (s_A, s_B, s_AB, ratio); synthetic check on derive_seed(config_seed, 'shift_accuracy', 'synthetic_check')",
+ "_decisions": {
+  "model_V": "per-option run variance (ddof=1) / runs, per cell",
+  "survey_V": "p^(1-p^)/(n_eff-1), the unbiased estimate of p(1-p)/n_eff; cancels in (ii) and (iii); (i) under p^(1-p^)/n_eff is contrast_i_plugin_sensitivity",
+  "iii_V": "V_A + V_B + V_0 of the model: exact for m_A + m_B - m_0 (independent run means), approximate on cells Pi clips",
+  "ii_single": "the single whose model mean is nearer, plain L2, to m_AB",
+  "sizes_cells": "each instrument's own headline cells, as ceiling_checks.json; contrasts on cells both have",
+  "reading_gap": "(ii) below zero with (iii) above zero has no reading in block F1 and is reported as such"
+ },
+ "_synthetic_check": {
+  "multinomial_vs_multinomial": {
+   "truth": 0.01580000000000001,
+   "mean_debiased": 0.015814876153846153,
+   "mean_raw": 0.06418481125,
+   "mc_se": 0.00011417171914165613,
+   "z": 0.13029631118795154
+  },
+  "gaussian_vs_multinomial": {
+   "truth": 0.01580000000000001,
+   "mean_debiased": 0.015834309956129597,
+   "mean_raw": 0.03641119464646479,
+   "mc_se": 5.945781050324105e-05,
+   "z": 0.5770470832880432
+  },
+  "gaussian_vs_gaussian": {
+   "truth": 0.01580000000000001,
+   "mean_debiased": 0.01579065588071095,
+   "mean_raw": 0.017629648891473566,
+   "mc_se": 1.3995180335006184e-05,
+   "z": -0.6676669442898662
+  },
+  "sum_of_three_vs_multinomial": {
+   "truth": 0.04400000000000004,
+   "mean_debiased": 0.04406372354591088,
+   "mean_raw": 0.06647377984586117,
+   "mc_se": 9.182159999777981e-05,
+   "z": 0.6939929810891969
+  },
+  "passed": true,
+  "draws": 200000
+ },
+ "model_budget_reproduces_csv_max_abs": 0.0,
+ "sizes": {
+  "model": {
+   "n_cells": 1267,
+   "s_A": {
+    "point": 0.05469692379121725,
+    "ci": [
+     0.0465884761621488,
+     0.07126816599727058
+    ],
+    "se": 0.007657262739963057,
+    "mde": 0.021440335671896557,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "s_B": {
+    "point": 0.02987125150820883,
+    "ci": [
+     0.023437268517375407,
+     0.0384418753155693
+    ],
+    "se": 0.004195210523157336,
+    "mde": 0.01174658946484054,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "s_AB": {
+    "point": 0.0635713728375002,
+    "ci": [
+     0.05120646036072395,
+     0.07630650934809674
+    ],
+    "se": 0.006312133981946529,
+    "mde": 0.01767397514945028,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "ratio_AB_over_max_single": {
+    "point": 0.9520515199258015,
+    "ci": [
+     0.8822582424622679,
+     1.000000000000006
+    ],
+    "se": 0.03134463615907321,
+    "mde": 0.08776498124540498,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "s_A_and_s_B_median": 0.04095644705727721
+  },
+  "survey": {
+   "n_cells": 1267,
+   "s_A": {
+    "point": 0.04238797008120821,
+    "ci": [
+     0.0372111638640649,
+     0.04979891410618113
+    ],
+    "se": 0.0031618664105941808,
+    "mde": 0.008853225949663706,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "s_B": {
+    "point": 0.02749781693111387,
+    "ci": [
+     0.022070551557949958,
+     0.03623310871997131
+    ],
+    "se": 0.0036053097728564153,
+    "mde": 0.010094867363997962,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "s_AB": {
+    "point": 0.08463781761481039,
+    "ci": [
+     0.0697950839668065,
+     0.09643513734968
+    ],
+    "se": 0.007021994140680206,
+    "mde": 0.019661583593904578,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "ratio_AB_over_max_single": {
+    "point": 1.106287100714284,
+    "ci": [
+     1.0658756975818877,
+     1.1431750212537248
+    ],
+    "se": 0.020377649832918038,
+    "mde": 0.0570574195321705,
+    "n": 1267,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "s_A_and_s_B_median": 0.03626073477239583
+  }
+ },
+ "contrasts": {
+  "n_cells": 1267,
+  "n_stems": 22,
+  "iii_clipped_share": 0.02367797947908445,
+  "i_intersection_minus_singles": {
+   "point": 0.0076692444915119895,
+   "ci": [
+    0.005026941600207065,
+    0.009628144245929275
+   ],
+   "se": 0.0011788603732718578,
+   "mde": 0.0033008090451612016,
+   "n": 1267,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "ii_intersection_minus_nearer_single": {
+   "point": 0.0004989824074462523,
+   "ci": [
+    -0.0003123423531221927,
+    0.0013537474832829022
+   ],
+   "se": 0.0004612144567732079,
+   "mde": 0.001291400478964982,
+   "n": 1267,
+   "n_stems": 22,
+   "excludes_zero": false
+  },
+  "iii_intersection_minus_own_additive": {
+   "point": 0.005852176064848391,
+   "ci": [
+    0.0016017358108362245,
+    0.010250837059816054
+   ],
+   "se": 0.00234700880437169,
+   "mde": 0.006571624652240732,
+   "n": 1267,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "contrast_i_plugin_sensitivity": {
+   "point": 0.007678770503538976,
+   "ci": [
+    0.0050751758545015905,
+    0.009742814966102424
+   ],
+   "se": 0.0011733797486622578,
+   "mde": 0.0032854632962543216,
+   "n": 1267,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "reading": "dropped_feature: (ii)'s interval includes or exceeds zero, so the intersection is no closer to the survey's than one of the arm's own single answers; the paper reads the budget as a dropped feature"
+}

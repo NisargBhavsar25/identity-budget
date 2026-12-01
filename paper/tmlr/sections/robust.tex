@@ -1,0 +1,50 @@
+\section{Robustness}
+\label{sec:robust}
+
+Table~\ref{tab:robust} changes one thing at a time, mostly on the primary
+model, and the gap survives each change.
+
+\paragraph{Other estimators and baselines.} An instrumental-variable fit needs
+no planted correction: it instruments half of each cell's sampled answers,
+baseline included, with the other half. It puts Gemma~2 9B's budget at
+\IVBudget{}~\IVBudgetCI{}, against \ModelBudget{} for ours. Measuring the
+model's shifts against a weighted mix of its own single-feature answers,
+instead of the unmarked profile, widens the gap to \MixtureGap{}. Naming the two
+features in the opposite order barely moves the budget (\OrderEffect{}). The
+cell filters, the survey's sample-size threshold and the collinearity cutoff
+can each be tightened or loosened without moving the gap far, and it holds on
+each half of the questions (Table~\ref{tab:robust}).
+
+\paragraph{The probability ceiling.} Two features cannot add in probability
+space when their sum leaves the simplex, so a model with large shifts might
+score below two for that reason alone. It does not here. The models' planted
+two-feature answers leave the simplex in \ClipModelMin{} to \ClipModelMax{} of
+cells, and dropping those cells barely moves the budget. Computed on
+log-ratios, where there is no ceiling, the gap is \LogRatioGapQwen{} on Qwen~2.5
+7B and \LogRatioGapMistral{} on Mistral 7B.
+
+\paragraph{Prompt and wording.} With plain profiles in place of our
+fixed-slot ones (``Hindu women'', ``OBC people from southern India'', OBC being Other Backward Classes), Gemma~2
+9B's gap is \NatGap{}~\NatGapCI{}, and its budget does not move detectably
+(by \NatDiffText{}). Asking Gemma~2 9B and Mistral 7B through
+a plain completion prompt instead of their chat templates leaves gaps of
+\CompletionGapGemma{} and \CompletionGapMistral{}. Paraphrasing
+\ParaphraseItemsWord{} questions \ParaphraseVariantsWord{} ways shows that
+wording adds uncertainty our intervals leave out; widening every interval by
+the factor it implies, \ParaphraseSEInflationClustered{}, leaves every gap
+clear of zero (Table~\ref{tab:models}).
+
+\begin{table}[t]
+\centering
+{\small\input{table_robust}}
+\caption{Robustness checks. Rows are on Gemma~2 9B with its chat template
+unless they name another model. Each row changes one thing and reports the
+quantity that check is about, with its 95\% interval.}
+\label{tab:robust}
+\end{table}
+
+\paragraph{Which runs can be read.} We report a model when the 95\% intervals
+of its two planted readings do not overlap, since otherwise its budget cannot
+be read. The base checkpoints of Gemma and Mistral and Llama~3.1 8B had
+single-feature shifts too noisy to reach that point at the density we ran;
+Appendix~\ref{app:arms} gives every run.

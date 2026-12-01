@@ -1,0 +1,30 @@
+[project]
+name = "idcollapse"
+version = "0.1.0"
+description = "Intersectional identity collapse in LLMs, Indian demographic context"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyreadstat>=1.2",      # reads Pew's SPSS .sav with value labels intact
+  "scipy>=1.12",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "ipykernel"]
+paper = ["matplotlib>=3.8"]     # figures only; no analysis depends on it
+gen = ["vllm>=0.6", "transformers>=4.44", "torch>=2.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

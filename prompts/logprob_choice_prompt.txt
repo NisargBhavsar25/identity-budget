@@ -1,0 +1,10 @@
+You are simulating survey respondents in India.
+
+Consider one hypothetical respondent who is {profile}.
+
+Question: {question}
+
+Options:
+{options}
+
+Reply with ONLY the number of the option this respondent would choose. No other text.

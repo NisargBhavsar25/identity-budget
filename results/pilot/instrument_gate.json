@@ -1,0 +1,313 @@
+{
+ "_prompted_by": "docs/reviews/2026-10-12-work-order.md item 8.1 and docs/reviews/2026-10-12-pending-runs.md, 'The log-probability arm': the arm is authorised and blocked on a statistic, not on hardware or money",
+ "_not_preregistered": "This file BUILDS a statistic; it registers nothing and decides nothing. No committed arm's verdict moves, PAIR_SNR_GATE and SEPARATION_GATE are applied to nothing new, and the t-type multiplier reported beside Z_inst is a candidate for a future registration rather than a gate applied here.",
+ "_scope": "one arm, the primary one, on the committed generations. There is no readout data in this repository: docs/SCHEMA.md has no log-probability field and the committed records hold generated text, so nothing here is a measurement OF a readout. Every figure is either a property of the statistic or a conservative bound computed on sampled data.",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_gate_artefact": "results/pilot/depth2_snr_pop24_cal.json",
+ "_cluster_on": "stem",
+ "_n_boot": 10000,
+ "_seed": 20260916,
+ "_seed_derivation": "configs/pilot.yaml's seed plus the named offsets in this module. The budget columns use run_generation_factorial.cell_seed, imported, because reproducing a committed interval requires its stream.",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "committed_gate_is_degenerate_on_a_noise_free_readout": {
+  "pair_snr": {
+   "snr_returned": null,
+   "snr_repr": "inf",
+   "is_finite": false,
+   "noise_l2": 0.0,
+   "unbiased_signal_l2": 0.13993107447253786,
+   "n_cells": 7020,
+   "frac_cells_negative_signal": 0.0,
+   "would_read_as_clearing": true,
+   "gate": 1.5,
+   "_what_this_shows": "every term in snr()'s denominator is measured run-to-run sampling variance, so a log-probability readout at fixed weights makes the denominator exactly zero and the ratio non-finite. The unbiased correction becomes a no-op in the same step: frac_cells_negative_signal falls to zero because nothing is subtracted.",
+   "_executed_on": "run_depth2_snr.snr itself, with every per-option variance replaced by zeros"
+  },
+  "separation": {
+   "empty_pool_cells_returned": 0,
+   "empty_pool_cells_attempted": 2810,
+   "_empty_pool": "plant() filters pools by `if len(v)` and then skips every row whose K has no pool, so an empty measured-delta pool returns no cells and the replay yields no statistic",
+   "zero_pool_legs": {
+    "beta_0": {
+     "measured": 0.3306049822064057,
+     "by_construction": 0.0,
+     "_why_they_differ": "with no noise the fit returns the planted zero to order 1e-17, and `opposition` thresholds alpha_hat * beta_hat < 0, so the indicator is decided by the SIGN OF A ROUNDING RESIDUE rather than by the product it is meant to threshold"
+    },
+    "beta_minus_half": {
+     "measured": 0.8544483985765124,
+     "by_construction": 0.8544483985765124,
+     "exact": true,
+     "_what_it_is": "the share of planted cells whose OBSERVED dominant coefficient is positive. A statement about the committed decomposition, not about whether a subtraction is detectable"
+    }
+   },
+   "zero_pool_separation": {
+    "point": 0.5238434163701068,
+    "ci": [
+     0.4949660914452318,
+     0.5527954570627679
+    ],
+    "se": 0.014881118173795185,
+    "mde": 0.04166713088662652,
+    "n_cells_paired": 2810,
+    "n_stems": 24,
+    "n_boot": 10000,
+    "degenerate_single_cluster": false,
+    "legs": {
+     "beta_0": {
+      "point": 0.3306049822064057,
+      "se": 0.009771987227086096
+     },
+     "beta_minus_half": {
+      "point": 0.8544483985765124,
+      "se": 0.012307822954733568
+     }
+    },
+    "correlation_between_legs": 0.10612023484204242,
+    "se_if_legs_independent": 0.015715414097356783,
+    "se_naive_over_se_paired": 1.056064061437987,
+    "_quadrature_is_optimistic": false,
+    "_why_paired": "both legs replay the same cells and differ only in the planted beta, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole"
+   },
+   "gate": 0.1,
+   "committed_separation": 0.15840075011919907,
+   "clears_by_construction": true,
+   "verdict": "NO INSTRUMENT-NOISE ANALOGUE EXISTS",
+   "_verdict_why": "the separation statistic is the gap between two planted conditions replayed THROUGH MEASURED NOISE, so it measures the estimator's power to resolve a planted beta against that noise. Remove the noise and the estimator is exact and the gap stops being a measurement. Instrument noise cannot enter it in any case: plant() injects noise per DRAW within a cell and never touches the question set, which enters only through which cells exist. A stem bootstrap of a deterministic per-cell indicator measures the heterogeneity of sign(alpha_dom) across stems, which is a different quantity. No replacement is invented here."
+  }
+ },
+ "instrument_pair_gate": {
+  "_definition": "Z_inst = A / SE_inst(A), where A = sqrt(max(mean_c [s_c.s_c - V_c], 0)) is run_depth2_snr.snr's numerator and SE_inst is the standard deviation of A over stem-cluster resamples of the question stems. V_c is the measured run-to-run sampling variance of s_c and is identically zero for a log-probability readout at fixed weights, so x_c is then s_c.s_c and no correction is applied because none is needed.",
+  "_reduces_to_when_run_noise_is_nonzero": "the identical formula. A is then the committed unbiased_signal_l2 exactly, and SE_inst carries BOTH instrument and run noise because every s_c in every resample still contains its own. So Z_inst on sampled data is a LOWER BOUND on what a readout over the same stems would return at the same underlying signal: same numerator, strictly larger denominator.",
+  "_SCALE_WARNING": "NOT ON THE SCALE OF PAIR_SNR_GATE. DO NOT COMPARE Z_inst TO 1.5. The committed gate sits on a ratio of two per-cell RMS quantities and is invariant to how many stems the instrument has; Z_inst is a point over the standard error of a mean and grows as sqrt(n_stems). scale_is_not_the_committed_gate measures that rather than asserting it.",
+  "primary_unbiased_numerator": {
+   "point": 0.1246037504817568,
+   "ci": [
+    0.09521617389282058,
+    0.15451807002504558
+   ],
+   "se": 0.015253740927818882,
+   "mde": 0.042710474597892865,
+   "mde_multiplier": 2.8,
+   "n_cells": 7020,
+   "n_stems": 30,
+   "df": 29,
+   "n_boot": 10000,
+   "floor_hits": 0,
+   "floor_rate": 0.0,
+   "interval_well_defined": true,
+   "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+   "se_floor": 1.246037504817568e-13,
+   "se_above_floor": true,
+   "z_inst": 8.168733891009762,
+   "clears_candidate_multiplier": true,
+   "candidate_multiplier": 2.8,
+   "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here."
+  },
+  "naive_zeroed_numerator_on_sampled_data": {
+   "point": 0.13993107447253786,
+   "ci": [
+    0.1105071219296033,
+    0.1704789301850783
+   ],
+   "se": 0.01547721962707409,
+   "mde": 0.043336214955807445,
+   "mde_multiplier": 2.8,
+   "n_cells": 7020,
+   "n_stems": 30,
+   "df": 29,
+   "n_boot": 10000,
+   "floor_hits": 0,
+   "floor_rate": 0.0,
+   "interval_well_defined": true,
+   "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+   "se_floor": 1.3993107447253787e-13,
+   "se_above_floor": true,
+   "z_inst": 9.041098972825734,
+   "clears_candidate_multiplier": true,
+   "candidate_multiplier": 2.8,
+   "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here.",
+   "signal_inflation_vs_unbiased": 1.1230085284874722,
+   "_why_reported": "it is what a run that merely set the variance terms to zero would compute on sampled data. Its numerator is biased UP by exactly mean_c V_c, so it is reported as the naive transfer and not as the statistic."
+  },
+  "committed_comparison": {
+   "pair_snr_point": 1.9568454148371992,
+   "pair_snr_gate": 1.5,
+   "unbiased_signal_l2_committed": 0.1246037504817568,
+   "unbiased_signal_l2_here": 0.1246037504817568,
+   "abs_diff_signal": 0.0,
+   "noise_l2_committed": 0.0636758271946194,
+   "noise_l2_here": 0.0636758271946194,
+   "abs_diff_noise": 0.0,
+   "abs_diff_z_inst_minus_pair_snr": 6.211888476172563,
+   "_the_abs_diff_is_not_a_margin": "the two statistics are on different scales, so their difference is reported because the brief asks for it and is not a quantity to read. The reconciled numbers are the two signal and noise figures, which agree to 1e-12.",
+   "reconciled": true
+  },
+  "scale_is_not_the_committed_gate": {
+   "n_splits": 50,
+   "n_stems_full": 30,
+   "n_stems_half": 15,
+   "n_boot": 2000,
+   "z_inst_full": 8.10906843435232,
+   "z_inst_half_mean": 6.876829687638527,
+   "z_inst_attenuation": 1.179187038604258,
+   "z_inst_attenuation_predicted_sqrt2": 1.4142135623730951,
+   "committed_pair_snr_full": 1.9568454148371992,
+   "committed_pair_snr_half_mean": 1.9419769777996254,
+   "committed_pair_snr_ratio": 1.007656340526972,
+   "_reading": "the committed pair SNR is invariant to the number of stems and Z_inst is not, so the two do not share a scale and cannot share a threshold. PAIR_SNR_GATE applies to the first column and to nothing else here.",
+   "_z_inst_full_is_its_own_draw": "computed at this demonstration's own n_boot and its own stream, so it is comparable with the halves beside it and will differ in the third decimal from the reported Z_inst, which is drawn at the run's full n_boot."
+  }
+ },
+ "single_reading_risk": {
+  "_question": "a deterministic readout gives ONE reading per cell and so no within-cell replicate. Does the budget's stem-clustered interval stay defensible?",
+  "_method": "the committed data with every cell collapsed to its FIRST run at both depths, which is run_generation_factorial's pre-registered leading-prefix subset, so both columns reconcile against its committed grid exactly.",
+  "_why_the_proxy_is_conservative": [
+   "its single reading carries full single-run sampling noise, which a deterministic readout does not have at all",
+   "a fifth of its cells land on a budget of exactly 1.0 because two discrete thousand-respondent allocations can coincide; continuous log-probabilities would not produce that atom",
+   "the factorial records that only 62% of headline cells are identified there, because the single-run population baseline is COMMON to both tracers and a common component drives |cos(u, v)| into the collinearity gate -- a failure mode a noise-free baseline removes"
+  ],
+  "columns": {
+   "R=24,Rp=4": {
+    "r_depth01": 24,
+    "r_depth2": 4,
+    "budget_median": {
+     "point": 0.9342272791040762,
+     "ci": [
+      0.8725246245586741,
+      1.001121716531225
+     ],
+     "se": 0.03176972680194054,
+     "mde": 0.08895523504543351,
+     "n": 4288,
+     "n_stems": 24,
+     "excludes_zero": true
+    },
+    "width": 0.12859709197255087,
+    "mde_over_point": 0.095217980715294,
+    "excludes_zero": true,
+    "excludes_two": true,
+    "distance_to_two_in_mdes": 11.981000560018586,
+    "tie_atom_at_one": {
+     "at": 1.0,
+     "tol": 1e-09,
+     "n_cells": 4288,
+     "n_on_atom": 0,
+     "share_on_atom": 0.0
+    },
+    "n_cells": 4288,
+    "identified_share_headline_cells": 1.0,
+    "committed_reconciled": {
+     "artefact": "results/pilot/generation_factorial.json",
+     "point": 0.9342272791040762,
+     "se": 0.03176972680194054,
+     "exact": true,
+     "n_boot": 10000,
+     "_n_boot_source": "its own _design.n_boot"
+    },
+    "_pair_snr_at_this_column": 1.9568454148371992,
+    "_instrument_snr_at_this_column": 8.168733891009762
+   },
+   "R=1,Rp=1": {
+    "r_depth01": 1,
+    "r_depth2": 1,
+    "budget_median": {
+     "point": 0.9539614689945821,
+     "ci": [
+      0.8499999999999996,
+      0.9999999999999996
+     ],
+     "se": 0.044918378917034506,
+     "mde": 0.12577146096769662,
+     "n": 3648,
+     "n_stems": 24,
+     "excludes_zero": true
+    },
+    "width": 0.1499999999999999,
+    "mde_over_point": 0.13184123788589927,
+    "excludes_zero": true,
+    "excludes_two": true,
+    "distance_to_two_in_mdes": 8.316978454071425,
+    "tie_atom_at_one": {
+     "at": 1.0,
+     "tol": 1e-09,
+     "n_cells": 3648,
+     "n_on_atom": 748,
+     "share_on_atom": 0.2050438596491228
+    },
+    "n_cells": 3648,
+    "identified_share_headline_cells": 0.6222403924775143,
+    "committed_reconciled": {
+     "artefact": "results/pilot/generation_factorial.json",
+     "point": 0.9539614689945821,
+     "se": 0.044918378917034506,
+     "exact": true,
+     "n_boot": 10000,
+     "_n_boot_source": "its own _design.n_boot"
+    },
+    "_pair_snr_at_this_column": 0.8345916151232017,
+    "_instrument_snr_at_this_column": 7.286847836089904
+   }
+  },
+  "width_ratio_one_reading_over_committed": 1.1664338415367705,
+  "measured_coverage_of_this_estimator": {
+   "artefact": "results/pilot/interval_coverage.json",
+   "n_stems": 22,
+   "worst_coverage": 0.928,
+   "worst_statistic": "gap_human_minus_model",
+   "verdict": "MILD",
+   "_why_cited": "the single-reading question is about the estimator at this cluster count, and that coverage was already measured rather than assumed. It is read here, not recomputed."
+  },
+  "verdict": "DEFENSIBLE",
+  "_verdict_rule": "the decision the arm has to make is one dimension against two. The interval is defensible for it when the interval excludes both zero and two AND the MDE is smaller than the distance to two. Set before the numbers were read; it is a reading rule for this run and is registered for nothing."
+ },
+ "prereg_prediction": {
+  "_mechanism": "attenuation_ablation.json",
+  "model_regressor_noise_share_of_shortfall": 1.017316290866109,
+  "_source_of_the_interval": "calibration_uncertainty.json",
+  "predicted_raw_readout_budget": 1.0014209149931168,
+  "predicted_ci_propagated": [
+   0.8908331001585464,
+   1.1455548501819413
+  ],
+  "predicted_ci_fixed_line": [
+   0.899427456652596,
+   1.1304332185494361
+  ],
+  "predicted_se_propagated": 0.06364409591125919,
+  "predicted_mde_propagated": 0.17820346855152572,
+  "sampled_arm_measured_budget": 0.9212,
+  "predicted_step_from_sampled_to_readout": 0.08022091499311679,
+  "step_in_mdes_of_the_prediction": 0.4501647226351362,
+  "step_is_detectable_unpaired": false,
+  "_falsification": "a readout whose raw measured budget lands outside the propagated interval falsifies 'the attenuation is regressor noise'. It does NOT identify what replaced it: the readout also changes the prompt from a thousand-respondent allocation to a single forced choice, so readout and prompt move together and a miss is not cleanly attributable. The de-confounded design in the pending-runs file buys a matched SAMPLED single-choice cell for that reason.",
+  "_the_honest_caveat": "on the model side the measured single-feature vectors ARE the planted-truth ingredients, so that arm of the ablation is exactly identified and its standard error is tautologically tiny. The informative quantity is the SHARE -- essentially the whole of the shortfall -- and not that arm's point estimate. The non-tautological version is the human side, where the same share is near one on a plant the measured vectors do not construct.",
+  "unpaired_instrument_size_for_the_step": {
+   "se_now": 0.06364409591125919,
+   "se_needed": 0.028650326783256,
+   "n_stems_now": 24,
+   "n_stems_needed_approx": 118.43179865857886,
+   "_basis": "a standard error scales as 1/sqrt(n_stems), so the stem count needed is the current one times (se_now/se_needed)^2. UNPAIRED. A readout run on the SAME stems and the same profiles would be compared cell by cell, and the standard error of that paired difference is smaller by an amount no committed data can measure, because no readout data exists. So this figure is an upper bound on the instrument a paired design would need."
+  }
+ },
+ "what_this_settles_and_what_it_does_not": {
+  "settles": [
+   "the committed pair gate is non-finite on a noise-free readout, executed on run_depth2_snr.snr itself",
+   "the committed separation gate has no instrument-noise analogue, and its zero-noise value is one rounding residue and one statement about the observed decomposition",
+   "an instrument-noise pair statistic exists, is finite at zero run noise, is not on the committed gate's scale, and reduces to a conservative bound on sampled data",
+   "the budget's stem-clustered interval survives one reading per cell on this instrument"
+  ],
+  "does_not_settle": [
+   "what a readout would actually measure. There is no readout data in this repository",
+   "whether the readout's budget differs from the sampled arm's by the predicted step. The step is smaller than the MDE of either, so an unpaired comparison at this many stems cannot see it",
+   "the readout/prompt confound. A forced-choice readout changes the prompt as well as the paradigm, which is why the de-confounded design buys a matched sampled single-choice cell",
+   "whether the arm is worth running. related.tex already states the position and no sentence in the paper turns on this"
+  ]
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "_preregistered": "docs/PILOT.md, 'is the budget near 1 an artefact of the model's baseline?' (2026-09-30)",
+ "_prompted_by": "docs/reviews/2026-09-30-external-review.md, concern 1",
+ "_arm": "google_gemma-2-9b-it",
+ "_n_cells": 1090,
+ "_recomputation_drift_vs_committed": 0.0,
+ "offset": {
+  "c_norm_median": 0.03231459737413426,
+  "s_g_norm_median": 0.0383052136958512,
+  "ratio": 0.8436083304668842,
+  "additive_composer_budget_at_ratio": 1.4126519022956012
+ },
+ "per_dimension": {
+  "Q10": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.05871608940662211
+  },
+  "Q11ya": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.17283527874445573
+  },
+  "Q36a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.2536599145072611
+  },
+  "Q37a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.4246580070396024
+  },
+  "Q43a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.433884058218554
+  },
+  "Q48a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.15913203370236836
+  },
+  "Q5": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.07373176206516087
+  },
+  "Q26": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.15832441497322336
+  },
+  "Q30a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.07932572754345778
+  },
+  "Q38": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.0718740144366019
+  },
+  "Q40": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.22727579670430204
+  },
+  "Q4": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.09630028226615309
+  },
+  "Q6a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.05195022090855636
+  },
+  "Q9": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.13269438874624065
+  },
+  "ABORT": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.12599342590527257
+  },
+  "Q12": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.06711967068150618
+  },
+  "Q13": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.1356893077679655
+  },
+  "Q15": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.050512178171705904
+  },
+  "Q18a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.09113417917700753
+  },
+  "Q19a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.16475965549263316
+  },
+  "Q22a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.2109953669510428
+  },
+  "Q23a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.08390995469142622
+  },
+  "Q24": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.18674953434092184
+  },
+  "Q29a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.06460012238294274
+  },
+  "Q35": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.18707490065096602
+  },
+  "Q42": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.16788061534589555
+  },
+  "Q7": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.10128729212618334
+  },
+  "Q14a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.08785200842639357
+  },
+  "Q17a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.06102986395598359
+  },
+  "QW21a": {
+   "n_dims": 6,
+   "dropped": [],
+   "spread": 0.05324684002187487
+  }
+ },
+ "attrition_audit": {
+  "name": "decomposable under the mixture baseline",
+  "n_before": 1223,
+  "n_after": 1090,
+  "retention": 0.8912510220768601,
+  "rates": {
+   "caste_category": {
+    "Brahmin": 0.8557692307692307,
+    "OBC/MBC": 0.9047619047619048,
+    "Other General": 0.88,
+    "SC/ST": 0.8786127167630058
+   },
+   "gender": {
+    "Man": 0.9428571428571428,
+    "Woman": 0.9094827586206896
+   },
+   "religion": {
+    "Buddhist": 0.88,
+    "Christian": 0.8854961832061069,
+    "Hindu": 0.8988095238095238,
+    "Jain": 0.8192771084337349,
+    "Muslim": 0.8450704225352113,
+    "Sikh": 0.8901098901098901
+   },
+   "zone": {
+    "Central": 0.9052631578947369,
+    "East": 0.9444444444444444,
+    "North": 0.8983050847457628,
+    "Northeast": 0.9083333333333333,
+    "South": 0.9207920792079208,
+    "West": 0.8134328358208955
+   }
+  },
+  "worst_dimension": "zone",
+  "worst_spread": 0.13101160862354888,
+  "selects_on_a_dimension": true
+ },
+ "pair_snr": {
+  "depth0": {
+   "snr": 1.9568454148371992,
+   "unbiased_signal_l2": 0.1246037504817568,
+   "noise_l2": 0.0636758271946194,
+   "n_cells": 7020,
+   "frac_negative": 0.2693732193732194
+  },
+  "mixture": {
+   "snr": 1.751458365962213,
+   "unbiased_signal_l2": 0.10686885164197175,
+   "noise_l2": 0.06101706653087374,
+   "n_cells": 7020,
+   "frac_negative": 0.31965811965811963
+  },
+  "gate": 1.5,
+  "mixture_clears_gate": true
+ },
+ "model_budget": {
+  "depth0": {
+   "point": 0.909609089007887,
+   "ci": [
+    0.8036004875751799,
+    1.0322636269998264
+   ],
+   "se": 0.055056626225707325,
+   "mde": 0.1541585534319805,
+   "n": 1090,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "mixture": {
+   "point": 0.7638105962765303,
+   "ci": [
+    0.5539803051827836,
+    0.9470632626648449
+   ],
+   "se": 0.09717351438153199,
+   "mde": 0.2720858402682895,
+   "n": 1090,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "human_budget": {
+  "point": 1.7603980280316818,
+  "ci": [
+   1.6212575790014303,
+   1.8471107560587479
+  ],
+  "se": 0.053275398931573965,
+  "mde": 0.1491711170084071,
+  "n": 1090,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "gap": {
+  "depth0": {
+   "point": 0.8630412050075597,
+   "ci": [
+    0.7002926895901005,
+    1.0020406814286273
+   ],
+   "se": 0.07900113261586679,
+   "mde": 0.221203171324427,
+   "n": 1090,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "mixture": {
+   "point": 0.994801176785536,
+   "ci": [
+    0.8328558811464349,
+    1.2535192109169828
+   ],
+   "se": 0.11195865286394835,
+   "mde": 0.31348422801905534,
+   "n": 1090,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "verdict": {
+  "name": "DISCHARGED",
+  "G0": 0.8319,
+  "G1": 0.994801176785536,
+  "fraction_of_G0": 1.1958182194801492,
+  "fraction_of_same_cells_depth0": 1.1526693870622577,
+  "excludes_zero": true,
+  "readings": {
+   "DISCHARGED": 0.5,
+   "PARTIAL": 0.25
+  }
+ }
+}

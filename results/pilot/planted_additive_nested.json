@@ -1,0 +1,152 @@
+{
+ "_what": "the human two-point calibration refit so that a single-feature draw shares the intersection draw's error at the weight their effective samples give, which is what the survey sample does and what the committed plant does not",
+ "_preregistered": "docs/PILOT.md, 'refitting the human plant with nested draws' (2026-10-23)",
+ "_prompted_by": "docs/reviews/2026-10-23-reviewer-answers.md, the answer to Q2",
+ "_construction": "run_planted_additive.nested_single_draw: ra = vA + w e_int + (1 - w) e_comp, which preserves the single's truth and its marginal variance and adds the covariance the committed plant sets to zero",
+ "_what_is_still_not_nested": "the POPULATION BASELINE. The human plant subtracts an un-noised population mean, which is the 'exact' variant this script inherits, and in the survey that marginal contains every cell it is subtracted from. So one nesting is closed here and one is not, and the open one runs the SAME way: more shared error means less apparent attenuation, so the refitted human figure is if anything still an overestimate of what the correction should return",
+ "_not_a_new_estimand": "only the ERROR is nested. Recomposing the single's TRUTH from the planted intersection would move what the regression estimates, so the planted coefficients would stop being the estimand. See the construction's header block",
+ "_arm": "google_gemma-2-9b-it",
+ "_reps": 25,
+ "_n_boot": 10000,
+ "_mde": 2.8,
+ "_clustering": "rule 4, unchanged: percentile interval from a bootstrap clustered on canonical question stems",
+ "_seed": 20260916,
+ "_seed_derivation": "sha256(config_seed : \"planted_additive_nested\" : leg), one stream per leg so the nested and independent legs are drawn independently of each other and neither inherits the other's state",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_artefacts_read": [
+  "configs/pilot.yaml",
+  "results/pilot/planted_additive.json",
+  "results/pilot/depth2_snr_pop24_cal.json",
+  "data/raw (the survey microdata, through run_planted_additive.human_side)"
+ ],
+ "_microdata": "the survey .sav is read for the cell distributions and effective sample sizes, and nothing respondent-level is written here",
+ "_threshold": {
+  "value": 0.030614486789509954,
+  "field": "results/depth0/verdict/differential_attenuation",
+  "_why": "the differential attenuation the paired comparison rests on, imported from the committed artefact. A move larger than this is what the pre-registration says requires the de-attenuated gap's interval to be recomputed"
+ },
+ "legs": {
+  "independent": {
+   "additive": {
+    "point": 1.7573728794034955,
+    "ci": [
+     1.7010645726823834,
+     1.8054539247324934
+    ],
+    "se": 0.027009251664954874,
+    "mde": 0.07562590466187365,
+    "n": 28485,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "truth": 2.0,
+    "bias": -0.2426271205965045,
+    "n_fits": 28485,
+    "clip_rate": 0.07686017988552739
+   },
+   "collapse": {
+    "point": 0.8673433355784363,
+    "ci": [
+     0.833574503150721,
+     0.8969895052108384
+    ],
+    "se": 0.016109316903875754,
+    "mde": 0.045106087330852106,
+    "n": 28483,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "truth": 1.0,
+    "bias": -0.13265666442156365,
+    "n_fits": 28483,
+    "clip_rate": 0.0
+   },
+   "deattenuated": {
+    "slope": 0.8900295438250592,
+    "intercept": -0.02268620824662282,
+    "measured": 1.7433489927023669,
+    "point": 1.984243346978283
+   }
+  },
+  "nested": {
+   "additive": {
+    "point": 1.887075966685974,
+    "ci": [
+     1.8604564713094647,
+     1.9109810991430485
+    ],
+    "se": 0.012651072454570476,
+    "mde": 0.03542300287279733,
+    "n": 28466,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "truth": 2.0,
+    "bias": -0.112924033314026,
+    "n_fits": 28466,
+    "clip_rate": 0.07686017988552739
+   },
+   "collapse": {
+    "point": 1.0396861845477972,
+    "ci": [
+     1.025169123510643,
+     1.0566773546621084
+    ],
+    "se": 0.00829803890074627,
+    "mde": 0.023234508922089555,
+    "n": 28530,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "truth": 1.0,
+    "bias": 0.039686184547797154,
+    "n_fits": 28530,
+    "clip_rate": 0.0
+   },
+   "deattenuated": {
+    "slope": 0.8473897821381768,
+    "intercept": 0.19229640240962032,
+    "measured": 1.7433489927023669,
+    "point": 1.83038859210581
+   }
+  }
+ },
+ "weights": {
+  "n_weights": 2446,
+  "median": 0.31460670992195283,
+  "mean": 0.3178382592188436,
+  "p5": 0.013154241998790773,
+  "p95": 0.8161957628394974,
+  "max": 1.0,
+  "share_clamped_at_one": 0.009811937857726901,
+  "share_whole_error_shared": 0.009811937857726901,
+  "n_cell_sides_skipped": 0,
+  "_what": "w is the intersection's share of a single-feature cell's EFFECTIVE sample, which is the unit every draw in this pipeline is sized in. The correlation it induces between a regressor's error and the regressand's is sqrt(w), so this distribution is the size of the whole effect",
+  "_clamped": "Kish weights differ between a cell and its subset, so the raw ratio can exceed one. There the single is the intersection at this precision and the whole error is shared"
+ },
+ "answer": {
+  "additive_anchor_moves_by": 0.12970308728247848,
+  "additive_anchor_rose": true,
+  "deattenuated_human_moves_by": -0.1538547548724729,
+  "deattenuated_human_fell": true,
+  "registered_prediction_held": true,
+  "se_combined_on_the_anchor": 0.02982531323811469,
+  "mde_on_the_anchor": 0.08351087706672113,
+  "anchor_move_detectable": true,
+  "move_exceeds_the_threshold": true,
+  "outcome": "2 -- the de-attenuated gap, its interval and its MDE are recomputed on the refitted plant",
+  "committed": {
+   "additive_anchor": 1.7534302234017292,
+   "collapse_anchor": 0.8706075335230012,
+   "deattenuated_human": 1.988580684643768,
+   "_how_to_read": "the committed figures, for reference. The paired legs above are the estimate of the nesting; the nested leg against the COMMITTED anchor would confound the nesting with the draw stream"
+  },
+  "measured_human_budget": {
+   "value": 1.7433489927023669,
+   "source": "results/pilot/depth2_snr_pop24_cal.json, matched/UNFILTERED, leave-3-out",
+   "_why_not_recomputed": "it is the real nested sample and no plant touches it. The pre-registration says any movement here is a bug in the run"
+  }
+ }
+}

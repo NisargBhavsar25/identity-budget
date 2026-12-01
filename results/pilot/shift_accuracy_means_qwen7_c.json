@@ -1,0 +1,72 @@
+{
+  "_amended": "docs/PILOT.md, second review F1, AMENDED, POST-HOC AND LABELLED (2026-11-26, night)",
+  "arm": "qwen7_c",
+  "n_cells": 1291,
+  "n_stems": 22,
+  "means": {
+    "i": {
+      "point": 0.00320785230954758,
+      "ci": [
+        -0.008277855870690883,
+        0.013678354724124988
+      ],
+      "se": 0.005606526458433367,
+      "mde": 0.015698274083613427,
+      "n": 1291,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "ii": {
+      "point": 0.0018122605697619243,
+      "ci": [
+        -0.003708952969951782,
+        0.007311616226840155
+      ],
+      "se": 0.002825385884344168,
+      "mde": 0.00791108047616367,
+      "n": 1291,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "iii": {
+      "point": 0.0053508954475595056,
+      "ci": [
+        -0.014973226216850643,
+        0.021872641977854882
+      ],
+      "se": 0.009366040913449907,
+      "mde": 0.026224914557659736,
+      "n": 1291,
+      "n_stems": 22,
+      "excludes_zero": false
+    },
+    "ii_reference": {
+      "point": -0.010266353545431619,
+      "ci": [
+        -0.01367913815418999,
+        -0.007288268990403605
+      ],
+      "se": 0.001651230691087303,
+      "mde": 0.004623445935044448,
+      "n": 1291,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "ii_reference_survey_nearer": {
+      "point": -0.0023745941849633687,
+      "ci": [
+        -0.003421240676675649,
+        -0.0015082623859097172
+      ],
+      "se": 0.0004891391905490054,
+      "mde": 0.001369589733537215,
+      "n": 1291,
+      "n_stems": 22,
+      "excludes_zero": true
+    }
+  },
+  "ii_excludes_reference": true,
+  "reading": "no closer than one of its own singles, while a correct model would be",
+  "_post_amendment_note": "The amendment's reference uses the model's choice of nearer single, but a model equal to the survey would choose the survey's own. Both are reported; the second is the one a correct model scores.",
+  "ii_excludes_reference_survey_nearer": false
+}

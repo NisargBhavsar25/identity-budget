@@ -1,0 +1,17 @@
+Researchers increasingly ask language models to answer surveys as members of
+demographic groups, especially the small intersections that real surveys
+sample poorly. We ask what a model does with two identities at once. The
+\emph{identity budget} measures it: regress how far an intersection's answers
+move from an unmarked baseline on how far each of its two features moves them
+alone, and add the coefficients, so that a model using both features fully
+scores two and one using a single feature scores one. On Indian intersections
+of religion, caste, region and gender, \ReportedModelsWord{} instruction-tuned
+models from \ReportedFamiliesWord{} families have budgets near one, while
+respondents to Pew's \emph{Religion in India} survey have about
+\HumanBudgetApprox{}; for Gemma~2 9B the gap is \GapPoint{}~\GapCI{}. Budgets
+estimated from sampled answers are biased by noise, so we calibrate each one
+against synthetic profiles with a known budget, passed through the same
+pipeline. The calibration also shows that sampling density matters: with one
+sampled answer per profile, models often copy a single-feature answer verbatim
+into the intersection, which pins that cell's budget at one. On the original
+study's US setup, Gemma~2 9B shows the same gap.

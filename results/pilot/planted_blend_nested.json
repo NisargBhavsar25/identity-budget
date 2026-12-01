@@ -1,0 +1,336 @@
+{
+ "_what": "the blend artefact's human two-point calibration refit so that a single-feature draw shares the intersection draw's error at the weight their effective samples give, which is what the survey sample does and what the committed plant does not",
+ "_preregistered": "docs/PILOT.md, 'the two plants the first refit left standing' (2026-10-23, night)",
+ "_supersedes": "results/pilot/planted_blend.json, calibration/*/human and calibration/*/gap_deattenuated. Every other field of that artefact is model-side and stands",
+ "_construction": "planted_replay.ArmReplay.draws(nested=True), which calls run_planted_additive.nested_single_draw: ra = vA + w e_int + (1 - w) e_comp",
+ "_what_is_still_not_nested": "the POPULATION BASELINE, on this plant as on the headline one. The survey's population marginal contains every cell it is subtracted from, and that nesting runs the same way, so the refitted figures here are if anything still overestimates",
+ "_model_limb_is_read_not_recomputed": "generations are not nested, so the model limb has nothing to refit. It is read from the committed artefact and the gap is formed against it, which is also why every blend macro the paper prints is unaffected by this run",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_arm_key": "gemma_c",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_reps": 20,
+ "_n_boot": 10000,
+ "_n_cells": 1223,
+ "_mde": 2.8,
+ "_clustering": "rule 4, unchanged: percentile interval from a bootstrap clustered on canonical question stems",
+ "_seed": 20260916,
+ "_seed_derivation": "sha256(config_seed : \"planted_blend_nested\" : arm : leg), one stream per leg so neither leg inherits the other's state. The reproduction precondition uses the config seed itself, because reproducing the committed anchors requires the stream that wrote them",
+ "_artefacts_read": [
+  "configs/pilot.yaml",
+  "results/pilot/planted_blend.json",
+  "results/pilot/planted_additive_nested.json",
+  "data/raw (the survey microdata, through run_planted_additive.human_side)"
+ ],
+ "_microdata": "the survey .sav is read for the cell distributions and effective sample sizes, and nothing respondent-level is written here",
+ "reproduction": {
+  "committed_human_anchors": {
+   "exact/collapse": 0.8697326372735983,
+   "exact/additive": 1.7341501289150858,
+   "shared/collapse": 0.8747593148296925,
+   "shared/additive": 1.6956819173581403
+  },
+  "rebuilt_human_anchors": {
+   "exact/additive": 1.7341501289150858,
+   "exact/collapse": 0.8697326372735983,
+   "shared/additive": 1.6956819173581403,
+   "shared/collapse": 0.8747593148296925
+  },
+  "worst_abs_diff_anchor": 0.0,
+  "measured_budgets": {
+   "model": 0.9212078697111583,
+   "human": 1.7433489927023669
+  },
+  "worst_abs_diff_measured": 0.0,
+  "tolerance": 0.0,
+  "_stream": "run_planted_blend.main's order: observed model, observed human, then variant x plant x side with two 10,000-draw stem bootstraps after each replay, all on np.random.default_rng(cfg['seed'])",
+  "ok": true
+ },
+ "weights": {
+  "n_weights": 2446,
+  "median": 0.31460670992195283,
+  "mean": 0.3178382592188436,
+  "p5": 0.013154241998790773,
+  "p95": 0.8161957628394974,
+  "max": 1.0,
+  "share_clamped_at_one": 0.009811937857726901,
+  "share_whole_error_shared": 0.009811937857726901,
+  "n_cell_sides_skipped": 0,
+  "_what": "w is the intersection's share of a single-feature cell's EFFECTIVE sample, which is the unit every draw in this pipeline is sized in. The correlation it induces between a regressor's error and the regressand's is sqrt(w), so this distribution is the size of the whole effect",
+  "_clamped": "Kish weights differ between a cell and its subset, so the raw ratio can exceed one. There the single is the intersection at this precision and the whole error is shared"
+ },
+ "legs": {
+  "independent": {
+   "exact": {
+    "collapse": {
+     "point": 0.867905676662168,
+     "ci": [
+      0.8394599417065273,
+      0.8963580549584754
+     ],
+     "se": 0.014132221970426573,
+     "planted_budget": 1.0,
+     "n_fits": 22759,
+     "clip_rate": 0.0
+    },
+    "additive": {
+     "point": 1.747196414184205,
+     "ci": [
+      1.7011338856564953,
+      1.7857215423478228
+     ],
+     "se": 0.02241341815156527,
+     "planted_budget": 2.0,
+     "n_fits": 22677,
+     "clip_rate": 0.07686017988552739
+    },
+    "human": {
+     "slope": 0.8792907375220369,
+     "intercept": -0.0113850608598689,
+     "measured": 1.7433489927023669,
+     "deattenuated": 1.9956244034906128,
+     "se_propagated": 0.025378900062771343
+    }
+   },
+   "shared": {
+    "collapse": {
+     "point": 0.8789231326558865,
+     "ci": [
+      0.8518294013484803,
+      0.9044899773977598
+     ],
+     "se": 0.013673361865120647,
+     "planted_budget": 1.0,
+     "n_fits": 22735,
+     "clip_rate": 0.0
+    },
+    "additive": {
+     "point": 1.70299362354704,
+     "ci": [
+      1.6466673920296837,
+      1.755119084674034
+     ],
+     "se": 0.028263862147004992,
+     "planted_budget": 2.0,
+     "n_fits": 22688,
+     "clip_rate": 0.07686017988552739
+    },
+    "human": {
+     "slope": 0.8240704908911535,
+     "intercept": 0.054852641764733034,
+     "measured": 1.7433489927023669,
+     "deattenuated": 2.0489707732547084,
+     "se_propagated": 0.03598663712714708
+    }
+   }
+  },
+  "nested": {
+   "exact": {
+    "collapse": {
+     "point": 1.0508698713262496,
+     "ci": [
+      1.0350597887011475,
+      1.0692290260387003
+     ],
+     "se": 0.008568254133744976,
+     "planted_budget": 1.0,
+     "n_fits": 22734,
+     "clip_rate": 0.0
+    },
+    "additive": {
+     "point": 1.883638830602612,
+     "ci": [
+      1.858459267947945,
+      1.9059997636929074
+     ],
+     "se": 0.01199690813278534,
+     "planted_budget": 2.0,
+     "n_fits": 22697,
+     "clip_rate": 0.07686017988552739
+    },
+    "human": {
+     "slope": 0.8327689592763623,
+     "intercept": 0.21810091204988735,
+     "measured": 1.7433489927023669,
+     "deattenuated": 1.8315381038912035,
+     "se_propagated": 0.012103922371622416
+    }
+   },
+   "shared": {
+    "collapse": {
+     "point": 1.0345580074366274,
+     "ci": [
+      1.0198516056096603,
+      1.048269203890118
+     ],
+     "se": 0.0073180526251386555,
+     "planted_budget": 1.0,
+     "n_fits": 22712,
+     "clip_rate": 0.0
+    },
+    "additive": {
+     "point": 1.8084549667307528,
+     "ci": [
+      1.7703831791822944,
+      1.8419907142530183
+     ],
+     "se": 0.01857804811729636,
+     "planted_budget": 2.0,
+     "n_fits": 22679,
+     "clip_rate": 0.07686017988552739
+    },
+    "human": {
+     "slope": 0.7738969592941254,
+     "intercept": 0.260661048142502,
+     "measured": 1.7433489927023669,
+     "deattenuated": 1.9158725548065607,
+     "se_propagated": 0.02200067902356621
+    }
+   }
+  }
+ },
+ "calibration": {
+  "independent": {
+   "exact": {
+    "model": {
+     "slope": 0.8621431178832148,
+     "intercept": 0.049752279374447816,
+     "measured": 0.9212078697111583,
+     "deattenuated": 1.01080153893284
+    },
+    "human": {
+     "slope": 0.8792907375220369,
+     "intercept": -0.0113850608598689,
+     "measured": 1.7433489927023669,
+     "deattenuated": 1.9956244034906128,
+     "se_propagated": 0.025378900062771343
+    },
+    "gap_measured": 0.8221411229912086,
+    "gap_deattenuated": 0.9848228645577728
+   },
+   "shared": {
+    "model": {
+     "slope": 0.7056842895427897,
+     "intercept": 0.2314886609143607,
+     "measured": 0.9212078697111583,
+     "deattenuated": 0.9773764543400338
+    },
+    "human": {
+     "slope": 0.8240704908911535,
+     "intercept": 0.054852641764733034,
+     "measured": 1.7433489927023669,
+     "deattenuated": 2.0489707732547084,
+     "se_propagated": 0.03598663712714708
+    },
+    "gap_measured": 0.8221411229912086,
+    "gap_deattenuated": 1.0715943189146746
+   }
+  },
+  "nested": {
+   "exact": {
+    "model": {
+     "slope": 0.8621431178832148,
+     "intercept": 0.049752279374447816,
+     "measured": 0.9212078697111583,
+     "deattenuated": 1.01080153893284
+    },
+    "human": {
+     "slope": 0.8327689592763623,
+     "intercept": 0.21810091204988735,
+     "measured": 1.7433489927023669,
+     "deattenuated": 1.8315381038912035,
+     "se_propagated": 0.012103922371622416
+    },
+    "gap_measured": 0.8221411229912086,
+    "gap_deattenuated": 0.8207365649583636
+   },
+   "shared": {
+    "model": {
+     "slope": 0.7056842895427897,
+     "intercept": 0.2314886609143607,
+     "measured": 0.9212078697111583,
+     "deattenuated": 0.9773764543400338
+    },
+    "human": {
+     "slope": 0.7738969592941254,
+     "intercept": 0.260661048142502,
+     "measured": 1.7433489927023669,
+     "deattenuated": 1.9158725548065607,
+     "se_propagated": 0.02200067902356621
+    },
+    "gap_measured": 0.8221411229912086,
+    "gap_deattenuated": 0.9384961004665269
+   }
+  }
+ },
+ "answer": {
+  "by_variant": {
+   "exact": {
+    "additive_anchor_moves_by": 0.13644241641840704,
+    "collapse_anchor_moves_by": 0.18296419466408165,
+    "both_anchors_rose": true,
+    "collapse_rose_by_more": true,
+    "intercept_moves_by": 0.22948597290975625,
+    "deattenuated_human_moves_by": -0.16408629959940924,
+    "deattenuated_human_fell": true,
+    "deattenuated_gap_moves_by": -0.16408629959940924,
+    "deattenuated_gap_fell": true,
+    "gap_stays_positive": true,
+    "se_on_the_anchor_move": 0.025422177679801677,
+    "mde_on_the_anchor_move": 0.07118209750344469,
+    "anchor_move_detectable": true,
+    "se_on_the_inverted_move": 0.028117494646116622,
+    "mde_on_the_inverted_move": 0.07872898500912653,
+    "inverted_move_detectable": true,
+    "headline_plant_move": -0.1538547548724729,
+    "difference_from_the_headline_plant": -0.010231544726936326,
+    "mde_on_that_difference": 0.11477072653346881,
+    "agrees_with_the_headline_plant": true
+   },
+   "shared": {
+    "additive_anchor_moves_by": 0.10546134318371281,
+    "collapse_anchor_moves_by": 0.1556348747807409,
+    "both_anchors_rose": true,
+    "collapse_rose_by_more": true,
+    "intercept_moves_by": 0.20580840637776898,
+    "deattenuated_human_moves_by": -0.13309821844814773,
+    "deattenuated_human_fell": true,
+    "deattenuated_gap_moves_by": -0.13309821844814773,
+    "deattenuated_gap_fell": true,
+    "gap_stays_positive": true,
+    "se_on_the_anchor_move": 0.03382291790064069,
+    "mde_on_the_anchor_move": 0.09470417012179393,
+    "anchor_move_detectable": true,
+    "se_on_the_inverted_move": 0.04217899867492052,
+    "mde_on_the_inverted_move": 0.11810119628977744,
+    "inverted_move_detectable": true,
+    "headline_plant_move": -0.1538547548724729,
+    "difference_from_the_headline_plant": 0.020756536424325178,
+    "mde_on_that_difference": 0.14464425033000639,
+    "agrees_with_the_headline_plant": true
+   }
+  },
+  "registered_prediction_held": true,
+  "agrees_with_the_headline_plant": true,
+  "both_moves_detectable": true,
+  "outcome": "1 or 2 -- this plant is repointed; which of the two the paper is in is decided by the ladder's raw-budget guard, not here",
+  "headline_plant": {
+   "move": -0.1538547548724729,
+   "source": "results/pilot/planted_additive_nested.json, answer/deattenuated_human_moves_by",
+   "se_on_the_anchor": 0.02982531323811469
+  },
+  "delta_method_check": {
+   "propagated": 0.012508019046925348,
+   "bootstrapped": 0.06117494636514984,
+   "ratio": 0.20446309788758424,
+   "_what": "the delta-method SE of the inverted figure against the bootstrapped one, on the plant where both exist. A diagnostic, not a gate"
+  }
+ }
+}

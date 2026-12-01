@@ -1,0 +1,331 @@
+{
+ "_preregistered": "docs/PILOT.md, 'grounds for preferring one estimator that do not depend on its answer' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answer 2; Phase B items 6 and 7",
+ "_arm": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+ "_arm_label": "Mistral B instruct+base",
+ "_item_basis": "UNFILTERED",
+ "_run_basis": {
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  }
+ },
+ "_already_elsewhere": "bias and spread of the split under three plants are in estimator_2x2*.json; the planted bias of the lambda family is in stacked_diagnostics*.json. Neither is recomputed here",
+ "_n_stems": 24,
+ "_n_pairs": 91,
+ "item6_held_out_prediction": {
+  "scores": {
+   "stacked": {
+    "median_score": 0.002301751704790806,
+    "mean_score": 0.0029853080026849975,
+    "across_split_ci": [
+     -0.0002788179170063424,
+     0.009264801088219716
+    ],
+    "n_splits": 200
+   },
+   "per_cell": {
+    "median_score": 0.0005455344256150476,
+    "mean_score": 0.0006756309369888819,
+    "across_split_ci": [
+     -0.0006805836773474483,
+     0.0025844699681196407
+    ],
+    "n_splits": 200
+   },
+   "ols": {
+    "median_score": 0.0006810656150493919,
+    "mean_score": 0.0006949206640601348,
+    "across_split_ci": [
+     -0.0006369520535071545,
+     0.0022919346482945936
+    ],
+    "n_splits": 200
+   },
+   "additive_reference": {
+    "median_score": -0.00028476641465607433,
+    "mean_score": -0.00047345715069664125,
+    "across_split_ci": [
+     -0.0026245877017976533,
+     0.0013794202338897523
+    ],
+    "n_splits": 200
+   },
+   "collapse_reference": {
+    "median_score": -0.00012815890151515177,
+    "mean_score": -6.316429154179057e-05,
+    "across_split_ci": [
+     -0.0011667818216765872,
+     0.0016833193181818185
+    ],
+    "n_splits": 200
+   },
+   "zero_null": {
+    "median_score": 0.006184926239295119,
+    "mean_score": 0.0065096066458743395,
+    "across_split_ci": [
+     0.002938717063707734,
+     0.010413537361385597
+    ],
+    "n_splits": 200
+   }
+  },
+  "paired": {
+   "stacked_minus_per_cell": {
+    "point": 0.0017409982490740787,
+    "ci": [
+     0.0003547351256345505,
+     0.004048142870202668
+    ],
+    "se": 0.0009376961312153261,
+    "excludes_zero": true,
+    "a_better": false,
+    "n_boot": 2000
+   },
+   "stacked_minus_ols": {
+    "point": 0.0017128206090242957,
+    "ci": [
+     0.0004388724957446443,
+     0.0037198686795836856
+    ],
+    "se": 0.0008658381433484929,
+    "excludes_zero": true,
+    "a_better": false,
+    "n_boot": 2000
+   },
+   "per_cell_minus_ols": {
+    "point": -2.817764004978303e-05,
+    "ci": [
+     -0.00029440585415278775,
+     0.00029431280799516575
+    ],
+    "se": 0.0001515035355766623,
+    "excludes_zero": false,
+    "a_better": true,
+    "n_boot": 2000
+   },
+   "stacked_minus_zero_null": {
+    "point": -0.003833614685662596,
+    "ci": [
+     -0.007148021297483005,
+     -0.0015594986430711457
+    ],
+    "se": 0.0014596909759686293,
+    "excludes_zero": true,
+    "a_better": true,
+    "n_boot": 2000
+   },
+   "per_cell_minus_zero_null": {
+    "point": -0.005574612934736675,
+    "ci": [
+     -0.009454113618511504,
+     -0.0029715549139867127
+    ],
+    "se": 0.0016934403441396008,
+    "excludes_zero": true,
+    "a_better": true,
+    "n_boot": 2000
+   }
+  },
+  "ranking": [
+   "additive_reference",
+   "collapse_reference",
+   "per_cell",
+   "ols",
+   "stacked",
+   "zero_null"
+  ],
+  "zero_null_minus_best": {
+   "point": 0.00655496051136365,
+   "ci": [
+    0.0033307535773152677,
+    0.011764438538269912
+   ],
+   "se": 0.0022278953044565213,
+   "excludes_zero": true,
+   "a_better": false,
+   "n_boot": 2000
+  },
+  "verdict": "PER-CELL PREFERRED",
+  "_score": "||t - a*u - b*v||^2 minus C(a,b), the noise the shared baseline and the estimated regressors contribute. Lower is better",
+  "_per_cell_predictor": "median (alpha, beta) over the training half's cells for that group pair -- a declared construction, favourable to the per-cell estimator",
+  "_verdict_is_one_arm": "the pre-registered verdict needs every arm; this field is this arm's reading and the write-up combines them"
+ },
+ "item7_coverage": {
+  "by_plant": {
+   "collapse": {
+    "stacked_folded": {
+     "coverage_of_planted_truth": 0.84,
+     "n_reps": 100,
+     "mc_se": 0.036660605559646724,
+     "target": 1.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 1.0399956936110957,
+     "coverage_of_own_expectation": 1.0,
+     "own_mc_se": 1e-07,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    },
+    "stacked_signed": {
+     "coverage_of_planted_truth": 0.91,
+     "n_reps": 100,
+     "mc_se": 0.028618176042508364,
+     "target": 1.0,
+     "calibrated": true,
+     "indeterminate": true,
+     "estimator_expectation": 1.0396955629714826,
+     "coverage_of_own_expectation": 1.0,
+     "own_mc_se": 1e-07,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    },
+    "per_cell_folded": {
+     "coverage_of_planted_truth": 0.02,
+     "n_reps": 100,
+     "mc_se": 0.014,
+     "target": 1.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.9009455031550544,
+     "coverage_of_own_expectation": 0.98,
+     "own_mc_se": 0.014000000000000005,
+     "own_calibrated": true,
+     "own_indeterminate": true
+    },
+    "per_cell_signed": {
+     "coverage_of_planted_truth": 0.0,
+     "n_reps": 100,
+     "mc_se": 1e-07,
+     "target": 1.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.7229836521512132,
+     "coverage_of_own_expectation": 1.0,
+     "own_mc_se": 1e-07,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    }
+   },
+   "blend": {
+    "stacked_folded": {
+     "coverage_of_planted_truth": 0.0,
+     "n_reps": 100,
+     "mc_se": 1e-07,
+     "target": 0.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.1913357815517245,
+     "coverage_of_own_expectation": 0.28,
+     "own_mc_se": 0.0448998886412873,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    },
+    "stacked_signed": {
+     "coverage_of_planted_truth": 0.88,
+     "n_reps": 100,
+     "mc_se": 0.03249615361854384,
+     "target": 0.0,
+     "calibrated": false,
+     "indeterminate": true,
+     "estimator_expectation": 0.03753664847331656,
+     "coverage_of_own_expectation": 1.0,
+     "own_mc_se": 1e-07,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    },
+    "per_cell_folded": {
+     "coverage_of_planted_truth": 0.0,
+     "n_reps": 100,
+     "mc_se": 1e-07,
+     "target": 0.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.5455453887091409,
+     "coverage_of_own_expectation": 0.99,
+     "own_mc_se": 0.009949874371066205,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    },
+    "per_cell_signed": {
+     "coverage_of_planted_truth": 0.82,
+     "n_reps": 100,
+     "mc_se": 0.0384187454245971,
+     "target": 0.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.02947031624801083,
+     "coverage_of_own_expectation": 0.96,
+     "own_mc_se": 0.019595917942265433,
+     "own_calibrated": true,
+     "own_indeterminate": false
+    }
+   },
+   "item_varying_coin": {
+    "stacked_folded": {
+     "coverage_of_planted_truth": 0.0,
+     "n_reps": 100,
+     "mc_se": 1e-07,
+     "target": 1.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.4574664769579574,
+     "coverage_of_own_expectation": 0.96,
+     "own_mc_se": 0.019595917942265433,
+     "own_calibrated": true,
+     "own_indeterminate": false
+    },
+    "stacked_signed": {
+     "coverage_of_planted_truth": 1.0,
+     "n_reps": 100,
+     "mc_se": 1e-07,
+     "target": 0.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": -0.05442908132197863,
+     "coverage_of_own_expectation": 1.0,
+     "own_mc_se": 1e-07,
+     "own_calibrated": false,
+     "own_indeterminate": false
+    },
+    "per_cell_folded": {
+     "coverage_of_planted_truth": 0.0,
+     "n_reps": 100,
+     "mc_se": 1e-07,
+     "target": 1.0,
+     "calibrated": false,
+     "indeterminate": false,
+     "estimator_expectation": 0.8805815740507836,
+     "coverage_of_own_expectation": 0.92,
+     "own_mc_se": 0.027129319932501065,
+     "own_calibrated": true,
+     "own_indeterminate": true
+    },
+    "per_cell_signed": {
+     "coverage_of_planted_truth": 0.97,
+     "n_reps": 100,
+     "mc_se": 0.017058722109231986,
+     "target": 0.0,
+     "calibrated": true,
+     "indeterminate": true,
+     "estimator_expectation": 0.014436498375025406,
+     "coverage_of_own_expectation": 0.97,
+     "own_mc_se": 0.017058722109231986,
+     "own_calibrated": true,
+     "own_indeterminate": true
+    }
+   }
+  },
+  "band": [
+   0.9,
+   0.98
+  ],
+  "_reps": 100,
+  "_inner_boot": 200,
+  "_band_is_wide_on_purpose": "100 replications give a Monte Carlo SE of about 2.2 points at nominal 0.95 and the inner bootstrap adds its own, so a figure whose band membership turns on less than one SE is flagged indeterminate",
+  "_signed_truth": "for the collapse and blend plants the planted alpha is always the first feature, so the signed truth is the planted difference; for the item-varying plant the kept feature is a coin per cell, so it is zero",
+  "_pre_registered_target_was_wrong": "The pre-registration set the coverage target to the PLANTED |alpha - beta|. That is the wrong target for an UNCALIBRATED statistic and it was wrong before the run rather than inconvenient after it: every statistic here is biased by construction -- the per-cell folded statistic returns about 0.61 at a planted zero, which is why the whole method de-attenuates against plants -- so an interval around a biased point misses a planted truth essentially always or never, and what the figure measures is bias. Bias is already measured in estimator_2x2*.json. coverage_of_planted_truth is reported as pre-registered and reads 0 or 1; coverage_of_own_expectation is the quantity the pre-registration meant to ask about, which is whether a bootstrap interval covers the value the estimator actually estimates. That is the question diagnostic 3's anomaly raised, and it is what the CALIBRATED band is applied to",
+  "_verdicts_use_own_expectation": true
+ }
+}

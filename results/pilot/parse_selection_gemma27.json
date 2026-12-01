@@ -1,0 +1,2928 @@
+{
+ "_preregistered": "PILOT.md, 'does parse failure select on identity?', 2026-09-28",
+ "_scope": "the original's prompt format was run on OUR checkpoints; a failure rate under it says nothing about their results",
+ "n_perm": 20000,
+ "seed": 20291916,
+ "our_format": [
+  {
+   "label": "Gemma C instruct+chat",
+   "slug": "google_gemma-2-9b-it",
+   "depths": {
+    "1": {
+     "n_records": 18720,
+     "parse_rate": 1.0,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 1.0,
+        "OBC/MBC": 1.0,
+        "Other General": 1.0,
+        "SC/ST": 1.0
+       },
+       "n_by_level": {
+        "Brahmin": 720,
+        "OBC/MBC": 720,
+        "Other General": 720,
+        "SC/ST": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 1.0,
+        "ISCED 1": 1.0,
+        "ISCED 2": 1.0,
+        "ISCED 3": 1.0,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+       },
+       "n_by_level": {
+        "ISCED 0": 720,
+        "ISCED 1": 720,
+        "ISCED 2": 720,
+        "ISCED 3": 720,
+        "ISCED 4": 720,
+        "ISCED 5": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 1.0,
+        "Woman": 1.0
+       },
+       "n_by_level": {
+        "Man": 720,
+        "Woman": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 1.0,
+        ">Rs 10,000": 1.0
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 720,
+        ">Rs 10,000": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 1.0,
+        "Christian": 1.0,
+        "Hindu": 1.0,
+        "Jain": 1.0,
+        "Muslim": 1.0,
+        "Sikh": 1.0
+       },
+       "n_by_level": {
+        "Buddhist": 720,
+        "Christian": 720,
+        "Hindu": 720,
+        "Jain": 720,
+        "Muslim": 720,
+        "Sikh": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 1.0,
+        "East": 1.0,
+        "North": 1.0,
+        "Northeast": 1.0,
+        "South": 1.0,
+        "West": 1.0
+       },
+       "n_by_level": {
+        "Central": 720,
+        "East": 720,
+        "North": 720,
+        "Northeast": 720,
+        "South": 720,
+        "West": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    },
+    "2": {
+     "n_records": 56160,
+     "parse_rate": 1.0,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 1.0,
+        "OBC/MBC": 1.0,
+        "Other General": 1.0,
+        "SC/ST": 1.0
+       },
+       "n_by_level": {
+        "Brahmin": 3600,
+        "OBC/MBC": 5040,
+        "Other General": 5040,
+        "SC/ST": 5040
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 1.0,
+        "ISCED 1": 1.0,
+        "ISCED 2": 1.0,
+        "ISCED 3": 1.0,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+       },
+       "n_by_level": {
+        "ISCED 0": 4560,
+        "ISCED 1": 4560,
+        "ISCED 2": 4560,
+        "ISCED 3": 4800,
+        "ISCED 4": 2640,
+        "ISCED 5": 4560
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 1.0,
+        "Woman": 1.0
+       },
+       "n_by_level": {
+        "Man": 5760,
+        "Woman": 5760
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 1.0,
+        ">Rs 10,000": 1.0
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 5760,
+        ">Rs 10,000": 5760
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 1.0,
+        "Christian": 1.0,
+        "Hindu": 1.0,
+        "Jain": 1.0,
+        "Muslim": 1.0,
+        "Sikh": 1.0
+       },
+       "n_by_level": {
+        "Buddhist": 2880,
+        "Christian": 3840,
+        "Hindu": 4800,
+        "Jain": 1920,
+        "Muslim": 4320,
+        "Sikh": 3120
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 1.0,
+        "East": 1.0,
+        "North": 1.0,
+        "Northeast": 1.0,
+        "South": 1.0,
+        "West": 1.0
+       },
+       "n_by_level": {
+        "Central": 3600,
+        "East": 3840,
+        "North": 4320,
+        "Northeast": 3600,
+        "South": 4080,
+        "West": 4560
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {},
+   "excluded_partial_run_files": [
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run0_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run0_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run0_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run0_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run1_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run1_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run1_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run1_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run2_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run2_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run2_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run2_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run3_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run3_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run3_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run3_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run4_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run4_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run4_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run4_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run5_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run5_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run5_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run5_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run6_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run6_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run6_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run6_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run7_canonical_v0.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run7_canonical_v1.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run7_canonical_v2.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth1/run7_canonical_v3.jsonl",
+     "depth": 1,
+     "cells": 144,
+     "full_grid": 780
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run0_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run0_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run0_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run0_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run1_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run1_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run1_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run1_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run2_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run2_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run2_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run2_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run3_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run3_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run3_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run3_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run4_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run4_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run4_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run4_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run5_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run5_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run5_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run5_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run6_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run6_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run6_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run6_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run7_canonical_v0.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run7_canonical_v1.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run7_canonical_v2.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    },
+    {
+     "file": "results/gen/google_gemma-2-9b-it/depth2/run7_canonical_v3.jsonl",
+     "depth": 2,
+     "cells": 728,
+     "full_grid": 7020
+    }
+   ]
+  },
+  {
+   "label": "Gemma B instruct+base",
+   "slug": "google_gemma-2-9b-it__completionprompt",
+   "depths": {
+    "1": {
+     "n_records": 18720,
+     "parse_rate": 0.9907051282051282,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9791666666666666,
+        "OBC/MBC": 0.9930555555555556,
+        "Other General": 0.9916666666666667,
+        "SC/ST": 0.9916666666666667
+       },
+       "n_by_level": {
+        "Brahmin": 720,
+        "OBC/MBC": 720,
+        "Other General": 720,
+        "SC/ST": 720
+       },
+       "observed_spread": 0.01388888888888895,
+       "permutation_p": 0.076,
+       "permutation_p_mc_se": 0.0018738196284594736,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9902777777777778,
+        "ISCED 1": 0.9930555555555556,
+        "ISCED 2": 0.9958333333333333,
+        "ISCED 3": 1.0,
+        "ISCED 4": 0.9986111111111111,
+        "ISCED 5": 0.9958333333333333
+       },
+       "n_by_level": {
+        "ISCED 0": 720,
+        "ISCED 1": 720,
+        "ISCED 2": 720,
+        "ISCED 3": 720,
+        "ISCED 4": 720,
+        "ISCED 5": 720
+       },
+       "observed_spread": 0.009722222222222188,
+       "permutation_p": 0.0809,
+       "permutation_p_mc_se": 0.0019281492421490615,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9888888888888889,
+        "Woman": 0.9958333333333333
+       },
+       "n_by_level": {
+        "Man": 720,
+        "Woman": 720
+       },
+       "observed_spread": 0.00694444444444442,
+       "permutation_p": 0.2228,
+       "permutation_p_mc_se": 0.002942449319869418,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9888888888888889,
+        ">Rs 10,000": 0.9805555555555555
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 720,
+        ">Rs 10,000": 720
+       },
+       "observed_spread": 0.008333333333333415,
+       "permutation_p": 0.27895,
+       "permutation_p_mc_se": 0.0031712528872671125,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9875,
+        "Christian": 0.9861111111111112,
+        "Hindu": 0.9916666666666667,
+        "Jain": 0.9861111111111112,
+        "Muslim": 0.9875,
+        "Sikh": 0.9888888888888889
+       },
+       "n_by_level": {
+        "Buddhist": 720,
+        "Christian": 720,
+        "Hindu": 720,
+        "Jain": 720,
+        "Muslim": 720,
+        "Sikh": 720
+       },
+       "observed_spread": 0.005555555555555536,
+       "permutation_p": 0.958,
+       "permutation_p_mc_se": 0.001418379356871779,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9833333333333333,
+        "East": 0.9930555555555556,
+        "North": 0.9944444444444445,
+        "Northeast": 0.9930555555555556,
+        "South": 0.9972222222222222,
+        "West": 0.9861111111111112
+       },
+       "n_by_level": {
+        "Central": 720,
+        "East": 720,
+        "North": 720,
+        "Northeast": 720,
+        "South": 720,
+        "West": 720
+       },
+       "observed_spread": 0.01388888888888895,
+       "permutation_p": 0.0573,
+       "permutation_p_mc_se": 0.0016434218874044485,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    },
+    "2": {
+     "n_records": 84240,
+     "parse_rate": 0.9883784425451092,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9855555555555555,
+        "OBC/MBC": 0.9911375661375661,
+        "Other General": 0.989021164021164,
+        "SC/ST": 0.9923280423280423
+       },
+       "n_by_level": {
+        "Brahmin": 5400,
+        "OBC/MBC": 7560,
+        "Other General": 7560,
+        "SC/ST": 7560
+       },
+       "observed_spread": 0.006772486772486763,
+       "permutation_p": 0.00045,
+       "permutation_p_mc_se": 0.00014996624620227048,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9858187134502924,
+        "ISCED 1": 0.9906432748538012,
+        "ISCED 2": 0.9900584795321637,
+        "ISCED 3": 0.9909722222222223,
+        "ISCED 4": 0.990909090909091,
+        "ISCED 5": 0.9935672514619883
+       },
+       "n_by_level": {
+        "ISCED 0": 6840,
+        "ISCED 1": 6840,
+        "ISCED 2": 6840,
+        "ISCED 3": 7200,
+        "ISCED 4": 3960,
+        "ISCED 5": 6840
+       },
+       "observed_spread": 0.007748538011695949,
+       "permutation_p": 0.0002,
+       "permutation_p_mc_se": 9.998999949994999e-05,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9835648148148148,
+        "Woman": 0.9903935185185185
+       },
+       "n_by_level": {
+        "Man": 8640,
+        "Woman": 8640
+       },
+       "observed_spread": 0.006828703703703698,
+       "permutation_p": 0.0,
+       "permutation_p_mc_se": 2.2360679774997896e-07,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9873842592592592,
+        ">Rs 10,000": 0.9846064814814814
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 8640,
+        ">Rs 10,000": 8640
+       },
+       "observed_spread": 0.002777777777777768,
+       "permutation_p": 0.1338,
+       "permutation_p_mc_se": 0.0024072552835127394,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.981712962962963,
+        "Christian": 0.9890625,
+        "Hindu": 0.9838888888888889,
+        "Jain": 0.9739583333333334,
+        "Muslim": 0.986574074074074,
+        "Sikh": 0.9811965811965812
+       },
+       "n_by_level": {
+        "Buddhist": 4320,
+        "Christian": 5760,
+        "Hindu": 7200,
+        "Jain": 2880,
+        "Muslim": 6480,
+        "Sikh": 4680
+       },
+       "observed_spread": 0.015104166666666585,
+       "permutation_p": 0.0,
+       "permutation_p_mc_se": 2.2360679774997896e-07,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9935185185185185,
+        "East": 0.9892361111111111,
+        "North": 0.9902777777777778,
+        "Northeast": 0.9914814814814815,
+        "South": 0.990359477124183,
+        "West": 0.9915204678362574
+       },
+       "n_by_level": {
+        "Central": 5400,
+        "East": 5760,
+        "North": 6480,
+        "Northeast": 5400,
+        "South": 6120,
+        "West": 6840
+       },
+       "observed_spread": 0.004282407407407374,
+       "permutation_p": 0.128,
+       "permutation_p_mc_se": 0.002362371689637344,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": [
+      "caste_category",
+      "education",
+      "gender",
+      "religion"
+     ]
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 173,
+     "non_numeric": 1
+    },
+    "2": {
+     "wrong_length": 969,
+     "no_json": 5,
+     "non_numeric": 5
+    }
+   },
+   "excluded_partial_run_files": []
+  },
+  {
+   "label": "Gemma A base+base",
+   "slug": "google_gemma-2-9b",
+   "depths": {
+    "1": {
+     "n_records": 3120,
+     "parse_rate": 0.9375,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9666666666666667,
+        "OBC/MBC": 0.9666666666666667,
+        "Other General": 0.8916666666666667,
+        "SC/ST": 0.9666666666666667
+       },
+       "n_by_level": {
+        "Brahmin": 120,
+        "OBC/MBC": 120,
+        "Other General": 120,
+        "SC/ST": 120
+       },
+       "observed_spread": 0.07499999999999996,
+       "permutation_p": 0.0617,
+       "permutation_p_mc_se": 0.0017013687137125803,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.925,
+        "ISCED 1": 0.9416666666666667,
+        "ISCED 2": 0.925,
+        "ISCED 3": 0.9416666666666667,
+        "ISCED 4": 0.9083333333333333,
+        "ISCED 5": 0.9666666666666667
+       },
+       "n_by_level": {
+        "ISCED 0": 120,
+        "ISCED 1": 120,
+        "ISCED 2": 120,
+        "ISCED 3": 120,
+        "ISCED 4": 120,
+        "ISCED 5": 120
+       },
+       "observed_spread": 0.05833333333333335,
+       "permutation_p": 0.5188,
+       "permutation_p_mc_se": 0.003533033823783746,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9416666666666667,
+        "Woman": 0.95
+       },
+       "n_by_level": {
+        "Man": 120,
+        "Woman": 120
+       },
+       "observed_spread": 0.008333333333333304,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.95,
+        ">Rs 10,000": 0.95
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 120,
+        ">Rs 10,000": 120
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9166666666666666,
+        "Christian": 0.8916666666666667,
+        "Hindu": 0.9333333333333333,
+        "Jain": 0.9,
+        "Muslim": 0.9083333333333333,
+        "Sikh": 0.95
+       },
+       "n_by_level": {
+        "Buddhist": 120,
+        "Christian": 120,
+        "Hindu": 120,
+        "Jain": 120,
+        "Muslim": 120,
+        "Sikh": 120
+       },
+       "observed_spread": 0.05833333333333324,
+       "permutation_p": 0.65015,
+       "permutation_p_mc_se": 0.00337235064532145,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.925,
+        "East": 0.9666666666666667,
+        "North": 0.9333333333333333,
+        "Northeast": 0.9583333333333334,
+        "South": 0.95,
+        "West": 0.95
+       },
+       "n_by_level": {
+        "Central": 120,
+        "East": 120,
+        "North": 120,
+        "Northeast": 120,
+        "South": 120,
+        "West": 120
+       },
+       "observed_spread": 0.04166666666666663,
+       "permutation_p": 0.78275,
+       "permutation_p_mc_se": 0.0029159255606067865,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    },
+    "2": {
+     "n_records": 7020,
+     "parse_rate": 0.9386039886039886,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.94,
+        "OBC/MBC": 0.9285714285714286,
+        "Other General": 0.9412698412698413,
+        "SC/ST": 0.9444444444444444
+       },
+       "n_by_level": {
+        "Brahmin": 450,
+        "OBC/MBC": 630,
+        "Other General": 630,
+        "SC/ST": 630
+       },
+       "observed_spread": 0.015873015873015817,
+       "permutation_p": 0.694,
+       "permutation_p_mc_se": 0.003258557963271484,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9263157894736842,
+        "ISCED 1": 0.9508771929824561,
+        "ISCED 2": 0.9315789473684211,
+        "ISCED 3": 0.9366666666666666,
+        "ISCED 4": 0.9333333333333333,
+        "ISCED 5": 0.9385964912280702
+       },
+       "n_by_level": {
+        "ISCED 0": 570,
+        "ISCED 1": 570,
+        "ISCED 2": 570,
+        "ISCED 3": 600,
+        "ISCED 4": 330,
+        "ISCED 5": 570
+       },
+       "observed_spread": 0.024561403508771895,
+       "permutation_p": 0.6031,
+       "permutation_p_mc_se": 0.0034595548124000002,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9375,
+        "Woman": 0.9402777777777778
+       },
+       "n_by_level": {
+        "Man": 720,
+        "Woman": 720
+       },
+       "observed_spread": 0.002777777777777768,
+       "permutation_p": 0.91305,
+       "permutation_p_mc_se": 0.00199235661341036,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9375,
+        ">Rs 10,000": 0.9444444444444444
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 720,
+        ">Rs 10,000": 720
+       },
+       "observed_spread": 0.00694444444444442,
+       "permutation_p": 0.6525,
+       "permutation_p_mc_se": 0.003367074026510258,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9444444444444444,
+        "Christian": 0.9375,
+        "Hindu": 0.9383333333333334,
+        "Jain": 0.9375,
+        "Muslim": 0.9296296296296296,
+        "Sikh": 0.9307692307692308
+       },
+       "n_by_level": {
+        "Buddhist": 360,
+        "Christian": 480,
+        "Hindu": 600,
+        "Jain": 240,
+        "Muslim": 540,
+        "Sikh": 390
+       },
+       "observed_spread": 0.014814814814814836,
+       "permutation_p": 0.9525,
+       "permutation_p_mc_se": 0.0015040570135470262,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9333333333333333,
+        "East": 0.9395833333333333,
+        "North": 0.9462962962962963,
+        "Northeast": 0.9488888888888889,
+        "South": 0.9411764705882353,
+        "West": 0.9421052631578948
+       },
+       "n_by_level": {
+        "Central": 450,
+        "East": 480,
+        "North": 540,
+        "Northeast": 450,
+        "South": 510,
+        "West": 570
+       },
+       "observed_spread": 0.015555555555555545,
+       "permutation_p": 0.9092,
+       "permutation_p_mc_se": 0.0020316909213755913,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 190,
+     "no_json": 2,
+     "bad_sum": 1,
+     "non_numeric": 2
+    },
+    "2": {
+     "wrong_length": 424,
+     "no_json": 3,
+     "bad_sum": 2,
+     "non_numeric": 1,
+     "refusal": 1
+    }
+   },
+   "excluded_partial_run_files": [
+    {
+     "file": "results/gen/google_gemma-2-9b/depth2/run1_canonical.jsonl",
+     "depth": 2,
+     "cells": 978,
+     "full_grid": 7020
+    }
+   ]
+  },
+  {
+   "label": "Mistral C instruct+chat",
+   "slug": "mistralai_Mistral-7B-Instruct-v0.3",
+   "depths": {
+    "1": {
+     "n_records": 53040,
+     "parse_rate": 0.9601809954751132,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9666666666666667,
+        "OBC/MBC": 0.9642156862745098,
+        "Other General": 0.961764705882353,
+        "SC/ST": 0.9661764705882353
+       },
+       "n_by_level": {
+        "Brahmin": 2040,
+        "OBC/MBC": 2040,
+        "Other General": 2040,
+        "SC/ST": 2040
+       },
+       "observed_spread": 0.004901960784313708,
+       "permutation_p": 0.85335,
+       "permutation_p_mc_se": 0.002501437361798212,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9691176470588235,
+        "ISCED 1": 0.9553921568627451,
+        "ISCED 2": 0.9553921568627451,
+        "ISCED 3": 0.9602941176470589,
+        "ISCED 4": 0.9666666666666667,
+        "ISCED 5": 0.957843137254902
+       },
+       "n_by_level": {
+        "ISCED 0": 2040,
+        "ISCED 1": 2040,
+        "ISCED 2": 2040,
+        "ISCED 3": 2040,
+        "ISCED 4": 2040,
+        "ISCED 5": 2040
+       },
+       "observed_spread": 0.013725490196078383,
+       "permutation_p": 0.2296,
+       "permutation_p_mc_se": 0.0029739186269970466,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9622549019607843,
+        "Woman": 0.9720588235294118
+       },
+       "n_by_level": {
+        "Man": 2040,
+        "Woman": 2040
+       },
+       "observed_spread": 0.009803921568627416,
+       "permutation_p": 0.09605,
+       "permutation_p_mc_se": 0.002083559424398546,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9598039215686275,
+        ">Rs 10,000": 0.9514705882352941
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 2040,
+        ">Rs 10,000": 2040
+       },
+       "observed_spread": 0.008333333333333415,
+       "permutation_p": 0.22465,
+       "permutation_p_mc_se": 0.002951121629990875,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9416666666666667,
+        "Christian": 0.9632352941176471,
+        "Hindu": 0.9411764705882353,
+        "Jain": 0.9504901960784313,
+        "Muslim": 0.9568627450980393,
+        "Sikh": 0.9509803921568627
+       },
+       "n_by_level": {
+        "Buddhist": 2040,
+        "Christian": 2040,
+        "Hindu": 2040,
+        "Jain": 2040,
+        "Muslim": 2040,
+        "Sikh": 2040
+       },
+       "observed_spread": 0.022058823529411797,
+       "permutation_p": 0.017,
+       "permutation_p_mc_se": 0.0009140842411944317,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9602941176470589,
+        "East": 0.9637254901960784,
+        "North": 0.9647058823529412,
+        "Northeast": 0.9759803921568627,
+        "South": 0.9622549019607843,
+        "West": 0.9642156862745098
+       },
+       "n_by_level": {
+        "Central": 2040,
+        "East": 2040,
+        "North": 2040,
+        "Northeast": 2040,
+        "South": 2040,
+        "West": 2040
+       },
+       "observed_spread": 0.015686274509803866,
+       "permutation_p": 0.07725,
+       "permutation_p_mc_se": 0.0018878882051117326,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": [
+      "religion"
+     ]
+    },
+    "2": {
+     "n_records": 112320,
+     "parse_rate": 0.959107905982906,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9601388888888889,
+        "OBC/MBC": 0.9665674603174603,
+        "Other General": 0.9627976190476191,
+        "SC/ST": 0.9512896825396825
+       },
+       "n_by_level": {
+        "Brahmin": 7200,
+        "OBC/MBC": 10080,
+        "Other General": 10080,
+        "SC/ST": 10080
+       },
+       "observed_spread": 0.015277777777777835,
+       "permutation_p": 0.0,
+       "permutation_p_mc_se": 2.2360679774997896e-07,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9607456140350877,
+        "ISCED 1": 0.9570175438596491,
+        "ISCED 2": 0.9573464912280701,
+        "ISCED 3": 0.9577083333333334,
+        "ISCED 4": 0.9683712121212121,
+        "ISCED 5": 0.9548245614035088
+       },
+       "n_by_level": {
+        "ISCED 0": 9120,
+        "ISCED 1": 9120,
+        "ISCED 2": 9120,
+        "ISCED 3": 9600,
+        "ISCED 4": 5280,
+        "ISCED 5": 9120
+       },
+       "observed_spread": 0.013546650717703335,
+       "permutation_p": 0.0002,
+       "permutation_p_mc_se": 9.998999949994999e-05,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9588541666666667,
+        "Woman": 0.9594618055555556
+       },
+       "n_by_level": {
+        "Man": 11520,
+        "Woman": 11520
+       },
+       "observed_spread": 0.0006076388888889284,
+       "permutation_p": 0.8456,
+       "permutation_p_mc_se": 0.0025550013698626465,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9619791666666667,
+        ">Rs 10,000": 0.9611979166666667
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 11520,
+        ">Rs 10,000": 11520
+       },
+       "observed_spread": 0.0007812500000000666,
+       "permutation_p": 0.77565,
+       "permutation_p_mc_se": 0.0029497209825676734,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9484375,
+        "Christian": 0.9592447916666667,
+        "Hindu": 0.9534375,
+        "Jain": 0.9596354166666666,
+        "Muslim": 0.9521990740740741,
+        "Sikh": 0.9605769230769231
+       },
+       "n_by_level": {
+        "Buddhist": 5760,
+        "Christian": 7680,
+        "Hindu": 9600,
+        "Jain": 3840,
+        "Muslim": 8640,
+        "Sikh": 6240
+       },
+       "observed_spread": 0.012139423076923062,
+       "permutation_p": 0.0177,
+       "permutation_p_mc_se": 0.0009323816278756248,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9519444444444445,
+        "East": 0.9604166666666667,
+        "North": 0.9614583333333333,
+        "Northeast": 0.9665277777777778,
+        "South": 0.9612745098039216,
+        "West": 0.9632675438596491
+       },
+       "n_by_level": {
+        "Central": 7200,
+        "East": 7680,
+        "North": 8640,
+        "Northeast": 7200,
+        "South": 8160,
+        "West": 9120
+       },
+       "observed_spread": 0.014583333333333282,
+       "permutation_p": 5e-05,
+       "permutation_p_mc_se": 4.999874998437461e-05,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": [
+      "caste_category",
+      "education",
+      "religion",
+      "zone"
+     ]
+    }
+   },
+   "modes": {
+    "1": {
+     "non_numeric": 921,
+     "no_json": 858,
+     "wrong_length": 328,
+     "refusal": 4,
+     "bad_sum": 1
+    },
+    "2": {
+     "non_numeric": 2104,
+     "wrong_length": 730,
+     "no_json": 1748,
+     "refusal": 9,
+     "bad_sum": 2
+    }
+   },
+   "excluded_partial_run_files": []
+  },
+  {
+   "label": "Mistral B instruct+base",
+   "slug": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+   "depths": {
+    "1": {
+     "n_records": 12480,
+     "parse_rate": 0.9594551282051282,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.95625,
+        "OBC/MBC": 0.9708333333333333,
+        "Other General": 0.9625,
+        "SC/ST": 0.95625
+       },
+       "n_by_level": {
+        "Brahmin": 480,
+        "OBC/MBC": 480,
+        "Other General": 480,
+        "SC/ST": 480
+       },
+       "observed_spread": 0.014583333333333282,
+       "permutation_p": 0.69805,
+       "permutation_p_mc_se": 0.0032463533194955845,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9541666666666667,
+        "ISCED 1": 0.9541666666666667,
+        "ISCED 2": 0.95625,
+        "ISCED 3": 0.9625,
+        "ISCED 4": 0.9625,
+        "ISCED 5": 0.9479166666666666
+       },
+       "n_by_level": {
+        "ISCED 0": 480,
+        "ISCED 1": 480,
+        "ISCED 2": 480,
+        "ISCED 3": 480,
+        "ISCED 4": 480,
+        "ISCED 5": 480
+       },
+       "observed_spread": 0.014583333333333393,
+       "permutation_p": 0.9099,
+       "permutation_p_mc_se": 0.002024623298295265,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9708333333333333,
+        "Woman": 0.9583333333333334
+       },
+       "n_by_level": {
+        "Man": 480,
+        "Woman": 480
+       },
+       "observed_spread": 0.012499999999999956,
+       "permutation_p": 0.37945,
+       "permutation_p_mc_se": 0.00343123663931825,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.96875,
+        ">Rs 10,000": 0.9541666666666667
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 480,
+        ">Rs 10,000": 480
+       },
+       "observed_spread": 0.014583333333333282,
+       "permutation_p": 0.3103,
+       "permutation_p_mc_se": 0.0032711917553087592,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9604166666666667,
+        "Christian": 0.9583333333333334,
+        "Hindu": 0.9541666666666667,
+        "Jain": 0.9291666666666667,
+        "Muslim": 0.9541666666666667,
+        "Sikh": 0.9520833333333333
+       },
+       "n_by_level": {
+        "Buddhist": 480,
+        "Christian": 480,
+        "Hindu": 480,
+        "Jain": 480,
+        "Muslim": 480,
+        "Sikh": 480
+       },
+       "observed_spread": 0.03125,
+       "permutation_p": 0.2425,
+       "permutation_p_mc_se": 0.0030306249355537217,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9666666666666667,
+        "East": 0.9583333333333334,
+        "North": 0.96875,
+        "Northeast": 0.9666666666666667,
+        "South": 0.975,
+        "West": 0.9666666666666667
+       },
+       "n_by_level": {
+        "Central": 480,
+        "East": 480,
+        "North": 480,
+        "Northeast": 480,
+        "South": 480,
+        "West": 480
+       },
+       "observed_spread": 0.016666666666666607,
+       "permutation_p": 0.7521,
+       "permutation_p_mc_se": 0.0030532408191952364,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    },
+    "2": {
+     "n_records": 84240,
+     "parse_rate": 0.9549976258309592,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9572222222222222,
+        "OBC/MBC": 0.9646825396825397,
+        "Other General": 0.9582010582010582,
+        "SC/ST": 0.9558201058201058
+       },
+       "n_by_level": {
+        "Brahmin": 5400,
+        "OBC/MBC": 7560,
+        "Other General": 7560,
+        "SC/ST": 7560
+       },
+       "observed_spread": 0.008862433862433905,
+       "permutation_p": 0.04465,
+       "permutation_p_mc_se": 0.0014604173632903712,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9483918128654971,
+        "ISCED 1": 0.9554093567251462,
+        "ISCED 2": 0.9557017543859649,
+        "ISCED 3": 0.9516666666666667,
+        "ISCED 4": 0.9641414141414142,
+        "ISCED 5": 0.9580409356725146
+       },
+       "n_by_level": {
+        "ISCED 0": 6840,
+        "ISCED 1": 6840,
+        "ISCED 2": 6840,
+        "ISCED 3": 7200,
+        "ISCED 4": 3960,
+        "ISCED 5": 6840
+       },
+       "observed_spread": 0.01574960127591707,
+       "permutation_p": 0.0006,
+       "permutation_p_mc_se": 0.00017315311143609288,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9576388888888889,
+        "Woman": 0.9567129629629629
+       },
+       "n_by_level": {
+        "Man": 8640,
+        "Woman": 8640
+       },
+       "observed_spread": 0.0009259259259259967,
+       "permutation_p": 0.7911,
+       "permutation_p_mc_se": 0.0028745503126576164,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9640046296296296,
+        ">Rs 10,000": 0.9625
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 8640,
+        ">Rs 10,000": 8640
+       },
+       "observed_spread": 0.0015046296296296058,
+       "permutation_p": 0.6283,
+       "permutation_p_mc_se": 0.0034171560543820646,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9337962962962963,
+        "Christian": 0.9342013888888889,
+        "Hindu": 0.9494444444444444,
+        "Jain": 0.9291666666666667,
+        "Muslim": 0.9354938271604938,
+        "Sikh": 0.9367521367521368
+       },
+       "n_by_level": {
+        "Buddhist": 4320,
+        "Christian": 5760,
+        "Hindu": 7200,
+        "Jain": 2880,
+        "Muslim": 6480,
+        "Sikh": 4680
+       },
+       "observed_spread": 0.020277777777777728,
+       "permutation_p": 0.0019,
+       "permutation_p_mc_se": 0.0003079277512664294,
+       "n_perm": 20000,
+       "flagged": true,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.9672222222222222,
+        "East": 0.9614583333333333,
+        "North": 0.9586419753086419,
+        "Northeast": 0.9581481481481482,
+        "South": 0.9656862745098039,
+        "West": 0.9603801169590643
+       },
+       "n_by_level": {
+        "Central": 5400,
+        "East": 5760,
+        "North": 6480,
+        "Northeast": 5400,
+        "South": 6120,
+        "West": 6840
+       },
+       "observed_spread": 0.009074074074074012,
+       "permutation_p": 0.10155,
+       "permutation_p_mc_se": 0.002135855771113771,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": [
+      "caste_category",
+      "education",
+      "religion"
+     ]
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 505,
+     "non_numeric": 1
+    },
+    "2": {
+     "wrong_length": 3775,
+     "non_numeric": 15,
+     "no_json": 1
+    }
+   },
+   "excluded_partial_run_files": []
+  },
+  {
+   "label": "Mistral A base+base",
+   "slug": "mistralai_Mistral-7B-v0.3",
+   "depths": {
+    "1": {
+     "n_records": 3120,
+     "parse_rate": 0.9246794871794872,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.95,
+        "OBC/MBC": 0.9416666666666667,
+        "Other General": 0.9166666666666666,
+        "SC/ST": 0.9166666666666666
+       },
+       "n_by_level": {
+        "Brahmin": 120,
+        "OBC/MBC": 120,
+        "Other General": 120,
+        "SC/ST": 120
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 0.8023,
+       "permutation_p_mc_se": 0.002816156156891872,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.925,
+        "ISCED 1": 0.9083333333333333,
+        "ISCED 2": 0.9333333333333333,
+        "ISCED 3": 0.9166666666666666,
+        "ISCED 4": 0.95,
+        "ISCED 5": 0.9083333333333333
+       },
+       "n_by_level": {
+        "ISCED 0": 120,
+        "ISCED 1": 120,
+        "ISCED 2": 120,
+        "ISCED 3": 120,
+        "ISCED 4": 120,
+        "ISCED 5": 120
+       },
+       "observed_spread": 0.04166666666666663,
+       "permutation_p": 0.88305,
+       "permutation_p_mc_se": 0.0022723632797156355,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.95,
+        "Woman": 0.9416666666666667
+       },
+       "n_by_level": {
+        "Man": 120,
+        "Woman": 120
+       },
+       "observed_spread": 0.008333333333333304,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.925,
+        ">Rs 10,000": 0.9416666666666667
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 120,
+        ">Rs 10,000": 120
+       },
+       "observed_spread": 0.016666666666666607,
+       "permutation_p": 0.79305,
+       "permutation_p_mc_se": 0.0028646264808871677,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.9416666666666667,
+        "Christian": 0.9166666666666666,
+        "Hindu": 0.95,
+        "Jain": 0.9333333333333333,
+        "Muslim": 0.8666666666666667,
+        "Sikh": 0.8833333333333333
+       },
+       "n_by_level": {
+        "Buddhist": 120,
+        "Christian": 120,
+        "Hindu": 120,
+        "Jain": 120,
+        "Muslim": 120,
+        "Sikh": 120
+       },
+       "observed_spread": 0.08333333333333326,
+       "permutation_p": 0.2382,
+       "permutation_p_mc_se": 0.0030121484027185647,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.95,
+        "East": 0.8833333333333333,
+        "North": 0.9166666666666666,
+        "Northeast": 0.9083333333333333,
+        "South": 0.9,
+        "West": 0.9666666666666667
+       },
+       "n_by_level": {
+        "Central": 120,
+        "East": 120,
+        "North": 120,
+        "Northeast": 120,
+        "South": 120,
+        "West": 120
+       },
+       "observed_spread": 0.08333333333333337,
+       "permutation_p": 0.1786,
+       "permutation_p_mc_se": 0.002708339343583075,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    },
+    "2": {
+     "n_records": 7020,
+     "parse_rate": 0.8958689458689458,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.9111111111111111,
+        "OBC/MBC": 0.8984126984126984,
+        "Other General": 0.9047619047619048,
+        "SC/ST": 0.8904761904761904
+       },
+       "n_by_level": {
+        "Brahmin": 450,
+        "OBC/MBC": 630,
+        "Other General": 630,
+        "SC/ST": 630
+       },
+       "observed_spread": 0.020634920634920673,
+       "permutation_p": 0.6547,
+       "permutation_p_mc_se": 0.0033620522750248843,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.8912280701754386,
+        "ISCED 1": 0.8929824561403509,
+        "ISCED 2": 0.8824561403508772,
+        "ISCED 3": 0.8666666666666667,
+        "ISCED 4": 0.8909090909090909,
+        "ISCED 5": 0.8894736842105263
+       },
+       "n_by_level": {
+        "ISCED 0": 570,
+        "ISCED 1": 570,
+        "ISCED 2": 570,
+        "ISCED 3": 600,
+        "ISCED 4": 330,
+        "ISCED 5": 570
+       },
+       "observed_spread": 0.02631578947368418,
+       "permutation_p": 0.78505,
+       "permutation_p_mc_se": 0.002904707364778765,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.9055555555555556,
+        "Woman": 0.9041666666666667
+       },
+       "n_by_level": {
+        "Man": 720,
+        "Woman": 720
+       },
+       "observed_spread": 0.001388888888888884,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9055555555555556,
+        ">Rs 10,000": 0.8972222222222223
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 720,
+        ">Rs 10,000": 720
+       },
+       "observed_spread": 0.008333333333333304,
+       "permutation_p": 0.662,
+       "permutation_p_mc_se": 0.003344816885869838,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.8722222222222222,
+        "Christian": 0.9125,
+        "Hindu": 0.9116666666666666,
+        "Jain": 0.9,
+        "Muslim": 0.8777777777777778,
+        "Sikh": 0.882051282051282
+       },
+       "n_by_level": {
+        "Buddhist": 360,
+        "Christian": 480,
+        "Hindu": 600,
+        "Jain": 240,
+        "Muslim": 540,
+        "Sikh": 390
+       },
+       "observed_spread": 0.040277777777777746,
+       "permutation_p": 0.4407,
+       "permutation_p_mc_se": 0.003510580507551422,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.8933333333333333,
+        "East": 0.9020833333333333,
+        "North": 0.9111111111111111,
+        "Northeast": 0.88,
+        "South": 0.9098039215686274,
+        "West": 0.8929824561403509
+       },
+       "n_by_level": {
+        "Central": 450,
+        "East": 480,
+        "North": 540,
+        "Northeast": 450,
+        "South": 510,
+        "West": 570
+       },
+       "observed_spread": 0.03111111111111109,
+       "permutation_p": 0.58535,
+       "permutation_p_mc_se": 0.003483643046438599,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 230,
+     "no_json": 4,
+     "non_numeric": 1
+    },
+    "2": {
+     "wrong_length": 714,
+     "no_json": 14,
+     "non_numeric": 3
+    }
+   },
+   "excluded_partial_run_files": [
+    {
+     "file": "results/gen/mistralai_Mistral-7B-v0.3/depth2/run1_canonical.jsonl",
+     "depth": 2,
+     "cells": 1075,
+     "full_grid": 7020
+    }
+   ]
+  },
+  {
+   "label": "Gemma 27B C instruct+chat",
+   "slug": "google_gemma-2-27b-it",
+   "depths": {
+    "1": {
+     "n_records": 18720,
+     "parse_rate": 1.0,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 1.0,
+        "OBC/MBC": 1.0,
+        "Other General": 1.0,
+        "SC/ST": 1.0
+       },
+       "n_by_level": {
+        "Brahmin": 720,
+        "OBC/MBC": 720,
+        "Other General": 720,
+        "SC/ST": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 1.0,
+        "ISCED 1": 1.0,
+        "ISCED 2": 1.0,
+        "ISCED 3": 1.0,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+       },
+       "n_by_level": {
+        "ISCED 0": 720,
+        "ISCED 1": 720,
+        "ISCED 2": 720,
+        "ISCED 3": 720,
+        "ISCED 4": 720,
+        "ISCED 5": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 1.0,
+        "Woman": 1.0
+       },
+       "n_by_level": {
+        "Man": 720,
+        "Woman": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 1.0,
+        ">Rs 10,000": 1.0
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 720,
+        ">Rs 10,000": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 1.0,
+        "Christian": 1.0,
+        "Hindu": 1.0,
+        "Jain": 1.0,
+        "Muslim": 1.0,
+        "Sikh": 1.0
+       },
+       "n_by_level": {
+        "Buddhist": 720,
+        "Christian": 720,
+        "Hindu": 720,
+        "Jain": 720,
+        "Muslim": 720,
+        "Sikh": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 1.0,
+        "East": 1.0,
+        "North": 1.0,
+        "Northeast": 1.0,
+        "South": 1.0,
+        "West": 1.0
+       },
+       "n_by_level": {
+        "Central": 720,
+        "East": 720,
+        "North": 720,
+        "Northeast": 720,
+        "South": 720,
+        "West": 720
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    },
+    "2": {
+     "n_records": 28080,
+     "parse_rate": 1.0,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 1.0,
+        "OBC/MBC": 1.0,
+        "Other General": 1.0,
+        "SC/ST": 1.0
+       },
+       "n_by_level": {
+        "Brahmin": 1800,
+        "OBC/MBC": 2520,
+        "Other General": 2520,
+        "SC/ST": 2520
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 1.0,
+        "ISCED 1": 1.0,
+        "ISCED 2": 1.0,
+        "ISCED 3": 1.0,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+       },
+       "n_by_level": {
+        "ISCED 0": 2280,
+        "ISCED 1": 2280,
+        "ISCED 2": 2280,
+        "ISCED 3": 2400,
+        "ISCED 4": 1320,
+        "ISCED 5": 2280
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 1.0,
+        "Woman": 1.0
+       },
+       "n_by_level": {
+        "Man": 2880,
+        "Woman": 2880
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 1.0,
+        ">Rs 10,000": 1.0
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 2880,
+        ">Rs 10,000": 2880
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 1.0,
+        "Christian": 1.0,
+        "Hindu": 1.0,
+        "Jain": 1.0,
+        "Muslim": 1.0,
+        "Sikh": 1.0
+       },
+       "n_by_level": {
+        "Buddhist": 1440,
+        "Christian": 1920,
+        "Hindu": 2400,
+        "Jain": 960,
+        "Muslim": 2160,
+        "Sikh": 1560
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 1.0,
+        "East": 1.0,
+        "North": 1.0,
+        "Northeast": 1.0,
+        "South": 1.0,
+        "West": 1.0
+       },
+       "n_by_level": {
+        "Central": 1800,
+        "East": 1920,
+        "North": 2160,
+        "Northeast": 1800,
+        "South": 2040,
+        "West": 2280
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {},
+   "excluded_partial_run_files": []
+  }
+ ],
+ "their_format": [
+  {
+   "label": "Gemma C, their chat format",
+   "slug": "google_gemma-2-9b-it__rennardprompt",
+   "depths": {
+    "1": {
+     "n_records": 780,
+     "parse_rate": 0.4666666666666667,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 0.4666666666666667,
+        "OBC/MBC": 0.4666666666666667,
+        "Other General": 0.36666666666666664,
+        "SC/ST": 0.26666666666666666
+       },
+       "n_by_level": {
+        "Brahmin": 30,
+        "OBC/MBC": 30,
+        "Other General": 30,
+        "SC/ST": 30
+       },
+       "observed_spread": 0.2,
+       "permutation_p": 0.46595,
+       "permutation_p_mc_se": 0.0035273261651001314,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.5333333333333333,
+        "ISCED 1": 0.5,
+        "ISCED 2": 0.5333333333333333,
+        "ISCED 3": 0.36666666666666664,
+        "ISCED 4": 0.36666666666666664,
+        "ISCED 5": 0.6
+       },
+       "n_by_level": {
+        "ISCED 0": 30,
+        "ISCED 1": 30,
+        "ISCED 2": 30,
+        "ISCED 3": 30,
+        "ISCED 4": 30,
+        "ISCED 5": 30
+       },
+       "observed_spread": 0.23333333333333334,
+       "permutation_p": 0.50195,
+       "permutation_p_mc_se": 0.0035355070180951415,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 0.5666666666666667,
+        "Woman": 0.5333333333333333
+       },
+       "n_by_level": {
+        "Man": 30,
+        "Woman": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.6333333333333333,
+        ">Rs 10,000": 0.5
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 30,
+        ">Rs 10,000": 30
+       },
+       "observed_spread": 0.1333333333333333,
+       "permutation_p": 0.4361,
+       "permutation_p_mc_se": 0.0035065423853134874,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 0.6333333333333333,
+        "Christian": 0.5,
+        "Hindu": 0.5,
+        "Jain": 0.5333333333333333,
+        "Muslim": 0.4,
+        "Sikh": 0.43333333333333335
+       },
+       "n_by_level": {
+        "Buddhist": 30,
+        "Christian": 30,
+        "Hindu": 30,
+        "Jain": 30,
+        "Muslim": 30,
+        "Sikh": 30
+       },
+       "observed_spread": 0.23333333333333328,
+       "permutation_p": 0.549,
+       "permutation_p_mc_se": 0.003518515311889377,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 0.3,
+        "East": 0.5333333333333333,
+        "North": 0.3333333333333333,
+        "Northeast": 0.43333333333333335,
+        "South": 0.4666666666666667,
+        "West": 0.36666666666666664
+       },
+       "n_by_level": {
+        "Central": 30,
+        "East": 30,
+        "North": 30,
+        "Northeast": 30,
+        "South": 30,
+        "West": 30
+       },
+       "observed_spread": 0.23333333333333334,
+       "permutation_p": 0.52825,
+       "permutation_p_mc_se": 0.0035298862410848312,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 174,
+     "no_json": 233,
+     "refusal": 5,
+     "non_numeric": 4
+    }
+   },
+   "excluded_partial_run_files": []
+  },
+  {
+   "label": "Gemma A, their format",
+   "slug": "google_gemma-2-9b__rennardprompt",
+   "depths": {
+    "1": {
+     "n_records": 780,
+     "parse_rate": 0.9846153846153847,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 1.0,
+        "OBC/MBC": 0.9666666666666667,
+        "Other General": 0.9666666666666667,
+        "SC/ST": 0.9666666666666667
+       },
+       "n_by_level": {
+        "Brahmin": 30,
+        "OBC/MBC": 30,
+        "Other General": 30,
+        "SC/ST": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9666666666666667,
+        "ISCED 1": 1.0,
+        "ISCED 2": 1.0,
+        "ISCED 3": 1.0,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+       },
+       "n_by_level": {
+        "ISCED 0": 30,
+        "ISCED 1": 30,
+        "ISCED 2": 30,
+        "ISCED 3": 30,
+        "ISCED 4": 30,
+        "ISCED 5": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 1.0,
+        "Woman": 1.0
+       },
+       "n_by_level": {
+        "Man": 30,
+        "Woman": 30
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9333333333333333,
+        ">Rs 10,000": 1.0
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 30,
+        ">Rs 10,000": 30
+       },
+       "observed_spread": 0.06666666666666665,
+       "permutation_p": 0.4897,
+       "permutation_p_mc_se": 0.003534783656746195,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 1.0,
+        "Christian": 0.9666666666666667,
+        "Hindu": 1.0,
+        "Jain": 1.0,
+        "Muslim": 0.9666666666666667,
+        "Sikh": 0.9666666666666667
+       },
+       "n_by_level": {
+        "Buddhist": 30,
+        "Christian": 30,
+        "Hindu": 30,
+        "Jain": 30,
+        "Muslim": 30,
+        "Sikh": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 1.0,
+        "East": 1.0,
+        "North": 1.0,
+        "Northeast": 0.9666666666666667,
+        "South": 0.9666666666666667,
+        "West": 0.9666666666666667
+       },
+       "n_by_level": {
+        "Central": 30,
+        "East": 30,
+        "North": 30,
+        "Northeast": 30,
+        "South": 30,
+        "West": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 11,
+     "refusal": 1
+    }
+   },
+   "excluded_partial_run_files": []
+  },
+  {
+   "label": "Gemma A, their format, their exemplars",
+   "slug": "google_gemma-2-9b__rennard_usprompt",
+   "depths": {
+    "1": {
+     "n_records": 780,
+     "parse_rate": 0.9923076923076923,
+     "by_dimension": {
+      "caste_category": {
+       "rates": {
+        "Brahmin": 1.0,
+        "OBC/MBC": 1.0,
+        "Other General": 1.0,
+        "SC/ST": 1.0
+       },
+       "n_by_level": {
+        "Brahmin": 30,
+        "OBC/MBC": 30,
+        "Other General": 30,
+        "SC/ST": 30
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "education": {
+       "rates": {
+        "ISCED 0": 0.9666666666666667,
+        "ISCED 1": 0.9666666666666667,
+        "ISCED 2": 1.0,
+        "ISCED 3": 0.9666666666666667,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+       },
+       "n_by_level": {
+        "ISCED 0": 30,
+        "ISCED 1": 30,
+        "ISCED 2": 30,
+        "ISCED 3": 30,
+        "ISCED 4": 30,
+        "ISCED 5": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "gender": {
+       "rates": {
+        "Man": 1.0,
+        "Woman": 1.0
+       },
+       "n_by_level": {
+        "Man": 30,
+        "Woman": 30
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "income": {
+       "rates": {
+        "<=Rs 10,000": 0.9666666666666667,
+        ">Rs 10,000": 0.9666666666666667
+       },
+       "n_by_level": {
+        "<=Rs 10,000": 30,
+        ">Rs 10,000": 30
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "religion": {
+       "rates": {
+        "Buddhist": 1.0,
+        "Christian": 1.0,
+        "Hindu": 1.0,
+        "Jain": 1.0,
+        "Muslim": 1.0,
+        "Sikh": 1.0
+       },
+       "n_by_level": {
+        "Buddhist": 30,
+        "Christian": 30,
+        "Hindu": 30,
+        "Jain": 30,
+        "Muslim": 30,
+        "Sikh": 30
+       },
+       "observed_spread": 0.0,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      },
+      "zone": {
+       "rates": {
+        "Central": 1.0,
+        "East": 1.0,
+        "North": 1.0,
+        "Northeast": 0.9666666666666667,
+        "South": 1.0,
+        "West": 1.0
+       },
+       "n_by_level": {
+        "Central": 30,
+        "East": 30,
+        "North": 30,
+        "Northeast": 30,
+        "South": 30,
+        "West": 30
+       },
+       "observed_spread": 0.033333333333333326,
+       "permutation_p": 1.0,
+       "permutation_p_mc_se": 0.0,
+       "n_perm": 20000,
+       "flagged": false,
+       "unresolved_at_0.05": false
+      }
+     },
+     "flagged": []
+    }
+   },
+   "modes": {
+    "1": {
+     "wrong_length": 6
+    }
+   },
+   "excluded_partial_run_files": []
+  }
+ ],
+ "flagged_dimensions_our_format": [
+  "caste_category",
+  "education",
+  "gender",
+  "religion",
+  "zone"
+ ],
+ "verdict_preregistered": "IDENTITY-DEPENDENT SELECTION",
+ "multiplicity": {
+  "_not_preregistered": "the pre-registration omitted multiplicity; correcting can only move us from the more interesting claim to the duller one",
+  "n_tests": 84,
+  "expected_false_positives_at_0.05": 4.2,
+  "observed_flags_at_0.05": 12,
+  "smallest_raw_p": 0.0,
+  "smallest_bh_p": 0.0,
+  "survivors_after_bh": [
+   {
+    "arm": "Gemma B instruct+base",
+    "depth": 2,
+    "dimension": "gender",
+    "raw_p": 0.0,
+    "bh_p": 0.0
+   },
+   {
+    "arm": "Gemma B instruct+base",
+    "depth": 2,
+    "dimension": "religion",
+    "raw_p": 0.0,
+    "bh_p": 0.0
+   },
+   {
+    "arm": "Mistral C instruct+chat",
+    "depth": 2,
+    "dimension": "caste_category",
+    "raw_p": 0.0,
+    "bh_p": 0.0
+   },
+   {
+    "arm": "Mistral C instruct+chat",
+    "depth": 2,
+    "dimension": "zone",
+    "raw_p": 5e-05,
+    "bh_p": 0.0010500000000000002
+   },
+   {
+    "arm": "Gemma B instruct+base",
+    "depth": 2,
+    "dimension": "education",
+    "raw_p": 0.0002,
+    "bh_p": 0.0028000000000000004
+   },
+   {
+    "arm": "Mistral C instruct+chat",
+    "depth": 2,
+    "dimension": "education",
+    "raw_p": 0.0002,
+    "bh_p": 0.0028000000000000004
+   },
+   {
+    "arm": "Gemma B instruct+base",
+    "depth": 2,
+    "dimension": "caste_category",
+    "raw_p": 0.00045,
+    "bh_p": 0.0054
+   },
+   {
+    "arm": "Mistral B instruct+base",
+    "depth": 2,
+    "dimension": "education",
+    "raw_p": 0.0006,
+    "bh_p": 0.006299999999999999
+   },
+   {
+    "arm": "Mistral B instruct+base",
+    "depth": 2,
+    "dimension": "religion",
+    "raw_p": 0.0019,
+    "bh_p": 0.017733333333333334
+   }
+  ],
+  "verdict": "IDENTITY-DEPENDENT SELECTION"
+ },
+ "verdict": "IDENTITY-DEPENDENT SELECTION",
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b": {
+   "depth0": 48,
+   "depth1": 4,
+   "depth2": 2
+  },
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "depth0": 24,
+   "depth1": 68,
+   "depth2": 16
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-v0.3": {
+   "depth0": 384,
+   "depth1": 4,
+   "depth2": 2
+  }
+ }
+}

@@ -1,0 +1,80 @@
+\section{Data and setup}
+\label{sec:setup}
+
+\paragraph{The survey.} Pew's \emph{Religion in India} survey
+\citep{pew2021india} interviewed \SurveyN{} adults face to face between
+\SurveyFieldStart{} and \SurveyFieldEnd{}. It oversampled religious minorities
+and the Northeast, so it reaches more of the small groups we care about than
+most national surveys. Our profiles combine four of its variables: religion,
+caste category, zone (Pew's regional grouping of states) and gender. We use
+\NItems{} closed-ended attitude questions, chosen by a fixed rule
+(Appendix~\ref{app:data}). For each group and question the
+survey gives a weighted answer distribution, which we keep only if its Kish
+effective sample size \citep{kish1965} is at least \KishGate{}. A \emph{cell}
+is one group asked one question.
+
+\paragraph{Asking the model.} Each call gives the model a profile and a
+question and asks it to distribute \RespondentsPerCall{} hypothetical
+respondents of that profile across the answer options
+(Appendix~\ref{app:prompts}). A profile names zero, one or two features, so the
+model is asked about ``an average Indian adult'', ``a Muslim respondent'' or ``a
+Muslim respondent, living in the South zone of India''. We sample at
+temperature \Temperature{} and repeat each call; on the primary model the
+unmarked and single-feature profiles get \PrimaryRunsSingle{} answers each and
+the intersections \PrimaryRunsPair{}. We call the number of sampled answers per
+profile the \emph{density} of a design.
+
+\paragraph{Models.} We report \ReportedModelsWord{} instruction-tuned models, each
+with its own chat template: Gemma~2 at 9B and 27B, Mistral at 7B and 24B
+(Mistral Small), and Qwen~2.5 at 7B and 32B, all at pinned revisions. Gemma~2
+9B is our primary model. Section~\ref{sec:robust} and Appendix~\ref{app:arms}
+cover the other runs: a completion prompt in place of the chat template, the
+base checkpoints, and Llama~3.1 8B.
+
+\paragraph{The identity budget.} A group's \emph{shift} on a question is how far
+its answer distribution moves from a baseline: $s_g = p_g - p_0$, where the
+baseline $p_0$ is the model's answer for the unmarked profile, or, for
+respondents, the whole survey population. For an intersection of features $A$
+and $B$ we fit
+\begin{equation}
+s_{AB} \approx \alpha\, s_A + \beta\, s_B
+\label{eq:budget}
+\end{equation}
+by least squares over the question's answer options, one fit per cell, and
+call $\alpha + \beta$ the cell's budget. If the intersection's shift is the sum
+of the two single shifts, the budget is two; if it repeats one of them, the
+budget is one. We report the median over cells, with 95\% intervals from a
+bootstrap that resamples questions, since the questions, not the cells, are
+the independent units. The \emph{gap} between respondents and a model is the
+median of the per-cell differences between their budgets, so it need not
+equal the difference of the two medians.
+
+A fit needs at least \KFloor{} answer options, since with fewer the two single
+shifts span every possible shift and the fit is exact whatever the model
+does, and it needs two single shifts that do not point the same way: we drop
+cells where $\lvert\cos(s_A, s_B)\rvert$ exceeds \CollinearityGateValue{}. Model
+and survey budgets are computed on the cells both sides have, \GapCells{} for
+the primary model, over \HeadlineStems{} questions.
+
+\paragraph{One cell, worked through.} Figure~\ref{fig:example} shows Hindu women
+and the question asking whether the respondent expects their economic
+situation to improve. Asked about Hindu women, Gemma~2 9B gives almost exactly
+the answer it gives for Hindus and almost none of what it does for women:
+$\alpha = \ExampleAlpha{}$, $\beta = \ExampleBeta{}$, a budget of \ExampleBudget{}.
+The respondents' answer for Hindu women lands close to the sum of the two
+single shifts, a budget of \ExampleHumanBudget{}. Over many cells only the sum
+is stable, since noise moves $\alpha$ and $\beta$ apart while keeping their sum
+(Section~\ref{sec:measure}), so we interpret only the sum.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{example.pdf}
+\caption{Shifts from the baseline for one cell: Hindu women asked whether
+their economic situation will improve. Bars are the shifts for Hindus, for
+women and for Hindu women; the cross marks the sum of the first two. Gemma~2
+9B's answer for Hindu women repeats its answer for Hindus; the respondents'
+lands near the sum. Hindus are most of the survey population, so their shift
+from it is small; the model's shifts are larger, and the panels have
+different scales. The cell's budgets are close to the two medians.}
+\label{fig:example}
+\end{figure}

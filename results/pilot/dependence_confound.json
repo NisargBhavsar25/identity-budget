@@ -1,0 +1,334 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the response to the outside review' (2026-09-25), section C",
+ "_power": "n = 15 pairings; low-powered by construction",
+ "_dependence_basis": "Cramer's V at each pair's Kish effective n; raw n would inflate chi-square by the weighting",
+ "pairings": [
+  {
+   "pairing": "caste_category|zone",
+   "a": "caste_category",
+   "b": "zone",
+   "attainment": 0.6189300411522635,
+   "budget": 1.6300403556646441,
+   "n_cells": 690,
+   "cramers_v": 0.16097889063882947,
+   "normalised_mi": 0.03379644622084708,
+   "n_eff": 13429.776504799675,
+   "n_ascriptive": 2,
+   "n_hereditary": 1,
+   "levels_product": 24
+  },
+  {
+   "pairing": "caste_category|religion",
+   "a": "caste_category",
+   "b": "religion",
+   "attainment": 0.6221037998146431,
+   "budget": 1.4925470476699485,
+   "n_cells": 480,
+   "cramers_v": 0.18357246577121586,
+   "normalised_mi": 0.0854650950894082,
+   "n_eff": 13400.572669122652,
+   "n_ascriptive": 2,
+   "n_hereditary": 2,
+   "levels_product": 24
+  },
+  {
+   "pairing": "religion|zone",
+   "a": "religion",
+   "b": "zone",
+   "attainment": 0.6317494600431967,
+   "budget": 1.5987708039726374,
+   "n_cells": 600,
+   "cramers_v": 0.23710975175686624,
+   "normalised_mi": 0.13983534973867037,
+   "n_eff": 13639.467690248975,
+   "n_ascriptive": 2,
+   "n_hereditary": 1,
+   "levels_product": 36
+  },
+  {
+   "pairing": "income|zone",
+   "a": "income",
+   "b": "zone",
+   "attainment": 0.6893585647579259,
+   "budget": 1.7207107347914994,
+   "n_cells": 360,
+   "cramers_v": 0.24692931763471532,
+   "normalised_mi": 0.04913067356627534,
+   "n_eff": 12356.066250263571,
+   "n_ascriptive": 1,
+   "n_hereditary": 0,
+   "levels_product": 12
+  },
+  {
+   "pairing": "income|religion",
+   "a": "income",
+   "b": "religion",
+   "attainment": 0.7262916104568491,
+   "budget": 1.6942324628984156,
+   "n_cells": 360,
+   "cramers_v": 0.07686490329047053,
+   "normalised_mi": 0.0044355544296912595,
+   "n_eff": 12323.985994462113,
+   "n_ascriptive": 1,
+   "n_hereditary": 1,
+   "levels_product": 12
+  },
+  {
+   "pairing": "education|zone",
+   "a": "education",
+   "b": "zone",
+   "attainment": 0.7344910582572014,
+   "budget": 1.742535480728977,
+   "n_cells": 990,
+   "cramers_v": 0.08379624434535235,
+   "normalised_mi": 0.011526766897897158,
+   "n_eff": 13515.93786930428,
+   "n_ascriptive": 1,
+   "n_hereditary": 0,
+   "levels_product": 36
+  },
+  {
+   "pairing": "gender|religion",
+   "a": "gender",
+   "b": "religion",
+   "attainment": 0.7576365826064743,
+   "budget": 1.68432654814325,
+   "n_cells": 360,
+   "cramers_v": 0.016965225096385116,
+   "normalised_mi": 0.00021310458379759987,
+   "n_eff": 13639.467690248975,
+   "n_ascriptive": 2,
+   "n_hereditary": 1,
+   "levels_product": 12
+  },
+  {
+   "pairing": "caste_category|income",
+   "a": "caste_category",
+   "b": "income",
+   "attainment": 0.7845064883995283,
+   "budget": 1.814869665865487,
+   "n_cells": 240,
+   "cramers_v": 0.15987230434951688,
+   "normalised_mi": 0.020101980785165504,
+   "n_eff": 12150.351782789352,
+   "n_ascriptive": 1,
+   "n_hereditary": 1,
+   "levels_product": 8
+  },
+  {
+   "pairing": "education|income",
+   "a": "education",
+   "b": "income",
+   "attainment": 0.8210933581715267,
+   "budget": 1.747366178872897,
+   "n_cells": 360,
+   "cramers_v": 0.2656514342453854,
+   "normalised_mi": 0.0561160131358328,
+   "n_eff": 12241.422887872915,
+   "n_ascriptive": 0,
+   "n_hereditary": 0,
+   "levels_product": 12
+  },
+  {
+   "pairing": "gender|zone",
+   "a": "gender",
+   "b": "zone",
+   "attainment": 0.8248820936469282,
+   "budget": 1.7650336203752965,
+   "n_cells": 360,
+   "cramers_v": 0.025135863724732883,
+   "normalised_mi": 0.0004558344201053495,
+   "n_eff": 13677.075159780152,
+   "n_ascriptive": 2,
+   "n_hereditary": 0,
+   "levels_product": 12
+  },
+  {
+   "pairing": "education|religion",
+   "a": "education",
+   "b": "religion",
+   "attainment": 0.8342888342888343,
+   "budget": 1.7312566206258542,
+   "n_cells": 810,
+   "cramers_v": 0.04719242459264097,
+   "normalised_mi": 0.008646393025813161,
+   "n_eff": 13479.481122585417,
+   "n_ascriptive": 1,
+   "n_hereditary": 1,
+   "levels_product": 36
+  },
+  {
+   "pairing": "caste_category|education",
+   "a": "caste_category",
+   "b": "education",
+   "attainment": 0.835405271009448,
+   "budget": 1.8278270070882685,
+   "n_cells": 690,
+   "cramers_v": 0.10720129286096708,
+   "normalised_mi": 0.013526243886134782,
+   "n_eff": 13276.142729919144,
+   "n_ascriptive": 1,
+   "n_hereditary": 1,
+   "levels_product": 24
+  },
+  {
+   "pairing": "education|gender",
+   "a": "education",
+   "b": "gender",
+   "attainment": 0.8761329305135951,
+   "budget": 1.7683438512911656,
+   "n_cells": 360,
+   "cramers_v": 0.18470405603064505,
+   "normalised_mi": 0.024797888241269085,
+   "n_eff": 13515.93786930428,
+   "n_ascriptive": 1,
+   "n_hereditary": 0,
+   "levels_product": 12
+  },
+  {
+   "pairing": "caste_category|gender",
+   "a": "caste_category",
+   "b": "gender",
+   "attainment": 0.9147324700708528,
+   "budget": 1.9435843922515423,
+   "n_cells": 240,
+   "cramers_v": 0.010639248840454127,
+   "normalised_mi": 8.166149097960814e-05,
+   "n_eff": 13429.776504799675,
+   "n_ascriptive": 2,
+   "n_hereditary": 1,
+   "levels_product": 8
+  },
+  {
+   "pairing": "gender|income",
+   "a": "gender",
+   "b": "income",
+   "attainment": 0.9457722950398356,
+   "budget": 1.8497488149809982,
+   "n_cells": 120,
+   "cramers_v": 0.037224195554582645,
+   "normalised_mi": 0.0011226538850973304,
+   "n_eff": 12356.066250263571,
+   "n_ascriptive": 1,
+   "n_hereditary": 0,
+   "levels_product": 4
+  }
+ ],
+ "matched_contrast": {
+  "high": "education|religion",
+  "low": "religion|zone",
+  "d_attainment": 0.20253937424563762,
+  "d_cramers_v": -0.18991732716422527,
+  "d_normalised_mi": -0.1311889567128572,
+  "rival_explains_this_row": true
+ },
+ "models": {
+  "_collinearity": {
+   "corr_v_ascriptive": -0.32176668627713967,
+   "vif": 1.1154910251426213
+  },
+  "dependence only": {
+   "r2": 0.24819426693837765,
+   "terms": {
+    "cramers_v": {
+     "term": "cramers_v",
+     "coef": -0.5844919972398077,
+     "ci95": [
+      -1.2020838525424724,
+      -0.07501546390610174
+     ],
+     "se": 0.2897139103437403,
+     "mde": 0.8116582088418283,
+     "excludes_zero": true
+    }
+   }
+  },
+  "ascriptiveness only": {
+   "r2": 0.1302347315896133,
+   "terms": {
+    "n_ascriptive": {
+     "term": "n_ascriptive",
+     "coef": -0.060659474421288,
+     "ci95": [
+      -0.15718732008380892,
+      0.019732723388607494
+     ],
+     "se": 0.044681117116899746,
+     "mde": 0.12517795726524175,
+     "excludes_zero": false
+    }
+   }
+  },
+  "hereditary only": {
+   "r2": 0.19628225837713087,
+   "terms": {
+    "n_hereditary": {
+     "term": "n_hereditary",
+     "coef": -0.0744690402180005,
+     "ci95": [
+      -0.1390560850273386,
+      0.014840282571185638
+     ],
+     "se": 0.03902980209416822,
+     "mde": 0.10934531663190498,
+     "excludes_zero": false
+    }
+   }
+  },
+  "both": {
+   "r2": 0.5511955707128349,
+   "terms": {
+    "cramers_v": {
+     "term": "cramers_v",
+     "coef": -0.8039639679295896,
+     "ci95": [
+      -1.2100399203671155,
+      -0.2924403951901386
+     ],
+     "se": 0.24011100765204188,
+     "mde": 0.672691449861112,
+     "excludes_zero": true
+    },
+    "n_ascriptive": {
+     "term": "n_ascriptive",
+     "coef": -0.09772158946597231,
+     "ci95": [
+      -0.1499842425366216,
+      -0.02053773523700117
+     ],
+     "se": 0.03341486226337754,
+     "mde": 0.09361458419863344,
+     "excludes_zero": true
+    }
+   }
+  },
+  "dependence + hereditary": {
+   "r2": 0.47227846929292805,
+   "terms": {
+    "cramers_v": {
+     "term": "cramers_v",
+     "coef": -0.6174436585218924,
+     "ci95": [
+      -1.120007908971269,
+      -0.13855685808569665
+     ],
+     "se": 0.2510632301018974,
+     "mde": 0.7033750343874463,
+     "excludes_zero": true
+    },
+    "n_hereditary": {
+     "term": "n_hereditary",
+     "coef": -0.07970837067568462,
+     "ci95": [
+      -0.14967305077241527,
+      0.0005669560675672815
+     ],
+     "se": 0.03720370818151975,
+     "mde": 0.10422935891845361,
+     "excludes_zero": false
+    }
+   }
+  }
+ },
+ "verdict": "BOTH -- ascriptiveness and dependence each hold with the other in the model. Report both; lead with neither"
+}

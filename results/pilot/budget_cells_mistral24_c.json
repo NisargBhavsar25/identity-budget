@@ -1,0 +1,51 @@
+{
+ "_arm": "mistralai_Mistral-Small-24B-Instruct-2501",
+ "_arm_label": "Mistral-24B C instruct+chat",
+ "_basis": "UNFILTERED, leave-3-out",
+ "_estimator": "paired stem-clustered median of per-cell differences",
+ "_cells_export": "results/pilot/depth2_budget_cells_mistral24_c.csv",
+ "_run_basis": {
+  "mistralai_Mistral-Small-24B-Instruct-2501": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "n_cells": 1302,
+ "model_budget": {
+  "point": 0.7625131455782677,
+  "ci": [
+   0.6621181322318735,
+   0.899431072043617
+  ],
+  "se": 0.057233248283708765,
+  "mde": 0.16025309519438452,
+  "n": 1302,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "human_budget": {
+  "point": 1.7557547220616483,
+  "ci": [
+   1.620916676763981,
+   1.8195341118938315
+  ],
+  "se": 0.05158039216815691,
+  "mde": 0.14442509807083934,
+  "n": 1302,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "gap_human_minus_model": {
+  "point": 0.9590220761441608,
+  "ci": [
+   0.8087537651500939,
+   1.091719920593192
+  ],
+  "se": 0.06778356219545643,
+  "mde": 0.189793974147278,
+  "n": 1302,
+  "n_stems": 22,
+  "excludes_zero": true
+ }
+}

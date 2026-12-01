@@ -1,0 +1,42 @@
+{
+  "_preregistered": "docs/PILOT.md, second-review block H",
+  "_inputs": {
+    "template": "results/pilot/depth2_budget_cells_gemma_c_rerun.csv",
+    "natural": "results/pilot/depth2_budget_cells_gemma_nat.csv"
+  },
+  "cells": {
+    "template": 1214,
+    "natural": 1268,
+    "common": 1042
+  },
+  "model_budget_template_common": {
+    "point": 0.9102206070273304,
+    "ci": [
+      0.7922446551784376,
+      1.0060985364441237
+    ],
+    "mde": 0.1528392532383127,
+    "n": 1042,
+    "n_stems": 22
+  },
+  "model_budget_natural_common": {
+    "point": 0.9613084108941989,
+    "ci": [
+      0.8412527663736106,
+      1.09775439994396
+    ],
+    "mde": 0.18331917988710322,
+    "n": 1042,
+    "n_stems": 22
+  },
+  "natural_minus_template_paired": {
+    "point": 0.07763048803159556,
+    "ci": [
+      -0.10849806139481455,
+      0.1919738427179749
+    ],
+    "mde": 0.2147442972364764,
+    "n": 1042,
+    "n_stems": 22
+  }
+}

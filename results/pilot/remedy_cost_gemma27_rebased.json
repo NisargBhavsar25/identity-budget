@@ -1,0 +1,421 @@
+{
+  "_rebases": "results/pilot/remedy_cost_gemma27.json",
+  "_cost_per_call_usd": 9.961695510916147e-05,
+  "_gpu_seconds_per_call": 0.2343779629091185,
+  "_published_cost_per_call_usd": 0.000114,
+  "_published_gpu_seconds_per_call": 0.27,
+  "_rate_basis": "$7.88 and 5.15 GPU-hours over the 79,103 Modal calls the 2026-09-16/17 invoice paid for, the quarantined 10,140 included because Modal billed them. The superseded files divide by 68,963",
+  "_partial": "RATE-DERIVED FIELDS ONLY. Every key path here is the path it has in the file this supersedes, so a macro is repointed by changing the stem. Every OTHER field of that file is unchanged by the denominator and must still be read from it: this file deliberately does not carry them, so pointing a non-cost macro here raises instead of returning a plausible number",
+  "_written_by": "scripts/run_cost_rebase.py",
+  "_run_basis": {
+    "google_gemma-2-27b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b": {
+      "depth0": 48,
+      "depth1": 4,
+      "depth2": 2
+    },
+    "google_gemma-2-9b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 12
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "depth0": 24,
+      "depth1": 68,
+      "depth2": 16
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "depth0": 24,
+      "depth1": 16,
+      "depth2": 12
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "depth0": 384,
+      "depth1": 4,
+      "depth2": 2
+    }
+  },
+  "_run_basis_note": "INHERITED from the three artefacts rebased here, which agree on every arm they share, and verified against results/gen at write time. Nothing in this file recomputes from the generations: every call count is copied from a committed artefact, so this file is exactly as stale as its inputs and declares their basis rather than a fresher one",
+  "_seed": 20260916,
+  "_seed_note": "nothing here is sampled. No bootstrap, no permutation, no draw: every figure is a count, a division or a multiplication. The config seed is recorded so a reader can see that rather than having to infer it from a missing field",
+  "_design": {
+    "n_items": 30,
+    "n_depth0_profiles": 1,
+    "n_depth1_profiles": 26,
+    "n_depth2_profiles": 234,
+    "calls_per_depth0_repeat": 30,
+    "calls_per_depth1_repeat": 780,
+    "calls_per_depth2_repeat": 7020,
+    "_profiles_from": "the generations on disk, not the dimension enumeration: depth-2 is restricted to profiles with a human benchmark"
+  },
+  "_temperature": 0.7,
+  "_basis": "the call counts, SNRs and `_design` of results/pilot/remedy_cost_gemma27.json verbatim; only the two unit columns are recomputed, at the corrected rate",
+  "results": {
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "costs_usd": {
+        "pair_1.5": 0.0,
+        "pair_3.0": 31.46899611898411,
+        "tracer_3.0": null,
+        "tracer_5.0": null
+      },
+      "gpu_hours": {
+        "pair_1.5": 0.0,
+        "pair_3.0": 20.566666245275147,
+        "tracer_3.0": null,
+        "tracer_5.0": null
+      },
+      "spent_usd_above_one_run": 15.764383146024802,
+      "spent_gpu_hours_above_one_run": 10.302864619546668,
+      "family": "Mistral",
+      "arm": "C instruct+chat",
+      "calls_to_target": {
+        "tracer_3.0": null,
+        "tracer_5.0": null,
+        "pair_1.5": 0,
+        "pair_3.0": 315900
+      },
+      "generations_above_one_run": 158250,
+      "records_on_disk": {
+        "0": 720,
+        "1": 53040,
+        "2": 112320
+      },
+      "run_basis": {
+        "depth0": 24,
+        "depth1": 68,
+        "depth2": 16
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 36.0126
+        },
+        "gpu_hours": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 23.6925
+        },
+        "spent_usd_above_one_run": 18.0405,
+        "spent_gpu_hours_above_one_run": 11.86875
+      }
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "costs_usd": {
+        "pair_1.5": 0.0,
+        "pair_3.0": 22.37795279572203,
+        "tracer_3.0": null,
+        "tracer_5.0": null
+      },
+      "gpu_hours": {
+        "pair_1.5": 0.0,
+        "pair_3.0": 14.625184885528995,
+        "tracer_3.0": null,
+        "tracer_5.0": null
+      },
+      "spent_usd_above_one_run": 8.92667534733196,
+      "spent_gpu_hours_above_one_run": 5.834058126746141,
+      "family": "Mistral",
+      "arm": "B instruct+base",
+      "calls_to_target": {
+        "tracer_3.0": null,
+        "tracer_5.0": null,
+        "pair_1.5": 0,
+        "pair_3.0": 224640
+      },
+      "generations_above_one_run": 89610,
+      "records_on_disk": {
+        "0": 720,
+        "1": 12480,
+        "2": 84240
+      },
+      "run_basis": {
+        "depth0": 24,
+        "depth1": 16,
+        "depth2": 12
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 25.60896
+        },
+        "gpu_hours": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 16.848000000000003
+        },
+        "spent_usd_above_one_run": 10.21554,
+        "spent_gpu_hours_above_one_run": 6.72075
+      }
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "spent_usd_above_one_run": 1.4847907159020517,
+      "spent_gpu_hours_above_one_run": 0.9703898714334476,
+      "family": "Mistral",
+      "arm": "A base+base",
+      "calls_to_target": {
+        "tracer_3.0": null,
+        "tracer_5.0": null,
+        "pair_1.5": null,
+        "pair_3.0": null
+      },
+      "costs_usd": {
+        "tracer_3.0": null,
+        "tracer_5.0": null,
+        "pair_1.5": null,
+        "pair_3.0": null
+      },
+      "gpu_hours": {
+        "tracer_3.0": null,
+        "tracer_5.0": null,
+        "pair_1.5": null,
+        "pair_3.0": null
+      },
+      "generations_above_one_run": 14905,
+      "records_on_disk": {
+        "0": 11520,
+        "1": 3120,
+        "2": 8095
+      },
+      "run_basis": {
+        "depth0": 384,
+        "depth1": 4,
+        "depth2": 2
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": null,
+          "pair_3.0": null
+        },
+        "gpu_hours": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": null,
+          "pair_3.0": null
+        },
+        "spent_usd_above_one_run": 1.69917,
+        "spent_gpu_hours_above_one_run": 1.1178750000000002
+      }
+    },
+    "google_gemma-2-9b-it": {
+      "costs_usd": {
+        "tracer_3.0": 0.0,
+        "pair_1.5": 0.0,
+        "pair_3.0": 6.293799223796822,
+        "tracer_5.0": null
+      },
+      "gpu_hours": {
+        "tracer_3.0": 0.0,
+        "pair_1.5": 0.0,
+        "pair_3.0": 4.11333324905503,
+        "tracer_5.0": null
+      },
+      "spent_usd_above_one_run": 3.9537969482826187,
+      "spent_gpu_hours_above_one_run": 2.5840170410730314,
+      "family": "Gemma",
+      "arm": "C instruct+chat",
+      "calls_to_target": {
+        "tracer_3.0": 0,
+        "tracer_5.0": null,
+        "pair_1.5": 0,
+        "pair_3.0": 63180
+      },
+      "generations_above_one_run": 39690,
+      "records_on_disk": {
+        "0": 720,
+        "1": 18720,
+        "2": 28080
+      },
+      "run_basis": {
+        "depth0": 24,
+        "depth1": 24,
+        "depth2": 4
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": 0.0,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 7.202520000000001
+        },
+        "gpu_hours": {
+          "tracer_3.0": 0.0,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 4.738500000000001
+        },
+        "spent_usd_above_one_run": 4.52466,
+        "spent_gpu_hours_above_one_run": 2.9767500000000005
+      }
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "costs_usd": {
+        "tracer_3.0": 44.83360681642921,
+        "pair_1.5": 0.0,
+        "pair_3.0": 14.685531522192584,
+        "tracer_5.0": null
+      },
+      "gpu_hours": {
+        "tracer_3.0": 29.30115166302163,
+        "pair_1.5": 0.0,
+        "pair_3.0": 9.597777581128401,
+        "tracer_5.0": null
+      },
+      "spent_usd_above_one_run": 9.548285147213127,
+      "spent_gpu_hours_above_one_run": 6.240313262455279,
+      "family": "Gemma",
+      "arm": "B instruct+base",
+      "calls_to_target": {
+        "tracer_3.0": 450060,
+        "tracer_5.0": null,
+        "pair_1.5": 0,
+        "pair_3.0": 147420
+      },
+      "generations_above_one_run": 95850,
+      "records_on_disk": {
+        "0": 720,
+        "1": 18720,
+        "2": 84240
+      },
+      "run_basis": {
+        "depth0": 24,
+        "depth1": 24,
+        "depth2": 12
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": 51.30684,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 16.805880000000002
+        },
+        "gpu_hours": {
+          "tracer_3.0": 33.7545,
+          "tracer_5.0": null,
+          "pair_1.5": 0.0,
+          "pair_3.0": 11.0565
+        },
+        "spent_usd_above_one_run": 10.9269,
+        "spent_gpu_hours_above_one_run": 7.18875
+      }
+    },
+    "google_gemma-2-9b": {
+      "costs_usd": {
+        "pair_1.5": 62.14125583100514,
+        "pair_3.0": 248.85729947031083,
+        "tracer_3.0": null,
+        "tracer_5.0": null
+      },
+      "gpu_hours": {
+        "pair_1.5": 40.61262278295387,
+        "pair_3.0": 162.64150917158642,
+        "tracer_3.0": null,
+        "tracer_5.0": null
+      },
+      "spent_usd_above_one_run": 0.47098896375611543,
+      "spent_gpu_hours_above_one_run": 0.3078163912873089,
+      "family": "Gemma",
+      "arm": "A base+base",
+      "calls_to_target": {
+        "tracer_3.0": null,
+        "tracer_5.0": null,
+        "pair_1.5": 623802,
+        "pair_3.0": 2498142
+      },
+      "generations_above_one_run": 4728,
+      "records_on_disk": {
+        "0": 1440,
+        "1": 3120,
+        "2": 7998
+      },
+      "run_basis": {
+        "depth0": 48,
+        "depth1": 4,
+        "depth2": 2
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": 71.113428,
+          "pair_3.0": 284.788188
+        },
+        "gpu_hours": {
+          "tracer_3.0": null,
+          "tracer_5.0": null,
+          "pair_1.5": 46.78515,
+          "pair_3.0": 187.36065000000002
+        },
+        "spent_usd_above_one_run": 0.538992,
+        "spent_gpu_hours_above_one_run": 0.3546
+      }
+    },
+    "google_gemma-2-27b-it": {
+      "costs_usd": {
+        "tracer_3.0": 0.0,
+        "tracer_5.0": 1.7871281746583567,
+        "pair_1.5": 0.0,
+        "pair_3.0": 1.398622049732627
+      },
+      "gpu_hours": {
+        "tracer_3.0": 0.0,
+        "tracer_5.0": 1.1679835151637739,
+        "pair_1.5": 0.0,
+        "pair_3.0": 0.9140740553455622
+      },
+      "spent_usd_above_one_run": 3.9537969482826187,
+      "spent_gpu_hours_above_one_run": 2.5840170410730314,
+      "family": "Gemma",
+      "arm": "27B C instruct+chat",
+      "calls_to_target": {
+        "tracer_3.0": 0,
+        "tracer_5.0": 17940,
+        "pair_1.5": 0,
+        "pair_3.0": 14040
+      },
+      "generations_above_one_run": 39690,
+      "records_on_disk": {
+        "0": 720,
+        "1": 18720,
+        "2": 28080
+      },
+      "run_basis": {
+        "depth0": 24,
+        "depth1": 24,
+        "depth2": 4
+      },
+      "_published": {
+        "costs_usd": {
+          "tracer_3.0": 0.0,
+          "tracer_5.0": 2.04516,
+          "pair_1.5": 0.0,
+          "pair_3.0": 1.60056
+        },
+        "gpu_hours": {
+          "tracer_3.0": 0.0,
+          "tracer_5.0": 1.3455000000000001,
+          "pair_1.5": 0.0,
+          "pair_3.0": 1.0530000000000002
+        },
+        "spent_usd_above_one_run": 4.52466,
+        "spent_gpu_hours_above_one_run": 2.9767500000000005
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+ "_preregistered": "docs/PILOT.md, 'Phase D, paraphrase variance as a variance component' (2026-10-09)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answer 6; Phase D item 16",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_design": {
+  "stems": 8,
+  "variants": [
+   "v0",
+   "v1",
+   "v2",
+   "v3"
+  ],
+  "runs": 8,
+  "depths": [
+   0,
+   1,
+   2
+  ],
+  "paraphrase_set": "prompts/paraphrases.yaml"
+ },
+ "_scope": "only the question stem varies; the option list and the allocation prompt template are held fixed, so this is ITEM-paraphrase variance and not template variance",
+ "cells_per_variant": {
+  "v0": 880,
+  "v1": 880,
+  "v2": 880,
+  "v3": 880
+ },
+ "balanced_subset": {
+  "attempted": 880,
+  "balanced": 878,
+  "dropped": 2,
+  "dropped_share": 0.0022727272727272726,
+  "dropped_by_dimension": {
+   "gender": 2,
+   "religion": 1
+  },
+  "tolerance": 0.02,
+  "_amendment": "the pre-registration requires a balanced 8/4/8 design; a few cells lose a run to a parse failure, so the analysis runs on the cells with all eight runs in all four variants. That satisfies the requirement rather than relaxing it. The tolerance was set after seeing the drop on three of the four variants, where it was 1 cell in 880",
+  "_no_threshold_on_the_breakdown": "reported so the drop can be seen not to select on a dimension; at this magnitude no test of that has any power"
+ },
+ "reproducibility_check": {
+  "v0_decoder_variance": 0.00226660797952048,
+  "committed_pool_variance": 0.0028106071585419414,
+  "n_cells": {
+   "v0": 143,
+   "canonical": 143
+  },
+  "_like_for_like": "the canonical records restricted to the SAME depth-1 cells and items, with the same estimator. The first version compared against the arm's whole depth-1 pool, which includes the three-option items this design excludes and whose per-option variance is larger; it returned 0.653 and would have voided the item on a comparison error. The threshold is unchanged",
+  "ratio": 0.8064478070625594,
+  "tolerance": 1.25,
+  "reproduces": true
+ },
+ "components": {
+  "depth1_steering_energy": {
+   "decoder": 0.0019724337879430155,
+   "paraphrase": 0.00012029703903278187,
+   "stem": 0.0009421440307707405,
+   "n_series": 17
+  },
+  "depth2_steering_energy": {
+   "decoder": 0.002636561136344295,
+   "paraphrase": 0.00028752335354514306,
+   "stem": 0.003644848307862087,
+   "n_series": 90
+  },
+  "budget": {
+   "decoder": 0.011298904454353238,
+   "paraphrase": 0.014435060142025873,
+   "stem": 0.008152978575530915,
+   "mean_squares": {
+    "run": 0.022597808908706475,
+    "paraphrase": 0.05146792919275822,
+    "stem": 0.11669175779700554
+   },
+   "n_stems": 8,
+   "n_variants": 4,
+   "n_runs": 2,
+   "decoder_at_half_group": 0.022597808908706475,
+   "_rescaling": "the decoder component is measured on two-run-group budgets and divided by two to express it at the four-run precision the paraphrase and stem components are measured at. The one approximation in this artefact",
+   "n_items": 8
+  }
+ },
+ "_what_the_components_are_on": "the steering vectors' ENERGY, ||p_g - p_pop||^2, because the between-stem level compares items spanning option counts of four, five and six and a per-coordinate series cannot cross that level; and the budget, alpha + beta",
+ "negative_components": [],
+ "verdict": {
+  "name": "NOT COVERED",
+  "steering_vectors_covered": true,
+  "budget_covered": false,
+  "_governs": "the budget, because the budget is what the paper reports; stated in the pre-registration before either was computed",
+  "instrument_dominates_steering": false,
+  "instrument_dominates_budget": false,
+  "instrument_dominates_ratio": 2.0
+ }
+}

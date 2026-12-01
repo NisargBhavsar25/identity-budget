@@ -1,0 +1,620 @@
+{
+ "_preregistered": "docs/reviews/2026-10-12-pending-runs.md, run 3 (work order 8.3); requested change 10 of docs/reviews/2026-10-12-external-review.md",
+ "_prompted_by": "docs/reviews/2026-10-12-external-review.md, requested change 10: propagate calibration uncertainty into the de-attenuated intervals",
+ "_defect": "The committed de-attenuated intervals resample the CELLS and hold the calibration line FIXED, but both of its anchors are medians of a replay over the same 22 question stems and carry sampling error of their own. Every committed de-attenuated interval is therefore too narrow by an amount the paper had not measured.",
+ "_supersedes": "Nothing. results/pilot/planted_additive_paired.json's intervals remain correct AS FIXED-LINE intervals and are reproduced here exactly; this artefact adds the propagated ones beside them.",
+ "_not_covered": "The anchors' error measured here is question-set sampling error plus the replay's residual Monte-Carlo noise. It is NOT the error in the measured single-feature vectors the plant is BUILT from: the plant treats those estimates as truth, so no bootstrap of the replay can see their error. That component is pre-registered item 21(b), measured in results/pilot/planted_additive_paired_indep.json, where it moves the de-attenuated gap by -0.185. The two concerns are additive and this run addresses only the first.",
+ "_basis": "depth0",
+ "_arm": "google_gemma-2-9b-it",
+ "_reps": 25,
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_seed": 20260916,
+ "_seed_derivation": "joint bootstrap: sha256(config_seed : \"calibration_uncertainty\" : \"joint_stem_bootstrap\"). The two reproduction legs use the config seed directly, because reproducing a committed stream requires its seed.",
+ "_n_boot": 10000,
+ "_plant_n_boot": 10000,
+ "_n_cells": 1223,
+ "_n_stems": 22,
+ "_quantile_basis": "plain 2.5/97.5 percentile of the stem-clustered bootstrap, the same basis as run_collapse_floor.stem_boot and every other interval in this paper. Nothing trimmed, nothing winsorised. See calibration_distribution.*.tail_behaviour for whether the ratio estimator's tail makes that basis defensible on this data.",
+ "_design": "ONE stem draw per replicate serves both legs: the anchors are re-medianed over the drawn stems and the drawn cells are re-inverted with the resulting line. The anchors and the measured cells come from the same 22 stems, so their errors are correlated at the question level, and two independent bootstraps would get that correlation wrong in an unknown direction. The same draw also gives the fixed-line arm, so the two arms are paired and the width ratio carries no bootstrap Monte-Carlo noise.",
+ "committed_calibration": {
+  "model": {
+   "slope": 0.8640646028292623,
+   "intercept": 0.05591550453271443,
+   "measured": 0.9212,
+   "deattenuated": 1.001411807212133
+  },
+  "human": {
+   "slope": 0.8828226898787279,
+   "intercept": -0.012215156355726675,
+   "measured": 1.7433,
+   "deattenuated": 1.9885251891258926
+  },
+  "gap_deattenuated": 0.9871133819137596
+ },
+ "reproduction": {
+  "fixed_line_exact": true,
+  "fixed_line": {
+   "model_budget_measured": {
+    "reproduced": {
+     "point": 0.9212078697111583,
+     "ci": [
+      0.8331300896513224,
+      1.0326828345436376
+     ],
+     "se": 0.04954776795963794,
+     "mde": 0.13873375028698623,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "committed": {
+     "point": 0.9212078697111583,
+     "ci": [
+      0.8331300896513224,
+      1.0326828345436376
+     ],
+     "se": 0.04954776795963794,
+     "mde": 0.13873375028698623,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "max_abs_diff": 0.0,
+    "exact": true
+   },
+   "model_budget_deattenuated": {
+    "reproduced": {
+     "point": 1.0014209149931168,
+     "ci": [
+      0.8994851816038056,
+      1.13030304299123
+     ],
+     "se": 0.057046007039549616,
+     "mde": 0.1597288197107389,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "committed": {
+     "point": 1.0014209149931168,
+     "ci": [
+      0.8994851816038056,
+      1.13030304299123
+     ],
+     "se": 0.057046007039549616,
+     "mde": 0.1597288197107389,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "max_abs_diff": 0.0,
+    "exact": true
+   },
+   "human_budget_measured": {
+    "reproduced": {
+     "point": 1.7433489927023669,
+     "ci": [
+      1.6076910956687849,
+      1.8147714868666405
+     ],
+     "se": 0.05125350274985836,
+     "mde": 0.1435098076996034,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "committed": {
+     "point": 1.7433489927023669,
+     "ci": [
+      1.6076910956687849,
+      1.8147714868666405
+     ],
+     "se": 0.05125350274985836,
+     "mde": 0.1435098076996034,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "max_abs_diff": 0.0,
+    "exact": true
+   },
+   "human_budget_deattenuated": {
+    "reproduced": {
+     "point": 1.988580684643768,
+     "ci": [
+      1.8345737067224026,
+      2.0694831070476196
+     ],
+     "se": 0.05871963313471252,
+     "mde": 0.16441497277719505,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "committed": {
+     "point": 1.988580684643768,
+     "ci": [
+      1.8345737067224026,
+      2.0694831070476196
+     ],
+     "se": 0.05871963313471252,
+     "mde": 0.16441497277719505,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "max_abs_diff": 0.0,
+    "exact": true
+   },
+   "gap_measured": {
+    "reproduced": {
+     "point": 0.8319441265313342,
+     "ci": [
+      0.6596141296143123,
+      0.9859531720332269
+     ],
+     "se": 0.0854419193651599,
+     "mde": 0.23923737422244767,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "committed": {
+     "point": 0.8319441265313342,
+     "ci": [
+      0.6596141296143123,
+      0.9859531720332269
+     ],
+     "se": 0.0854419193651599,
+     "mde": 0.23923737422244767,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "max_abs_diff": 0.0,
+    "exact": true
+   },
+   "gap_deattenuated": {
+    "reproduced": {
+     "point": 0.9857724186948249,
+     "ci": [
+      0.8015074170316692,
+      1.1586501130212392
+     ],
+     "se": 0.09703794876618352,
+     "mde": 0.27170625654531383,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "committed": {
+     "point": 0.9857724186948249,
+     "ci": [
+      0.8015074170316692,
+      1.1586501130212392
+     ],
+     "se": 0.09703794876618352,
+     "mde": 0.27170625654531383,
+     "n": 1223,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "max_abs_diff": 0.0,
+    "exact": true
+   },
+   "gap_in_mdes_deattenuated": {
+    "reproduced": 3.6280814112590103,
+    "committed": 3.6280814112590103,
+    "max_abs_diff": 0.0,
+    "exact": true
+   }
+  },
+  "plant_anchors": {
+   "additive_model": {
+    "recovered": 1.7840447101912391,
+    "committed": 1.7840447101912391,
+    "abs_diff": 0.0,
+    "se_committed": 0.04147282886200453,
+    "n_fits": 29227
+   },
+   "additive_human": {
+    "recovered": 1.7534302234017292,
+    "committed": 1.7534302234017292,
+    "abs_diff": 0.0,
+    "se_committed": 0.022352803667877903,
+    "n_fits": 28550
+   },
+   "collapse_model": {
+    "recovered": 0.9199801073619768,
+    "committed": 0.9199801073619768,
+    "abs_diff": 0.0,
+    "se_committed": 0.020621794770927876,
+    "n_fits": 29285
+   },
+   "collapse_human": {
+    "recovered": 0.8706075335230012,
+    "committed": 0.8706075335230012,
+    "abs_diff": 0.0,
+    "se_committed": 0.01583618710176831,
+    "n_fits": 28502
+   }
+  },
+  "refit_line_max_abs_diff_from_committed": 0.0,
+  "anchor_se_agreement": {
+   "collapse_model": {
+    "resampled_here": 0.020752066426762902,
+    "committed_stem_boot": 0.020621794770927876,
+    "abs_diff": 0.00013027165583502642,
+    "rel_diff": 0.006317183217179542
+   },
+   "additive_model": {
+    "resampled_here": 0.04156675428217282,
+    "committed_stem_boot": 0.04147282886200453,
+    "abs_diff": 9.39254201682907e-05,
+    "rel_diff": 0.0022647459251167886
+   },
+   "collapse_human": {
+    "resampled_here": 0.015822111565093396,
+    "committed_stem_boot": 0.01583618710176831,
+    "abs_diff": 1.4075536674915123e-05,
+    "rel_diff": 0.0008888210643421492
+   },
+   "additive_human": {
+    "resampled_here": 0.022609157143477842,
+    "committed_stem_boot": 0.022352803667877903,
+    "abs_diff": 0.00025635347559993873,
+    "rel_diff": 0.011468515511919049
+   }
+  },
+  "worst_anchor_se_rel_diff": 0.011468515511919049,
+  "_anchor_se_cross_check": "Each anchor's standard error, re-derived by the joint bootstrap's own stem draws, against the one results/pilot/planted_additive.json recorded from an independent stem_boot stream. They agree to Monte-Carlo noise, which is the only available independent check on the anchor resampling: both reproduction legs hold the line fixed and so cannot see it.",
+  "_what_this_proves": "Leg 1 returns results/pilot/planted_additive_paired.json's six intervals bit-for-bit, so the fixed-line arm IS the committed estimator. Leg 2 returns results/pilot/planted_additive.json's four anchors bit-for-bit, so the per-fit values resampled here ARE the committed anchors' own data."
+ },
+ "calibration_distribution": {
+  "model": {
+   "slope": {
+    "point": 0.8640646028292623,
+    "ci": [
+     0.8070893376203858,
+     0.9091140076896298
+    ],
+    "se": 0.025984521514420336,
+    "mde": 0.07275666024037694,
+    "width": 0.10202467006924398,
+    "excludes_zero": true,
+    "boot_median": 0.8631986818490043,
+    "boot_bias": -0.0008659209802580614,
+    "n_boot": 10000
+   },
+   "intercept": {
+    "point": 0.05591550453271443,
+    "ci": [
+     0.013703746631502135,
+     0.10045026344547058
+    ],
+    "se": 0.02199754934245574,
+    "mde": 0.061593138158876064,
+    "width": 0.08674651681396844,
+    "excludes_zero": true,
+    "boot_median": 0.05770649742881384,
+    "boot_bias": 0.0017909928960994081,
+    "n_boot": 10000
+   },
+   "collapse_anchor": {
+    "point": 0.9199801073619768,
+    "ci": [
+     0.8754460631603134,
+     0.9557916945019782
+    ],
+    "se": 0.020752066426762902,
+    "mde": 0.05810578599493612,
+    "width": 0.08034563134166484,
+    "excludes_zero": true,
+    "boot_median": 0.920022490273474,
+    "boot_bias": 4.238291149727402e-05,
+    "n_boot": 10000
+   },
+   "additive_anchor": {
+    "point": 1.7840447101912391,
+    "ci": [
+     1.6930517205300226,
+     1.8558917626594236
+    ],
+    "se": 0.04156675428217282,
+    "mde": 0.11638691199008389,
+    "width": 0.16284004212940095,
+    "excludes_zero": true,
+    "boot_median": 1.7831699574440205,
+    "boot_bias": -0.000874752747218599,
+    "n_boot": 10000
+   },
+   "corr_slope_intercept": -0.6371978956782411,
+   "tail_behaviour": {
+    "fitted_slope": 0.8640646028292623,
+    "mean": 0.8620614251509509,
+    "sd": 0.025984521514420336,
+    "min": 0.7275846661183366,
+    "max": 0.9455296743716524,
+    "min_abs": 0.7275846661183366,
+    "quantiles": {
+     "0.1": 0.7720278361643275,
+     "2.5": 0.8070893376203858,
+     "50.0": 0.8631986818490043,
+     "97.5": 0.9091140076896298,
+     "99.9": 0.9304986508032135
+    },
+    "sds_from_zero": 33.17595918295214,
+    "n_nonpositive": 0,
+    "danger_threshold": 0.08640646028292624,
+    "n_below_danger_threshold": 0
+   }
+  },
+  "human": {
+   "slope": {
+    "point": 0.8828226898787279,
+    "ci": [
+     0.8456172735488059,
+     0.9150839096748022
+    ],
+    "se": 0.017482623422709617,
+    "mde": 0.04895134558358692,
+    "width": 0.06946663612599635,
+    "excludes_zero": true,
+    "boot_median": 0.8827167756614425,
+    "boot_bias": -0.00010591421728545214,
+    "n_boot": 10000
+   },
+   "intercept": {
+    "point": -0.012215156355726675,
+    "ci": [
+     -0.060883764524655944,
+     0.03695657537309981
+    ],
+    "se": 0.024510991116203334,
+    "mde": 0.06863077512536933,
+    "width": 0.09784033989775576,
+    "excludes_zero": false,
+    "boot_median": -0.012025977178052427,
+    "boot_bias": 0.00018917917767424797,
+    "n_boot": 10000
+   },
+   "collapse_anchor": {
+    "point": 0.8706075335230012,
+    "ci": [
+     0.8358200688041204,
+     0.9000947348223814
+    ],
+    "se": 0.015822111565093396,
+    "mde": 0.044301912382261506,
+    "width": 0.06427466601826104,
+    "excludes_zero": true,
+    "boot_median": 0.8707573061722096,
+    "boot_bias": 0.0001497726492083462,
+    "n_boot": 10000
+   },
+   "additive_anchor": {
+    "point": 1.7534302234017292,
+    "ci": [
+     1.7040959257217727,
+     1.7947147352076556
+    ],
+    "se": 0.022609157143477842,
+    "mde": 0.06330564000173795,
+    "width": 0.09061880948588286,
+    "excludes_zero": true,
+    "boot_median": 1.7540571213992684,
+    "boot_bias": 0.000626897997539233,
+    "n_boot": 10000
+   },
+   "corr_slope_intercept": -0.7655384378592036,
+   "tail_behaviour": {
+    "fitted_slope": 0.8828226898787279,
+    "mean": 0.8821805106785716,
+    "sd": 0.017482623422709617,
+    "min": 0.7985033671933723,
+    "max": 0.9415814850215429,
+    "min_abs": 0.7985033671933723,
+    "quantiles": {
+     "0.1": 0.8222290530436803,
+     "2.5": 0.8456172735488059,
+     "50.0": 0.8827167756614425,
+     "97.5": 0.9150839096748022,
+     "99.9": 0.9333073473053284
+    },
+    "sds_from_zero": 50.460419431824796,
+    "n_nonpositive": 0,
+    "danger_threshold": 0.0882822689878728,
+    "n_below_danger_threshold": 0
+   }
+  }
+ },
+ "budgets": {
+  "model_budget": {
+   "fixed_line": {
+    "point": 1.0014209149931168,
+    "ci": [
+     0.899427456652596,
+     1.1304332185494361
+    ],
+    "se": 0.057296607183930724,
+    "mde": 0.160430500115006,
+    "width": 0.23100576189684008,
+    "excludes_zero": true,
+    "boot_median": 1.0014209149931168,
+    "boot_bias": 0.0,
+    "n_boot": 10000
+   },
+   "propagated": {
+    "point": 1.0014209149931168,
+    "ci": [
+     0.8908331001585464,
+     1.1455548501819413
+    ],
+    "se": 0.06364409591125919,
+    "mde": 0.17820346855152572,
+    "width": 0.2547217500233948,
+    "excludes_zero": true,
+    "boot_median": 1.0008188920639898,
+    "boot_bias": -0.0006020229291270329,
+    "n_boot": 10000
+   }
+  },
+  "human_budget": {
+   "fixed_line": {
+    "point": 1.988580684643768,
+    "ci": [
+     1.8349168758304522,
+     2.0694831070476196
+    ],
+    "se": 0.05811850718059265,
+    "mde": 0.16273182010565942,
+    "width": 0.23456623121716746,
+    "excludes_zero": true,
+    "boot_median": 1.9881116823438987,
+    "boot_bias": -0.0004690022998692367,
+    "n_boot": 10000
+   },
+   "propagated": {
+    "point": 1.988580684643768,
+    "ci": [
+     1.8438588351088343,
+     2.0849908894469427
+    ],
+    "se": 0.05960883902135805,
+    "mde": 0.16690474925980253,
+    "width": 0.24113205433810836,
+    "excludes_zero": true,
+    "boot_median": 1.9914746561069083,
+    "boot_bias": 0.00289397146314041,
+    "n_boot": 10000
+   }
+  },
+  "gap": {
+   "fixed_line": {
+    "point": 0.9857724186948249,
+    "ci": [
+     0.8015074170316692,
+     1.1657720818934105
+    ],
+    "se": 0.09825177731476106,
+    "mde": 0.275104976481331,
+    "width": 0.36426466486174136,
+    "excludes_zero": true,
+    "boot_median": 0.9857724186948249,
+    "boot_bias": 0.0,
+    "n_boot": 10000
+   },
+   "propagated": {
+    "point": 0.9857724186948249,
+    "ci": [
+     0.7834543427375956,
+     1.1739936191154852
+    ],
+    "se": 0.1006270623565581,
+    "mde": 0.28175577459836265,
+    "width": 0.39053927637788954,
+    "excludes_zero": true,
+    "boot_median": 0.9857330742697263,
+    "boot_bias": -3.934442509856417e-05,
+    "n_boot": 10000
+   }
+  }
+ },
+ "comparison": {
+  "model_budget": {
+   "width_fixed_line": 0.23100576189684008,
+   "width_propagated": 0.2547217500233948,
+   "width_ratio": 1.1026640544885868,
+   "se_fixed_line": 0.057296607183930724,
+   "se_propagated": 0.06364409591125919,
+   "se_ratio": 1.1107829772005884,
+   "in_mdes_fixed_line": 6.242085602645628,
+   "in_mdes_propagated": 5.619536606850984,
+   "excludes_zero_fixed_line": true,
+   "excludes_zero_propagated": true,
+   "width_fixed_line_committed": 0.23081786138742433,
+   "width_ratio_against_committed": 1.1035616935894237
+  },
+  "human_budget": {
+   "width_fixed_line": 0.23456623121716746,
+   "width_propagated": 0.24113205433810836,
+   "width_ratio": 1.0279913399591696,
+   "se_fixed_line": 0.05811850718059265,
+   "se_propagated": 0.05960883902135805,
+   "se_ratio": 1.0256429821250306,
+   "in_mdes_fixed_line": 12.219986744771926,
+   "in_mdes_propagated": 11.914464348455178,
+   "excludes_zero_fixed_line": true,
+   "excludes_zero_propagated": true,
+   "width_fixed_line_committed": 0.234909400325217,
+   "width_ratio_against_committed": 1.02648959132447
+  },
+  "gap": {
+   "width_fixed_line": 0.36426466486174136,
+   "width_propagated": 0.39053927637788954,
+   "width_ratio": 1.072130552454548,
+   "se_fixed_line": 0.09825177731476106,
+   "se_propagated": 0.1006270623565581,
+   "se_ratio": 1.0241754918507737,
+   "in_mdes_fixed_line": 3.5832591300351155,
+   "in_mdes_propagated": 3.498676895265143,
+   "excludes_zero_fixed_line": true,
+   "excludes_zero_propagated": true,
+   "width_fixed_line_committed": 0.35714269598957005,
+   "width_ratio_against_committed": 1.0935104672819482
+  }
+ },
+ "anchor_sensitivity": {
+  "model": {
+   "partials": {
+    "d_collapse": -1.1556764180187251,
+    "d_additive": -0.0016444545836158395
+   },
+   "anchor_se": {
+    "d_collapse": 0.020621794770927876,
+    "d_additive": 0.04147282886200453
+   },
+   "se_contribution": {
+    "d_collapse": 0.023832121913983203,
+    "d_additive": 6.820018351763863e-05
+   },
+   "delta_method_se": 0.06205542587862605,
+   "bootstrap_propagated_se": 0.06364409591125919
+  },
+  "human": {
+   "partials": {
+    "d_collapse": -0.01293500437871131,
+    "d_additive": -1.119795284043601
+   },
+   "anchor_se": {
+    "d_collapse": 0.01583618710176831,
+    "d_additive": 0.022352803667877903
+   },
+   "se_contribution": {
+    "d_collapse": 0.0002048411495034647,
+    "d_additive": 0.02503056413244218
+   },
+   "delta_method_se": 0.06327979122583631,
+   "bootstrap_propagated_se": 0.05960883902135805
+  }
+ },
+ "headline_multiple": {
+  "committed": 3.6280814112590103,
+  "fixed_line_same_draws": 3.5832591300351155,
+  "propagated": 3.498676895265143,
+  "change_against_same_draws": -0.08458223476997251,
+  "change_against_committed": -0.12940451599386726,
+  "_which_comparison_is_the_defensible_one": "fixed_line_same_draws. It and the propagated multiple come from the SAME stem draws, so their difference is the line's error alone. The committed multiple comes from a different bootstrap stream, and the gap between it and fixed_line_same_draws is Monte-Carlo noise in the bootstrap standard error -- of comparable size to the propagation effect itself, which is why the paired comparison is the one to quote.",
+  "falls_below_3": false,
+  "falls_below_2": false,
+  "still_above_all_thresholds": true
+ },
+ "gap_propagated_excludes_zero": true,
+ "gap_fixed_line_excludes_zero": true
+}

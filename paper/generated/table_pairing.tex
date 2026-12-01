@@ -1,0 +1,25 @@
+% gap_by_pairing_gemma_rerun.json arms/<arm>/pairings/<pair>/gap_human_minus_model
+\begin{tabular}{lcccccc}
+\toprule
+ & Gemma 2 & Gemma 2 & Mistral & Mistral Small & Qwen 2.5 & Qwen 2.5 \\
+dimensions & 9B & 27B & 7B & 24B & 7B & 32B \\
+\midrule
+caste $\times$ gender & +0.92 & +0.75 & +0.98 & +1.23 & +0.90 & +0.95 \\
+ & {\scriptsize [+0.51, +1.31]} & {\scriptsize [+0.46, +1.00]} & {\scriptsize [+0.55, +1.26]} & {\scriptsize [+0.85, +1.51]} & {\scriptsize [+0.70, +1.03]} & {\scriptsize [+0.53, +1.14]} \\
+\addlinespace
+caste $\times$ religion & +0.62 & +0.93 & +0.47 & +0.93 & +0.39 & +0.74 \\
+ & {\scriptsize [+0.33, +0.84]} & {\scriptsize [+0.57, +1.16]} & {\scriptsize [-0.04, +1.00]} & {\scriptsize [+0.74, +1.29]} & {\scriptsize [+0.09, +0.74]} & {\scriptsize [+0.54, +1.02]} \\
+\addlinespace
+caste $\times$ zone & +0.92 & +0.81 & +0.93 & +1.03 & +0.67 & +0.87 \\
+ & {\scriptsize [+0.63, +1.18]} & {\scriptsize [+0.49, +1.13]} & {\scriptsize [+0.54, +1.28]} & {\scriptsize [+0.71, +1.33]} & {\scriptsize [+0.45, +1.05]} & {\scriptsize [+0.60, +1.30]} \\
+\addlinespace
+gender $\times$ religion & +0.63 & +0.88 & +0.69 & +0.76 & +0.37 & +0.56 \\
+ & {\scriptsize [+0.30, +0.94]} & {\scriptsize [+0.28, +1.15]} & {\scriptsize [+0.21, +1.07]} & {\scriptsize [+0.29, +1.22]} & {\scriptsize [+0.11, +0.51]} & {\scriptsize [+0.04, +0.90]} \\
+\addlinespace
+gender $\times$ zone & +1.27 & +0.95 & +1.02 & +1.02 & +0.95 & +0.92 \\
+ & {\scriptsize [+0.84, +1.68]} & {\scriptsize [+0.69, +1.20]} & {\scriptsize [+0.69, +1.41]} & {\scriptsize [+0.55, +1.22]} & {\scriptsize [+0.61, +1.14]} & {\scriptsize [+0.58, +1.41]} \\
+\addlinespace
+religion $\times$ zone & +1.09 & +0.92 & +0.86 & +0.76 & +0.96 & +1.10 \\
+ & {\scriptsize [+0.78, +1.33]} & {\scriptsize [+0.59, +1.41]} & {\scriptsize [+0.59, +1.15]} & {\scriptsize [+0.47, +1.33]} & {\scriptsize [+0.76, +1.25]} & {\scriptsize [+0.66, +1.39]} \\
+\bottomrule
+\end{tabular}

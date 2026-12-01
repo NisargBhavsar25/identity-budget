@@ -1,0 +1,100 @@
+{
+ "_preregistered": "docs/PILOT.md, 'does the pipeline recover a budget of 2 from an additive truth?' (2026-09-30), the ATTENUATED reading",
+ "_supersedes": "results/pilot/planted_additive.json results/depth0/calibration/gap_deattenuated, which is a difference of medians; this is per cell then aggregated",
+ "_basis": "depth0",
+ "_calibration": {
+  "model": {
+   "slope": 0.8640646028292623,
+   "intercept": 0.05591550453271443,
+   "measured": 0.9212,
+   "deattenuated": 1.001411807212133
+  },
+  "human": {
+   "slope": 0.8828226898787279,
+   "intercept": -0.012215156355726675,
+   "measured": 1.7433,
+   "deattenuated": 1.9885251891258926
+  },
+  "gap_deattenuated": 0.9871133819137596
+ },
+ "_n_cells": 1223,
+ "model_budget": {
+  "measured": {
+   "point": 0.9212078697111583,
+   "ci": [
+    0.8331300896513224,
+    1.0326828345436376
+   ],
+   "se": 0.04954776795963794,
+   "mde": 0.13873375028698623,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 1.0014209149931168,
+   "ci": [
+    0.8994851816038056,
+    1.13030304299123
+   ],
+   "se": 0.057046007039549616,
+   "mde": 0.1597288197107389,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "human_budget": {
+  "measured": {
+   "point": 1.7433489927023669,
+   "ci": [
+    1.6076910956687849,
+    1.8147714868666405
+   ],
+   "se": 0.05125350274985836,
+   "mde": 0.1435098076996034,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 1.988580684643768,
+   "ci": [
+    1.8345737067224026,
+    2.0694831070476196
+   ],
+   "se": 0.05871963313471252,
+   "mde": 0.16441497277719505,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "gap": {
+  "measured": {
+   "point": 0.8319441265313342,
+   "ci": [
+    0.6596141296143123,
+    0.9859531720332269
+   ],
+   "se": 0.0854419193651599,
+   "mde": 0.23923737422244767,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 0.9857724186948249,
+   "ci": [
+    0.8015074170316692,
+    1.1586501130212392
+   ],
+   "se": 0.09703794876618352,
+   "mde": 0.27170625654531383,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "gap_in_mdes_deattenuated": 3.6280814112590103
+}

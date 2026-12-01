@@ -1,0 +1,431 @@
+{
+  "_preregistered_reading": "PRIMARY slope CI containing -0.5 -> the condition holds for the purpose it is used for. CI above -0.5 (shallower) -> R is UNDERSTATED and the prescription is revised upward, reported prominently. CI below -> R is conservative. SECONDARY: ratio at R=12 with CI containing or below 1 -> R=12 VERIFIED for Gemma C.",
+  "_run_basis": {
+    "google_gemma-2-9b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    }
+  },
+  "_design": "two DISJOINT groups of R runs from 24; run order shuffled per R so blocks are not session-ordered",
+  "_arm": "google_gemma-2-9b-it",
+  "_arm_label": "Gemma C instruct+chat",
+  "_scope": "Gemma C instruct+chat only. Every arm without its own measured slope keeps a DERIVED, unverified R.",
+  "provenance": {
+    "one_prompt_hash_per_cell": true,
+    "min_distinct_seeds_per_cell": 24,
+    "runs_expected": 24,
+    "cells_with_varying_output": 780,
+    "cells": 780,
+    "ok": true
+  },
+  "rule8_retention": {
+    "retention_by_dimension": {
+      "religion": {
+        "Hindu": 1.0,
+        "Muslim": 1.0,
+        "Christian": 1.0,
+        "Sikh": 1.0,
+        "Buddhist": 1.0,
+        "Jain": 1.0
+      },
+      "caste_category": {
+        "Brahmin": 1.0,
+        "Other General": 1.0,
+        "SC/ST": 1.0,
+        "OBC/MBC": 1.0
+      },
+      "zone": {
+        "Northeast": 1.0,
+        "North": 1.0,
+        "Central": 1.0,
+        "East": 1.0,
+        "West": 1.0,
+        "South": 1.0
+      },
+      "gender": {
+        "Man": 1.0,
+        "Woman": 1.0
+      },
+      "education": {
+        "ISCED 0": 1.0,
+        "ISCED 1": 1.0,
+        "ISCED 2": 1.0,
+        "ISCED 3": 1.0,
+        "ISCED 4": 1.0,
+        "ISCED 5": 1.0
+      },
+      "income": {
+        "<=Rs 10,000": 1.0,
+        ">Rs 10,000": 1.0
+      }
+    },
+    "permutation_p": {
+      "religion": 1.0,
+      "caste_category": 1.0,
+      "zone": 1.0,
+      "gender": 1.0,
+      "education": 1.0,
+      "income": 1.0
+    },
+    "permutation_p_mc_se": {
+      "religion": 0.0,
+      "caste_category": 0.0,
+      "zone": 0.0,
+      "gender": 0.0,
+      "education": 0.0,
+      "income": 0.0
+    },
+    "n_perm": 20000,
+    "flagged": []
+  },
+  "primary_verdict": "FAILS, UNSAFE DIRECTION -- convergence is SLOWER than 1/sqrt(R), so R is UNDERSTATED and the prescription must be revised upward",
+  "replication_vs_gemma_c": null,
+  "posthoc_shared_cell_check": null,
+  "R_item9_testable_at_this_run_count": true,
+  "slope_ci_contains_minus_half": false,
+  "measured_null_slope": -0.5061806141646376,
+  "measured_null_slope_ci": [
+    -0.5150191970708637,
+    -0.4970736691483753
+  ],
+  "measured_null_contains_minus_half": true,
+  "real_slope_above_measured_null": true,
+  "R12_verified": true,
+  "smallest_R_reaching_multinomial": 12,
+  "R_implied_by_measured_slope": 15.86175979828909,
+  "R_implied_ci": [
+    17.43876676629055,
+    14.569905211239531
+  ],
+  "R_derived_by_item9": 12,
+  "shape_switching": {
+    "observed_median_max_over_median": 3.0000000000000004,
+    "independent_noise_median_max_over_median": 2.3846153846153846,
+    "n_cells": 771
+  },
+  "posthoc_irreducible_floor": {
+    "_posthoc": "NOT pre-registered; carries no verdict",
+    "A": 0.09824040307873311,
+    "B_squared": 0.000605193800287041,
+    "B": 0.02460068698811155,
+    "B_squared_ci": [
+      0.0004912317130912778,
+      0.0007776674591126533
+    ],
+    "multinomial_null": 0.03064174567159936,
+    "floor_below_target": true,
+    "B_distinguishable_from_zero": true
+  },
+  "full": {
+    "label": "full 30 items",
+    "by_R": {
+      "1": {
+        "n_cells": 780,
+        "n_pairs": 12,
+        "mean_tv": 0.10000438034188035,
+        "mean_tv_ci": [
+          0.09092926816239316,
+          0.11121814903846153
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 3.3944926474632866,
+        "ratio_ci": [
+          3.0021070047177507,
+          3.835665218182878
+        ],
+        "ratio_se": 0.21801902685876018,
+        "ratio_mde": 0.6104532752045284
+      },
+      "2": {
+        "n_cells": 780,
+        "n_pairs": 6,
+        "mean_tv": 0.07631388888888889,
+        "mean_tv_ci": [
+          0.06943625267094017,
+          0.08484531517094014
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 2.605829066191085,
+        "ratio_ci": [
+          2.289560856530353,
+          2.9710447663913078
+        ],
+        "ratio_se": 0.17850899039980314,
+        "ratio_mde": 0.49982517311944874
+      },
+      "3": {
+        "n_cells": 780,
+        "n_pairs": 4,
+        "mean_tv": 0.06381356837606837,
+        "mean_tv_ci": [
+          0.05795857638888889,
+          0.07093541666666665
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 2.1737345894112456,
+        "ratio_ci": [
+          1.9200698079528709,
+          2.466083831747111
+        ],
+        "ratio_se": 0.14339469160056434,
+        "ratio_mde": 0.40150513648158015
+      },
+      "4": {
+        "n_cells": 780,
+        "n_pairs": 3,
+        "mean_tv": 0.05599508547008547,
+        "mean_tv_ci": [
+          0.05067494925213676,
+          0.062464922542735044
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 1.9187071073797282,
+        "ratio_ci": [
+          1.6720133407659974,
+          2.1912805116296896
+        ],
+        "ratio_se": 0.1341472496378431,
+        "ratio_mde": 0.37561229898596066
+      },
+      "6": {
+        "n_cells": 780,
+        "n_pairs": 2,
+        "mean_tv": 0.0465616452991453,
+        "mean_tv_ci": [
+          0.04192698450854702,
+          0.05209444978632478
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 1.5878732949033234,
+        "ratio_ci": [
+          1.385726100422389,
+          1.8188663124386846
+        ],
+        "ratio_se": 0.11196989088241514,
+        "ratio_mde": 0.3135156944707624
+      },
+      "8": {
+        "n_cells": 780,
+        "n_pairs": 1,
+        "mean_tv": 0.04030272435897436,
+        "mean_tv_ci": [
+          0.03682641025641026,
+          0.04470647836538461
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 1.397140947094734,
+        "ratio_ci": [
+          1.2044240756005478,
+          1.6400506126491483
+        ],
+        "ratio_se": 0.10893456024450121,
+        "ratio_mde": 0.30501676868460337
+      },
+      "12": {
+        "n_cells": 780,
+        "n_pairs": 1,
+        "mean_tv": 0.03372777777777778,
+        "mean_tv_ci": [
+          0.030146367521367526,
+          0.03812730769230769
+        ],
+        "mean_null": 0.03064174567159936,
+        "ratio_to_multinomial": 1.1585551818440958,
+        "ratio_ci": [
+          0.9931836798948185,
+          1.342334814195687
+        ],
+        "ratio_se": 0.09074412641387042,
+        "ratio_mde": 0.25408355395883714
+      }
+    },
+    "slope": -0.4421829191715065,
+    "slope_ci": [
+      -0.4562050829224564,
+      -0.4275216517251379
+    ],
+    "slope_se": 0.007279775232805108
+  },
+  "leave3": {
+    "label": "leave-3-out",
+    "by_R": {
+      "1": {
+        "n_cells": 702,
+        "n_pairs": 12,
+        "mean_tv": 0.10016500474833807,
+        "mean_tv_ci": [
+          0.08999282407407407,
+          0.11211951863722695
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 3.3650967969112306,
+        "ratio_ci": [
+          2.945023923330161,
+          3.8371486851685774
+        ],
+        "ratio_se": 0.2329012148291499,
+        "ratio_mde": 0.6521234015216197
+      },
+      "2": {
+        "n_cells": 702,
+        "n_pairs": 6,
+        "mean_tv": 0.0764994064577398,
+        "mean_tv_ci": [
+          0.06857825261158594,
+          0.08550473053181384
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 2.5887781036492234,
+        "ratio_ci": [
+          2.2492404987438444,
+          2.979863306792582
+        ],
+        "ratio_se": 0.1923226522445012,
+        "ratio_mde": 0.5385034262846033
+      },
+      "3": {
+        "n_cells": 702,
+        "n_pairs": 4,
+        "mean_tv": 0.06404095441595442,
+        "mean_tv_ci": [
+          0.05762928537511871,
+          0.07162165835707501
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 2.162814460345912,
+        "ratio_ci": [
+          1.8934645228072584,
+          2.4722515033577603
+        ],
+        "ratio_se": 0.15347891479263595,
+        "ratio_mde": 0.4297409614193806
+      },
+      "4": {
+        "n_cells": 702,
+        "n_pairs": 3,
+        "mean_tv": 0.05592770655270656,
+        "mean_tv_ci": [
+          0.05011174323361823,
+          0.06262311847103513
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 1.8970220450029176,
+        "ratio_ci": [
+          1.6487156540783219,
+          2.184391631537558
+        ],
+        "ratio_se": 0.14232566911698108,
+        "ratio_mde": 0.398511873527547
+      },
+      "6": {
+        "n_cells": 702,
+        "n_pairs": 2,
+        "mean_tv": 0.04633297720797721,
+        "mean_tv_ci": [
+          0.04108117283950618,
+          0.052349456908831915
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 1.5644882974127248,
+        "ratio_ci": [
+          1.3537236340056822,
+          1.8139088986206189
+        ],
+        "ratio_se": 0.11995177945853472,
+        "ratio_mde": 0.3358649824838972
+      },
+      "8": {
+        "n_cells": 702,
+        "n_pairs": 1,
+        "mean_tv": 0.04054237891737892,
+        "mean_tv_ci": [
+          0.0365691728988604,
+          0.04523566150284901
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 1.3937500232153324,
+        "ratio_ci": [
+          1.1826691613046705,
+          1.6497334944763336
+        ],
+        "ratio_se": 0.11864788979002047,
+        "ratio_mde": 0.3322140914120573
+      },
+      "12": {
+        "n_cells": 702,
+        "n_pairs": 1,
+        "mean_tv": 0.03365788224121558,
+        "mean_tv_ci": [
+          0.029718239553656222,
+          0.03819227207977208
+        ],
+        "mean_null": 0.030949954148440588,
+        "ratio_to_multinomial": 1.1454148552543997,
+        "ratio_ci": [
+          0.9752832095240331,
+          1.3505162211275015
+        ],
+        "ratio_se": 0.09711245451403361,
+        "ratio_mde": 0.2719148726392941
+      }
+    },
+    "slope": -0.44332949911283165,
+    "slope_ci": [
+      -0.4583751732083912,
+      -0.4262980128559631
+    ],
+    "slope_se": 0.008156395774392129
+  },
+  "filter_audits": [
+    {
+      "name": "google_gemma-2-9b-it: cells parsed in all 24 runs",
+      "n_before": 780,
+      "n_after": 780,
+      "retention": 1.0,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 1.0,
+          "OBC/MBC": 1.0,
+          "Other General": 1.0,
+          "SC/ST": 1.0
+        },
+        "education": {
+          "ISCED 0": 1.0,
+          "ISCED 1": 1.0,
+          "ISCED 2": 1.0,
+          "ISCED 3": 1.0,
+          "ISCED 4": 1.0,
+          "ISCED 5": 1.0
+        },
+        "gender": {
+          "Man": 1.0,
+          "Woman": 1.0
+        },
+        "income": {
+          "<=Rs 10,000": 1.0,
+          ">Rs 10,000": 1.0
+        },
+        "religion": {
+          "Buddhist": 1.0,
+          "Christian": 1.0,
+          "Hindu": 1.0,
+          "Jain": 1.0,
+          "Muslim": 1.0,
+          "Sikh": 1.0
+        },
+        "zone": {
+          "Central": 1.0,
+          "East": 1.0,
+          "North": 1.0,
+          "Northeast": 1.0,
+          "South": 1.0,
+          "West": 1.0
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    }
+  ]
+}

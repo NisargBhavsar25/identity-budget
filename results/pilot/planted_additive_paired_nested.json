@@ -1,0 +1,208 @@
+{
+ "_preregistered": "docs/PILOT.md, 'refitting the human plant with nested draws' (2026-10-23), the registered outcome 2",
+ "_supersedes": "results/pilot/planted_additive.json results/depth0/calibration/gap_deattenuated, which is a difference of medians; this is per cell then aggregated",
+ "_basis": "depth0/human-nested",
+ "_calibration": {
+  "model": {
+   "slope": 0.8640646028292623,
+   "intercept": 0.05591550453271443,
+   "measured": 0.9212,
+   "deattenuated": 1.001411807212133,
+   "_basis": "UNCHANGED: generations are not nested, so the model plant has nothing to refit"
+  },
+  "human": {
+   "slope": 0.8473897821381768,
+   "intercept": 0.19229640240962032,
+   "measured": 1.7433,
+   "_basis": "results/pilot/planted_additive_nested.json, legs/nested: the two-point line from a plant whose single-feature draws share the intersection draw's error at the weight their effective samples give",
+   "_points": {
+    "collapse": {
+     "point": 1.0396861845477972,
+     "ci": [
+      1.025169123510643,
+      1.0566773546621084
+     ],
+     "se": 0.00829803890074627,
+     "mde": 0.023234508922089555,
+     "n": 28530,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 1.0,
+     "bias": 0.039686184547797154,
+     "n_fits": 28530,
+     "clip_rate": 0.0
+    },
+    "additive": {
+     "point": 1.887075966685974,
+     "ci": [
+      1.8604564713094647,
+      1.9109810991430485
+     ],
+     "se": 0.012651072454570476,
+     "mde": 0.03542300287279733,
+     "n": 28466,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.112924033314026,
+     "n_fits": 28466,
+     "clip_rate": 0.07686017988552739
+    }
+   }
+  }
+ },
+ "_n_cells": 1223,
+ "model_budget": {
+  "measured": {
+   "point": 0.9212078697111583,
+   "ci": [
+    0.8331300896513224,
+    1.0326828345436376
+   ],
+   "se": 0.04954776795963794,
+   "mde": 0.13873375028698623,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 1.0014209149931168,
+   "ci": [
+    0.8994851816038056,
+    1.13030304299123
+   ],
+   "se": 0.057046007039549616,
+   "mde": 0.1597288197107389,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "human_budget": {
+  "measured": {
+   "point": 1.7433489927023669,
+   "ci": [
+    1.6076910956687849,
+    1.8147714868666405
+   ],
+   "se": 0.05125350274985836,
+   "mde": 0.1435098076996034,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 1.83038859210581,
+   "ci": [
+    1.6699419388955599,
+    1.91467388285366
+   ],
+   "se": 0.06117494636514984,
+   "mde": 0.17128984982241954,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "gap": {
+  "measured": {
+   "point": 0.8319441265313342,
+   "ci": [
+    0.6596141296143123,
+    0.9859531720332269
+   ],
+   "se": 0.0854419193651599,
+   "mde": 0.23923737422244767,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated": {
+   "point": 0.8356710014637772,
+   "ci": [
+    0.6376927994003703,
+    1.0132481458555584
+   ],
+   "se": 0.09805105416751096,
+   "mde": 0.2745429516690307,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "gap_in_mdes_deattenuated": 3.043862522725414,
+ "_prompted_by": "docs/reviews/2026-10-23-reviewer-answers.md, the answer to Q2",
+ "_arm": "google_gemma-2-9b-it",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_model_side_note": "The model limb is the committed one. Generations are not nested, so the model plant has nothing to refit, and the registration says any movement in the model limb means this run touched something it should not have.",
+ "human_nested": {
+  "committed_human_deattenuated": {
+   "point": 1.988580684643768,
+   "ci": [
+    1.8345737067224026,
+    2.0694831070476196
+   ],
+   "se": 0.05871963313471252,
+   "mde": 0.16441497277719505,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "nested_human_deattenuated": {
+   "point": 1.83038859210581,
+   "ci": [
+    1.6699419388955599,
+    1.91467388285366
+   ],
+   "se": 0.06117494636514984,
+   "mde": 0.17128984982241954,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "human_movement": -0.15819209253795785,
+  "predicted_direction": "down",
+  "_prediction": "pre-registered BEFORE the refit: an intersection's respondents are a share of each single's, so the deployed pipeline's regressors carry part of the regressand's error, that covariance inflates the coefficients, the real pipeline recovers a planted two HIGHER than the independent plant does, and the measurement inverted against a higher anchor returns LESS",
+  "direction_as_predicted": true,
+  "committed_gap_deattenuated": {
+   "point": 0.9857724186948249,
+   "ci": [
+    0.8015074170316692,
+    1.1586501130212392
+   ],
+   "se": 0.09703794876618352,
+   "mde": 0.27170625654531383,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "nested_gap_deattenuated": {
+   "point": 0.8356710014637772,
+   "ci": [
+    0.6376927994003703,
+    1.0132481458555584
+   ],
+   "se": 0.09805105416751096,
+   "mde": 0.2745429516690307,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "gap_movement": -0.15010141723104775,
+  "threshold": 0.030614486789509954,
+  "_threshold_is": "the differential attenuation the paired comparison rests on. The registration says a human move larger than this is what requires this recomputation, and this artefact IS that recomputation",
+  "human_move_exceeds_the_threshold": true,
+  "measured_scale_untouched": {
+   "human_measured": 1.7433489927023669,
+   "model_measured": 0.9212078697111583,
+   "gap_measured": 0.8319441265313342,
+   "_why": "the measured scale inverts no calibration, so these must equal the committed artefact's to the last decimal. Asserted below rather than hoped for"
+  }
+ }
+}

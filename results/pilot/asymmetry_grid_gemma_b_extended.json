@@ -1,0 +1,357 @@
+{
+ "_preregistered": "docs/PILOT.md, 'how asymmetric, measured?' (2026-10-06), labelled POST-HOC there",
+ "_prompted_by": "results/pilot/planted_blend*.json: one arm between two disjoint intervals, and |alpha-beta| scaling with budget",
+ "_arm": "google_gemma-2-9b-it__completionprompt",
+ "_arm_label": "Gemma B instruct+base",
+ "_cells": "results/pilot/depth2_budget_cells_gemma_b_pop24_cal.csv",
+ "_run_basis": {
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  }
+ },
+ "_reps": 20,
+ "_n_cells": 1404,
+ "_fractions": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75
+ ],
+ "_extended": true,
+ "_grid_budget": {
+  "model": 1.0,
+  "human": 2.0
+ },
+ "_collapse_fraction": 0.75,
+ "_budget_source": "results/pilot/planted_blend_gemma_b.json",
+ "grid": {
+  "exact": {
+   "model": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 0.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 0.5128912789433004,
+      "recovered_budget_median": 0.9016634588204171,
+      "n_fits": 27057,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.25,
+      "planted_alpha": 0.625,
+      "planted_beta": 0.375,
+      "recovered_absdiff_median": 0.5307442066735962,
+      "recovered_budget_median": 0.8993729636100068,
+      "n_fits": 27036,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 0.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 0.6216240787882182,
+      "recovered_budget_median": 0.9054018096323215,
+      "n_fits": 27077,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 0.75,
+      "planted_alpha": 0.875,
+      "planted_beta": 0.125,
+      "recovered_absdiff_median": 0.745403469164629,
+      "recovered_budget_median": 0.9036168613851112,
+      "n_fits": 27035,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 0.8940984075131422,
+      "recovered_budget_median": 0.9057858409461662,
+      "n_fits": 27037,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.25,
+      "true_asymmetry": 1.25,
+      "planted_alpha": 1.125,
+      "planted_beta": -0.125,
+      "recovered_absdiff_median": 1.0481270560145617,
+      "recovered_budget_median": 0.9138312148724491,
+      "n_fits": 27075,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.5,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.25,
+      "planted_beta": -0.25,
+      "recovered_absdiff_median": 1.2200882897152365,
+      "recovered_budget_median": 0.9072953436988922,
+      "n_fits": 27106,
+      "clip_rate": 0.0014245014245014246
+     },
+     {
+      "fraction": 1.75,
+      "true_asymmetry": 1.75,
+      "planted_alpha": 1.375,
+      "planted_beta": -0.375,
+      "recovered_absdiff_median": 1.4066365729140202,
+      "recovered_budget_median": 0.9132822217196922,
+      "n_fits": 27025,
+      "clip_rate": 0.004273504273504274
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.7846946983712615,
+    "five_point_extrapolation": {
+     "slope": 0.3908294078522865,
+     "intercept": 0.46553758429043396,
+     "beyond": [
+      {
+       "true_asymmetry": 1.25,
+       "measured": 1.0481270560145617,
+       "five_point_line": 0.9540743441057921,
+       "residual": 0.09405271190876963
+      },
+      {
+       "true_asymmetry": 1.5,
+       "measured": 1.2200882897152365,
+       "five_point_line": 1.0517816960688637,
+       "residual": 0.1683065936463728
+      },
+      {
+       "true_asymmetry": 1.75,
+       "measured": 1.4066365729140202,
+       "five_point_line": 1.1494890480319353,
+       "residual": 0.2571475248820849
+      }
+     ],
+     "line_underpredicts": true,
+     "note": "a line fitted on 0..B read beyond B. Under-predicting there means the five-point inversion was too HIGH and the collapse reading was flattered"
+    },
+    "local_interpolation": {
+     "asymmetry": 0.8160601323135512,
+     "bracket": [
+      0.75,
+      1.0
+     ],
+     "_what": "linear interpolation between the bracketing planted points; a sensitivity to the convexity of the curve, not the pre-registered estimator"
+    },
+    "calibration": {
+     "slope": 0.5300543496681327,
+     "intercept": 0.4086541140062221
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.7094377861449087,
+     "ci": [
+      0.6129483955808672,
+      0.8578022892622966
+     ],
+     "budget_deattenuated": 1.1767664764077066,
+     "threshold": 0.8825748573057799,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 0.9431021312763077,
+     "beta": 0.23366434513139894,
+     "se": 0.060914733708661434,
+     "n_boot": 2000
+    }
+   }
+  },
+  "shared": {
+   "model": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 0.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 0.4956981587941661,
+      "recovered_budget_median": 0.9144837605524515,
+      "n_fits": 26765,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.25,
+      "planted_alpha": 0.625,
+      "planted_beta": 0.375,
+      "recovered_absdiff_median": 0.5299799373149627,
+      "recovered_budget_median": 0.9149924103791012,
+      "n_fits": 26658,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 0.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 0.604924464413817,
+      "recovered_budget_median": 0.9191483761351205,
+      "n_fits": 26727,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 0.75,
+      "planted_alpha": 0.875,
+      "planted_beta": 0.125,
+      "recovered_absdiff_median": 0.7388598496948942,
+      "recovered_budget_median": 0.9209823243410517,
+      "n_fits": 26712,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 0.89186502484907,
+      "recovered_budget_median": 0.9236891291363454,
+      "n_fits": 26689,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.25,
+      "true_asymmetry": 1.25,
+      "planted_alpha": 1.125,
+      "planted_beta": -0.125,
+      "recovered_absdiff_median": 1.0506347795651334,
+      "recovered_budget_median": 0.9225563688463035,
+      "n_fits": 26755,
+      "clip_rate": 0.0
+     },
+     {
+      "fraction": 1.5,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.25,
+      "planted_beta": -0.25,
+      "recovered_absdiff_median": 1.222316449140978,
+      "recovered_budget_median": 0.925449471957365,
+      "n_fits": 26699,
+      "clip_rate": 0.0014245014245014246
+     },
+     {
+      "fraction": 1.75,
+      "true_asymmetry": 1.75,
+      "planted_alpha": 1.375,
+      "planted_beta": -0.375,
+      "recovered_absdiff_median": 1.3971006444117524,
+      "recovered_budget_median": 0.9254189371435673,
+      "n_fits": 26721,
+      "clip_rate": 0.004273504273504274
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.7846946983712615,
+    "five_point_extrapolation": {
+     "slope": 0.40048545779589567,
+     "intercept": 0.4520227581154344,
+     "beyond": [
+      {
+       "true_asymmetry": 1.25,
+       "measured": 1.0506347795651334,
+       "five_point_line": 0.952629580360304,
+       "residual": 0.09800519920482942
+      },
+      {
+       "true_asymmetry": 1.5,
+       "measured": 1.222316449140978,
+       "five_point_line": 1.052750944809278,
+       "residual": 0.16956550433169992
+      },
+      {
+       "true_asymmetry": 1.75,
+       "measured": 1.3971006444117524,
+       "five_point_line": 1.1528723092582518,
+       "residual": 0.24422833515350062
+      }
+     ],
+     "line_underpredicts": true,
+     "note": "a line fitted on 0..B read beyond B. Under-predicting there means the five-point inversion was too HIGH and the collapse reading was flattered"
+    },
+    "local_interpolation": {
+     "asymmetry": 0.8248910104350748,
+     "bracket": [
+      0.75,
+      1.0
+     ],
+     "_what": "linear interpolation between the bracketing planted points; a sensitivity to the convexity of the curve, not the pre-registered estimator"
+    },
+    "calibration": {
+     "slope": 0.5362683847172051,
+     "intercept": 0.3971875768955424
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.7225992292647766,
+     "ci": [
+      0.6255631521322023,
+      0.8722087532653433
+     ],
+     "budget_deattenuated": 1.185798196805434,
+     "threshold": 0.8893486476040755,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 0.9541987130351053,
+     "beta": 0.23159948377032874,
+     "se": 0.06104751232255042,
+     "n_boot": 2000
+    }
+   }
+  }
+ },
+ "verdict": {
+  "exact": {
+   "model": {
+    "name": "PARTIAL",
+    "asymmetry": 0.7094377861449087,
+    "ci": [
+     0.6129483955808672,
+     0.8578022892622966
+    ],
+    "budget_deattenuated": 1.1767664764077066,
+    "threshold": 0.8825748573057799,
+    "opposed": false,
+    "opposed_resolved": false,
+    "alpha": 0.9431021312763077,
+    "beta": 0.23366434513139894,
+    "se": 0.060914733708661434,
+    "n_boot": 2000
+   }
+  },
+  "shared": {
+   "model": {
+    "name": "PARTIAL",
+    "asymmetry": 0.7225992292647766,
+    "ci": [
+     0.6255631521322023,
+     0.8722087532653433
+    ],
+    "budget_deattenuated": 1.185798196805434,
+    "threshold": 0.8893486476040755,
+    "opposed": false,
+    "opposed_resolved": false,
+    "alpha": 0.9541987130351053,
+    "beta": 0.23159948377032874,
+    "se": 0.06104751232255042,
+    "n_boot": 2000
+   }
+  }
+ }
+}

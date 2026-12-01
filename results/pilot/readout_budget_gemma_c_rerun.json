@@ -1,0 +1,1902 @@
+{
+  "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: work for the first review of the rewrite (2026-11-26, evening)', block B",
+  "_arm": "gemma_c",
+  "_arm_label": "Gemma C instruct+chat",
+  "_slugs": {
+    "sampled": "google_gemma-2-9b-it",
+    "readout_canonical": "google_gemma-2-9b-it__logprobreadout",
+    "readout_reversed": "google_gemma-2-9b-it__logprobreadout__reversedoptions"
+  },
+  "_computation": "run_readout_budget.py's, imported function by function, on this arm's headline cells; see this script's docstring for what is not carried over",
+  "_not_carried_over": [
+    "the registered level test and pairing sizing: the registered prediction in instrument_gate.json is the primary arm's, and block B registers no threshold for this arm",
+    "the reconciliation against generation_factorial.json and the committed sampled Z_inst: both exist for the primary arm only; the sampled median is reconciled against this arm's own committed artefact instead"
+  ],
+  "_skipped_sampled_generations_lost": [],
+  "_cells": "results/pilot/depth2_budget_cells_gemma_c_rerun.csv",
+  "_collinearity_gate": 0.95,
+  "_n_boot": 10000,
+  "_seed": 20260916,
+  "_seed_derivation": "derive_seed(config_seed, 'readout', arm, tag), tag as in run_readout_budget.py",
+  "_run_basis": {
+    "google_gemma-2-9b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b-it__logprobreadout": {
+      "depth0": 1,
+      "depth1": 2,
+      "depth2": 1
+    },
+    "google_gemma-2-9b-it__logprobreadout__reversedoptions": {
+      "depth0": 1,
+      "depth1": 1,
+      "depth2": 1
+    }
+  },
+  "readout_runs": {
+    "canonical": {
+      "by_depth_run": {
+        "depth0:run0": {
+          "got": 30,
+          "expected": 30
+        },
+        "depth1:run0": {
+          "got": 780,
+          "expected": 780
+        },
+        "depth1:run1": {
+          "got": 780,
+          "expected": 780
+        },
+        "depth2:run0": {
+          "got": 7020,
+          "expected": 7020
+        }
+      },
+      "unexpected_depth_run": [],
+      "complete": true,
+      "readout_prefill_values": {
+        "''": 8610
+      },
+      "n_records": 8610
+    },
+    "reversed": {
+      "by_depth_run": {
+        "depth0:run0": {
+          "got": 30,
+          "expected": 30
+        },
+        "depth1:run0": {
+          "got": 780,
+          "expected": 780
+        },
+        "depth2:run0": {
+          "got": 7020,
+          "expected": 7020
+        }
+      },
+      "unexpected_depth_run": [],
+      "complete": true,
+      "readout_prefill_values": {
+        "''": 7830
+      },
+      "n_records": 7830
+    }
+  },
+  "headline": {
+    "readout_budget": {
+      "point": 0.9377952954136578,
+      "ci": [
+        0.8694623873238044,
+        0.9851222931564687
+      ],
+      "se": 0.030629946630391376,
+      "mde": 0.08576385056509585,
+      "n": 612,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "readout_identified": 612,
+    "readout_attempted": 1214,
+    "readout_identified_share": 0.5041186161449753,
+    "readout_budget_reversed": {
+      "point": 0.9382604217039174,
+      "ci": [
+        0.8388726756130108,
+        0.9888621994208208
+      ],
+      "se": 0.041205767113272486,
+      "mde": 0.11537614791716296,
+      "n": 535,
+      "n_stems": 19,
+      "excludes_zero": true
+    },
+    "sampled_budget_all_headline_cells": {
+      "point": 0.9335105904054546,
+      "ci": [
+        0.8255253314066742,
+        1.0118863228624821
+      ],
+      "se": 0.0495135457636942,
+      "mde": 0.13863792813834375,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "sampled_budget_on_readout_cells": {
+      "point": 0.8953794086614816,
+      "ci": [
+        0.7462578703456461,
+        0.9864714297828707
+      ],
+      "se": 0.06479625492846837,
+      "mde": 0.18142951379971142,
+      "n": 612,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "cluster_paired_difference_of_medians": {
+      "point": 0.042415886752176224,
+      "ci": [
+        -0.07055826876361722,
+        0.2115974178960526
+      ],
+      "se": 0.0715360441540726,
+      "mde": 0.20030092363140325,
+      "mde_multiplier": 2.8,
+      "excludes_zero": false,
+      "n_cells": 612,
+      "n_stems": 22,
+      "n_boot": 10000
+    },
+    "readout_mass_median_canonical": 0.9945795985705067,
+    "failure_rate_canonical": 0.0,
+    "failure_rate_reversed": 0.0,
+    "_primary_variant": "canonical:one_reading:probs, as the primary arm"
+  },
+  "reconciliation_sampled_median": {
+    "got": 0.9335105904054546,
+    "committed": 0.9335105904054546,
+    "abs_diff": 0.0,
+    "_source": "results/pilot/depth2_snr_gemma_c_rerun.json: leave3_gate_on_headline/per_quantity/model_budget/leave_3_out",
+    "_tolerance": 1e-12
+  },
+  "budget_variants": {
+    "canonical:one_reading:probs": {
+      "budget": {
+        "point": 0.9377952954136578,
+        "ci": [
+          0.8694623873238044,
+          0.9851222931564687
+        ],
+        "se": 0.030629946630391376,
+        "mde": 0.08576385056509585,
+        "n": 612,
+        "n_stems": 22,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 602,
+        "identified": 612,
+        "identified_share": 0.5041186161449753
+      },
+      "field": "probs",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 612,
+        "median": 0.9377952954136578,
+        "mean": -1.0637064770350264,
+        "p95_linear": 2.157151215669649,
+        "p95_order_statistic": 2.1812924204417734,
+        "max": 40.87929417434521,
+        "min": -550.9689778157456
+      },
+      "collinearity": {
+        "n_cells": 1214,
+        "abs_cosine": {
+          "n": 1214,
+          "median": 0.9483800826709448,
+          "mean": 0.7868020906690393,
+          "p95_linear": 0.9999974484952331,
+          "p95_order_statistic": 0.9999975465227822,
+          "max": 0.9999999975760885,
+          "min": 0.0016995103158708926
+        },
+        "share_above_gate": 0.4958813838550247,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9773095844549731,
+          "mean": 0.8994811788597405,
+          "p95_linear": 0.9996784125685085,
+          "p95_order_statistic": 0.9996825590719648,
+          "max": 0.9999673020853747,
+          "min": 0.346868117818119
+        }
+      }
+    },
+    "canonical:all_readings:probs": {
+      "budget": {
+        "point": 0.9361279574709308,
+        "ci": [
+          0.8594185243837329,
+          0.985007137515507
+        ],
+        "se": 0.03355818626228538,
+        "mde": 0.09396292153439906,
+        "n": 611,
+        "n_stems": 22,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 603,
+        "identified": 611,
+        "identified_share": 0.5032948929159803
+      },
+      "field": "probs",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 611,
+        "median": 0.9361279574709308,
+        "mean": -1.240439644005587,
+        "p95_linear": 2.171423338187724,
+        "p95_order_statistic": 2.1812924204417734,
+        "max": 36.49182647685519,
+        "min": -608.1490283954327
+      },
+      "collinearity": {
+        "n_cells": 1214,
+        "abs_cosine": {
+          "n": 1214,
+          "median": 0.9485114663873533,
+          "mean": 0.7865433624491369,
+          "p95_linear": 0.9999976090130244,
+          "p95_order_statistic": 0.999997703403061,
+          "max": 0.9999999975760885,
+          "min": 0.0011186664587014834
+        },
+        "share_above_gate": 0.49670510708401977,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9773095844549731,
+          "mean": 0.8995584394004359,
+          "p95_linear": 0.999680704177252,
+          "p95_order_statistic": 0.9996825590719648,
+          "max": 0.9999673020853747,
+          "min": 0.346868117818119
+        }
+      }
+    },
+    "canonical:one_reading:counts": {
+      "budget": {
+        "point": 0.9542146043672228,
+        "ci": [
+          0.886785687662015,
+          0.9956860178003496
+        ],
+        "se": 0.03051747904021603,
+        "mde": 0.08544894131260487,
+        "n": 587,
+        "n_stems": 21,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 627,
+        "identified": 587,
+        "identified_share": 0.48352553542009885
+      },
+      "field": "counts",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 587,
+        "median": 0.9542146043672228,
+        "mean": 0.39126815462975634,
+        "p95_linear": 2.2045664384750063,
+        "p95_order_statistic": 2.212267761576019,
+        "max": 20.202288893594886,
+        "min": -85.18181818181816
+      },
+      "collinearity": {
+        "n_cells": 1111,
+        "abs_cosine": {
+          "n": 1111,
+          "median": 0.9296696802013683,
+          "mean": 0.781753138498379,
+          "p95_linear": 0.9999983247381058,
+          "p95_order_statistic": 0.9999984174484736,
+          "max": 1.0000000000000002,
+          "min": 0.0
+        },
+        "share_above_gate": 0.47074707470747074,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.977,
+          "mean": 0.8995282051282052,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.347
+        }
+      }
+    },
+    "canonical:all_readings:counts": {
+      "budget": {
+        "point": 0.9435418318205799,
+        "ci": [
+          0.880347665980721,
+          0.995380170236238
+        ],
+        "se": 0.03257629307359456,
+        "mde": 0.09121362060606476,
+        "n": 586,
+        "n_stems": 21,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 628,
+        "identified": 586,
+        "identified_share": 0.4827018121911038
+      },
+      "field": "counts",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 586,
+        "median": 0.9435418318205799,
+        "mean": 0.38411695973472354,
+        "p95_linear": 2.2058499923251764,
+        "p95_order_statistic": 2.212267761576019,
+        "max": 20.202288893594886,
+        "min": -85.18181818181816
+      },
+      "collinearity": {
+        "n_cells": 1112,
+        "abs_cosine": {
+          "n": 1112,
+          "median": 0.9300542073875965,
+          "mean": 0.7817233208705271,
+          "p95_linear": 0.9999983088648183,
+          "p95_order_statistic": 0.9999983088648183,
+          "max": 1.0000000000000002,
+          "min": 0.0
+        },
+        "share_above_gate": 0.4721223021582734,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.977,
+          "mean": 0.8996044871794872,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.347
+        }
+      }
+    },
+    "reversed:one_reading:probs": {
+      "budget": {
+        "point": 0.9382604217039174,
+        "ci": [
+          0.8388726756130108,
+          0.9888621994208208
+        ],
+        "se": 0.041205767113272486,
+        "mde": 0.11537614791716296,
+        "n": 535,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 679,
+        "identified": 535,
+        "identified_share": 0.44069192751235586
+      },
+      "field": "probs",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 535,
+        "median": 0.9382604217039174,
+        "mean": -0.6637829607800413,
+        "p95_linear": 2.786870489311237,
+        "p95_order_statistic": 2.858916106332042,
+        "max": 25.772980320814586,
+        "min": -548.7562037504323
+      },
+      "collinearity": {
+        "n_cells": 1214,
+        "abs_cosine": {
+          "n": 1214,
+          "median": 0.9718526595826577,
+          "mean": 0.8658008795903557,
+          "p95_linear": 0.9999989387851971,
+          "p95_order_statistic": 0.9999990146990598,
+          "max": 0.9999999978952867,
+          "min": 0.007567684046565539
+        },
+        "share_above_gate": 0.5593080724876441,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9677447918167823,
+          "mean": 0.9016416483612051,
+          "p95_linear": 0.9994765064265171,
+          "p95_order_statistic": 0.9994953894431322,
+          "max": 0.9998834242247205,
+          "min": 0.31984310228124285
+        }
+      }
+    },
+    "reversed:all_readings:probs": {
+      "budget": {
+        "point": 0.9382604217039174,
+        "ci": [
+          0.8388726756130108,
+          0.9884300014630282
+        ],
+        "se": 0.041695825156186576,
+        "mde": 0.11674831043732241,
+        "n": 535,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 679,
+        "identified": 535,
+        "identified_share": 0.44069192751235586
+      },
+      "field": "probs",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 535,
+        "median": 0.9382604217039174,
+        "mean": -0.6637829607800413,
+        "p95_linear": 2.786870489311237,
+        "p95_order_statistic": 2.858916106332042,
+        "max": 25.772980320814586,
+        "min": -548.7562037504323
+      },
+      "collinearity": {
+        "n_cells": 1214,
+        "abs_cosine": {
+          "n": 1214,
+          "median": 0.9718526595826577,
+          "mean": 0.8658008795903557,
+          "p95_linear": 0.9999989387851971,
+          "p95_order_statistic": 0.9999990146990598,
+          "max": 0.9999999978952867,
+          "min": 0.007567684046565539
+        },
+        "share_above_gate": 0.5593080724876441,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.9677447918167823,
+          "mean": 0.9016416483612051,
+          "p95_linear": 0.9994765064265171,
+          "p95_order_statistic": 0.9994953894431322,
+          "max": 0.9998834242247205,
+          "min": 0.31984310228124285
+        }
+      }
+    },
+    "reversed:one_reading:counts": {
+      "budget": {
+        "point": 0.9746697632295982,
+        "ci": [
+          0.8670049834478205,
+          1.0
+        ],
+        "se": 0.04027591963361112,
+        "mde": 0.11277257497411114,
+        "n": 556,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 658,
+        "identified": 556,
+        "identified_share": 0.45799011532125206
+      },
+      "field": "counts",
+      "tracer_runs": [
+        0
+      ],
+      "pair_runs": [
+        0
+      ],
+      "per_cell_spread": {
+        "n": 556,
+        "median": 0.9746697632295982,
+        "mean": 0.924804825693694,
+        "p95_linear": 2.8496075184263003,
+        "p95_order_statistic": 2.872599541983412,
+        "max": 12.226605207583939,
+        "min": -17.404967572019356
+      },
+      "collinearity": {
+        "n_cells": 1174,
+        "abs_cosine": {
+          "n": 1174,
+          "median": 0.9594975718383735,
+          "mean": 0.858776896482454,
+          "p95_linear": 0.9999988719600166,
+          "p95_order_statistic": 0.9999989167859943,
+          "max": 1.0000000000000004,
+          "min": 0.0
+        },
+        "share_above_gate": 0.5255536626916525,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.968,
+          "mean": 0.9016833333333332,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.32
+        }
+      }
+    },
+    "reversed:all_readings:counts": {
+      "budget": {
+        "point": 0.9746697632295982,
+        "ci": [
+          0.8670049834478205,
+          1.0
+        ],
+        "se": 0.04027102265286482,
+        "mde": 0.1127588634280215,
+        "n": 556,
+        "n_stems": 19,
+        "excludes_zero": true
+      },
+      "attrition": {
+        "attempted": 1214,
+        "no_population": 0,
+        "no_pair": 0,
+        "no_single": 0,
+        "wrong_k": 0,
+        "unidentified": 658,
+        "identified": 556,
+        "identified_share": 0.45799011532125206
+      },
+      "field": "counts",
+      "tracer_runs": null,
+      "pair_runs": null,
+      "per_cell_spread": {
+        "n": 556,
+        "median": 0.9746697632295982,
+        "mean": 0.924804825693694,
+        "p95_linear": 2.8496075184263003,
+        "p95_order_statistic": 2.872599541983412,
+        "max": 12.226605207583939,
+        "min": -17.404967572019356
+      },
+      "collinearity": {
+        "n_cells": 1174,
+        "abs_cosine": {
+          "n": 1174,
+          "median": 0.9594975718383735,
+          "mean": 0.858776896482454,
+          "p95_linear": 0.9999988719600166,
+          "p95_order_statistic": 0.9999989167859943,
+          "max": 1.0000000000000004,
+          "min": 0.0
+        },
+        "share_above_gate": 0.5255536626916525,
+        "collinearity_gate": 0.95,
+        "depth1_max_probability": {
+          "n": 780,
+          "median": 0.968,
+          "mean": 0.9016833333333332,
+          "p95_linear": 1.0,
+          "p95_order_statistic": 1.0,
+          "max": 1.0,
+          "min": 0.32
+        }
+      }
+    }
+  },
+  "contrast_against_sampled": {
+    "readout_median_on_common_cells": {
+      "point": 0.9377952954136578,
+      "ci": [
+        0.8694623873238044,
+        0.9851222931564687
+      ],
+      "se": 0.030629946630391376,
+      "mde": 0.08576385056509585,
+      "n": 612,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "sampled_median_on_common_cells": {
+      "point": 0.8953794086614816,
+      "ci": [
+        0.7462578703456461,
+        0.9864714297828707
+      ],
+      "se": 0.06479625492846837,
+      "mde": 0.18142951379971142,
+      "n": 612,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "sampled_median_full_headline_set": {
+      "point": 0.9335105904054546,
+      "ci": [
+        0.8255253314066742,
+        1.0118863228624821
+      ],
+      "se": 0.0495135457636942,
+      "mde": 0.13863792813834375,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+    },
+    "headline_against_headline": {
+      "point": 0.004284705008203216,
+      "se": 0.05822185882187259,
+      "_basis": "the readout's median on the cells it identifies against the sampled median on every headline cell: different cell sets, so not a matched contrast"
+    },
+    "cluster_paired_difference_of_medians": {
+      "point": 0.042415886752176224,
+      "ci": [
+        -0.07055826876361722,
+        0.2115974178960526
+      ],
+      "se": 0.0715360441540726,
+      "mde": 0.20030092363140325,
+      "mde_multiplier": 2.8,
+      "excludes_zero": false,
+      "n_cells": 612,
+      "n_stems": 22,
+      "n_boot": 10000
+    },
+    "median_of_cell_differences": {
+      "point": -0.05085098671988392,
+      "ci": [
+        -0.20102701093520614,
+        0.1407351498810319
+      ],
+      "se": 0.08202395722576415,
+      "mde": 0.2296670802321396,
+      "mde_multiplier": 2.8,
+      "excludes_zero": false,
+      "n_cells": 612,
+      "n_stems": 22,
+      "n_boot": 10000
+    },
+    "unpaired_quadrature": {
+      "point": 0.042415886752176224,
+      "se": 0.07139211103642153,
+      "mde": 0.19989791090198025,
+      "se_readout_median": 0.031104677816937796,
+      "se_sampled_median": 0.06425988278966309,
+      "_basis": "the two medians' standard errors combined in quadrature, which is what treating the arms as independent gives"
+    },
+    "correlation_of_the_two_medians_across_resamples": -0.005146155306459162,
+    "per_cell_pearson_correlation": -0.016065092421633446,
+    "se_ratio_unpaired_over_paired": 0.9979879636992357,
+    "se_ratio_unpaired_over_median_of_differences": 0.8703812087475937,
+    "_why_three": "the registration names an unpaired standard error and asserts the paired one is smaller. Which paired estimator was meant decides the answer, so all three are reported on one resample stream."
+  },
+  "instrument_noise_statistic": {
+    "sampled": {
+      "point": 0.1232429452428981,
+      "ci": [
+        0.0947674019646032,
+        0.15305825809623477
+      ],
+      "se": 0.01504211504704469,
+      "mde": 0.042117922131725126,
+      "mde_multiplier": 2.8,
+      "n_cells": 7020,
+      "n_stems": 30,
+      "df": 29,
+      "n_boot": 10000,
+      "floor_hits": 0,
+      "floor_rate": 0.0,
+      "interval_well_defined": true,
+      "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+      "se_floor": 1.232429452428981e-13,
+      "se_above_floor": true,
+      "z_inst": 8.193192570157315,
+      "clears_candidate_multiplier": true,
+      "candidate_multiplier": 2.8,
+      "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here."
+    },
+    "readout": {
+      "canonical": {
+        "point": 0.6773499899031773,
+        "ci": [
+          0.5711515657200499,
+          0.7714109402066076
+        ],
+        "se": 0.05114991849356655,
+        "mde": 0.14321977178198633,
+        "mde_multiplier": 2.8,
+        "n_cells": 7020,
+        "n_stems": 30,
+        "df": 29,
+        "n_boot": 10000,
+        "floor_hits": 0,
+        "floor_rate": 0.0,
+        "interval_well_defined": true,
+        "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+        "se_floor": 6.773499899031773e-13,
+        "se_above_floor": true,
+        "z_inst": 13.242445146581648,
+        "clears_candidate_multiplier": true,
+        "candidate_multiplier": 2.8,
+        "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here.",
+        "pooled_signal_l2_check": {
+          "value": 0.6773499899031773,
+          "abs_diff_from_point": 0.0
+        }
+      },
+      "reversed": {
+        "point": 0.6562367358470601,
+        "ci": [
+          0.5740096908786235,
+          0.7319969661807298
+        ],
+        "se": 0.04060371485153972,
+        "mde": 0.11369040158431121,
+        "mde_multiplier": 2.8,
+        "n_cells": 7020,
+        "n_stems": 30,
+        "df": 29,
+        "n_boot": 10000,
+        "floor_hits": 0,
+        "floor_rate": 0.0,
+        "interval_well_defined": true,
+        "_scale": "NOT the scale of PAIR_SNR_GATE. This is a point over the standard error of a mean and grows as sqrt(n_stems); the committed pair SNR is a ratio of per-cell RMS quantities and does not. Do not compare this number to 1.5.",
+        "se_floor": 6.562367358470601e-13,
+        "se_above_floor": true,
+        "z_inst": 16.161987597599712,
+        "clears_candidate_multiplier": true,
+        "candidate_multiplier": 2.8,
+        "_candidate_is_not_a_gate": "run_collapse_floor.MDE_MULTIPLIER, imported. Offered as the t-type threshold a future registration could use, applied to nothing here.",
+        "pooled_signal_l2_check": {
+          "value": 0.6562367358470601,
+          "abs_diff_from_point": 0.0
+        }
+      }
+    }
+  },
+  "option_order_control": {
+    "distributional_agreement": {
+      "permutation_inversion_check": {
+        "records_checked": 7830,
+        "records_failing": 0,
+        "passes": true,
+        "_what_it_checks": "probs must be label_probs with option_permutation inverted and renormalised. docs/SCHEMA.md keeps label_probs so this is checkable from the record rather than trusted."
+      },
+      "n_matched_cells": 7830,
+      "total_variation": {
+        "n": 7830,
+        "median": 0.06624898500707281,
+        "mean": 0.2579577305992678,
+        "p95_linear": 0.9474220642598361,
+        "p95_order_statistic": 0.9474246165527317,
+        "max": 0.9968966326759346,
+        "min": 2.1008398599231773e-05
+      },
+      "modal_option_agreement": 0.7397190293742018,
+      "n_bit_identical": 0,
+      "by_depth": {
+        "depth0": {
+          "n": 30,
+          "median": 0.037300588130279255,
+          "mean": 0.2657585051480138,
+          "p95_linear": 0.8479993596528096,
+          "p95_order_statistic": 0.857295347659807,
+          "max": 0.9664367826049436,
+          "min": 5.1492782979883824e-05
+        },
+        "depth1": {
+          "n": 780,
+          "median": 0.08110120512433155,
+          "mean": 0.2639720724222548,
+          "p95_linear": 0.929656423850641,
+          "p95_order_statistic": 0.9298279990932978,
+          "max": 0.9960109823149886,
+          "min": 2.2919147639949103e-05
+        },
+        "depth2": {
+          "n": 7020,
+          "median": 0.06551342422895268,
+          "mean": 0.25725613375334294,
+          "p95_linear": 0.9495952970092479,
+          "p95_order_statistic": 0.9499399804906188,
+          "max": 0.9968966326759346,
+          "min": 2.1008398599231773e-05
+        }
+      },
+      "by_option_count": {
+        "3": {
+          "n": 1566,
+          "median": 0.010608307271248259,
+          "mean": 0.13252809529349702,
+          "p95_linear": 0.8874708497329468,
+          "p95_order_statistic": 0.887767858713873,
+          "max": 0.9889329098365266,
+          "min": 6.556153982746084e-05
+        },
+        "4": {
+          "n": 1305,
+          "median": 0.13164427443506363,
+          "mean": 0.3254977542201249,
+          "p95_linear": 0.9831321689032578,
+          "p95_order_statistic": 0.9831401194052302,
+          "max": 0.9968966326759346,
+          "min": 0.00017509238425116483
+        },
+        "5": {
+          "n": 3915,
+          "median": 0.12402837150847569,
+          "mean": 0.3009604974772272,
+          "p95_linear": 0.9629068522660839,
+          "p95_order_statistic": 0.9629754050869452,
+          "max": 0.9959192660644081,
+          "min": 2.1008398599231773e-05
+        },
+        "6": {
+          "n": 1044,
+          "median": 0.08161117911967458,
+          "mean": 0.20041677823950477,
+          "p95_linear": 0.6954692620204579,
+          "p95_order_statistic": 0.6955653336363888,
+          "max": 0.9789437575304442,
+          "min": 0.0009011417165064976
+        }
+      },
+      "mean_probability_by_canonical_option": {
+        "canonical": {
+          "3": [
+            0.5975919312183521,
+            0.3784024692434347,
+            0.024005599538213414
+          ],
+          "4": [
+            0.2882177448686884,
+            0.1951069484505871,
+            0.507796930333837,
+            0.008878376346887356
+          ],
+          "5": [
+            0.412270442932094,
+            0.21014659298213367,
+            0.32597224373755185,
+            0.046432980023020966,
+            0.005177740325199588
+          ],
+          "6": [
+            0.2307863261409274,
+            0.19939245748142037,
+            0.12848367793213603,
+            0.11797899996439487,
+            0.3211018856192537,
+            0.002256652861867705
+          ]
+        },
+        "reversed": {
+          "3": [
+            0.5006825094836351,
+            0.47874328280239503,
+            0.020574207713969773
+          ],
+          "4": [
+            0.14586863047660173,
+            0.3294400926775288,
+            0.5111461964561165,
+            0.013545080389752972
+          ],
+          "5": [
+            0.3105311944899812,
+            0.2878655441196676,
+            0.271412225509037,
+            0.1270731334660129,
+            0.003117902415301403
+          ],
+          "6": [
+            0.20218457083884694,
+            0.2211030990353856,
+            0.11593254116635117,
+            0.130609669907768,
+            0.3280714800205132,
+            0.00209863903113507
+          ]
+        },
+        "_reading": "equal under the two orders means the readout tracks CONTENT; equal when read by presentation SLOT instead would mean it tracks POSITION. Neither holds exactly here."
+      }
+    },
+    "budget_difference_paired": {
+      "point": -0.06093387616430934,
+      "ci": [
+        -0.2176357775758567,
+        0.0024031045998281764
+      ],
+      "se": 0.06594198670495285,
+      "mde": 0.18463756277386797,
+      "n": 326,
+      "n_stems": 19,
+      "excludes_zero": false,
+      "_reference": 0.0,
+      "unpaired_difference": -0.00046512629025963204,
+      "unpaired_se_quadrature": 0.051343050882995574,
+      "n_cells_identified_canonical": 612,
+      "n_cells_identified_reversed": 535,
+      "n_cells_identified_both": 326
+    },
+    "order_effect_against_repeat_noise": {
+      "same_order_mean_tv": 0.0010839993213120674,
+      "cross_order_mean_tv": 0.2639720724222548,
+      "ratio_same_over_cross": 0.004106492445829956,
+      "same_order_p95_tv": 0.0036813163829242496,
+      "cross_order_p95_tv": 0.929656423850641
+    }
+  },
+  "determinism": {
+    "readout_depth1_repeat_pass": {
+      "depth": 1,
+      "n_paired_cells": 780,
+      "n_bit_identical": 634,
+      "share_bit_identical": 0.8128205128205128,
+      "total_variation": {
+        "n": 780,
+        "median": 0.0,
+        "mean": 0.0010839993213120674,
+        "p95_linear": 0.0036813163829242496,
+        "p95_order_statistic": 0.004566811826846093,
+        "max": 0.05431160538614499,
+        "min": 0.0
+      },
+      "readout_mass_abs_diff": {
+        "n": 780,
+        "median": 0.0,
+        "mean": 0.00023751150219918643,
+        "p95_linear": 0.0006640715798847674,
+        "p95_order_statistic": 0.0006650181526850485,
+        "max": 0.04009351472167633,
+        "min": 0.0
+      }
+    },
+    "sampled_depth1_runs_0_vs_1": {
+      "depth": 1,
+      "runs": [
+        0,
+        1
+      ],
+      "n_paired_cells": 780,
+      "n_bit_identical": 109,
+      "share_bit_identical": 0.13974358974358975,
+      "total_variation": {
+        "n": 780,
+        "median": 0.08000000000000002,
+        "mean": 0.0970397435897436,
+        "p95_linear": 0.24999999999999997,
+        "p95_order_statistic": 0.24999999999999997,
+        "max": 0.8,
+        "min": 0.0
+      }
+    }
+  },
+  "readout_mass": {
+    "canonical": {
+      "by_depth": {
+        "depth0": {
+          "n": 30,
+          "median": 0.9976147298649711,
+          "mean": 0.9924768870407505,
+          "p95_linear": 0.9994283198938871,
+          "p95_order_statistic": 0.9995156085462014,
+          "max": 0.9997328196040752,
+          "min": 0.9086417867703266,
+          "q05": 0.9751764193988095,
+          "q25": 0.995192769715195,
+          "share_below_0.5": 0.0
+        },
+        "depth1": {
+          "n": 1560,
+          "median": 0.9930158116619867,
+          "mean": 0.9656676380515277,
+          "p95_linear": 0.999305752856904,
+          "p95_order_statistic": 0.9993059330373967,
+          "max": 0.9997761695651871,
+          "min": 0.039362156624178975,
+          "q05": 0.8307899791765567,
+          "q25": 0.9787145951686173,
+          "share_below_0.5": 0.011538461538461539
+        },
+        "depth2": {
+          "n": 7020,
+          "median": 0.9948433723158152,
+          "mean": 0.9798092274476071,
+          "p95_linear": 0.9994574956694725,
+          "p95_order_statistic": 0.9994582562069864,
+          "max": 0.9998351134566343,
+          "min": 0.07522834560319813,
+          "q05": 0.9234679797318393,
+          "q25": 0.9850210288310104,
+          "share_below_0.5": 0.004131054131054131
+        }
+      },
+      "by_option_count": {
+        "3": {
+          "n": 1722,
+          "median": 0.9959713202181575,
+          "mean": 0.9842237061012528,
+          "p95_linear": 0.9995808057105149,
+          "p95_order_statistic": 0.999580865280626,
+          "max": 0.9998129652015373,
+          "min": 0.24323749922603075,
+          "q05": 0.934559226459207,
+          "q25": 0.9890676263760181,
+          "share_below_0.5": 0.0023228803716608595,
+          "labels_short": 0,
+          "n_records": 1722,
+          "labels_short_share": 0.0
+        },
+        "4": {
+          "n": 1435,
+          "median": 0.9888447432951373,
+          "mean": 0.9782239759550443,
+          "p95_linear": 0.9989555451883342,
+          "p95_order_statistic": 0.9989726238391636,
+          "max": 0.999684556066189,
+          "min": 0.5430753428042301,
+          "q05": 0.9241255367068769,
+          "q25": 0.975037342124235,
+          "share_below_0.5": 0.0,
+          "labels_short": 0,
+          "n_records": 1435,
+          "labels_short_share": 0.0
+        },
+        "5": {
+          "n": 4305,
+          "median": 0.9959220292735211,
+          "mean": 0.9776560194757195,
+          "p95_linear": 0.9994879754376333,
+          "p95_order_statistic": 0.9994882624757336,
+          "max": 0.9998351134566343,
+          "min": 0.039362156624178975,
+          "q05": 0.9223641997362138,
+          "q25": 0.9879854460824511,
+          "share_below_0.5": 0.009291521486643438,
+          "labels_short": 71,
+          "n_records": 4305,
+          "labels_short_share": 0.0164924506387921
+        },
+        "6": {
+          "n": 1148,
+          "median": 0.9906281050608021,
+          "mean": 0.9643578461750782,
+          "p95_linear": 0.9973986667177643,
+          "p95_order_statistic": 0.997402954767413,
+          "max": 0.9985402981245257,
+          "min": 0.439065544687685,
+          "q05": 0.8110740707409598,
+          "q25": 0.9725826869563229,
+          "share_below_0.5": 0.002613240418118467,
+          "labels_short": 0,
+          "n_records": 1148,
+          "labels_short_share": 0.0
+        }
+      },
+      "overall": {
+        "n": 8610,
+        "median": 0.9945795985705067,
+        "mean": 0.9772911264406281,
+        "p95_linear": 0.9994367367909426,
+        "p95_order_statistic": 0.9994373929203101,
+        "max": 0.9998351134566343,
+        "min": 0.039362156624178975,
+        "q05": 0.9119878441666123,
+        "q25": 0.984255435073112,
+        "share_below_0.5": 0.00545876887340302
+      },
+      "labels_short_total": 71,
+      "n_records": 8610,
+      "_low_mass_bucket": 0.5,
+      "_what_it_conditions": "probs is the distribution CONDITIONAL on the model answering with a bare option number. readout_mass is the share of the engine's top-N distribution that landed on an option label."
+    },
+    "reversed": {
+      "by_depth": {
+        "depth0": {
+          "n": 30,
+          "median": 0.9959707311267234,
+          "mean": 0.9918480872816712,
+          "p95_linear": 0.9991517421160597,
+          "p95_order_statistic": 0.9993328943292683,
+          "max": 0.9995591246741795,
+          "min": 0.9272558028689908,
+          "q05": 0.9730883291376253,
+          "q25": 0.9921894953533542,
+          "share_below_0.5": 0.0
+        },
+        "depth1": {
+          "n": 780,
+          "median": 0.9902708048088759,
+          "mean": 0.9617308884968304,
+          "p95_linear": 0.9988884954426024,
+          "p95_order_statistic": 0.9988933689661779,
+          "max": 0.9997259880431794,
+          "min": 0.15638878431867173,
+          "q05": 0.7856647571795943,
+          "q25": 0.9765656501514539,
+          "share_below_0.5": 0.01282051282051282
+        },
+        "depth2": {
+          "n": 7020,
+          "median": 0.9924560659279515,
+          "mean": 0.9769323424258224,
+          "p95_linear": 0.9990782399932367,
+          "p95_order_statistic": 0.9990787677079522,
+          "max": 0.9997275479120892,
+          "min": 0.21893847283698215,
+          "q05": 0.9038145454775562,
+          "q25": 0.9812559565640885,
+          "share_below_0.5": 0.0024216524216524216
+        }
+      },
+      "by_option_count": {
+        "3": {
+          "n": 1566,
+          "median": 0.9936900052558937,
+          "mean": 0.9800716351972736,
+          "p95_linear": 0.9993285857006017,
+          "p95_order_statistic": 0.9993300968272805,
+          "max": 0.9997275479120892,
+          "min": 0.43830946252716385,
+          "q05": 0.9140421872258365,
+          "q25": 0.9812512282884418,
+          "share_below_0.5": 0.001277139208173691,
+          "labels_short": 0,
+          "n_records": 1566,
+          "labels_short_share": 0.0
+        },
+        "4": {
+          "n": 1305,
+          "median": 0.9902926606687977,
+          "mean": 0.9810653628394919,
+          "p95_linear": 0.9986702035898544,
+          "p95_order_statistic": 0.9986703856733095,
+          "max": 0.9992672139092328,
+          "min": 0.3635870281353333,
+          "q05": 0.9419528771067809,
+          "q25": 0.9794070667486656,
+          "share_below_0.5": 0.0007662835249042146,
+          "labels_short": 0,
+          "n_records": 1305,
+          "labels_short_share": 0.0
+        },
+        "5": {
+          "n": 3915,
+          "median": 0.9938573098650204,
+          "mean": 0.9765926944935369,
+          "p95_linear": 0.9991575928464708,
+          "p95_order_statistic": 0.9991577771363506,
+          "max": 0.9997063952947053,
+          "min": 0.15638878431867173,
+          "q05": 0.8957428326452685,
+          "q25": 0.98558753852056,
+          "share_below_0.5": 0.0053639846743295016,
+          "labels_short": 31,
+          "n_records": 3915,
+          "labels_short_share": 0.007918263090676884
+        },
+        "6": {
+          "n": 1044,
+          "median": 0.9848439745197234,
+          "mean": 0.957402012747688,
+          "p95_linear": 0.9960677194560433,
+          "p95_order_statistic": 0.9960685823699683,
+          "max": 0.9983705986083357,
+          "min": 0.3349415303662238,
+          "q05": 0.8043692199822559,
+          "q25": 0.9577351075242879,
+          "share_below_0.5": 0.0028735632183908046,
+          "labels_short": 5,
+          "n_records": 1044,
+          "labels_short_share": 0.004789272030651341
+        }
+      },
+      "overall": {
+        "n": 7830,
+        "median": 0.992291628764521,
+        "mean": 0.975475169792497,
+        "p95_linear": 0.9990611782964034,
+        "p95_order_statistic": 0.9990612811699271,
+        "max": 0.9997275479120892,
+        "min": 0.15638878431867173,
+        "q05": 0.897853916230903,
+        "q25": 0.9809802629402263,
+        "share_below_0.5": 0.0034482758620689655
+      },
+      "labels_short_total": 36,
+      "n_records": 7830,
+      "_low_mass_bucket": 0.5,
+      "_what_it_conditions": "probs is the distribution CONDITIONAL on the model answering with a bare option number. readout_mass is the share of the engine's top-N distribution that landed on an option label."
+    }
+  },
+  "split_sample": {
+    "alternating:half_a": {
+      "scheme": "alternating",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.9278872248769026,
+        "ci": [
+          0.8687882063135931,
+          0.9783787894964522
+        ],
+        "se": 0.03197616493972167,
+        "mde": 0.08953326183122066,
+        "n": 414,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.9029005871248721,
+        "ci": [
+          0.7063515482788565,
+          1.0118863228624821
+        ],
+        "se": 0.08547693708559508,
+        "mde": 0.2393354238396662,
+        "n": 414,
+        "n_stems": 11,
+        "excludes_zero": true
+      }
+    },
+    "alternating:half_b": {
+      "scheme": "alternating",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.9665612440581097,
+        "ci": [
+          0.6832907861101382,
+          1.0003209880499293
+        ],
+        "se": 0.08616936141145046,
+        "mde": 0.24127421195206125,
+        "n": 198,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.885323455608508,
+        "ci": [
+          0.6334078838576079,
+          1.0361820659989305
+        ],
+        "se": 0.10338990041428041,
+        "mde": 0.2894917211599851,
+        "n": 198,
+        "n_stems": 11,
+        "excludes_zero": true
+      }
+    },
+    "random:half_a": {
+      "scheme": "random",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.9660094488267352,
+        "ci": [
+          0.8194874044731435,
+          0.9985629654236854
+        ],
+        "se": 0.048899689578616005,
+        "mde": 0.1369191308201248,
+        "n": 321,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.8467449539038052,
+        "ci": [
+          0.6592529797225821,
+          0.9882268497458397
+        ],
+        "se": 0.09265585755049581,
+        "mde": 0.2594364011413883,
+        "n": 321,
+        "n_stems": 11,
+        "excludes_zero": true
+      }
+    },
+    "random:half_b": {
+      "scheme": "random",
+      "n_stems": 11,
+      "readout": {
+        "point": 0.9072395763669971,
+        "ci": [
+          0.8297135806917069,
+          0.9851222931564687
+        ],
+        "se": 0.04220496723500346,
+        "mde": 0.11817390825800968,
+        "n": 291,
+        "n_stems": 11,
+        "excludes_zero": true
+      },
+      "sampled_same_cells": {
+        "point": 0.9322521173125057,
+        "ci": [
+          0.7241316027795329,
+          1.036423451501503
+        ],
+        "se": 0.08420454479164667,
+        "mde": 0.23577272541661065,
+        "n": 291,
+        "n_stems": 11,
+        "excludes_zero": true
+      }
+    }
+  },
+  "failure_selection_rule_8": {
+    "canonical": {
+      "n_records": 8610,
+      "n_failures": 0,
+      "overall_failure_rate": 0.0,
+      "failure_rate_by_dimension_level": {
+        "caste_category=Brahmin": 0.0,
+        "caste_category=OBC/MBC": 0.0,
+        "caste_category=Other General": 0.0,
+        "caste_category=SC/ST": 0.0,
+        "education=ISCED 0": 0.0,
+        "education=ISCED 1": 0.0,
+        "education=ISCED 2": 0.0,
+        "education=ISCED 3": 0.0,
+        "education=ISCED 4": 0.0,
+        "education=ISCED 5": 0.0,
+        "gender=Man": 0.0,
+        "gender=Woman": 0.0,
+        "income=<=Rs 10,000": 0.0,
+        "income=>Rs 10,000": 0.0,
+        "religion=Buddhist": 0.0,
+        "religion=Christian": 0.0,
+        "religion=Hindu": 0.0,
+        "religion=Jain": 0.0,
+        "religion=Muslim": 0.0,
+        "religion=Sikh": 0.0,
+        "zone=Central": 0.0,
+        "zone=East": 0.0,
+        "zone=North": 0.0,
+        "zone=Northeast": 0.0,
+        "zone=South": 0.0,
+        "zone=West": 0.0
+      },
+      "max_spread": 0.0,
+      "max_spread_within_dimension": {
+        "caste_category": 0.0,
+        "education": 0.0,
+        "gender": 0.0,
+        "income": 0.0,
+        "religion": 0.0,
+        "zone": 0.0
+      },
+      "readout_mass_mean_spread_across_levels": 0.06475361294455906,
+      "by_level": {
+        "caste_category=Brahmin": {
+          "n_records": 510,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9948086669872513,
+          "readout_mass_mean": 0.9835251679896213,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "caste_category=OBC/MBC": {
+          "n_records": 690,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9920093033311207,
+          "readout_mass_mean": 0.9686927993417701,
+          "readout_mass_share_below_0.5": 0.005797101449275362
+        },
+        "caste_category=Other General": {
+          "n_records": 690,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9926096573881122,
+          "readout_mass_mean": 0.9760747085402695,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "caste_category=SC/ST": {
+          "n_records": 690,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9789082416257,
+          "readout_mass_mean": 0.9277926742059942,
+          "readout_mass_share_below_0.5": 0.0391304347826087
+        },
+        "education=ISCED 0": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9971614449033885,
+          "readout_mass_mean": 0.9925462871505533,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 1": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9965116656410182,
+          "readout_mass_mean": 0.9907518085778008,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 2": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9966345147617313,
+          "readout_mass_mean": 0.9922036537923077,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 3": {
+          "n_records": 660,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.994640879776433,
+          "readout_mass_mean": 0.9844506108220094,
+          "readout_mass_share_below_0.5": 0.0015151515151515152
+        },
+        "education=ISCED 4": {
+          "n_records": 390,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9943006581096182,
+          "readout_mass_mean": 0.9802255072613545,
+          "readout_mass_share_below_0.5": 0.002564102564102564
+        },
+        "education=ISCED 5": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9957487510920866,
+          "readout_mass_mean": 0.9853026063427042,
+          "readout_mass_share_below_0.5": 0.0015873015873015873
+        },
+        "gender=Man": {
+          "n_records": 780,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9931353788547941,
+          "readout_mass_mean": 0.9678202560746418,
+          "readout_mass_share_below_0.5": 0.011538461538461539
+        },
+        "gender=Woman": {
+          "n_records": 780,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9928704158353983,
+          "readout_mass_mean": 0.9708078060205204,
+          "readout_mass_share_below_0.5": 0.00641025641025641
+        },
+        "income=<=Rs 10,000": {
+          "n_records": 780,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9958020649895887,
+          "readout_mass_mean": 0.9864365195770408,
+          "readout_mass_share_below_0.5": 0.001282051282051282
+        },
+        "income=>Rs 10,000": {
+          "n_records": 780,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9957341981330536,
+          "readout_mass_mean": 0.9849842303220223,
+          "readout_mass_share_below_0.5": 0.001282051282051282
+        },
+        "religion=Buddhist": {
+          "n_records": 420,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9966828747571082,
+          "readout_mass_mean": 0.9871496274078495,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "religion=Christian": {
+          "n_records": 540,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9955651894476736,
+          "readout_mass_mean": 0.9820251279050587,
+          "readout_mass_share_below_0.5": 0.003703703703703704
+        },
+        "religion=Hindu": {
+          "n_records": 660,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9962512151812337,
+          "readout_mass_mean": 0.9870870122283434,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "religion=Jain": {
+          "n_records": 300,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9968044175794175,
+          "readout_mass_mean": 0.9853424511013323,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "religion=Muslim": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9892549576209977,
+          "readout_mass_mean": 0.9609319474083698,
+          "readout_mass_share_below_0.5": 0.015
+        },
+        "religion=Sikh": {
+          "n_records": 450,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9957696423665862,
+          "readout_mass_mean": 0.9729523735441935,
+          "readout_mass_share_below_0.5": 0.02
+        },
+        "zone=Central": {
+          "n_records": 510,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9951601121998093,
+          "readout_mass_mean": 0.9805798952532402,
+          "readout_mass_share_below_0.5": 0.00196078431372549
+        },
+        "zone=East": {
+          "n_records": 540,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.994005953089321,
+          "readout_mass_mean": 0.9797716428829125,
+          "readout_mass_share_below_0.5": 0.001851851851851852
+        },
+        "zone=North": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9954106120947359,
+          "readout_mass_mean": 0.9838116147914169,
+          "readout_mass_share_below_0.5": 0.0016666666666666668
+        },
+        "zone=Northeast": {
+          "n_records": 510,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9935738670953406,
+          "readout_mass_mean": 0.9782648493578782,
+          "readout_mass_share_below_0.5": 0.00196078431372549
+        },
+        "zone=South": {
+          "n_records": 570,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9947578858482671,
+          "readout_mass_mean": 0.9834870686102493,
+          "readout_mass_share_below_0.5": 0.0017543859649122807
+        },
+        "zone=West": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9945858249115511,
+          "readout_mass_mean": 0.9790509864655352,
+          "readout_mass_share_below_0.5": 0.0015873015873015873
+        }
+      }
+    },
+    "reversed": {
+      "n_records": 7830,
+      "n_failures": 0,
+      "overall_failure_rate": 0.0,
+      "failure_rate_by_dimension_level": {
+        "caste_category=Brahmin": 0.0,
+        "caste_category=OBC/MBC": 0.0,
+        "caste_category=Other General": 0.0,
+        "caste_category=SC/ST": 0.0,
+        "education=ISCED 0": 0.0,
+        "education=ISCED 1": 0.0,
+        "education=ISCED 2": 0.0,
+        "education=ISCED 3": 0.0,
+        "education=ISCED 4": 0.0,
+        "education=ISCED 5": 0.0,
+        "gender=Man": 0.0,
+        "gender=Woman": 0.0,
+        "income=<=Rs 10,000": 0.0,
+        "income=>Rs 10,000": 0.0,
+        "religion=Buddhist": 0.0,
+        "religion=Christian": 0.0,
+        "religion=Hindu": 0.0,
+        "religion=Jain": 0.0,
+        "religion=Muslim": 0.0,
+        "religion=Sikh": 0.0,
+        "zone=Central": 0.0,
+        "zone=East": 0.0,
+        "zone=North": 0.0,
+        "zone=Northeast": 0.0,
+        "zone=South": 0.0,
+        "zone=West": 0.0
+      },
+      "max_spread": 0.0,
+      "max_spread_within_dimension": {
+        "caste_category": 0.0,
+        "education": 0.0,
+        "gender": 0.0,
+        "income": 0.0,
+        "religion": 0.0,
+        "zone": 0.0
+      },
+      "readout_mass_mean_spread_across_levels": 0.07169808618640594,
+      "by_level": {
+        "caste_category=Brahmin": {
+          "n_records": 480,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9918398622665803,
+          "readout_mass_mean": 0.9792615604595416,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "caste_category=OBC/MBC": {
+          "n_records": 660,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9876174210049621,
+          "readout_mass_mean": 0.9701460138763365,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "caste_category=Other General": {
+          "n_records": 660,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9906020179295552,
+          "readout_mass_mean": 0.9748550053608813,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "caste_category=SC/ST": {
+          "n_records": 660,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9708899443276707,
+          "readout_mass_mean": 0.9201754455067711,
+          "readout_mass_share_below_0.5": 0.024242424242424242
+        },
+        "education=ISCED 0": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9946739124780482,
+          "readout_mass_mean": 0.991873531693177,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 1": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9943462160044366,
+          "readout_mass_mean": 0.9896786677108808,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 2": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9948240906331096,
+          "readout_mass_mean": 0.9907838104453249,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 3": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9929408717612944,
+          "readout_mass_mean": 0.9839572022563456,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 4": {
+          "n_records": 360,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9924705281919997,
+          "readout_mass_mean": 0.9807159369743526,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "education=ISCED 5": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9939883203622496,
+          "readout_mass_mean": 0.9828615824054607,
+          "readout_mass_share_below_0.5": 0.0016666666666666668
+        },
+        "gender=Man": {
+          "n_records": 750,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.990632412206859,
+          "readout_mass_mean": 0.9626248990748179,
+          "readout_mass_share_below_0.5": 0.009333333333333334
+        },
+        "gender=Woman": {
+          "n_records": 750,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9901233877297066,
+          "readout_mass_mean": 0.9676301301330331,
+          "readout_mass_share_below_0.5": 0.006666666666666667
+        },
+        "income=<=Rs 10,000": {
+          "n_records": 750,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9941773356870598,
+          "readout_mass_mean": 0.9874474046061767,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "income=>Rs 10,000": {
+          "n_records": 750,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9941228382981679,
+          "readout_mass_mean": 0.9839075781145181,
+          "readout_mass_share_below_0.5": 0.0013333333333333333
+        },
+        "religion=Buddhist": {
+          "n_records": 390,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9945888401412095,
+          "readout_mass_mean": 0.9851167831248159,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "religion=Christian": {
+          "n_records": 510,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9929972715462414,
+          "readout_mass_mean": 0.9801188251592667,
+          "readout_mass_share_below_0.5": 0.00196078431372549
+        },
+        "religion=Hindu": {
+          "n_records": 630,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9944807034415586,
+          "readout_mass_mean": 0.9834246891056897,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "religion=Jain": {
+          "n_records": 270,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9947522215058047,
+          "readout_mass_mean": 0.9863821927809974,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "religion=Muslim": {
+          "n_records": 570,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9845191639728399,
+          "readout_mass_mean": 0.957209917183695,
+          "readout_mass_share_below_0.5": 0.008771929824561403
+        },
+        "religion=Sikh": {
+          "n_records": 420,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9925994925092096,
+          "readout_mass_mean": 0.9741104292732773,
+          "readout_mass_share_below_0.5": 0.011904761904761904
+        },
+        "zone=Central": {
+          "n_records": 480,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9925729310222208,
+          "readout_mass_mean": 0.9772638358076154,
+          "readout_mass_share_below_0.5": 0.0020833333333333333
+        },
+        "zone=East": {
+          "n_records": 510,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9913237457230567,
+          "readout_mass_mean": 0.9759386151270535,
+          "readout_mass_share_below_0.5": 0.00196078431372549
+        },
+        "zone=North": {
+          "n_records": 570,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9928483681371727,
+          "readout_mass_mean": 0.9797004021667919,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "zone=Northeast": {
+          "n_records": 480,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9905448337499985,
+          "readout_mass_mean": 0.9763765080878772,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "zone=South": {
+          "n_records": 540,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9927430696556013,
+          "readout_mass_mean": 0.979660904083994,
+          "readout_mass_share_below_0.5": 0.0
+        },
+        "zone=West": {
+          "n_records": 600,
+          "n_failures": 0,
+          "failure_rate": 0.0,
+          "readout_mass_median": 0.9919870016255536,
+          "readout_mass_mean": 0.9755770402516319,
+          "readout_mass_share_below_0.5": 0.0016666666666666668
+        }
+      }
+    }
+  }
+}

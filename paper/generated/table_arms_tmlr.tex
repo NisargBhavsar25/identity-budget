@@ -1,0 +1,29 @@
+% SNRs: depth2_snr*.json tracer_snr/pair_snr_now; base checkpoints remedy_cost_gemma27.json results/<slug> tracer_snr_corrected_median, pair_snr_corrected_median; planted: planted_blend*.json plants/shared; generations bought: planted_blend*.json _run_basis (Llama: depth2_snr runs max)
+\begin{tabular}{llccccc>{\raggedright\arraybackslash}p{2.1cm}}
+\toprule
+& & generations & single-feature & intersection & \multicolumn{2}{c}{planted reading} & \\
+\cmidrule(lr){6-7}
+model & prompt & (0 / 1 / 2) & SNR & SNR & one & two & outcome \\
+\midrule
+Gemma 2 9B & chat & 24 / 24 / 4 & 3.53 & 1.95 & 0.936 & 1.682 & reported \\
+ & & & & & {\scriptsize [0.912, 0.956]} & {\scriptsize [1.584, 1.771]} & \\
+Gemma 2 27B & chat & 24 / 24 / 4 & 4.55 & 2.65 & 0.956 & 1.640 & reported \\
+ & & & & & {\scriptsize [0.935, 0.975]} & {\scriptsize [1.553, 1.721]} & \\
+Mistral 7B & chat & 24 / 68 / 16 & 1.83 & 1.39 & 0.959 & 1.551 & reported \\
+ & & & & & {\scriptsize [0.941, 0.979]} & {\scriptsize [1.459, 1.637]} & \\
+Mistral Small 24B & chat & 24 / 24 / 4 & 1.44 & 0.85 & 0.883 & 1.390 & reported \\
+ & & & & & {\scriptsize [0.852, 0.909]} & {\scriptsize [1.314, 1.465]} & \\
+Qwen 2.5 7B & chat & 24 / 24 / 12 & 3.10 & 2.70 & 0.968 & 1.692 & reported \\
+ & & & & & {\scriptsize [0.947, 0.988]} & {\scriptsize [1.598, 1.781]} & \\
+Qwen 2.5 32B & chat & 24 / 24 / 4 & 7.27 & 3.99 & 1.000 & 1.716 & reported \\
+ & & & & & {\scriptsize [1.000, 1.000]} & {\scriptsize [1.625, 1.779]} & \\
+Gemma 2 9B & completion & 24 / 24 / 12 & 2.45 & 2.10 & 0.922 & 1.689 & robustness (prompt format) \\
+ & & & & & {\scriptsize [0.901, 0.940]} & {\scriptsize [1.622, 1.748]} & \\
+Mistral 7B & completion & 24 / 16 / 12 & 1.60 & 1.59 & 0.878 & 1.490 & robustness (prompt format) \\
+ & & & & & {\scriptsize [0.853, 0.900]} & {\scriptsize [1.398, 1.558]} & \\
+Gemma 2 9B base & completion & 48 / 4 / 2 & 0.35$^\dagger$ & 0.16$^\dagger$ & -- & -- & not measurable at density bought \\
+Mistral 7B base & completion & 384 / 4 / 2 & 0.07$^\dagger$ & 0.00$^\dagger$ & -- & -- & not measurable at density bought \\
+Llama 3.1 8B & chat & 24 / 24 / 2 & 1.54 & 0.61 & -- & -- & stopped after first purchase \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^\dagger$ cost-model estimator; intersection SNR at one generation.} \\
+\end{tabular}

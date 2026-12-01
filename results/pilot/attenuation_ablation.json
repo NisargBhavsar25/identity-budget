@@ -1,0 +1,531 @@
+{
+ "_prompted_by": "docs/reviews/2026-10-12-external-review.md -- the human-side planted shortfall attributed to 'finite generations', which a survey cannot have",
+ "_decomposes": "results/pilot/planted_additive.json",
+ "_arm": "google_gemma-2-9b-it",
+ "_basis": "depth0",
+ "_truth": "additive",
+ "_plant": {
+  "alpha": 1.0,
+  "beta": 1.0,
+  "budget": 2.0
+ },
+ "_reps": 25,
+ "_reps_source": "results/pilot/planted_additive.json:_reps",
+ "_n_boot": 10000,
+ "_runs": {
+  "singles": 24,
+  "pairs": 4
+ },
+ "_factors": {
+  "projection": {
+   "projected": "clip the planted truth onto the simplex (committed)",
+   "unclipped": "drop any cell whose planted truth leaves the simplex; there is no literal unprojected arm because a vector with a negative component cannot be sampled from"
+  },
+  "regressor": {
+   "noisy": "re-noise the single-feature regressors (committed)",
+   "exact": "hand the fit the measured vA and vB, so regressor noise is zero and the regressand stays noisy"
+  }
+ },
+ "_reading_fixed_before_the_run": {
+  "explains_share": 0.8,
+  "partly_share": 0.2
+ },
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "arms": {
+  "model": {
+   "projected": {
+    "noisy": {
+     "point": 1.7816461568339608,
+     "ci": [
+      1.69067028826745,
+      1.8500902485088113
+     ],
+     "se": 0.040888023821469575,
+     "mde": 0.11448646670011481,
+     "n": 29227,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.21835384316603923,
+     "n_fits": 29227,
+     "n_cells_retained": 1169,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.003270645952575634,
+     "drop_rate": 0.0,
+     "share_exactly_at_truth": 0.00058165395011462
+    },
+    "exact": {
+     "point": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "se": 2.010799957953246e-17,
+     "mde": 5.630239882269089e-17,
+     "n": 30575,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": 0.0,
+     "n_fits": 30575,
+     "n_cells_retained": 1223,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.003270645952575634,
+     "drop_rate": 0.0,
+     "share_exactly_at_truth": 0.025412919051512675
+    }
+   },
+   "unclipped": {
+    "noisy": {
+     "point": 1.7778650781739649,
+     "ci": [
+      1.689578097495173,
+      1.8498936005501516
+     ],
+     "se": 0.040367811850110985,
+     "mde": 0.11302987318031076,
+     "n": 29153,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.22213492182603511,
+     "n_fits": 29153,
+     "n_cells_retained": 1166,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.003270645952575634,
+     "drop_rate": 0.003270645952575634,
+     "share_exactly_at_truth": 0.00037731965835420024
+    },
+    "exact": {
+     "point": 2.0,
+     "ci": [
+      2.0,
+      2.0
+     ],
+     "se": 9.42102581517028e-18,
+     "mde": 2.6378872282476782e-17,
+     "n": 30475,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": 0.0,
+     "n_fits": 30475,
+     "n_cells_retained": 1219,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.003270645952575634,
+     "drop_rate": 0.003270645952575634,
+     "share_exactly_at_truth": 0.025922887612797374
+    }
+   }
+  },
+  "human": {
+   "projected": {
+    "noisy": {
+     "point": 1.7455368931508284,
+     "ci": [
+      1.6929227616395606,
+      1.7962059361596592
+     ],
+     "se": 0.025882166745458356,
+     "mde": 0.0724700668872834,
+     "n": 28484,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.2544631068491716,
+     "n_fits": 28484,
+     "n_cells_retained": 1139,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.07686017988552739,
+     "drop_rate": 0.0,
+     "share_exactly_at_truth": 0.0
+    },
+    "exact": {
+     "point": 1.979597438766843,
+     "ci": [
+      1.9681561612689413,
+      1.9903573164301656
+     ],
+     "se": 0.005732297163771702,
+     "mde": 0.016050432058560764,
+     "n": 30575,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.02040256123315709,
+     "n_fits": 30575,
+     "n_cells_retained": 1223,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.07686017988552739,
+     "drop_rate": 0.0,
+     "share_exactly_at_truth": 0.0
+    }
+   },
+   "unclipped": {
+    "noisy": {
+     "point": 1.7549551537942345,
+     "ci": [
+      1.6996705583644007,
+      1.8057313568346551
+     ],
+     "se": 0.027415481628907216,
+     "mde": 0.0767633485609402,
+     "n": 26433,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": -0.2450448462057655,
+     "n_fits": 26433,
+     "n_cells_retained": 1057,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.07686017988552739,
+     "drop_rate": 0.07686017988552739,
+     "share_exactly_at_truth": 0.0
+    },
+    "exact": {
+     "point": 2.005673352438609,
+     "ci": [
+      1.9947586705127525,
+      2.0150659395658743
+     ],
+     "se": 0.005158624220007599,
+     "mde": 0.014444147816021276,
+     "n": 28225,
+     "n_stems": 22,
+     "excludes_zero": true,
+     "truth": 2.0,
+     "bias": 0.005673352438608781,
+     "n_fits": 28225,
+     "n_cells_retained": 1129,
+     "n_candidates_per_rep": 1223,
+     "clip_rate": 0.07686017988552739,
+     "drop_rate": 0.07686017988552739,
+     "share_exactly_at_truth": 0.0
+    }
+   }
+  }
+ },
+ "regressor_noise_mechanism": {
+  "model": {
+   "n_tracers": 2446,
+   "median_steering_norm": 0.04148711312631381,
+   "median_regressor_error_norm": 0.014433756729740645,
+   "regressor_snr": 2.874311511765328,
+   "first_order_attenuation_factor": 0.892028072701098,
+   "implied_budget_first_order": 1.784056145402196,
+   "error_source": "measured delta pool, scaled to an R1-run mean"
+  },
+  "human": {
+   "n_tracers": 2446,
+   "median_steering_norm": 0.034818214934676066,
+   "median_regressor_error_norm": 0.0112967596044901,
+   "regressor_snr": 3.0821417958506383,
+   "first_order_attenuation_factor": 0.9047582588148912,
+   "implied_budget_first_order": 1.8095165176297825,
+   "error_source": "analytic multinomial at each cell's own effective n",
+   "effective_n": {
+    "median": 4660.082320510393,
+    "mean": 4134.3167324954,
+    "min": 75.64698775766117,
+    "max": 10810.52157889223
+   }
+  }
+ },
+ "model_delta_pool_zero_share_by_k": {
+  "3": 0.21516164994425863,
+  "4": 0.10033444816053512,
+  "5": 0.14080267558528428,
+  "6": 0.09573578595317726
+ },
+ "reproduction": {
+  "model": {
+   "committed_point": 1.7840447101912391,
+   "committed_se": 0.04147282886200453,
+   "committed_ci": [
+    1.6930541259259069,
+    1.8565148778866074
+   ],
+   "ablation_point": 1.7816461568339608,
+   "abs_diff": 0.0023985533572783435,
+   "diff_in_committed_se": 0.0578343320938926,
+   "within_committed_ci": true,
+   "committed_clip_rate": 0.003270645952575634,
+   "ablation_clip_rate": 0.003270645952575634,
+   "clip_rate_identical": true
+  },
+  "human": {
+   "committed_point": 1.7534302234017292,
+   "committed_se": 0.022352803667877903,
+   "committed_ci": [
+    1.705168046723435,
+    1.7942439648960002
+   ],
+   "ablation_point": 1.7455368931508284,
+   "abs_diff": 0.007893330250900776,
+   "diff_in_committed_se": 0.35312484143740264,
+   "within_committed_ci": true,
+   "committed_clip_rate": 0.07686017988552739,
+   "ablation_clip_rate": 0.07686017988552739,
+   "clip_rate_identical": true
+  }
+ },
+ "decomposition": {
+  "model": {
+   "truth": 2.0,
+   "committed_point": 1.7816461568339608,
+   "total_shortfall": 0.21835384316603923,
+   "projection": 0.0,
+   "projection_at_noisy": -0.0037810786599958845,
+   "regressor_noise": 0.22213492182603511,
+   "regressor_noise_at_projected": 0.21835384316603923,
+   "residual_unexplained": 0.0,
+   "interaction": -0.0037810786599958845,
+   "points": {
+    "projected+noisy": 1.7816461568339608,
+    "projected+exact": 2.0,
+    "unclipped+noisy": 1.7778650781739649,
+    "unclipped+exact": 2.0
+   },
+   "shares": {
+    "projection": 0.0,
+    "regressor_noise": 1.017316290866109,
+    "residual_unexplained": 0.0,
+    "interaction": -0.017316290866109012,
+    "explained": 1.0
+   }
+  },
+  "human": {
+   "truth": 2.0,
+   "committed_point": 1.7455368931508284,
+   "total_shortfall": 0.2544631068491716,
+   "projection": 0.02607591367176587,
+   "projection_at_noisy": 0.009418260643406118,
+   "regressor_noise": 0.2507181986443743,
+   "regressor_noise_at_projected": 0.23406054561601453,
+   "residual_unexplained": -0.005673352438608781,
+   "interaction": -0.016657653028359753,
+   "points": {
+    "projected+noisy": 1.7455368931508284,
+    "projected+exact": 1.979597438766843,
+    "unclipped+noisy": 1.7549551537942345,
+    "unclipped+exact": 2.005673352438609
+   },
+   "shares": {
+    "projection": 0.10247424074414802,
+    "regressor_noise": 0.9852830995771145,
+    "residual_unexplained": -0.022295383047301852,
+    "interaction": -0.06546195727396065,
+    "explained": 1.0222953830473018
+   }
+  },
+  "differential": {
+   "total_shortfall": 0.03610926368313239,
+   "projection": 0.02607591367176587,
+   "projection_at_noisy": 0.013199339303402002,
+   "regressor_noise": 0.028583276818339165,
+   "regressor_noise_at_projected": 0.015706702449975296,
+   "residual_unexplained": -0.005673352438608781,
+   "interaction": -0.012876574368363869,
+   "committed_differential_attenuation": 0.030614486789509954,
+   "at_projected_noisy": 0.03610926368313239,
+   "at_unclipped_exact": -0.005673352438608781
+  }
+ },
+ "contrast_ci": {
+  "model/projection": {
+   "point": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "se": 1.896297241176642e-17,
+   "n_boot": 10000,
+   "excludes_zero": false
+  },
+  "model/regressor_noise": {
+   "point": 0.22213492182603511,
+   "ci": [
+    0.15125811188890914,
+    0.3112542896238643
+   ],
+   "se": 0.040286027715603544,
+   "n_boot": 10000,
+   "excludes_zero": true
+  },
+  "model/unclipped_exact": {
+   "point": 2.0,
+   "ci": [
+    2.0,
+    2.0
+   ],
+   "se": 8.308563800686707e-18,
+   "n_boot": 10000,
+   "excludes_zero": true
+  },
+  "human/projection": {
+   "point": 0.02607591367176587,
+   "ci": [
+    0.013621413690997475,
+    0.04049696779922536
+   ],
+   "se": 0.0068312427586948825,
+   "n_boot": 10000,
+   "excludes_zero": true
+  },
+  "human/regressor_noise": {
+   "point": 0.2507181986443743,
+   "ci": [
+    0.19476676734385032,
+    0.3104682965888951
+   ],
+   "se": 0.029605878072533415,
+   "n_boot": 10000,
+   "excludes_zero": true
+  },
+  "human/unclipped_exact": {
+   "point": 2.005673352438609,
+   "ci": [
+    1.9948654224679145,
+    2.0153102435518315
+   ],
+   "se": 0.005175804569799749,
+   "n_boot": 10000,
+   "excludes_zero": true
+  },
+  "differential/at_projected_noisy": {
+   "point": 0.03610926368313239,
+   "ci": [
+    -0.04305333814614809,
+    0.10261326903178877
+   ],
+   "se": 0.03745578776359068,
+   "n_boot": 10000,
+   "excludes_zero": false
+  },
+  "differential/at_unclipped_exact": {
+   "point": -0.005673352438608781,
+   "ci": [
+    -0.015310243551831526,
+    0.00513457753208546
+   ],
+   "se": 0.005175804569799749,
+   "n_boot": 10000,
+   "excludes_zero": false
+  },
+  "differential/projection": {
+   "point": 0.02607591367176587,
+   "ci": [
+    0.013621413690997475,
+    0.04049696779922536
+   ],
+   "se": 0.0068312427586948825,
+   "n_boot": 10000,
+   "excludes_zero": true
+  },
+  "model/residual_unexplained": {
+   "point": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "se": 8.308563800686707e-18,
+   "n_boot": 10000,
+   "excludes_zero": false,
+   "_derived_from": "model/unclipped_exact, reflected about 2.0"
+  },
+  "human/residual_unexplained": {
+   "point": -0.005673352438608781,
+   "ci": [
+    -0.015310243551831526,
+    0.00513457753208546
+   ],
+   "se": 0.005175804569799749,
+   "n_boot": 10000,
+   "excludes_zero": false,
+   "_derived_from": "human/unclipped_exact, reflected about 2.0"
+  }
+ },
+ "clipping_diagnostic": {
+  "model": {
+   "n_candidates_per_rep": 1223,
+   "n_clipped_per_rep": 4,
+   "clip_rate": 0.003270645952575634,
+   "n_clipped_cells_scored": 4,
+   "median_effect_share_surviving_the_clip": 0.9505992417414149,
+   "min_effect_share_surviving_the_clip": 0.918839717395048,
+   "clipped_cells": {
+    "point": 1.7718144180133177,
+    "ci": [
+     1.7718144180133177,
+     1.7718144180133177
+    ],
+    "se": 2.220557079880142e-16,
+    "mde": 6.217559823664397e-16,
+    "n": 100,
+    "n_stems": 1,
+    "excludes_zero": true,
+    "bias": -0.22818558198668226
+   },
+   "interior_cells": {
+    "point": 2.0,
+    "ci": [
+     2.0,
+     2.0
+    ],
+    "se": 1.8311182776117878e-17,
+    "mde": 5.1271311773130056e-17,
+    "n": 30475,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "bias": 0.0
+   }
+  },
+  "human": {
+   "n_candidates_per_rep": 1223,
+   "n_clipped_per_rep": 94,
+   "clip_rate": 0.07686017988552739,
+   "n_clipped_cells_scored": 94,
+   "median_effect_share_surviving_the_clip": 0.9863052129422342,
+   "min_effect_share_surviving_the_clip": 0.7087769516316771,
+   "clipped_cells": {
+    "point": 1.8585522309274238,
+    "ci": [
+     1.7920016086691137,
+     1.916892735814721
+    ],
+    "se": 0.0308073593742973,
+    "mde": 0.08626060624803243,
+    "n": 2350,
+    "n_stems": 17,
+    "excludes_zero": true,
+    "bias": -0.14144776907257617
+   },
+   "interior_cells": {
+    "point": 1.9901557354868022,
+    "ci": [
+     1.9778679041942846,
+     2.0032403639488194
+    ],
+    "se": 0.006550666842238443,
+    "mde": 0.01834186715826764,
+    "n": 28225,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "bias": -0.009844264513197754
+   }
+  }
+ },
+ "verdict": {
+  "name": "PROJECTION DOES NOT EXPLAIN THE HUMAN SHORTFALL",
+  "projection_share": 0.10247424074414802,
+  "explains_gate": 0.8,
+  "partly_gate": 0.2,
+  "residual_unexplained_share": -0.022295383047301852
+ }
+}

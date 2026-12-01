@@ -1,0 +1,1484 @@
+{
+ "_prompted_by": "the external reader's 'one check before you commit to \"one finding\"': the one-generation overshoot and the human side, both already in the draft",
+ "_not_preregistered": "a check demanded by review, run after the artefacts it reads were committed; the reading is reported whichever way it comes out",
+ "_arm": "google_gemma-2-9b-it",
+ "_seed": 20260916,
+ "_n_boot": 10000,
+ "_axis_n_boot": 2000,
+ "_reps": 20,
+ "_reads": {
+  "attenuation_ablation": "results/pilot/attenuation_ablation.json",
+  "generation_factorial": "results/pilot/generation_factorial.json",
+  "stacked_eiv": "results/pilot/stacked_eiv.json",
+  "remedy_cost_basebought": "results/pilot/remedy_cost_basebought.json",
+  "ceiling_check": "results/pilot/ceiling_check.json"
+ },
+ "_reused_machinery": [
+  "run_planted_additive.build_plant_setup / noise_pool / two_point_calibration / PLANTS_BY_TRUTH",
+  "run_attenuation_ablation.cell_vectors",
+  "planted_replay.ArmReplay.draws (the exact/shared contrast)",
+  "run_collapse_floor.stem_boot / MDE_MULTIPLIER",
+  "idcollapse.geometry.decompose_with_residual"
+ ],
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_basis": {
+  "cells": 1223,
+  "r_depth0": 24,
+  "r_depth1": 24,
+  "r_depth2": 4,
+  "_cells_are": "run_planted_additive's headline set, accepted through run_attenuation_ablation.cell_vectors"
+ },
+ "model_delta_pool_energies": {
+  "median": {
+   "depth0": {
+    "3": 0.0024999999999999988,
+    "4": 0.007500000000000002,
+    "5": 0.0043999999999999985,
+    "6": 0.00556046133633753
+   },
+   "depth1": {
+    "3": 0.002500000000000002,
+    "4": 0.007499999999999998,
+    "5": 0.005,
+    "6": 0.005
+   },
+   "depth2": {
+    "3": 0.002500000000000002,
+    "4": 0.006899999999999998,
+    "5": 0.005,
+    "6": 0.005
+   }
+  },
+  "mean": {
+   "depth0": {
+    "3": 0.011899115942028986,
+    "4": 0.011588904347826084,
+    "5": 0.008291785507246375,
+    "6": 0.0066998152173913025
+   },
+   "depth1": {
+    "3": 0.020211935897435893,
+    "4": 0.01440803277591973,
+    "5": 0.011828014715719063,
+    "6": 0.0070993306856187285
+   },
+   "depth2": {
+    "3": 0.024733161206077874,
+    "4": 0.013277021367521366,
+    "5": 0.012780237037037036,
+    "6": 0.007491137108262108
+   }
+  }
+ },
+ "reliability_ratio": {
+  "model": {
+   "replay": {
+    "pooled": {
+     "point": 0.9682115119128814,
+     "ci": [
+      0.9439955891831495,
+      0.979376748512817
+     ],
+     "se": 0.009276645624603954,
+     "mde": 0.025974607748891067,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "median_per_tracer": {
+     "point": 0.8887033945464664,
+     "ci": [
+      0.8376487205366251,
+      0.9260810644326722
+     ],
+     "se": 0.021702874458673454,
+     "mde": 0.060768048484285665,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "ratio_of_medians": {
+     "point": 0.892028072701098,
+     "ci": [
+      0.8427672955974844,
+      0.9260810644326722
+     ],
+     "se": 0.022660065874437477,
+     "mde": 0.06344818444842493,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    }
+   },
+   "pipeline": {
+    "pooled": {
+     "point": 0.9357786866898178,
+     "ci": [
+      0.884311950408507,
+      0.9585837684619015
+     ],
+     "se": 0.019360691583449496,
+     "mde": 0.05420993643365859,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "median_per_tracer": {
+     "point": 0.7618117510426005,
+     "ci": [
+      0.6329188483805154,
+      0.8499401356924307
+     ],
+     "se": 0.056103623819240084,
+     "mde": 0.15709014669387222,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    }
+   },
+   "_what": {
+    "replay": "the error the committed replay injects, against the measured steering treated as the truth",
+    "pipeline": "the error the real estimate carries, against the floor-corrected true steering",
+    "primary_aggregation": "median_per_tracer",
+    "_why_primary": "every budget in this paper is a median over cells, so the reliability of a median is the matched object; pooled and ratio_of_medians are reported beside it and the spread between them is part of the answer"
+   },
+   "_error_energy_basis": "median squared delta norm from the measured pool",
+   "sensitivity_mean_energy_basis": {
+    "replay": {
+     "pooled": {
+      "point": 0.9364846903624379,
+      "ci": [
+       0.8906504608796226,
+       0.958103898899867
+      ],
+      "se": 0.017355779835576568,
+      "mde": 0.04859618353961439,
+      "n": 2446,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "median_per_tracer": {
+      "point": 0.7842560875564956,
+      "ci": [
+       0.7249859466111087,
+       0.8491863556843493
+      ],
+      "se": 0.0290596340079838,
+      "mde": 0.08136697522235463,
+      "n": 2446,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "ratio_of_medians": {
+      "point": 0.777402566228298,
+      "ci": [
+       0.6856377646408507,
+       0.8443744006739671
+      ],
+      "se": 0.04054076099292395,
+      "mde": 0.11351413078018706,
+      "n": 2446,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    },
+    "pipeline": {
+     "pooled": {
+      "point": 0.8807733907965407,
+      "ci": [
+       0.7825729220862234,
+       0.9228842424803235
+      ],
+      "se": 0.03573508644119608,
+      "mde": 0.10005824203534902,
+      "n": 2446,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "median_per_tracer": {
+      "point": 0.5289022386817843,
+      "ci": [
+       0.3479768673542215,
+       0.6978640377576897
+      ],
+      "se": 0.08555973762053469,
+      "mde": 0.23956726533749712,
+      "n": 2446,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    },
+    "_what": {
+     "replay": "the error the committed replay injects, against the measured steering treated as the truth",
+     "pipeline": "the error the real estimate carries, against the floor-corrected true steering",
+     "primary_aggregation": "median_per_tracer",
+     "_why_primary": "every budget in this paper is a median over cells, so the reliability of a median is the matched object; pooled and ratio_of_medians are reported beside it and the spread between them is part of the answer"
+    }
+   },
+   "n_tracers": 2446,
+   "median_steering_norm": 0.04148711312631381,
+   "median_own_error_norm": 0.014433756729740645,
+   "median_shared_error_norm": 0.013540064007726598,
+   "shared_share_of_regressor_error_energy": 0.4887651537692225
+  },
+  "human": {
+   "replay": {
+    "pooled": {
+     "point": 0.9520157397547896,
+     "ci": [
+      0.9153404885867364,
+      0.9720626134812439
+     ],
+     "se": 0.016425243802692783,
+     "mde": 0.04599068264753979,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "median_per_tracer": {
+     "point": 0.862184615484661,
+     "ci": [
+      0.8042139025214726,
+      0.8958805345252847
+     ],
+     "se": 0.022025987742432168,
+     "mde": 0.06167276567881007,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "ratio_of_medians": {
+     "point": 0.9047582588148912,
+     "ci": [
+      0.8695920926274953,
+      0.9260297779200859
+     ],
+     "se": 0.015330832358414662,
+     "mde": 0.04292633060356105,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    }
+   },
+   "pipeline": {
+    "pooled": {
+     "point": 0.9458783506891764,
+     "ci": [
+      0.9018403501489689,
+      0.9690657533097582
+     ],
+     "se": 0.019559064657804083,
+     "mde": 0.05476538104185143,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    },
+    "median_per_tracer": {
+     "point": 0.7817148309035348,
+     "ci": [
+      0.7119671663538268,
+      0.8460351836541516
+     ],
+     "se": 0.03510956302993958,
+     "mde": 0.09830677648383082,
+     "n": 2446,
+     "n_stems": 22,
+     "excludes_zero": true
+    }
+   },
+   "_what": {
+    "replay": "the error the committed replay injects, against the measured steering treated as the truth",
+    "pipeline": "the error the real estimate carries, against the floor-corrected true steering",
+    "primary_aggregation": "median_per_tracer",
+    "_why_primary": "every budget in this paper is a median over cells, so the reliability of a median is the matched object; pooled and ratio_of_medians are reported beside it and the spread between them is part of the answer"
+   },
+   "_error_energy_basis": "analytic multinomial at each cell's own effective n",
+   "sensitivity_mean_energy_basis": "identical -- the human energies are analytic",
+   "n_tracers": 2446,
+   "median_steering_norm": 0.034818214934676066,
+   "median_own_error_norm": 0.0112967596044901,
+   "median_shared_error_norm": 0.00634107646459023,
+   "shared_share_of_regressor_error_energy": 0.0687127604992764
+  },
+  "comparison": {
+   "model_minus_human": {
+    "point": 0.026518779061805442,
+    "ci": [
+     -0.020882230406155673,
+     0.09329622591958898
+    ],
+    "se": 0.02744915730841796,
+    "n_boot": 10000,
+    "excludes_zero": false,
+    "mde": 0.07685764046357028,
+    "detectable": false
+   },
+   "model_minus_human_unpaired": {
+    "difference": 0.026518779061805442,
+    "mde": 0.08658109345037117,
+    "se_combined": 0.030921819089418278,
+    "detectable": false,
+    "_rule": "a difference is called detectable above 2.8 x the combined SE"
+   },
+   "_what": "the reviewer's second fact: the human side attenuates comparably although its effective n is in the thousands. If the two reliabilities are close, n was never the quantity",
+   "_paired": "one stem multiset per replicate applied to both sides, through run_attenuation_ablation.paired_stem_boot; the unpaired quadrature MDE is beside it and is the more conservative of the two"
+  },
+  "predicts_measured_attenuation": {
+   "model": {
+    "lambda_predicted": 0.8887033945464664,
+    "lambda_ci": [
+     0.8376487205366251,
+     0.9260810644326722
+    ],
+    "lambda_se": 0.021702874458673454,
+    "measured_attenuation_factor": 0.8889325390869824,
+    "measured_se": 0.020143013857801772,
+    "_measured_from": "attenuation_ablation decomposition/model/points, unclipped+noisy over unclipped+exact: the regressor-noise factor with projection held out",
+    "residual": {
+     "difference": 0.00022914454051603528,
+     "mde": 0.08290817338253903,
+     "se_combined": 0.02961006192233537,
+     "detectable": false,
+     "_rule": "a difference is called detectable above 2.8 x the combined SE"
+    },
+    "also_at_projected": 0.8908230784169804
+   },
+   "human": {
+    "lambda_predicted": 0.862184615484661,
+    "lambda_ci": [
+     0.8042139025214726,
+     0.8958805345252847
+    ],
+    "lambda_se": 0.022025987742432168,
+    "measured_attenuation_factor": 0.8749954979760103,
+    "measured_se": 0.014761066669473844,
+    "_measured_from": "attenuation_ablation decomposition/human/points, unclipped+noisy over unclipped+exact: the regressor-noise factor with projection held out",
+    "residual": {
+     "difference": 0.012810882491349318,
+     "mde": 0.07424136640689825,
+     "se_combined": 0.026514773716749377,
+     "detectable": false,
+     "_rule": "a difference is called detectable above 2.8 x the combined SE"
+    },
+    "also_at_projected": 0.8817635641305848
+   }
+  },
+  "human_effective_n_counterfactual": {
+   "committed_median_effective_n": 4660.082320510393,
+   "median_signal_energy": 0.0012123080912372992,
+   "median_own_error_energy": 0.0001276167775616393,
+   "implied_bernoulli_sum": 0.5947046889155028,
+   "effective_n_for_reliability": {
+    "0.95": 9320.558999043074,
+    "0.99": 48565.017942382336
+   },
+   "factor_over_committed": {
+    "0.95": 2.000084624690116,
+    "0.99": 10.421493570753762
+   },
+   "_what": "what effective n the human instrument would need for its regressors to leave the budget essentially unattenuated. The answer to 'its effective n is in the thousands' is that thousands is not the relevant scale"
+  }
+ },
+ "overshoot_decomposition": {
+  "analytic": {
+   "classical_slope": 0.3670215875248764,
+   "classical_additive_anchor": 0.7852643870682816,
+   "measured_budget": 0.90024183796856,
+   "measured_minus_classical_anchor": 0.11497745090027844,
+   "classical_implied_truth": 2.313271629812471,
+   "classical_reachable": false,
+   "_analytic_fact": "the two-point line is strictly increasing whenever its slope is positive, so a measured value above the classical additive anchor implies a truth above 2 -- outside the plant family the line is built from, whose truths are (1, 0) and (1, 1). This is a property of the map, not a measurement: classical attenuation alone CANNOT place a measured budget above its own additive anchor",
+   "noise_only_budget_under_classical": 0.0,
+   "_classical_manufactures_nothing": "with no shared baseline the noise-only budget is identically zero, so the classical line's intercept is zero in expectation and the measured 0.0512 is what selection and the simplex clip leave"
+  },
+  "measured": {
+   "exact": {
+    "slope": 0.3670215875248764,
+    "intercept": 0.051221212018528806,
+    "additive_recovered": 0.7852643870682816,
+    "collapse_recovered": 0.4182427995434052
+   },
+   "shared": {
+    "slope": 0.1493510295238295,
+    "intercept": 0.6016334431644975,
+    "additive_recovered": 0.9003355022121565,
+    "collapse_recovered": 0.750984472688327
+   },
+   "anchor_shift": 0.11507111514387491,
+   "intercept_shift": 0.5504122311459687,
+   "slope_shift": -0.2176705580010469,
+   "overshoot_vs_classical_anchor": 0.11497745090027844,
+   "overshoot_share_explained_by_shared_baseline": 1.0008146314156652,
+   "measured_minus_shared_anchor": -9.366424359646963e-05,
+   "deattenuated": {
+    "exact": 2.313271629812471,
+    "shared": 1.999372858400139,
+    "exact_in_calibrated_range": false,
+    "shared_in_calibrated_range": true,
+    "shared_ci": [
+     1.4058705201231012,
+     2.6673171126144872
+    ],
+    "shared_mde": 0.9700367521306748
+   },
+   "_why_the_contrast_is_the_whole_term": "planted_replay.ArmReplay's two variants differ in exactly one thing -- whether the baseline handed to the fit is the un-noised population mean or one draw at that column's run count -- so the entire difference between the classical and correlated-error readings is the shared baseline by construction of the contrast, not by attribution",
+   "measured_vs_shared_anchor_null": {
+    "difference": -9.366424359646963e-05,
+    "mde": 0.14573338135232536,
+    "se_combined": 0.05204763619725906,
+    "detectable": false,
+    "_rule": "a difference is called detectable above 2.8 x the combined SE"
+   },
+   "closed_form_companion": {
+    "by_energy_basis": {
+     "median": {
+      "points": {
+       "exact/2.0": 0.592834652270203,
+       "exact/1.0": 0.2693382889022139,
+       "shared/2.0": 0.8218168416459113,
+       "shared/1.0": 0.7013274658082126
+      },
+      "anchor_shift": 0.22898218937570824,
+      "noise_only_budget_median": 0.6666666666666665
+     },
+     "mean": {
+      "points": {
+       "exact/2.0": 0.3521364945184706,
+       "exact/1.0": 0.15764973175514616,
+       "shared/2.0": 0.7159894203250128,
+       "shared/1.0": 0.6447860033250757
+      },
+      "anchor_shift": 0.36385292580654216,
+      "noise_only_budget_median": 0.6001768661619096
+     }
+    },
+    "measured_anchor_shift": 0.11507111514387491,
+    "_what": "a closed form at R0 = R1 = Rp = 1, in the role regressor_noise_mechanism's docstring assigns one: it predicts a SIZE, not a point. It ignores the collinearity gate's selection of 761 of 1,223 cells, the simplex clip on the jittered vectors and the difference between a median of fits and a fit at the mean moments, and it is here so that the measured shift has a magnitude to be checked against"
+   }
+  }
+ },
+ "correlated_error_at_committed_basis": {
+  "stacked_eiv_model_shared": {
+   "point": 1.0987436960668304,
+   "ci": [
+    0.9827408389117914,
+    1.2721946951125442
+   ],
+   "se": 0.07303969622472391,
+   "n_boot": 2000
+  },
+  "stacked_eiv_model_naive": {
+   "point": 1.1181397231598842,
+   "ci": [
+    1.062422173483499,
+    1.3876331458086089
+   ],
+   "se": 0.0796685550056802,
+   "n_boot": 2000
+  },
+  "stacked_eiv_human_shared": {
+   "point": 2.160847642384311,
+   "ci": [
+    2.0867775172587173,
+    2.4313416940682107
+   ],
+   "se": 0.08949333708031194,
+   "n_boot": 2000
+  },
+  "stacked_eiv_human_naive": {
+   "point": 2.1472394495071043,
+   "ci": [
+    2.0838168275071345,
+    2.4188673643159087
+   ],
+   "se": 0.08581934226353001,
+   "n_boot": 2000
+  },
+  "model_shift": {
+   "difference": -0.01939602709305377,
+   "mde": 0.3026316356717146,
+   "se_combined": 0.10808272702561236,
+   "detectable": false,
+   "_rule": "a difference is called detectable above 2.8 x the combined SE"
+  },
+  "human_shift": {
+   "difference": 0.013608192877206715,
+   "mde": 0.34717760930738534,
+   "se_combined": 0.1239920033240662,
+   "detectable": false,
+   "_rule": "a difference is called detectable above 2.8 x the combined SE"
+  },
+  "model_shift_relative": -0.017346693522559263,
+  "human_shift_relative": 0.006337529277571002,
+  "factorial_committed_cell": {
+   "exact_additive_anchor": 1.7810206961663877,
+   "shared_additive_anchor": 1.6401496798215751,
+   "anchor_shift": -0.14087101634481258
+  },
+  "_what": "the correlated-error term at the committed basis, from the paper's own analytic shared-baseline estimator. Small here and dominant at one generation is the whole shape of the answer"
+ },
+ "cost_link": {
+  "axes": {
+   "_cell_basis": "the FULL headline set at every point, not the subset the measurement identifies at that column. run_generation_factorial.calibrate_at restricts to the measured subset, correctly, because it is calibrating a measured budget; an axis cannot, because the subset would change down the axis and the axis would then be a mix of two effects. So these anchors are NOT the factorial's and are not compared with them: what is read here is the exact/shared GAP at a fixed cell population",
+   "baseline_only": {
+    "1": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 1,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.14857184123106582,
+      "intercept": 0.6023620306882889,
+      "additive_recovered": 0.8995057131504205,
+      "collapse_recovered": 0.7509338719193547,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 1,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9289043336058872,
+       "1.0": 0.9289043336058872
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.16290392029901746,
+     "anchor_gap_stem_clustered": {
+      "point": 0.16290392029901746,
+      "ci": [
+       0.05557958248332717,
+       0.27885018619469937
+      ],
+      "se": 0.05835461265182861,
+      "n_boot": 2000,
+      "excludes_zero": true,
+      "mde": 0.1633929154251201
+     },
+     "intercept_gap": 0.5618402461283565,
+     "identified_share_shared": 0.9289043336058872,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 0,
+      "calls": 0,
+      "usd": 0.0
+     }
+    },
+    "2": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 2,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.20249196808285952,
+      "intercept": 0.4566548808011389,
+      "additive_recovered": 0.861638816966858,
+      "collapse_recovered": 0.6591468488839984,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 2,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9499591169255928,
+       "1.0": 0.9499591169255928
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.12503702411545492,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.41613309624120653,
+     "identified_share_shared": 0.9499591169255928,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 1,
+      "calls": 30,
+      "usd": 0.0034200000000000003
+     }
+    },
+    "4": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 4,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.24538812055027637,
+      "intercept": 0.3332854769232645,
+      "additive_recovered": 0.8240617180238172,
+      "collapse_recovered": 0.5786735974735409,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 4,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9600572363041701,
+       "1.0": 0.9600572363041701
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.08745992517241419,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.2927636923633321,
+     "identified_share_shared": 0.9600572363041701,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 3,
+      "calls": 90,
+      "usd": 0.01026
+     }
+    },
+    "8": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 8,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.2852328418801222,
+      "intercept": 0.22262489610177938,
+      "additive_recovered": 0.7930905798620238,
+      "collapse_recovered": 0.5078577379819016,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 8,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9647587898609975,
+       "1.0": 0.9647587898609975
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.05648878701062077,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.182103111541847,
+     "identified_share_shared": 0.9647587898609975,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 7,
+      "calls": 210,
+      "usd": 0.023940000000000003
+     }
+    },
+    "24": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 24,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.31911201455031857,
+      "intercept": 0.12441368850100243,
+      "additive_recovered": 0.7626377176016396,
+      "collapse_recovered": 0.443525703051321,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 24,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9674161896974652,
+       "1.0": 0.9674161896974652
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.026035924750236528,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.08389190394107005,
+     "identified_share_shared": 0.9674161896974652,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 23,
+      "calls": 690,
+      "usd": 0.07866000000000001
+     }
+    },
+    "96": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 96,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.3269173475629417,
+      "intercept": 0.08675201456554726,
+      "additive_recovered": 0.7405867096914307,
+      "collapse_recovered": 0.413669362128489,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 96,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668029435813573,
+       "1.0": 0.9668029435813573
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.0039849168400276636,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.04623023000561488,
+     "identified_share_shared": 0.9668029435813573,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 95,
+      "calls": 2850,
+      "usd": 0.3249
+     }
+    },
+    "384": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 384,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.3307713879597343,
+      "intercept": 0.07600890177982655,
+      "additive_recovered": 0.7375516776992952,
+      "collapse_recovered": 0.4067802897395609,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 384,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9672117743254293,
+       "1.0": 0.9672117743254293
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.0009498848478921573,
+     "anchor_gap_stem_clustered": {
+      "point": 0.0009498848478921573,
+      "ci": [
+       -0.024228018602581523,
+       0.028187279533748773
+      ],
+      "se": 0.013472528723649787,
+      "n_boot": 2000,
+      "excludes_zero": false,
+      "mde": 0.0377230804262194
+     },
+     "intercept_gap": 0.03548711721989417,
+     "identified_share_shared": 0.9672117743254293,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 383,
+      "calls": 11490,
+      "usd": 1.30986
+     }
+    }
+   },
+   "singles_only": {
+    "1": {
+     "exact": {
+      "slope": 0.3480400041457353,
+      "intercept": 0.04052178455993238,
+      "additive_recovered": 0.736601792851403,
+      "collapse_recovered": 0.3885617887056677,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 1,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9668438266557645,
+       "1.0": 0.9668438266557645
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.14857184123106582,
+      "intercept": 0.6023620306882889,
+      "additive_recovered": 0.8995057131504205,
+      "collapse_recovered": 0.7509338719193547,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 1,
+      "r1": 1,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9289043336058872,
+       "1.0": 0.9289043336058872
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.16290392029901746,
+     "anchor_gap_stem_clustered": {
+      "point": 0.16290392029901746,
+      "ci": [
+       0.05083387034051661,
+       0.27540598995878207
+      ],
+      "se": 0.05946058185801914,
+      "n_boot": 2000,
+      "excludes_zero": true,
+      "mde": 0.16648962920245358
+     },
+     "intercept_gap": 0.5618402461283565,
+     "identified_share_shared": 0.9289043336058872,
+     "identified_share_exact": 0.9668438266557645,
+     "incremental_cost_from_one_run": {
+      "repeats": 0,
+      "calls": 0,
+      "usd": 0.0
+     }
+    },
+    "2": {
+     "exact": {
+      "slope": 0.46188023407174683,
+      "intercept": 0.07408525225411089,
+      "additive_recovered": 0.9978457203976046,
+      "collapse_recovered": 0.5359654863258577,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 1,
+      "r1": 2,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9650040883074407,
+       "1.0": 0.9650040883074407
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.16739799207134776,
+      "intercept": 0.6792674178061122,
+      "additive_recovered": 1.0140634019488077,
+      "collapse_recovered": 0.84666540987746,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 1,
+      "r1": 2,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.8985690923957481,
+       "1.0": 0.8985690923957481
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": 0.016217681551203178,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.6051821655520013,
+     "identified_share_shared": 0.8985690923957481,
+     "identified_share_exact": 0.9650040883074407,
+     "incremental_cost_from_one_run": {
+      "repeats": 1,
+      "calls": 780,
+      "usd": 0.08892
+     }
+    },
+    "4": {
+     "exact": {
+      "slope": 0.5940347116100059,
+      "intercept": 0.07909525384851213,
+      "additive_recovered": 1.2671646770685239,
+      "collapse_recovered": 0.673129965458518,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 1,
+      "r1": 4,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9604251839738348,
+       "1.0": 0.9604251839738348
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.18123051900910792,
+      "intercept": 0.7340415468735095,
+      "additive_recovered": 1.0965025848917254,
+      "collapse_recovered": 0.9152720658826174,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 1,
+      "r1": 4,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.8603025347506132,
+       "1.0": 0.8603025347506132
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": -0.1706620921767985,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.6549462930249974,
+     "identified_share_shared": 0.8603025347506132,
+     "identified_share_exact": 0.9604251839738348,
+     "incremental_cost_from_one_run": {
+      "repeats": 3,
+      "calls": 2340,
+      "usd": 0.26676
+     }
+    },
+    "8": {
+     "exact": {
+      "slope": 0.7149357600969602,
+      "intercept": 0.07334522806655008,
+      "additive_recovered": 1.5032167482604706,
+      "collapse_recovered": 0.7882809881635103,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 1,
+      "r1": 8,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.956909239574816,
+       "1.0": 0.956909239574816
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.19648726579389963,
+      "intercept": 0.7625203816630539,
+      "additive_recovered": 1.1554949132508532,
+      "collapse_recovered": 0.9590076474569535,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 1,
+      "r1": 8,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.82113654946852,
+       "1.0": 0.82113654946852
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": -0.3477218350096174,
+     "anchor_gap_stem_clustered": null,
+     "intercept_gap": 0.6891751535965038,
+     "identified_share_shared": 0.82113654946852,
+     "identified_share_exact": 0.956909239574816,
+     "incremental_cost_from_one_run": {
+      "repeats": 7,
+      "calls": 5460,
+      "usd": 0.62244
+     }
+    },
+    "24": {
+     "exact": {
+      "slope": 0.8554162745485244,
+      "intercept": 0.05686994226427533,
+      "additive_recovered": 1.7677024913613242,
+      "collapse_recovered": 0.9122862168127998,
+      "invertible": true,
+      "variant": "exact",
+      "r0": 1,
+      "r1": 24,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.9553147996729354,
+       "1.0": 0.9553147996729354
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "shared": {
+      "slope": 0.22104460152962835,
+      "intercept": 0.7646701381013625,
+      "additive_recovered": 1.2067593411606192,
+      "collapse_recovered": 0.9857147396309909,
+      "invertible": true,
+      "variant": "shared",
+      "r0": 1,
+      "r1": 24,
+      "rp": 1,
+      "identified_share": {
+       "2.0": 0.7688879803761243,
+       "1.0": 0.7688879803761243
+      },
+      "clip_rate": {
+       "2.0": 0.003270645952575634,
+       "1.0": 0.0
+      }
+     },
+     "anchor_gap_shared_minus_exact": -0.560943150200705,
+     "anchor_gap_stem_clustered": {
+      "point": -0.560943150200705,
+      "ci": [
+       -0.5918945878489786,
+       -0.5140788074460866
+      ],
+      "se": 0.019957604043518946,
+      "n_boot": 2000,
+      "excludes_zero": true,
+      "mde": 0.055881291321853044
+     },
+     "intercept_gap": 0.7078001958370872,
+     "identified_share_shared": 0.7688879803761243,
+     "identified_share_exact": 0.9553147996729354,
+     "incremental_cost_from_one_run": {
+      "repeats": 23,
+      "calls": 17940,
+      "usd": 2.04516
+     }
+    }
+   }
+  },
+  "summary": {
+   "calls_per_repeat": {
+    "depth0": 30,
+    "depth1": 780,
+    "depth2": 7020
+   },
+   "usd_per_repeat": {
+    "depth0": 0.0034200000000000003,
+    "depth1": 0.08892,
+    "depth2": 0.80028
+   },
+   "cost_per_call_usd": 0.000114,
+   "_cost_model": "results/pilot/remedy_cost_basebought.json",
+   "price_ratio_depth1_over_depth0": 26.0,
+   "price_ratio_depth2_over_depth0": 234.0,
+   "baseline_axis_retires_the_correlated_term": {
+    "abs_gap_at_one_baseline_run": 0.16290392029901746,
+    "abs_gap_at_top_of_sweep": 0.0009498848478921573,
+    "share_retired": 0.9941690485646472,
+    "min_abs_gap_on_the_axis": 0.0009498848478921573,
+    "exact_anchor_drift_across_the_axis": 0.0,
+    "gap_at_one_baseline_run_interval": {
+     "point": 0.16290392029901746,
+     "ci": [
+      0.05557958248332717,
+      0.27885018619469937
+     ],
+     "se": 0.05835461265182861,
+     "n_boot": 2000,
+     "excludes_zero": true,
+     "mde": 0.1633929154251201
+    },
+    "gap_at_top_of_sweep_interval": {
+     "point": 0.0009498848478921573,
+     "ci": [
+      -0.024228018602581523,
+      0.028187279533748773
+     ],
+     "se": 0.013472528723649787,
+     "n_boot": 2000,
+     "excludes_zero": false,
+     "mde": 0.0377230804262194
+    },
+    "spend": {
+     "repeats": 383,
+     "calls": 11490,
+     "usd": 1.30986
+    },
+    "_what": "at R1 = Rp = 1 the exact anchor cannot move -- an un-noised baseline does not depend on how many baseline runs were bought -- so the whole convergence of the shared anchor onto it is the correlated term being retired, and the bill is depth-0 repeats. Stated on the ABSOLUTE gap, because the gap converges through zero"
+   },
+   "same_money_on_the_expensive_axis": {
+    "depth1_repeats_affordable": 14,
+    "nearest_swept_r1": "8",
+    "abs_gap_there": 0.3477218350096174,
+    "abs_gap_at_r1_1": 0.16290392029901746,
+    "abs_gap_at_top_of_sweep": 0.560943150200705,
+    "identified_share_there": 0.82113654946852,
+    "identified_share_at_r1_1": 0.9289043336058872,
+    "identified_share_at_top_of_sweep": 0.7688879803761243,
+    "_what": "the same money spent on single-feature repeats with the baseline left at one run. The correlated term is not retired -- the gap changes sign and GROWS in magnitude, because a sharp regressor with a common error is more biased and not less -- and the identified share falls"
+   },
+   "shared_share_of_regressor_error_energy": {
+    "model": 0.4887651537692225,
+    "human": 0.0687127604992764
+   },
+   "human_side_has_no_such_axis": "a survey's effective n is fixed, and the human population baseline carries the full sample while its single-feature cells carry a median effective n of 4,660, so the shared term is a small share of the human regressor error energy and there is nothing to buy",
+   "committed_baseline_limited_ceiling": {
+    "_source": "results/pilot/ceiling_check.json",
+    "_bases": "tracer per-K best over K>=4 against 1.6; pair pooled against 1.5",
+    "baseline_grid": [
+     24,
+     48,
+     96,
+     192,
+     384,
+     768
+    ],
+    "_what": "run_ceiling_check.py already states the direction: both gate conditions are of the form ||s|| / sqrt(v_group/R_g + v_pop/R_0), so both have a BASELINE-limited ceiling. This axis is the budget estimator's version of that"
+   }
+  }
+ },
+ "unification_verdict": {
+  "claim_under_test": "regressor sampling noise accounts for essentially all of the attenuation",
+  "essentially_all_share_gate": 0.9,
+  "residual_share_bound": 0.2,
+  "a_model_side_at_committed_basis": {
+   "holds": true,
+   "regressor_noise_share_of_shortfall": 1.017316290866109,
+   "residual_unexplained_share": 0.0,
+   "lambda_residual": {
+    "difference": 0.00022914454051603528,
+    "mde": 0.08290817338253903,
+    "se_combined": 0.02961006192233537,
+    "detectable": false,
+    "_rule": "a difference is called detectable above 2.8 x the combined SE"
+   },
+   "_scope": "the committed replay hands the fit the un-noised population mean (run_planted_additive.py:248), so this is CLASSICAL regressor noise with no correlated term"
+  },
+  "b_model_side_at_one_generation": {
+   "holds_under_classical_reading": false,
+   "holds_once_correlated_error_is_included": true,
+   "classical_implied_truth": 2.313271629812471,
+   "shared_deattenuated": 1.999372858400139,
+   "measured_vs_shared_anchor": {
+    "difference": -9.366424359646963e-05,
+    "mde": 0.14573338135232536,
+    "se_combined": 0.05204763619725906,
+    "detectable": false,
+    "_rule": "a difference is called detectable above 2.8 x the combined SE"
+   },
+   "_why_classical_fails": "the two-point line is strictly increasing whenever its slope is positive, so a measured value above the classical additive anchor implies a truth above 2 -- outside the plant family the line is built from, whose truths are (1, 0) and (1, 1). This is a property of the map, not a measurement: classical attenuation alone CANNOT place a measured budget above its own additive anchor"
+  },
+  "c_human_side": {
+   "holds": true,
+   "regressor_noise_share_of_shortfall": 0.9852830995771145,
+   "residual_unexplained_share": -0.022295383047301852,
+   "lambda_residual": {
+    "difference": 0.012810882491349318,
+    "mde": 0.07424136640689825,
+    "se_combined": 0.026514773716749377,
+    "detectable": false,
+    "_rule": "a difference is called detectable above 2.8 x the combined SE"
+   },
+   "reliability_ratio": {
+    "point": 0.862184615484661,
+    "ci": [
+     0.8042139025214726,
+     0.8958805345252847
+    ],
+    "se": 0.022025987742432168,
+    "mde": 0.06167276567881007,
+    "n": 2446,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "median_effective_n": 4660.082320510393,
+   "_what_answers_the_reviewer": "the human side's reliability ratio is 0.8622, not near one, because its steering signal is small in proportion to its error. n enters only through the error variance, and the ratio is what attenuates"
+  },
+  "d_requires_correlated_error": {
+   "at_committed_basis_model": false,
+   "at_committed_basis_human": false,
+   "at_one_generation_model": true,
+   "human_at_any_basis": false,
+   "_sizes": {
+    "committed_model_relative": -0.017346693522559263,
+    "committed_human_relative": 0.006337529277571002,
+    "one_generation_anchor_shift": 0.11507111514387491
+   }
+  },
+  "reviewer_prediction": {
+   "stated": "model side only, and only once correlated error is included",
+   "model_side_only": false,
+   "model_side_only_verdict": "REFUTED -- the unification holds on the human side too, and more cleanly: regressor noise accounts for 98.5% of the human shortfall with no correlated term at all",
+   "only_with_correlated_error": "PARTLY CONFIRMED",
+   "only_with_correlated_error_verdict": "correct at one generation, where the classical reading is formally unable to produce the measured value; wrong at the committed basis, where the correlated term moves the stacked model budget by -1.7%"
+  },
+  "unification": {
+   "holds_as_stated": true,
+   "holds_at_one_generation_only_with_correlated_error": true,
+   "partial": true,
+   "_qualification": "the SOURCE unifies and the ERROR STRUCTURE does not. Every part of the attenuation this paper measures is sampling noise in the regressors -- on both sides, at every basis -- but the classical independent-error model of that noise fails at one generation on the model side, where the population baseline is subtracted from both regressors and the error is correlated. The paper may say one finding; it may not say classical attenuation"
+  }
+ },
+ "reproduction": {
+  "model/first_order_attenuation_factor": {
+   "committed": 0.892028072701098,
+   "reproduced": 0.892028072701098,
+   "abs_diff": 0.0
+  },
+  "model/median_steering_norm": {
+   "committed": 0.04148711312631381,
+   "reproduced": 0.04148711312631381,
+   "abs_diff": 0.0
+  },
+  "model/median_regressor_error_norm": {
+   "committed": 0.014433756729740645,
+   "reproduced": 0.014433756729740645,
+   "abs_diff": 0.0
+  },
+  "model/n_tracers": {
+   "committed": 2446,
+   "reproduced": 2446,
+   "abs_diff": 0
+  },
+  "human/first_order_attenuation_factor": {
+   "committed": 0.9047582588148912,
+   "reproduced": 0.9047582588148912,
+   "abs_diff": 0.0
+  },
+  "human/median_steering_norm": {
+   "committed": 0.034818214934676066,
+   "reproduced": 0.034818214934676066,
+   "abs_diff": 0.0
+  },
+  "human/median_regressor_error_norm": {
+   "committed": 0.0112967596044901,
+   "reproduced": 0.0112967596044901,
+   "abs_diff": 0.0
+  },
+  "human/n_tracers": {
+   "committed": 2446,
+   "reproduced": 2446,
+   "abs_diff": 0
+  },
+  "factorial/R=1,Rp=1/exact/slope": {
+   "committed": 0.3670215875248764,
+   "reproduced": 0.3670215875248764,
+   "abs_diff": 0.0
+  },
+  "factorial/R=1,Rp=1/exact/intercept": {
+   "committed": 0.051221212018528806,
+   "reproduced": 0.051221212018528806,
+   "abs_diff": 0.0
+  },
+  "factorial/R=1,Rp=1/exact/deattenuated": {
+   "committed": 2.313271629812471,
+   "reproduced": 2.313271629812471,
+   "abs_diff": 0.0
+  },
+  "factorial/R=1,Rp=1/shared/slope": {
+   "committed": 0.1493510295238295,
+   "reproduced": 0.1493510295238295,
+   "abs_diff": 0.0
+  },
+  "factorial/R=1,Rp=1/shared/intercept": {
+   "committed": 0.6016334431644975,
+   "reproduced": 0.6016334431644975,
+   "abs_diff": 0.0
+  },
+  "factorial/R=1,Rp=1/shared/deattenuated": {
+   "committed": 1.999372858400139,
+   "reproduced": 1.999372858400139,
+   "abs_diff": 0.0
+  },
+  "ablation/human/effective_n_median": {
+   "committed": 4660.082320510393,
+   "reproduced": 4660.082320510393,
+   "abs_diff": 0.0,
+   "_note": "read, not recomputed -- the human n_eff is the gate's own"
+  }
+ },
+ "reproduction_worst_abs_diff": 0.0,
+ "headline": {
+  "reliability_ratio_model": {
+   "point": 0.8887033945464664,
+   "ci": [
+    0.8376487205366251,
+    0.9260810644326722
+   ],
+   "se": 0.021702874458673454,
+   "mde": 0.060768048484285665,
+   "n": 2446,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "reliability_ratio_human": {
+   "point": 0.862184615484661,
+   "ci": [
+    0.8042139025214726,
+    0.8958805345252847
+   ],
+   "se": 0.022025987742432168,
+   "mde": 0.06167276567881007,
+   "n": 2446,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "reliability_difference_null": {
+   "point": 0.026518779061805442,
+   "ci": [
+    -0.020882230406155673,
+    0.09329622591958898
+   ],
+   "se": 0.02744915730841796,
+   "n_boot": 10000,
+   "excludes_zero": false,
+   "mde": 0.07685764046357028,
+   "detectable": false
+  },
+  "lambda_predicts_attenuation_model": {
+   "difference": 0.00022914454051603528,
+   "mde": 0.08290817338253903,
+   "se_combined": 0.02961006192233537,
+   "detectable": false,
+   "_rule": "a difference is called detectable above 2.8 x the combined SE"
+  },
+  "lambda_predicts_attenuation_human": {
+   "difference": 0.012810882491349318,
+   "mde": 0.07424136640689825,
+   "se_combined": 0.026514773716749377,
+   "detectable": false,
+   "_rule": "a difference is called detectable above 2.8 x the combined SE"
+  },
+  "human_effective_n_needed_for_0_99": 48565.017942382336,
+  "overshoot_share_from_shared_baseline": 1.0008146314156652,
+  "classical_reading_can_reach_the_measured_value": false,
+  "correlated_term_detectable_at_committed_basis": {
+   "model": false,
+   "human": false
+  },
+  "correlated_term_share_retired_on_the_cheap_axis": 0.9941690485646472,
+  "cheap_axis_spend_usd": 1.30986,
+  "verdict": {
+   "holds_as_stated": true,
+   "holds_at_one_generation_only_with_correlated_error": true,
+   "partial": true,
+   "_qualification": "the SOURCE unifies and the ERROR STRUCTURE does not. Every part of the attenuation this paper measures is sampling noise in the regressors -- on both sides, at every basis -- but the classical independent-error model of that noise fails at one generation on the model side, where the population baseline is subtracted from both regressors and the error is correlated. The paper may say one finding; it may not say classical attenuation"
+  },
+  "sentence_for_the_paper": "Cost and errors-in-variables are one finding in their SOURCE and two in their ERROR STRUCTURE. Every part of the attenuation we measure is sampling noise in the regressors -- the reliability ratio is 0.889 on the model side and 0.862 on the human, and each predicts its own side's measured attenuation to within its minimum detectable effect -- so measurability is expensive because the budget is an attenuated estimator, and the human instrument's effective n in the thousands buys it no relief because what attenuates is the ratio and not the n. But the CLASSICAL independent-error model of that noise holds only where the baseline is well estimated: at one generation per profile the population baseline is subtracted from both regressors, the resulting correlated error accounts for 100% of the gap between the measured budget and the classical additive anchor, and the classical reading cannot produce the measured value from any admissible truth."
+ }
+}

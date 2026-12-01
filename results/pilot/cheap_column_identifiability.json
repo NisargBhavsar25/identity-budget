@@ -1,0 +1,3140 @@
+{
+ "_what": "why the de-attenuation returns the wrong truth at the ONE column where every generation count is one, as two checks proposed by an external reviewer: whether two plants with the same budget return different measured budgets there, and whether a pair cell's noise correlates with its own singles'",
+ "_prompted_by": "docs/reviews/2026-10-13-framing-response.md, the two checks following the framing exchange",
+ "_targets": {
+  "column": "R=1,Rp=1",
+  "contrast_column": "R=24,Rp=4",
+  "primary_plant": "shared"
+ },
+ "_residual_being_explained": {
+  "source": "results/pilot/correction_invariance.json",
+  "corrected_by_column": {
+   "R=1,Rp=1": 1.9530713607199204,
+   "R=1,Rp=4": 0.9585114289135179,
+   "R=4,Rp=4": 0.7583346725316896,
+   "R=24,Rp=4": 0.9259294422806253
+  },
+  "cheap_column": 1.9530713607199204,
+  "median_of_the_other_three": 0.9259294422806253,
+  "span_of_the_other_three": 0.2001767563818283,
+  "residual": 1.0271419184392951,
+  "yardstick_committed_mde": 0.9181690754454485,
+  "_why_this_yardstick": "the committed MDE of that column's own corrected budget on the common cells, read from correction_invariance.json. A mechanism explains the column if it accounts for the residual to within that; no new threshold is introduced here"
+ },
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_arm_key": "gemma_c",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_seed": 20260916,
+ "_seed_derivation": "bootstrap and pairing draws: sha256(config_seed : \"cheap_column_identifiability\" : label). The REPLAY uses run_generation_factorial._replay_rng, the config seed itself, because reproducing the committed lines requires the stream that wrote them",
+ "_n_boot": 10000,
+ "_committed_n_boot": 10000,
+ "_reps": 20,
+ "_mde": 2.8,
+ "_clustering": "canonical question stems (rule 4), on the cell set each statistic is computed from",
+ "_column_source": "imported",
+ "_artefacts_read": [
+  "results/pilot/generation_factorial.json",
+  "results/pilot/correction_invariance.json",
+  "results/pilot/depth2_budget_cells_pop24_cal.csv"
+ ],
+ "_not_a_new_threshold": "nothing is re-decided: no gate moves, no arm joins or leaves the reported set, and the reference for 'explains' is a committed MDE",
+ "third_plant_fitted": false,
+ "_third_plant_note": "the brief forbids fitting a third plant to the discrepancy and nothing here does. run_planted_blend's blend plant is a COMMITTED plant that has existed since 2026-10-06 and is used as the reviewer asked -- as a second point with the same budget, to test identifiability -- not fitted to the residual. correlation_budget_sensitivity is a sensitivity on a synthetic world and never touches a reported budget",
+ "cell_sets": {
+  "common": {
+   "n": 691,
+   "per_column": {
+    "R=1,Rp=1": {
+     "n_own": 761,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 70,
+     "share_of_own_kept": 0.9080157687253614,
+     "n_own_not_in_common": 70
+    },
+    "R=1,Rp=4": {
+     "n_own": 802,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 111,
+     "share_of_own_kept": 0.8615960099750624,
+     "n_own_not_in_common": 111
+    },
+    "R=4,Rp=4": {
+     "n_own": 1112,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 421,
+     "share_of_own_kept": 0.6214028776978417,
+     "n_own_not_in_common": 421
+    },
+    "R=24,Rp=4": {
+     "n_own": 1223,
+     "n_common": 691,
+     "n_dropped_to_reach_common": 532,
+     "share_of_own_kept": 0.5650040883074408,
+     "n_own_not_in_common": 532
+    }
+   }
+  }
+ },
+ "columns_measured": {
+  "R=1,Rp=1": {
+   "r": 1,
+   "rp": 1,
+   "n_cells": 761,
+   "measured_budget": 0.90024183796856
+  },
+  "R=1,Rp=4": {
+   "r": 1,
+   "rp": 4,
+   "n_cells": 802,
+   "measured_budget": 0.7249999999999999
+  },
+  "R=4,Rp=4": {
+   "r": 4,
+   "rp": 4,
+   "n_cells": 1112,
+   "measured_budget": 0.7399585149036736
+  },
+  "R=24,Rp=4": {
+   "r": 24,
+   "rp": 4,
+   "n_cells": 1223,
+   "measured_budget": 0.9212078697111583
+  }
+ },
+ "reproduction": {
+  "R=1,Rp=1": {
+   "exact": {
+    "calibration": {
+     "diffs": {
+      "slope": 0.0,
+      "intercept": 0.0,
+      "collapse_recovered": 0.0,
+      "additive_recovered": 0.0,
+      "invertible": 0.0,
+      "n_cells_replayed": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "slope",
+      "intercept",
+      "collapse_recovered",
+      "additive_recovered",
+      "invertible",
+      "n_cells_replayed"
+     ],
+     "recomputed": {
+      "slope": 0.3670215875248764,
+      "intercept": 0.051221212018528806,
+      "collapse_recovered": 0.4182427995434052,
+      "additive_recovered": 0.7852643870682816,
+      "invertible": true,
+      "n_cells_replayed": 761
+     },
+     "committed": {
+      "slope": 0.3670215875248764,
+      "intercept": 0.051221212018528806,
+      "collapse_recovered": 0.4182427995434052,
+      "additive_recovered": 0.7852643870682816,
+      "invertible": true,
+      "n_cells_replayed": 761
+     },
+     "committed_source": "results/pilot/generation_factorial.json:arms/gemma_c/grid/R=1,Rp=1/calibration/exact"
+    }
+   },
+   "shared": {
+    "calibration": {
+     "diffs": {
+      "slope": 0.0,
+      "intercept": 0.0,
+      "collapse_recovered": 0.0,
+      "additive_recovered": 0.0,
+      "invertible": 0.0,
+      "n_cells_replayed": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "slope",
+      "intercept",
+      "collapse_recovered",
+      "additive_recovered",
+      "invertible",
+      "n_cells_replayed"
+     ],
+     "recomputed": {
+      "slope": 0.1493510295238295,
+      "intercept": 0.6016334431644975,
+      "collapse_recovered": 0.750984472688327,
+      "additive_recovered": 0.9003355022121565,
+      "invertible": true,
+      "n_cells_replayed": 761
+     },
+     "committed": {
+      "slope": 0.1493510295238295,
+      "intercept": 0.6016334431644975,
+      "collapse_recovered": 0.750984472688327,
+      "additive_recovered": 0.9003355022121565,
+      "invertible": true,
+      "n_cells_replayed": 761
+     },
+     "committed_source": "results/pilot/generation_factorial.json:arms/gemma_c/grid/R=1,Rp=1/calibration/shared"
+    },
+    "corrected_on_common_cells": {
+     "diffs": {
+      "corrected": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "corrected"
+     ],
+     "recomputed": {
+      "corrected": 1.9530713607199204
+     },
+     "committed": {
+      "corrected": 1.9530713607199204
+     },
+     "committed_source": "results/pilot/correction_invariance.json:columns/R=1,Rp=1/plants/shared/common_cell_set/corrected/point"
+    },
+    "rebuilt_at_run_index_zero": {
+     "diffs": {
+      "measured": 0.0,
+      "corrected": 0.0,
+      "n": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "measured",
+      "corrected",
+      "n"
+     ],
+     "recomputed": {
+      "measured": 0.90024183796856,
+      "corrected": 1.999372858400139,
+      "n": 761
+     },
+     "committed": {
+      "measured": 0.90024183796856,
+      "corrected": 1.999372858400139,
+      "n": 761
+     },
+     "committed_source": "results/pilot/generation_factorial.json:arms/gemma_c/grid/R=1,Rp=1/(budget_naive, budget_deattenuated/shared)"
+    }
+   }
+  },
+  "R=24,Rp=4": {
+   "exact": {
+    "calibration": {
+     "diffs": {
+      "slope": 0.0,
+      "intercept": 0.0,
+      "collapse_recovered": 0.0,
+      "additive_recovered": 0.0,
+      "invertible": 0.0,
+      "n_cells_replayed": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "slope",
+      "intercept",
+      "collapse_recovered",
+      "additive_recovered",
+      "invertible",
+      "n_cells_replayed"
+     ],
+     "recomputed": {
+      "slope": 0.8635962836471701,
+      "intercept": 0.053828128872047465,
+      "collapse_recovered": 0.9174244125192176,
+      "additive_recovered": 1.7810206961663877,
+      "invertible": true,
+      "n_cells_replayed": 1223
+     },
+     "committed": {
+      "slope": 0.8635962836471701,
+      "intercept": 0.053828128872047465,
+      "collapse_recovered": 0.9174244125192176,
+      "additive_recovered": 1.7810206961663877,
+      "invertible": true,
+      "n_cells_replayed": 1223
+     },
+     "committed_source": "results/pilot/generation_factorial.json:arms/gemma_c/grid/R=24,Rp=4/calibration/exact"
+    }
+   },
+   "shared": {
+    "calibration": {
+     "diffs": {
+      "slope": 0.0,
+      "intercept": 0.0,
+      "collapse_recovered": 0.0,
+      "additive_recovered": 0.0,
+      "invertible": 0.0,
+      "n_cells_replayed": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "slope",
+      "intercept",
+      "collapse_recovered",
+      "additive_recovered",
+      "invertible",
+      "n_cells_replayed"
+     ],
+     "recomputed": {
+      "slope": 0.7049432089191473,
+      "intercept": 0.2302632619832805,
+      "collapse_recovered": 0.9352064709024278,
+      "additive_recovered": 1.6401496798215751,
+      "invertible": true,
+      "n_cells_replayed": 1223
+     },
+     "committed": {
+      "slope": 0.7049432089191473,
+      "intercept": 0.2302632619832805,
+      "collapse_recovered": 0.9352064709024278,
+      "additive_recovered": 1.6401496798215751,
+      "invertible": true,
+      "n_cells_replayed": 1223
+     },
+     "committed_source": "results/pilot/generation_factorial.json:arms/gemma_c/grid/R=24,Rp=4/calibration/shared"
+    },
+    "corrected_on_common_cells": {
+     "diffs": {
+      "corrected": 0.0
+     },
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "fields": [
+      "corrected"
+     ],
+     "recomputed": {
+      "corrected": 0.9259294422806253
+     },
+     "committed": {
+      "corrected": 0.9259294422806253
+     },
+     "committed_source": "results/pilot/correction_invariance.json:columns/R=24,Rp=4/plants/shared/common_cell_set/corrected/point"
+    }
+   }
+  }
+ },
+ "check_1_budget_one_plants": {
+  "R=1,Rp=1": {
+   "r": 1,
+   "rp": 1,
+   "measured_budget_on_common_cells": 0.9037037037037035,
+   "n_cells_common": 691,
+   "plants": {
+    "exact": {
+     "per_plant": {
+      "collapse": {
+       "planted_alpha": 1.0,
+       "planted_beta": 0.0,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.4196696231497281,
+        "ci": [
+         0.32442402888208455,
+         0.5226779557621087
+        ],
+        "se": 0.05116979843322238,
+        "mde": 0.14327543561302264,
+        "n": 13372,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.4478306580379384,
+        "median": 0.4196696231497281,
+        "sd": 1.8552028677563213
+       },
+       "inverted_through_the_line": 1.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.0,
+       "identified": 13372,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 448
+      },
+      "blend": {
+       "planted_alpha": 0.5,
+       "planted_beta": 0.5,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.4004870352991645,
+        "ci": [
+         0.31045120086060407,
+         0.5114851213059574
+        ],
+        "se": 0.05049396576815049,
+        "mde": 0.14138310415082136,
+        "n": 13372,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.4172755382515327,
+        "median": 0.4004870352991645,
+        "sd": 1.7145333335135848
+       },
+       "inverted_through_the_line": 0.948377046967587,
+       "inversion_error_against_planted_budget": -0.051622953032413044,
+       "clip_rate": 0.0,
+       "identified": 13372,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 448
+      },
+      "additive": {
+       "planted_alpha": 1.0,
+       "planted_beta": 1.0,
+       "planted_budget": 2.0,
+       "measured_budget": {
+        "point": 0.7912599085508599,
+        "ci": [
+         0.6160229045153587,
+         0.9948099277976683
+        ],
+        "se": 0.09748996243666529,
+        "mde": 0.27297189482266276,
+        "n": 13372,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.8330679060274845,
+        "median": 0.7912599085508599,
+        "sd": 2.0116582106625107
+       },
+       "inverted_through_the_line": 2.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.005788712011577424,
+       "identified": 13372,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 448
+      }
+     },
+     "two_budget_one_plants_differ": {
+      "difference_blend_minus_collapse": {
+       "point": -0.020362356791643346,
+       "ci": [
+        -0.04975613086646236,
+        0.0
+       ],
+       "se": 0.013569469395673004,
+       "mde": 0.037994514307884406,
+       "n": 13372,
+       "n_stems": 22,
+       "excludes_zero": false,
+       "mean": -0.03055511978640576,
+       "median": -0.020362356791643346,
+       "sd": 0.5470228448361394
+      },
+      "resolved": false,
+      "n_paired_draws": 13372,
+      "n_only_collapse": 0,
+      "n_only_blend": 0,
+      "stem_level_unpaired_difference": {
+       "point": -0.019182587850563593,
+       "ci": [
+        -0.06198426568431182,
+        0.02523787876062073
+       ],
+       "se": 0.022118454125256114,
+       "n_boot": 10000,
+       "excludes_zero": false,
+       "mde": 0.06193167155071711
+      },
+      "_why_draw_level": "both plants consume one _replay_rng(config_seed) stream over the same cells in the same order, so the noise realised at each position is identical and a per-draw difference removes it entirely. The stem-level figure beside it is the same contrast without that join, through run_attenuation_ablation.paired_stem_boot, and the gap between the two is what the join buys"
+     },
+     "in_corrected_units": {
+      "blend_minus_collapse_inverted": -0.0547978717195531,
+      "mde_inverted": 0.10224840583996785,
+      "error_amplification": 2.6911360153576127,
+      "_why": "the inversion divides by the slope, so a difference in measured units is worth 1 / slope in corrected units. A non-identifiability of fixed size in measured units is therefore WORTH more at a cheap column, and separating that from a genuinely larger non-identifiability is the point of reporting both"
+     },
+     "calibration": {
+      "slope": 0.3715902854011318,
+      "intercept": 0.048079337748596296,
+      "additive_recovered": 0.7912599085508599,
+      "collapse_recovered": 0.4196696231497281,
+      "invertible": true,
+      "variant": "exact",
+      "n_cells_replayed": 691,
+      "r_population": 1,
+      "r_singles": 1,
+      "r_pairs": 1
+     },
+     "corrected_measured_budget": 2.302601546839311
+    },
+    "shared": {
+     "per_plant": {
+      "collapse": {
+       "planted_alpha": 1.0,
+       "planted_beta": 0.0,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.756571983076325,
+        "ci": [
+         0.7295976235783037,
+         0.7833172103428471
+        ],
+        "se": 0.013465123792448292,
+        "mde": 0.037702346618855215,
+        "n": 12843,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.7444072606116086,
+        "median": 0.756571983076325,
+        "sd": 1.1497295651488337
+       },
+       "inverted_through_the_line": 1.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.0,
+       "identified": 12843,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 977
+      },
+      "blend": {
+       "planted_alpha": 0.5,
+       "planted_beta": 0.5,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.744132650241054,
+        "ci": [
+         0.720424115819142,
+         0.771378065737215
+        ],
+        "se": 0.013158449245044028,
+        "mde": 0.036843657886123274,
+        "n": 12843,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.7314390845927512,
+        "median": 0.744132650241054,
+        "sd": 1.1000683505740323
+       },
+       "inverted_through_the_line": 0.9194220537814223,
+       "inversion_error_against_planted_budget": -0.08057794621857772,
+       "clip_rate": 0.0,
+       "identified": 12843,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 977
+      },
+      "additive": {
+       "planted_alpha": 1.0,
+       "planted_beta": 1.0,
+       "planted_budget": 2.0,
+       "measured_budget": {
+        "point": 0.9109483778472682,
+        "ci": [
+         0.8472690725390974,
+         1.000907278979853
+        ],
+        "se": 0.039231096026658654,
+        "mde": 0.10984706887464422,
+        "n": 12843,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.933065756640951,
+        "median": 0.9109483778472682,
+        "sd": 1.260586143388073
+       },
+       "inverted_through_the_line": 2.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.005788712011577424,
+       "identified": 12843,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 977
+      }
+     },
+     "two_budget_one_plants_differ": {
+      "difference_blend_minus_collapse": {
+       "point": -0.007297548074898241,
+       "ci": [
+        -0.018392408646246916,
+        4.440892098500626e-16
+       ],
+       "se": 0.005428998150048584,
+       "mde": 0.015201194820136033,
+       "n": 12843,
+       "n_stems": 22,
+       "excludes_zero": false,
+       "mean": -0.012968176018857585,
+       "median": -0.007297548074898241,
+       "sd": 0.3214631647167334
+      },
+      "resolved": false,
+      "n_paired_draws": 12843,
+      "n_only_collapse": 0,
+      "n_only_blend": 0,
+      "stem_level_unpaired_difference": {
+       "point": -0.012439332835270989,
+       "ci": [
+        -0.03670519827741874,
+        0.01097465866175432
+       ],
+       "se": 0.012193812108751173,
+       "n_boot": 10000,
+       "excludes_zero": false,
+       "mde": 0.03414267390450328
+      },
+      "_why_draw_level": "both plants consume one _replay_rng(config_seed) stream over the same cells in the same order, so the noise realised at each position is identical and a per-draw difference removes it entirely. The stem-level figure beside it is the same contrast without that join, through run_attenuation_ablation.paired_stem_boot, and the gap between the two is what the join buys"
+     },
+     "in_corrected_units": {
+      "blend_minus_collapse_inverted": -0.04727113938452842,
+      "mde_inverted": 0.09846838852980655,
+      "error_amplification": 6.4776742680366075,
+      "_why": "the inversion divides by the slope, so a difference in measured units is worth 1 / slope in corrected units. A non-identifiability of fixed size in measured units is therefore WORTH more at a cheap column, and separating that from a genuinely larger non-identifiability is the point of reporting both"
+     },
+     "calibration": {
+      "slope": 0.15437639477094323,
+      "intercept": 0.6021955883053818,
+      "additive_recovered": 0.9109483778472682,
+      "collapse_recovered": 0.756571983076325,
+      "invertible": true,
+      "variant": "shared",
+      "n_cells_replayed": 691,
+      "r_population": 1,
+      "r_singles": 1,
+      "r_pairs": 1
+     },
+     "corrected_measured_budget": 1.9530713607199204
+    }
+   },
+   "planted_budget_is_what_it_says": {
+    "additive": {
+     "planted_alpha": 1.0,
+     "planted_beta": 1.0,
+     "budget_by_construction": 2.0,
+     "n_cells": 691,
+     "n_attempted": 691,
+     "clip_share": 0.005788712011577424,
+     "median_recovered_noiselessly": 2.0,
+     "max_abs_departure": 0.5729325979757247,
+     "exact_to_1e_9": false
+    },
+    "collapse": {
+     "planted_alpha": 1.0,
+     "planted_beta": 0.0,
+     "budget_by_construction": 1.0,
+     "n_cells": 691,
+     "n_attempted": 691,
+     "clip_share": 0.0,
+     "median_recovered_noiselessly": 0.9999999999999999,
+     "max_abs_departure": 3.219646771412954e-14,
+     "exact_to_1e_9": true
+    },
+    "blend": {
+     "planted_alpha": 0.5,
+     "planted_beta": 0.5,
+     "budget_by_construction": 1.0,
+     "n_cells": 691,
+     "n_attempted": 691,
+     "clip_share": 0.0,
+     "median_recovered_noiselessly": 1.0,
+     "max_abs_departure": 1.887379141862766e-14,
+     "exact_to_1e_9": true
+    }
+   }
+  },
+  "R=24,Rp=4": {
+   "r": 24,
+   "rp": 4,
+   "measured_budget_on_common_cells": 0.8896559739039944,
+   "n_cells_common": 691,
+   "plants": {
+    "exact": {
+     "per_plant": {
+      "collapse": {
+       "planted_alpha": 1.0,
+       "planted_beta": 0.0,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.9340085175153418,
+        "ci": [
+         0.8877406273803142,
+         0.966671203928238
+        ],
+        "se": 0.02045246596133246,
+        "mde": 0.05726690469173089,
+        "n": 13265,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.9082108815688245,
+        "median": 0.9340085175153418,
+        "sd": 1.4604397787176815
+       },
+       "inverted_through_the_line": 1.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.0,
+       "identified": 13265,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 555
+      },
+      "blend": {
+       "planted_alpha": 0.5,
+       "planted_beta": 0.5,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.9065696790036388,
+        "ci": [
+         0.8696608450902775,
+         0.9380707004653829
+        ],
+        "se": 0.01744222386427442,
+        "mde": 0.04883822681996837,
+        "n": 13265,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.8925865109370827,
+        "median": 0.9065696790036388,
+        "sd": 1.4319635810452045
+       },
+       "inverted_through_the_line": 0.968411579508835,
+       "inversion_error_against_planted_budget": -0.03158842049116495,
+       "clip_rate": 0.0,
+       "identified": 13265,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 555
+      },
+      "additive": {
+       "planted_alpha": 1.0,
+       "planted_beta": 1.0,
+       "planted_budget": 2.0,
+       "measured_budget": {
+        "point": 1.8026444950368328,
+        "ci": [
+         1.726640429355177,
+         1.8646580358119746
+        ],
+        "se": 0.035350454021161944,
+        "mde": 0.09898127125925343,
+        "n": 13265,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 1.7728464881145132,
+        "median": 1.8026444950368328,
+        "sd": 1.544448691349545
+       },
+       "inverted_through_the_line": 2.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.005788712011577424,
+       "identified": 13265,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 555
+      }
+     },
+     "two_budget_one_plants_differ": {
+      "difference_blend_minus_collapse": {
+       "point": -0.010509665721443406,
+       "ci": [
+        -0.029051110904982285,
+        2.220446049250313e-16
+       ],
+       "se": 0.007736800188122492,
+       "mde": 0.021663040526742977,
+       "n": 13265,
+       "n_stems": 22,
+       "excludes_zero": false,
+       "mean": -0.015624370631741824,
+       "median": -0.010509665721443406,
+       "sd": 0.31893162001219916
+      },
+      "resolved": false,
+      "n_paired_draws": 13265,
+      "n_only_collapse": 0,
+      "n_only_blend": 0,
+      "stem_level_unpaired_difference": {
+       "point": -0.027438838511702923,
+       "ci": [
+        -0.0479216076172379,
+        -0.007170550005124486
+       ],
+       "se": 0.010486696866489618,
+       "n_boot": 10000,
+       "excludes_zero": true,
+       "mde": 0.02936275122617093
+      },
+      "_why_draw_level": "both plants consume one _replay_rng(config_seed) stream over the same cells in the same order, so the noise realised at each position is identical and a per-draw difference removes it entirely. The stem-level figure beside it is the same contrast without that join, through run_attenuation_ablation.paired_stem_boot, and the gap between the two is what the join buys"
+     },
+     "in_corrected_units": {
+      "blend_minus_collapse_inverted": -0.012099044931837843,
+      "mde_inverted": 0.024939147223161165,
+      "error_amplification": 1.1512302343880971,
+      "_why": "the inversion divides by the slope, so a difference in measured units is worth 1 / slope in corrected units. A non-identifiability of fixed size in measured units is therefore WORTH more at a cheap column, and separating that from a genuinely larger non-identifiability is the point of reporting both"
+     },
+     "calibration": {
+      "slope": 0.868635977521491,
+      "intercept": 0.06537253999385073,
+      "additive_recovered": 1.8026444950368328,
+      "collapse_recovered": 0.9340085175153418,
+      "invertible": true,
+      "variant": "exact",
+      "n_cells_replayed": 691,
+      "r_population": 24,
+      "r_singles": 24,
+      "r_pairs": 4
+     },
+     "corrected_measured_budget": 0.9489400108226003
+    },
+    "shared": {
+     "per_plant": {
+      "collapse": {
+       "planted_alpha": 1.0,
+       "planted_beta": 0.0,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.9429549021624297,
+        "ci": [
+         0.9140522010186001,
+         0.9610596887164808
+        ],
+        "se": 0.01237925292178828,
+        "mde": 0.03466190818100718,
+        "n": 13080,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.9272323238060748,
+        "median": 0.9429549021624297,
+        "sd": 1.3238226041517678
+       },
+       "inverted_through_the_line": 1.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.0,
+       "identified": 13080,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 740
+      },
+      "blend": {
+       "planted_alpha": 0.5,
+       "planted_beta": 0.5,
+       "planted_budget": 1.0,
+       "measured_budget": {
+        "point": 0.925223012054337,
+        "ci": [
+         0.9021145905360032,
+         0.946193486615587
+        ],
+        "se": 0.011481465647429688,
+        "mde": 0.03214810381280312,
+        "n": 13080,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 0.9164860199136208,
+        "median": 0.925223012054337,
+        "sd": 1.2923785589139214
+       },
+       "inverted_through_the_line": 0.9753576472803236,
+       "inversion_error_against_planted_budget": -0.024642352719676408,
+       "clip_rate": 0.0,
+       "identified": 13080,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 740
+      },
+      "additive": {
+       "planted_alpha": 1.0,
+       "planted_beta": 1.0,
+       "planted_budget": 2.0,
+       "measured_budget": {
+        "point": 1.6625245921918315,
+        "ci": [
+         1.5550912113562885,
+         1.7589505452839749
+        ],
+        "se": 0.051808864834798185,
+        "mde": 0.1450648215374349,
+        "n": 13080,
+        "n_stems": 22,
+        "excludes_zero": true,
+        "mean": 1.642679719156933,
+        "median": 1.6625245921918315,
+        "sd": 1.4293155300897646
+       },
+       "inverted_through_the_line": 2.0,
+       "inversion_error_against_planted_budget": 0.0,
+       "clip_rate": 0.005788712011577424,
+       "identified": 13080,
+       "attempted": 13820,
+       "draw_failed": 0,
+       "unidentified": 740
+      }
+     },
+     "two_budget_one_plants_differ": {
+      "difference_blend_minus_collapse": {
+       "point": -0.007285337478475595,
+       "ci": [
+        -0.02021001893289157,
+        1.1102230246251565e-16
+       ],
+       "se": 0.0055484548586908775,
+       "mde": 0.015535673604334456,
+       "n": 13080,
+       "n_stems": 22,
+       "excludes_zero": false,
+       "mean": -0.010746303892453912,
+       "median": -0.007285337478475595,
+       "sd": 0.2791803893224683
+      },
+      "resolved": false,
+      "n_paired_draws": 13080,
+      "n_only_collapse": 0,
+      "n_only_blend": 0,
+      "stem_level_unpaired_difference": {
+       "point": -0.01773189010809273,
+       "ci": [
+        -0.029632942128366084,
+        -0.0036175476453331485
+       ],
+       "se": 0.006620100288967824,
+       "n_boot": 10000,
+       "excludes_zero": true,
+       "mde": 0.018536280809109906
+      },
+      "_why_draw_level": "both plants consume one _replay_rng(config_seed) stream over the same cells in the same order, so the noise realised at each position is identical and a per-draw difference removes it entirely. The stem-level figure beside it is the same contrast without that join, through run_attenuation_ablation.paired_stem_boot, and the gap between the two is what the join buys"
+     },
+     "in_corrected_units": {
+      "blend_minus_collapse_inverted": -0.010124575255772537,
+      "mde_inverted": 0.021590227909265697,
+      "error_amplification": 1.389719458526859,
+      "_why": "the inversion divides by the slope, so a difference in measured units is worth 1 / slope in corrected units. A non-identifiability of fixed size in measured units is therefore WORTH more at a cheap column, and separating that from a genuinely larger non-identifiability is the point of reporting both"
+     },
+     "calibration": {
+      "slope": 0.7195696900294017,
+      "intercept": 0.22338521213302798,
+      "additive_recovered": 1.6625245921918315,
+      "collapse_recovered": 0.9429549021624297,
+      "invertible": true,
+      "variant": "shared",
+      "n_cells_replayed": 691,
+      "r_population": 24,
+      "r_singles": 24,
+      "r_pairs": 4
+     },
+     "corrected_measured_budget": 0.9259294422806253
+    }
+   },
+   "planted_budget_is_what_it_says": {
+    "additive": {
+     "planted_alpha": 1.0,
+     "planted_beta": 1.0,
+     "budget_by_construction": 2.0,
+     "n_cells": 691,
+     "n_attempted": 691,
+     "clip_share": 0.005788712011577424,
+     "median_recovered_noiselessly": 2.0,
+     "max_abs_departure": 0.5729325979757247,
+     "exact_to_1e_9": false
+    },
+    "collapse": {
+     "planted_alpha": 1.0,
+     "planted_beta": 0.0,
+     "budget_by_construction": 1.0,
+     "n_cells": 691,
+     "n_attempted": 691,
+     "clip_share": 0.0,
+     "median_recovered_noiselessly": 0.9999999999999999,
+     "max_abs_departure": 3.219646771412954e-14,
+     "exact_to_1e_9": true
+    },
+    "blend": {
+     "planted_alpha": 0.5,
+     "planted_beta": 0.5,
+     "budget_by_construction": 1.0,
+     "n_cells": 691,
+     "n_attempted": 691,
+     "clip_share": 0.0,
+     "median_recovered_noiselessly": 1.0,
+     "max_abs_departure": 1.887379141862766e-14,
+     "exact_to_1e_9": true
+    }
+   }
+  }
+ },
+ "check_2_noise_correlation": {
+  "seed_regime": {
+   "by_depth_and_run": {
+    "depth0/run0": {
+     "literal=20260916": 30
+    },
+    "depth0/run1": {
+     "literal=20260917": 30
+    },
+    "depth0/run2": {
+     "literal=20260918": 30
+    },
+    "depth0/run3": {
+     "literal=20260919": 30
+    },
+    "depth0/run4": {
+     "derived": 30
+    },
+    "depth0/run5": {
+     "derived": 30
+    },
+    "depth0/run6": {
+     "derived": 30
+    },
+    "depth0/run7": {
+     "derived": 30
+    },
+    "depth0/run8": {
+     "derived": 30
+    },
+    "depth0/run9": {
+     "derived": 30
+    },
+    "depth0/run10": {
+     "derived": 30
+    },
+    "depth0/run11": {
+     "derived": 30
+    },
+    "depth0/run12": {
+     "derived": 30
+    },
+    "depth0/run13": {
+     "derived": 30
+    },
+    "depth0/run14": {
+     "derived": 30
+    },
+    "depth0/run15": {
+     "derived": 30
+    },
+    "depth0/run16": {
+     "derived": 30
+    },
+    "depth0/run17": {
+     "derived": 30
+    },
+    "depth0/run18": {
+     "derived": 30
+    },
+    "depth0/run19": {
+     "derived": 30
+    },
+    "depth0/run20": {
+     "derived": 30
+    },
+    "depth0/run21": {
+     "derived": 30
+    },
+    "depth0/run22": {
+     "derived": 30
+    },
+    "depth0/run23": {
+     "derived": 30
+    },
+    "depth1/run0": {
+     "literal=20260916": 780
+    },
+    "depth1/run1": {
+     "literal=20260917": 780
+    },
+    "depth1/run2": {
+     "literal=20260918": 780
+    },
+    "depth1/run3": {
+     "literal=20260919": 780
+    },
+    "depth1/run4": {
+     "derived": 780
+    },
+    "depth1/run5": {
+     "derived": 780
+    },
+    "depth1/run6": {
+     "derived": 780
+    },
+    "depth1/run7": {
+     "derived": 780
+    },
+    "depth1/run8": {
+     "derived": 780
+    },
+    "depth1/run9": {
+     "derived": 780
+    },
+    "depth1/run10": {
+     "derived": 780
+    },
+    "depth1/run11": {
+     "derived": 780
+    },
+    "depth1/run12": {
+     "derived": 780
+    },
+    "depth1/run13": {
+     "derived": 780
+    },
+    "depth1/run14": {
+     "derived": 780
+    },
+    "depth1/run15": {
+     "derived": 780
+    },
+    "depth1/run16": {
+     "derived": 780
+    },
+    "depth1/run17": {
+     "derived": 780
+    },
+    "depth1/run18": {
+     "derived": 780
+    },
+    "depth1/run19": {
+     "derived": 780
+    },
+    "depth1/run20": {
+     "derived": 780
+    },
+    "depth1/run21": {
+     "derived": 780
+    },
+    "depth1/run22": {
+     "derived": 780
+    },
+    "depth1/run23": {
+     "derived": 780
+    },
+    "depth2/run0": {
+     "literal=20260916": 7020
+    },
+    "depth2/run1": {
+     "derived": 7020
+    },
+    "depth2/run2": {
+     "derived": 7020
+    },
+    "depth2/run3": {
+     "derived": 7020
+    }
+   },
+   "regime_at_run_index_0": {
+    "depth0": "literal=20260916",
+    "depth1": "literal=20260916",
+    "depth2": "literal=20260916"
+   },
+   "cheap_column_shares_one_engine_seed": true,
+   "_derivation": "post-c714a03 seeds are int(sha256(f'{config_seed}:{record_id}')[:8], 16) % (2 ** 31 - 1), run_generation.py:836. A record whose seed is not that value, and is not null, carries the pre-c714a03 'present-but-inert' field docs/SCHEMA.md:26 describes: no seed reached the sampler, so vLLM ran on its default engine seed and one invocation's records shared it",
+   "_why_it_matters": "run_generation_factorial.prefix(1) is (0,), so the cheap column takes run index 0 at depth 0, depth 1 and depth 2. If that index is one shared pre-c714a03 regime at all three depths then a pair cell and its own singles were sampled under one engine seed, which is the channel modal_vllm.py:289-298 names: 'a seed SHARED between a single and its pair would make them draw the same sampling noise, pulling the realised pair toward its own tracer and inflating collapse'. The channel being OPEN is not the same as it being LOADED, which is what the correlation below measures"
+  },
+  "_pushback_on_the_framing_response": {
+   "claim_in_the_response": "docs/reviews/2026-10-13-framing-response.md:289-294 -- 'every sampled record at depth 1 and depth 2 carries a non-null seed, so these post-date c714a03 and draw per-record seeds from the record id'",
+   "why_it_is_wrong": "non-null is not derived. docs/SCHEMA.md:26 lists the field as 'Null, OR PRESENT-BUT-INERT, for records generated before commit c714a03', and docs/SCHEMA.md:99-103 that for those records no seed was passed to the sampler at all, so vLLM ran on its default engine seed. seed_regime recomputes run_generation.py:836's derivation per record and finds run index 0 at depth 0, depth 1 AND depth 2 carrying one literal value on every record, which is precisely the index prefix(1) takes",
+   "consequence": "the structural channel the reviewer guessed at is OPEN, not closed, and it is aligned exactly with the column in question. Whether it is LOADED is a separate question and is what the correlation below measures"
+  },
+  "run_indices_used": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "pooled": {
+   "pair_single": {
+    "point": -0.006902217023635282,
+    "ci": [
+     -0.01953446834182775,
+     0.006667138148041966
+    ],
+    "se": 0.006664658725730763,
+    "mde": 0.018661044432046137,
+    "n": 2414,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": -0.006902217023635282,
+    "median": -7.504609959123567e-17,
+    "sd": 0.3651087933428715
+   },
+   "single_single": {
+    "point": 0.0024428620805282235,
+    "ci": [
+     -0.014149909604902769,
+     0.017146160407698324
+    ],
+    "se": 0.007924151605646967,
+    "mde": 0.022187624495811506,
+    "n": 1215,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": 0.0024428620805282235,
+    "median": 6.556638444143087e-17,
+    "sd": 0.357732418648614
+   },
+   "single_baseline": {
+    "point": 0.025640247023767368,
+    "ci": [
+     -0.019029507664778143,
+     0.06704092568815076
+    ],
+    "se": 0.021762660830306497,
+    "mde": 0.060935450324858184,
+    "n": 2438,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": 0.025640247023767368,
+    "median": 0.030379065370701883,
+    "sd": 0.34955610164033857
+   },
+   "pair_baseline": {
+    "point": 0.0019953914693588482,
+    "ci": [
+     -0.018591343231775213,
+     0.02384711085471497
+    ],
+    "se": 0.010838691933010144,
+    "mde": 0.0303483374124284,
+    "n": 1211,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": 0.0019953914693588482,
+    "median": 0.0,
+    "sd": 0.36434621187106414
+   },
+   "null_pair_unrelated_single": {
+    "point": -0.009237363508097294,
+    "ci": [
+     -0.023385815661402513,
+     0.00464039140095267
+    ],
+    "se": 0.00710878568338393,
+    "mde": 0.019904599913475002,
+    "n": 2410,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": -0.009237363508097294,
+    "median": -0.010650185978726752,
+    "sd": 0.3426257185627379
+   }
+  },
+  "per_run_index": {
+   "0": {
+    "point": -0.0001399842733531918,
+    "ci": [
+     -0.022146723759923412,
+     0.021958262516374793
+    ],
+    "se": 0.011273000424506,
+    "mde": 0.031564401188616795,
+    "n": 2412,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": -0.0001399842733531918,
+    "median": -3.0246122461957406e-16,
+    "sd": 0.5958414126424025
+   },
+   "1": {
+    "point": -0.00447959534276305,
+    "ci": [
+     -0.02632998331903654,
+     0.019396204338437195
+    ],
+    "se": 0.011564216711762903,
+    "mde": 0.032379806792936124,
+    "n": 2412,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": -0.00447959534276305,
+    "median": -5.797491809305367e-16,
+    "sd": 0.601510923534291
+   },
+   "2": {
+    "point": -0.005597937976940732,
+    "ci": [
+     -0.02446150210486931,
+     0.01368640214176145
+    ],
+    "se": 0.009792251055699716,
+    "mde": 0.027418302955959203,
+    "n": 2406,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": -0.005597937976940732,
+    "median": -0.018987573949511338,
+    "sd": 0.5856722972468523
+   },
+   "3": {
+    "point": -0.004372545180564368,
+    "ci": [
+     -0.028025927607950907,
+     0.019774158532516045
+    ],
+    "se": 0.012214972783917002,
+    "mde": 0.0342019237949676,
+    "n": 2404,
+    "n_stems": 22,
+    "excludes_zero": false,
+    "mean": -0.004372545180564368,
+    "median": -0.007836973746656354,
+    "sd": 0.5881920106949438
+   }
+  },
+  "pair_single_vs_null": {
+   "point": 0.002335146484462012,
+   "ci": [
+    -0.018488092257187314,
+    0.023922496451165426
+   ],
+   "se": 0.010880424251294488,
+   "n_boot": 10000,
+   "excludes_zero": false,
+   "mde": 0.030465187903624565
+  },
+  "run_zero_vs_later_runs": {
+   "point": 0.004676708560069525,
+   "ci": [
+    -0.01875387436104295,
+    0.026816277626770364
+   ],
+   "se": 0.011580230577081732,
+   "n_boot": 10000,
+   "excludes_zero": false,
+   "mde": 0.03242464561582885
+  },
+  "_statistic": "each cell's per-run distribution minus its own mean over the run indices every depth holds, flattened over (run, option) and correlated. Both arrays are mean-zero by construction, so this is a Pearson correlation. A cell whose generations did not vary at all is dropped rather than scored zero, which would pull a pooled estimate to the null by construction",
+  "direction": {
+   "predicted": "positive. The estimator regresses t on u = u_true + e_u; a positive corr(e_u, e_t) adds rho * E[e_u' e_t] to the regressor-regressand cross product while leaving E[u'u] unchanged, so the coefficient rises. The plants inject INDEPENDENT noise, so the anchors do not move with it, and the corrected value therefore rises too -- toward two, which is the residual's direction",
+   "verified_on_synthetic_world": {
+    "curve": {
+     "-0.40": {
+      "n": 757,
+      "median_budget": 0.7259738850041841,
+      "mean_budget": 0.7103105757143205,
+      "planted_budget": 1.0
+     },
+     "-0.20": {
+      "n": 757,
+      "median_budget": 0.7367512420151553,
+      "mean_budget": 0.7512658729943066,
+      "planted_budget": 1.0
+     },
+     "-0.10": {
+      "n": 757,
+      "median_budget": 0.759846251222775,
+      "mean_budget": 0.7717798480576347,
+      "planted_budget": 1.0
+     },
+     "+0.00": {
+      "n": 757,
+      "median_budget": 0.789261232645165,
+      "mean_budget": 0.7923163028734689,
+      "planted_budget": 1.0
+     },
+     "+0.10": {
+      "n": 757,
+      "median_budget": 0.8149589135342957,
+      "mean_budget": 0.8128748976690195,
+      "planted_budget": 1.0
+     },
+     "+0.20": {
+      "n": 757,
+      "median_budget": 0.8406615400412265,
+      "mean_budget": 0.8334559722170759,
+      "planted_budget": 1.0
+     },
+     "+0.40": {
+      "n": 757,
+      "median_budget": 0.8794472809538095,
+      "mean_budget": 0.8746907741598596,
+      "planted_budget": 1.0
+     },
+     "+0.80": {
+      "n": 757,
+      "median_budget": 0.9535515754076624,
+      "mean_budget": 0.9575798809468506,
+      "planted_budget": 1.0
+     }
+    },
+    "d_budget_d_rho_at_zero": 0.2755633115576034,
+    "monotone_increasing_in_rho": true,
+    "attenuation_at_rho_zero": -0.210738767354835,
+    "_not_a_plant": "a one-parameter sensitivity on a synthetic world, used only to give the correlation's MDE a size in budget units and to make the sign of the effect a measurement. The residual is never an input, no rho is fitted, and no corrected budget in this paper is computed through it"
+   },
+   "measured_sign": "negative",
+   "measured_sign_matches_prediction": false,
+   "mde_as_a_bound_on_the_residual": {
+    "largest_correlation_the_data_allows": 0.030465187903624565,
+    "d_budget_d_rho_at_zero": 0.2755633115576034,
+    "largest_measured_budget_shift": 0.008395088065947427,
+    "largest_corrected_budget_shift": 0.054380645942688856,
+    "residual_to_explain": 1.0271419184392951,
+    "share_of_residual_it_could_explain": 0.052943653614408295,
+    "_why": "rule 7: a null needs a minimum detectable effect, and an MDE in correlation units says nothing about a budget. The synthetic sensitivity converts it, so the null becomes a BOUND on how much of the residual this channel could carry even if it sat exactly at the edge of detectability"
+   }
+  },
+  "column_rebuilt_at_other_run_indices": {
+   "tracer_run_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "pair_run_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n_draws_exhaustive": 96,
+   "draws": [
+    {
+     "tracer_run": 0,
+     "pair_run": 0,
+     "n_cells_own": 761,
+     "identified_share": 0.6222403924775143,
+     "measured_budget_own": 0.90024183796856,
+     "slope_own": 0.1493510295238295,
+     "collapse_recovered_own": 0.750984472688327,
+     "additive_recovered_own": 0.9003355022121565,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.999372858400139,
+     "n_cells_common": 691,
+     "measured_budget_common": 0.9037037037037035,
+     "slope_common": 0.15437639477094323,
+     "corrected_common": 1.9530713607199204
+    },
+    {
+     "tracer_run": 0,
+     "pair_run": 1,
+     "n_cells_own": 750,
+     "identified_share": 0.6132461161079313,
+     "measured_budget_own": 0.9280538302277435,
+     "slope_own": 0.15662245956577925,
+     "collapse_recovered_own": 0.7544397191627352,
+     "additive_recovered_own": 0.9110621787285145,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.10848796236719,
+     "n_cells_common": 651,
+     "measured_budget_common": 0.9,
+     "slope_common": 0.15496279967788362,
+     "corrected_common": 1.9465390763564656
+    },
+    {
+     "tracer_run": 0,
+     "pair_run": 2,
+     "n_cells_own": 760,
+     "identified_share": 0.6214227309893704,
+     "measured_budget_own": 0.8461670059208427,
+     "slope_own": 0.14276429735074636,
+     "collapse_recovered_own": 0.7446527823864512,
+     "additive_recovered_own": 0.8874170797371975,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7110616969240513,
+     "n_cells_common": 657,
+     "measured_budget_common": 0.8536082474226805,
+     "slope_common": 0.15162087207358432,
+     "corrected_common": 1.5998604550122062
+    },
+    {
+     "tracer_run": 0,
+     "pair_run": 3,
+     "n_cells_own": 759,
+     "identified_share": 0.6206050695012265,
+     "measured_budget_own": 0.8182518560022406,
+     "slope_own": 0.15270494887598252,
+     "collapse_recovered_own": 0.7564895695614862,
+     "additive_recovered_own": 0.9091945184374687,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.4044550415383978,
+     "n_cells_common": 651,
+     "measured_budget_common": 0.8056796426292274,
+     "slope_common": 0.14088311882608995,
+     "corrected_common": 1.4126324121710545
+    },
+    {
+     "tracer_run": 1,
+     "pair_run": 0,
+     "n_cells_own": 749,
+     "identified_share": 0.6124284546197875,
+     "measured_budget_own": 0.864516129032258,
+     "slope_own": 0.13789919807415574,
+     "collapse_recovered_own": 0.748189038580586,
+     "additive_recovered_own": 0.8860882366547418,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8435661126115956,
+     "n_cells_common": 449,
+     "measured_budget_common": 0.8550645072742246,
+     "slope_common": 0.13449748929805816,
+     "corrected_common": 1.8290187871233623
+    },
+    {
+     "tracer_run": 1,
+     "pair_run": 1,
+     "n_cells_own": 746,
+     "identified_share": 0.6099754701553557,
+     "measured_budget_own": 0.856276728404979,
+     "slope_own": 0.14878623707478855,
+     "collapse_recovered_own": 0.7465236373390995,
+     "additive_recovered_own": 0.8953098744138881,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.73765620546416,
+     "n_cells_common": 436,
+     "measured_budget_common": 0.8392438552291742,
+     "slope_common": 0.14012795029374536,
+     "corrected_common": 1.5717766517503915
+    },
+    {
+     "tracer_run": 1,
+     "pair_run": 2,
+     "n_cells_own": 737,
+     "identified_share": 0.6026165167620605,
+     "measured_budget_own": 0.8666666666666663,
+     "slope_own": 0.13590130470531936,
+     "collapse_recovered_own": 0.7518605489459915,
+     "additive_recovered_own": 0.8877618536513109,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.844775684601511,
+     "n_cells_common": 433,
+     "measured_budget_common": 0.833333333333333,
+     "slope_common": 0.13514223315581697,
+     "corrected_common": 1.515452976849946
+    },
+    {
+     "tracer_run": 1,
+     "pair_run": 3,
+     "n_cells_own": 762,
+     "identified_share": 0.6230580539656582,
+     "measured_budget_own": 0.8768939393939397,
+     "slope_own": 0.14491515703360747,
+     "collapse_recovered_own": 0.7497963931522679,
+     "additive_recovered_own": 0.8947115501858753,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8770479834086402,
+     "n_cells_common": 456,
+     "measured_budget_common": 0.8360911270983213,
+     "slope_common": 0.13822086279056234,
+     "corrected_common": 1.6701395387701425
+    },
+    {
+     "tracer_run": 2,
+     "pair_run": 0,
+     "n_cells_own": 787,
+     "identified_share": 0.6434995911692559,
+     "measured_budget_own": 0.9999999999999991,
+     "slope_own": 0.160079659436134,
+     "collapse_recovered_own": 0.7628887608212465,
+     "additive_recovered_own": 0.9229684202573805,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.481207793756904,
+     "n_cells_common": 476,
+     "measured_budget_common": 0.9480952380952379,
+     "slope_common": 0.15636339282091527,
+     "corrected_common": 2.1962992577310247
+    },
+    {
+     "tracer_run": 2,
+     "pair_run": 1,
+     "n_cells_own": 799,
+     "identified_share": 0.6533115290269829,
+     "measured_budget_own": 0.9999999999999987,
+     "slope_own": 0.1636412853001017,
+     "collapse_recovered_own": 0.7561402753905426,
+     "additive_recovered_own": 0.9197815606906443,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.490209051843132,
+     "n_cells_common": 468,
+     "measured_budget_common": 0.9220430370129166,
+     "slope_common": 0.14669549444212304,
+     "corrected_common": 2.0776075418611955
+    },
+    {
+     "tracer_run": 2,
+     "pair_run": 2,
+     "n_cells_own": 806,
+     "identified_share": 0.6590351594439902,
+     "measured_budget_own": 0.9213196432086985,
+     "slope_own": 0.158941062358261,
+     "collapse_recovered_own": 0.7517288581801707,
+     "additive_recovered_own": 0.9106699205384317,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.0670042247878144,
+     "n_cells_common": 463,
+     "measured_budget_common": 0.8284313725490196,
+     "slope_common": 0.16498965722268577,
+     "corrected_common": 1.443957946088067
+    },
+    {
+     "tracer_run": 2,
+     "pair_run": 3,
+     "n_cells_own": 809,
+     "identified_share": 0.6614881439084219,
+     "measured_budget_own": 0.8999999999999996,
+     "slope_own": 0.15461059005301292,
+     "collapse_recovered_own": 0.7574579391002758,
+     "additive_recovered_own": 0.9120685291532887,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9219424157869711,
+     "n_cells_common": 471,
+     "measured_budget_common": 0.8749999999999999,
+     "slope_common": 0.1615138961516357,
+     "corrected_common": 1.7757174037424368
+    },
+    {
+     "tracer_run": 3,
+     "pair_run": 0,
+     "n_cells_own": 814,
+     "identified_share": 0.6655764513491415,
+     "measured_budget_own": 0.8919631841287071,
+     "slope_own": 0.15685464456124176,
+     "collapse_recovered_own": 0.7401742230602528,
+     "additive_recovered_own": 0.8970288676214946,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9677045999692433,
+     "n_cells_common": 486,
+     "measured_budget_common": 0.8996977190521884,
+     "slope_common": 0.16010657560342223,
+     "corrected_common": 1.9350753709549169
+    },
+    {
+     "tracer_run": 3,
+     "pair_run": 1,
+     "n_cells_own": 826,
+     "identified_share": 0.6753883892068684,
+     "measured_budget_own": 0.8333333333333336,
+     "slope_own": 0.15353234751672518,
+     "collapse_recovered_own": 0.7612650314824074,
+     "additive_recovered_own": 0.9147973789991326,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.4694014194179852,
+     "n_cells_common": 491,
+     "measured_budget_common": 0.8212014134275617,
+     "slope_common": 0.1686957147889322,
+     "corrected_common": 1.4761280240880286
+    },
+    {
+     "tracer_run": 3,
+     "pair_run": 2,
+     "n_cells_own": 806,
+     "identified_share": 0.6590351594439902,
+     "measured_budget_own": 0.8975024291220124,
+     "slope_own": 0.16394216811984064,
+     "collapse_recovered_own": 0.7536259830036263,
+     "additive_recovered_own": 0.9175681511234669,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8776048759658548,
+     "n_cells_common": 472,
+     "measured_budget_common": 0.8698593073593075,
+     "slope_common": 0.15165494647149635,
+     "corrected_common": 1.775336734550919
+    },
+    {
+     "tracer_run": 3,
+     "pair_run": 3,
+     "n_cells_own": 819,
+     "identified_share": 0.669664758789861,
+     "measured_budget_own": 0.8333333333333333,
+     "slope_own": 0.1542675401708461,
+     "collapse_recovered_own": 0.7586966802188468,
+     "additive_recovered_own": 0.9129642203896929,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.4838130758539927,
+     "n_cells_common": 486,
+     "measured_budget_common": 0.8210445468509985,
+     "slope_common": 0.1473330432431188,
+     "corrected_common": 1.4704605946831766
+    },
+    {
+     "tracer_run": 4,
+     "pair_run": 0,
+     "n_cells_own": 858,
+     "identified_share": 0.7015535568274734,
+     "measured_budget_own": 0.972899099336271,
+     "slope_own": 0.1527897327307346,
+     "collapse_recovered_own": 0.7559420381290938,
+     "additive_recovered_own": 0.9087317708598284,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.419971468825895,
+     "n_cells_common": 516,
+     "measured_budget_common": 0.9999999999999989,
+     "slope_common": 0.1482426767162225,
+     "corrected_common": 2.617152455410955
+    },
+    {
+     "tracer_run": 4,
+     "pair_run": 1,
+     "n_cells_own": 873,
+     "identified_share": 0.713818479149632,
+     "measured_budget_own": 0.9028571428571426,
+     "slope_own": 0.1419250711294323,
+     "collapse_recovered_own": 0.7591289587022576,
+     "additive_recovered_own": 0.9010540298316899,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.012704682908408,
+     "n_cells_common": 523,
+     "measured_budget_common": 0.9090909090909087,
+     "slope_common": 0.15117952406871504,
+     "corrected_common": 2.000491606799491
+    },
+    {
+     "tracer_run": 4,
+     "pair_run": 2,
+     "n_cells_own": 859,
+     "identified_share": 0.7023712183156173,
+     "measured_budget_own": 0.9300000000000004,
+     "slope_own": 0.14397805785651596,
+     "collapse_recovered_own": 0.7618469681762022,
+     "additive_recovered_own": 0.9058250260327182,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.1679073487112475,
+     "n_cells_common": 515,
+     "measured_budget_common": 0.894736842105263,
+     "slope_common": 0.14241502177869847,
+     "corrected_common": 1.956160493304375
+    },
+    {
+     "tracer_run": 4,
+     "pair_run": 3,
+     "n_cells_own": 866,
+     "identified_share": 0.7080948487326247,
+     "measured_budget_own": 0.9629502572898796,
+     "slope_own": 0.13855179683262853,
+     "collapse_recovered_own": 0.7673338832579141,
+     "additive_recovered_own": 0.9058856800905426,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.411864577030866,
+     "n_cells_common": 516,
+     "measured_budget_common": 0.9818181818181813,
+     "slope_common": 0.14677433294588527,
+     "corrected_common": 2.504881155718536
+    },
+    {
+     "tracer_run": 5,
+     "pair_run": 0,
+     "n_cells_own": 845,
+     "identified_share": 0.6909239574816026,
+     "measured_budget_own": 0.9717857031535488,
+     "slope_own": 0.1613802372445412,
+     "collapse_recovered_own": 0.7567359191998753,
+     "additive_recovered_own": 0.9181161564444165,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.3325657938388473,
+     "n_cells_common": 488,
+     "measured_budget_common": 0.9849245958554846,
+     "slope_common": 0.16252383223040345,
+     "corrected_common": 2.3358354117733358
+    },
+    {
+     "tracer_run": 5,
+     "pair_run": 1,
+     "n_cells_own": 835,
+     "identified_share": 0.6827473426001636,
+     "measured_budget_own": 0.9473684210526317,
+     "slope_own": 0.16345335448378107,
+     "collapse_recovered_own": 0.7595414937420242,
+     "additive_recovered_own": 0.9229948482258052,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.1491163818803427,
+     "n_cells_common": 482,
+     "measured_budget_common": 0.9268212951432131,
+     "slope_common": 0.16064081566167643,
+     "corrected_common": 1.984347267244139
+    },
+    {
+     "tracer_run": 5,
+     "pair_run": 2,
+     "n_cells_own": 842,
+     "identified_share": 0.6884709730171709,
+     "measured_budget_own": 0.9562053115423903,
+     "slope_own": 0.16517076731771396,
+     "collapse_recovered_own": 0.7560446001424055,
+     "additive_recovered_own": 0.9212153674601194,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.2118410215711233,
+     "n_cells_common": 485,
+     "measured_budget_common": 0.9098360655737703,
+     "slope_common": 0.16087455700128206,
+     "corrected_common": 1.953184728284018
+    },
+    {
+     "tracer_run": 5,
+     "pair_run": 3,
+     "n_cells_own": 852,
+     "identified_share": 0.6966475878986099,
+     "measured_budget_own": 0.9078787878787881,
+     "slope_own": 0.15598281219076893,
+     "collapse_recovered_own": 0.752376214579392,
+     "additive_recovered_own": 0.9083590267701609,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9969212063519826,
+     "n_cells_common": 487,
+     "measured_budget_common": 0.9090909090909092,
+     "slope_common": 0.15711568901969974,
+     "corrected_common": 1.953321162729674
+    },
+    {
+     "tracer_run": 6,
+     "pair_run": 0,
+     "n_cells_own": 870,
+     "identified_share": 0.7113654946852003,
+     "measured_budget_own": 0.8646200041416443,
+     "slope_own": 0.14439821875765235,
+     "collapse_recovered_own": 0.7401179866867837,
+     "additive_recovered_own": 0.8845162054444361,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.862212972750141,
+     "n_cells_common": 508,
+     "measured_budget_common": 0.866666666666666,
+     "slope_common": 0.14241584324845402,
+     "corrected_common": 1.791208056914399
+    },
+    {
+     "tracer_run": 6,
+     "pair_run": 1,
+     "n_cells_own": 869,
+     "identified_share": 0.7105478331970564,
+     "measured_budget_own": 0.9000000000000001,
+     "slope_own": 0.14833503235347478,
+     "collapse_recovered_own": 0.7571787740474543,
+     "additive_recovered_own": 0.905513806400929,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9628286972170552,
+     "n_cells_common": 501,
+     "measured_budget_common": 0.8938775510204084,
+     "slope_common": 0.14301555751705386,
+     "corrected_common": 2.0701188337080905
+    },
+    {
+     "tracer_run": 6,
+     "pair_run": 2,
+     "n_cells_own": 857,
+     "identified_share": 0.7007358953393296,
+     "measured_budget_own": 0.8319698952879582,
+     "slope_own": 0.15185619203551837,
+     "collapse_recovered_own": 0.7505890162250344,
+     "additive_recovered_own": 0.9024452082605527,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.5359075449744535,
+     "n_cells_common": 498,
+     "measured_budget_common": 0.7538546255506614,
+     "slope_common": 0.15982916821414261,
+     "corrected_common": 1.067401489459852
+    },
+    {
+     "tracer_run": 6,
+     "pair_run": 3,
+     "n_cells_own": 854,
+     "identified_share": 0.6982829108748978,
+     "measured_budget_own": 0.8403800589092962,
+     "slope_own": 0.14772042080984482,
+     "collapse_recovered_own": 0.7599173530022544,
+     "additive_recovered_own": 0.9076377738120992,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.5446958888007676,
+     "n_cells_common": 496,
+     "measured_budget_common": 0.7999999999999997,
+     "slope_common": 0.15763459874848862,
+     "corrected_common": 1.36636219211187
+    },
+    {
+     "tracer_run": 7,
+     "pair_run": 0,
+     "n_cells_own": 824,
+     "identified_share": 0.6737530662305805,
+     "measured_budget_own": 0.8705443339895129,
+     "slope_own": 0.14809086131776805,
+     "collapse_recovered_own": 0.7647581619543635,
+     "additive_recovered_own": 0.9128490232721316,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7143328838378296,
+     "n_cells_common": 474,
+     "measured_budget_common": 0.8000000000000005,
+     "slope_common": 0.15579883069474987,
+     "corrected_common": 1.2526173713687117
+    },
+    {
+     "tracer_run": 7,
+     "pair_run": 1,
+     "n_cells_own": 817,
+     "identified_share": 0.6680294358135732,
+     "measured_budget_own": 0.8333333333333334,
+     "slope_own": 0.15128682186535802,
+     "collapse_recovered_own": 0.7468068584137914,
+     "additive_recovered_own": 0.8980936802791494,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.5719366290644183,
+     "n_cells_common": 460,
+     "measured_budget_common": 0.7511261261261253,
+     "slope_common": 0.1444737865137936,
+     "corrected_common": 0.9929530232331454
+    },
+    {
+     "tracer_run": 7,
+     "pair_run": 2,
+     "n_cells_own": 832,
+     "identified_share": 0.6802943581357318,
+     "measured_budget_own": 0.8,
+     "slope_own": 0.15175713391048862,
+     "collapse_recovered_own": 0.7555676440241796,
+     "additive_recovered_own": 0.9073247779346683,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.2927859457468938,
+     "n_cells_common": 470,
+     "measured_budget_common": 0.7942821597405788,
+     "slope_common": 0.16699573179281924,
+     "corrected_common": 1.2636344412773792
+    },
+    {
+     "tracer_run": 7,
+     "pair_run": 3,
+     "n_cells_own": 826,
+     "identified_share": 0.6753883892068684,
+     "measured_budget_own": 0.8536372998782884,
+     "slope_own": 0.1618494726673233,
+     "collapse_recovered_own": 0.7577246618335427,
+     "additive_recovered_own": 0.919574134500866,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.5926039576408826,
+     "n_cells_common": 464,
+     "measured_budget_common": 0.7999999999999993,
+     "slope_common": 0.158885146613151,
+     "corrected_common": 1.1619479725173296
+    },
+    {
+     "tracer_run": 8,
+     "pair_run": 0,
+     "n_cells_own": 789,
+     "identified_share": 0.6451349141455437,
+     "measured_budget_own": 0.9618644067796609,
+     "slope_own": 0.14993761824424567,
+     "collapse_recovered_own": 0.7471865270961277,
+     "additive_recovered_own": 0.8971241453403733,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.431781311437313,
+     "n_cells_common": 467,
+     "measured_budget_common": 0.9399441407921239,
+     "slope_common": 0.14758826000150826,
+     "corrected_common": 2.2913427208706723
+    },
+    {
+     "tracer_run": 8,
+     "pair_run": 1,
+     "n_cells_own": 790,
+     "identified_share": 0.6459525756336877,
+     "measured_budget_own": 0.8997206703910607,
+     "slope_own": 0.14092701298326704,
+     "collapse_recovered_own": 0.7596233128303117,
+     "additive_recovered_own": 0.9005503258135787,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.994112871585403,
+     "n_cells_common": 463,
+     "measured_budget_common": 0.8850574712643681,
+     "slope_common": 0.15381067892116318,
+     "corrected_common": 1.8151551754601734
+    },
+    {
+     "tracer_run": 8,
+     "pair_run": 2,
+     "n_cells_own": 780,
+     "identified_share": 0.6377759607522485,
+     "measured_budget_own": 0.9977272727272719,
+     "slope_own": 0.15387458536244092,
+     "collapse_recovered_own": 0.755654057506727,
+     "additive_recovered_own": 0.9095286428691679,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.573185166675564,
+     "n_cells_common": 458,
+     "measured_budget_common": 0.9999999999999996,
+     "slope_common": 0.14941671959639347,
+     "corrected_common": 2.6254562838240676
+    },
+    {
+     "tracer_run": 8,
+     "pair_run": 3,
+     "n_cells_own": 779,
+     "identified_share": 0.6369582992641046,
+     "measured_budget_own": 0.9485945892509975,
+     "slope_own": 0.1459796336792214,
+     "collapse_recovered_own": 0.7623484071753022,
+     "additive_recovered_own": 0.9083280408545236,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.2758367546322007,
+     "n_cells_common": 462,
+     "measured_budget_common": 0.9482096007220948,
+     "slope_common": 0.16423847865731778,
+     "corrected_common": 2.2147850122277033
+    },
+    {
+     "tracer_run": 9,
+     "pair_run": 0,
+     "n_cells_own": 801,
+     "identified_share": 0.6549468520032706,
+     "measured_budget_own": 0.9999999999999993,
+     "slope_own": 0.14737860662955138,
+     "collapse_recovered_own": 0.7559354330729616,
+     "additive_recovered_own": 0.903314039702513,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.656037959026948,
+     "n_cells_common": 465,
+     "measured_budget_common": 0.9999999999999991,
+     "slope_common": 0.1496127122574804,
+     "corrected_common": 2.6516306817360102
+    },
+    {
+     "tracer_run": 9,
+     "pair_run": 1,
+     "n_cells_own": 813,
+     "identified_share": 0.6647587898609976,
+     "measured_budget_own": 0.992,
+     "slope_own": 0.14745670581817083,
+     "collapse_recovered_own": 0.7497690696839594,
+     "additive_recovered_own": 0.8972257755021302,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.642725768028048,
+     "n_cells_common": 465,
+     "measured_budget_common": 0.9721889754320862,
+     "slope_common": 0.16009314216990667,
+     "corrected_common": 2.4257174783573325
+    },
+    {
+     "tracer_run": 9,
+     "pair_run": 2,
+     "n_cells_own": 804,
+     "identified_share": 0.6573998364677024,
+     "measured_budget_own": 0.9999999999999998,
+     "slope_own": 0.1429353824770614,
+     "collapse_recovered_own": 0.752781327849025,
+     "additive_recovered_own": 0.8957167103260864,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.729583451393842,
+     "n_cells_common": 460,
+     "measured_budget_common": 0.9956178589455325,
+     "slope_common": 0.14609560763798402,
+     "corrected_common": 2.63822142925895
+    },
+    {
+     "tracer_run": 9,
+     "pair_run": 3,
+     "n_cells_own": 802,
+     "identified_share": 0.6557645134914145,
+     "measured_budget_own": 0.9663841807909604,
+     "slope_own": 0.141712520339899,
+     "collapse_recovered_own": 0.7641786244742693,
+     "additive_recovered_own": 0.9058911448141683,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.4268714989451805,
+     "n_cells_common": 458,
+     "measured_budget_common": 0.9369276162726485,
+     "slope_common": 0.13976986399447022,
+     "corrected_common": 2.2306946623832724
+    },
+    {
+     "tracer_run": 10,
+     "pair_run": 0,
+     "n_cells_own": 880,
+     "identified_share": 0.7195421095666394,
+     "measured_budget_own": 0.9496844222377717,
+     "slope_own": 0.14421594907000412,
+     "collapse_recovered_own": 0.7583952464142847,
+     "additive_recovered_own": 0.9026111954842888,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.3264079115870393,
+     "n_cells_common": 527,
+     "measured_budget_common": 0.9390243902439024,
+     "slope_common": 0.16965960367791555,
+     "corrected_common": 2.183987950176137
+    },
+    {
+     "tracer_run": 10,
+     "pair_run": 1,
+     "n_cells_own": 872,
+     "identified_share": 0.7130008176614882,
+     "measured_budget_own": 0.9951630179141191,
+     "slope_own": 0.15775521971924245,
+     "collapse_recovered_own": 0.7524377457841616,
+     "additive_recovered_own": 0.910192965503404,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.5386195940897336,
+     "n_cells_common": 519,
+     "measured_budget_common": 0.8945783869783386,
+     "slope_common": 0.16744104718114505,
+     "corrected_common": 1.8326438288128886
+    },
+    {
+     "tracer_run": 10,
+     "pair_run": 2,
+     "n_cells_own": 883,
+     "identified_share": 0.7219950940310711,
+     "measured_budget_own": 0.9428571428571436,
+     "slope_own": 0.15913174907340355,
+     "collapse_recovered_own": 0.7559861128726462,
+     "additive_recovered_own": 0.9151178619460497,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.17431644579171,
+     "n_cells_common": 520,
+     "measured_budget_common": 0.8856410256410259,
+     "slope_common": 0.1549510674635397,
+     "corrected_common": 1.7874102843788457
+    },
+    {
+     "tracer_run": 10,
+     "pair_run": 3,
+     "n_cells_own": 886,
+     "identified_share": 0.7244480784955029,
+     "measured_budget_own": 0.8992036245355736,
+     "slope_own": 0.15308038707212135,
+     "collapse_recovered_own": 0.756283834755646,
+     "additive_recovered_own": 0.9093642218277673,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9336257407854165,
+     "n_cells_common": 528,
+     "measured_budget_common": 0.8620540752278006,
+     "slope_common": 0.15688198964863342,
+     "corrected_common": 1.7569910089069722
+    },
+    {
+     "tracer_run": 11,
+     "pair_run": 0,
+     "n_cells_own": 912,
+     "identified_share": 0.7457072771872445,
+     "measured_budget_own": 0.9451612903225816,
+     "slope_own": 0.15519727780962134,
+     "collapse_recovered_own": 0.7537022873446777,
+     "additive_recovered_own": 0.908899565154299,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.233649234574619,
+     "n_cells_common": 534,
+     "measured_budget_common": 0.9300490156311547,
+     "slope_common": 0.1644455676250587,
+     "corrected_common": 2.106907988086277
+    },
+    {
+     "tracer_run": 11,
+     "pair_run": 1,
+     "n_cells_own": 918,
+     "identified_share": 0.7506132461161079,
+     "measured_budget_own": 0.8666666666666665,
+     "slope_own": 0.15283038064251964,
+     "collapse_recovered_own": 0.7590219235803074,
+     "additive_recovered_own": 0.911852304222827,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7043412614285587,
+     "n_cells_common": 538,
+     "measured_budget_common": 0.8529813497162486,
+     "slope_common": 0.15563485010999978,
+     "corrected_common": 1.6650115439161657
+    },
+    {
+     "tracer_run": 11,
+     "pair_run": 2,
+     "n_cells_own": 917,
+     "identified_share": 0.749795584627964,
+     "measured_budget_own": 0.898353058319148,
+     "slope_own": 0.1536886827620806,
+     "collapse_recovered_own": 0.761615195330892,
+     "additive_recovered_own": 0.9153038780929725,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8897067795156692,
+     "n_cells_common": 542,
+     "measured_budget_common": 0.9000000000000001,
+     "slope_common": 0.16595167380659548,
+     "corrected_common": 1.992354470100338
+    },
+    {
+     "tracer_run": 11,
+     "pair_run": 3,
+     "n_cells_own": 910,
+     "identified_share": 0.7440719542109566,
+     "measured_budget_own": 0.8749999999999998,
+     "slope_own": 0.15126026705782825,
+     "collapse_recovered_own": 0.760217648720328,
+     "additive_recovered_own": 0.9114779157781563,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7588400676020846,
+     "n_cells_common": 533,
+     "measured_budget_common": 0.8823529411764702,
+     "slope_common": 0.1720837010513232,
+     "corrected_common": 1.7596435266060013
+    },
+    {
+     "tracer_run": 12,
+     "pair_run": 0,
+     "n_cells_own": 811,
+     "identified_share": 0.6631234668847097,
+     "measured_budget_own": 0.9999999999999997,
+     "slope_own": 0.1611185516648196,
+     "collapse_recovered_own": 0.7592817487653714,
+     "additive_recovered_own": 0.9204003004301909,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.49404428445585,
+     "n_cells_common": 466,
+     "measured_budget_common": 0.9999999999999994,
+     "slope_common": 0.16936071742977332,
+     "corrected_common": 2.328803715282168
+    },
+    {
+     "tracer_run": 12,
+     "pair_run": 1,
+     "n_cells_own": 827,
+     "identified_share": 0.6762060506950123,
+     "measured_budget_own": 0.9999999999999998,
+     "slope_own": 0.171721297357306,
+     "collapse_recovered_own": 0.7595008296800205,
+     "additive_recovered_own": 0.9312221270373265,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.400520343260422,
+     "n_cells_common": 475,
+     "measured_budget_common": 0.9999999999999998,
+     "slope_common": 0.15633947881904198,
+     "corrected_common": 2.544968760316073
+    },
+    {
+     "tracer_run": 12,
+     "pair_run": 2,
+     "n_cells_own": 822,
+     "identified_share": 0.6721177432542927,
+     "measured_budget_own": 0.9999999999999997,
+     "slope_own": 0.15620601397023237,
+     "collapse_recovered_own": 0.7583595234021658,
+     "additive_recovered_own": 0.9145655373723982,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.5469345286787894,
+     "n_cells_common": 478,
+     "measured_budget_common": 0.9999999999999996,
+     "slope_common": 0.15631230705913834,
+     "corrected_common": 2.5486224123337555
+    },
+    {
+     "tracer_run": 12,
+     "pair_run": 3,
+     "n_cells_own": 816,
+     "identified_share": 0.6672117743254292,
+     "measured_budget_own": 0.9999999999999993,
+     "slope_own": 0.1575034720096552,
+     "collapse_recovered_own": 0.7632650992899377,
+     "additive_recovered_own": 0.9207685712995929,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.5030456007696733,
+     "n_cells_common": 469,
+     "measured_budget_common": 0.9663157894736847,
+     "slope_common": 0.16035109160674366,
+     "corrected_common": 2.327353718697202
+    },
+    {
+     "tracer_run": 13,
+     "pair_run": 0,
+     "n_cells_own": 865,
+     "identified_share": 0.7072771872444807,
+     "measured_budget_own": 0.8193142416848594,
+     "slope_own": 0.14833731124149951,
+     "collapse_recovered_own": 0.7530179348332289,
+     "additive_recovered_own": 0.9013552460747284,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.4469294090392224,
+     "n_cells_common": 520,
+     "measured_budget_common": 0.8481144533807458,
+     "slope_common": 0.15606126945610965,
+     "corrected_common": 1.6419221372934123
+    },
+    {
+     "tracer_run": 13,
+     "pair_run": 1,
+     "n_cells_own": 883,
+     "identified_share": 0.7219950940310711,
+     "measured_budget_own": 0.8516187050359716,
+     "slope_own": 0.15285599103138758,
+     "collapse_recovered_own": 0.7429606239819215,
+     "additive_recovered_own": 0.8958166150133091,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7108526157259882,
+     "n_cells_common": 526,
+     "measured_budget_common": 0.8799098591549295,
+     "slope_common": 0.15021611326200168,
+     "corrected_common": 1.8252864299264377
+    },
+    {
+     "tracer_run": 13,
+     "pair_run": 2,
+     "n_cells_own": 872,
+     "identified_share": 0.7130008176614882,
+     "measured_budget_own": 0.8448456305599165,
+     "slope_own": 0.15300581587989148,
+     "collapse_recovered_own": 0.7525676380604691,
+     "additive_recovered_own": 0.9055734539403606,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.6031012087271568,
+     "n_cells_common": 517,
+     "measured_budget_common": 0.854604915557579,
+     "slope_common": 0.15191455362096873,
+     "corrected_common": 1.6340556310752417
+    },
+    {
+     "tracer_run": 13,
+     "pair_run": 3,
+     "n_cells_own": 877,
+     "identified_share": 0.7170891251022077,
+     "measured_budget_own": 0.9032258064516129,
+     "slope_own": 0.15342658786686814,
+     "collapse_recovered_own": 0.7615306642447649,
+     "additive_recovered_own": 0.914957252111633,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9235370751371998,
+     "n_cells_common": 525,
+     "measured_budget_common": 0.9077580940745262,
+     "slope_common": 0.16359062007161396,
+     "corrected_common": 1.9337104132336824
+    },
+    {
+     "tracer_run": 14,
+     "pair_run": 0,
+     "n_cells_own": 866,
+     "identified_share": 0.7080948487326247,
+     "measured_budget_own": 0.9591836946846566,
+     "slope_own": 0.1550701865832277,
+     "collapse_recovered_own": 0.7397998748206825,
+     "additive_recovered_own": 0.8948700614039102,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.414738865656994,
+     "n_cells_common": 500,
+     "measured_budget_common": 0.9222129964746747,
+     "slope_common": 0.15808547544874396,
+     "corrected_common": 2.158274951428915
+    },
+    {
+     "tracer_run": 14,
+     "pair_run": 1,
+     "n_cells_own": 879,
+     "identified_share": 0.7187244480784954,
+     "measured_budget_own": 0.958279543548524,
+     "slope_own": 0.1517457591984741,
+     "collapse_recovered_own": 0.7581421992828622,
+     "additive_recovered_own": 0.9098879584813363,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.3188990936075813,
+     "n_cells_common": 501,
+     "measured_budget_common": 0.9632850241545894,
+     "slope_common": 0.16167273684815742,
+     "corrected_common": 2.3727970679696093
+    },
+    {
+     "tracer_run": 14,
+     "pair_run": 2,
+     "n_cells_own": 880,
+     "identified_share": 0.7195421095666394,
+     "measured_budget_own": 0.9592539293800787,
+     "slope_own": 0.14926970503274006,
+     "collapse_recovered_own": 0.7538236141780961,
+     "additive_recovered_own": 0.9030933192108361,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.376235821976901,
+     "n_cells_common": 504,
+     "measured_budget_common": 0.8898989898989901,
+     "slope_common": 0.15006412211174003,
+     "corrected_common": 1.905249389419541
+    },
+    {
+     "tracer_run": 14,
+     "pair_run": 3,
+     "n_cells_own": 880,
+     "identified_share": 0.7195421095666394,
+     "measured_budget_own": 0.9000000000000001,
+     "slope_own": 0.14929965942865198,
+     "collapse_recovered_own": 0.746982220799149,
+     "additive_recovered_own": 0.896281880227801,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.024903739140651,
+     "n_cells_common": 501,
+     "measured_budget_common": 0.8877374784110534,
+     "slope_common": 0.16238011749202996,
+     "corrected_common": 1.8662559940578922
+    },
+    {
+     "tracer_run": 15,
+     "pair_run": 0,
+     "n_cells_own": 830,
+     "identified_share": 0.678659035159444,
+     "measured_budget_own": 0.8615359587808123,
+     "slope_own": 0.15347968493725428,
+     "collapse_recovered_own": 0.7552428388595648,
+     "additive_recovered_own": 0.9087225237968191,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.6925549786260143,
+     "n_cells_common": 481,
+     "measured_budget_common": 0.861911987860394,
+     "slope_common": 0.17059160634966797,
+     "corrected_common": 1.705992462309198
+    },
+    {
+     "tracer_run": 15,
+     "pair_run": 1,
+     "n_cells_own": 832,
+     "identified_share": 0.6802943581357318,
+     "measured_budget_own": 0.9146231591565027,
+     "slope_own": 0.15063635676477438,
+     "collapse_recovered_own": 0.7518130062571878,
+     "additive_recovered_own": 0.9024493630219622,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.0808157897336197,
+     "n_cells_common": 472,
+     "measured_budget_common": 0.8535562914745163,
+     "slope_common": 0.15816675421917514,
+     "corrected_common": 1.6684691514230305
+    },
+    {
+     "tracer_run": 15,
+     "pair_run": 2,
+     "n_cells_own": 841,
+     "identified_share": 0.687653311529027,
+     "measured_budget_own": 0.9184466019417472,
+     "slope_own": 0.14198868478551752,
+     "collapse_recovered_own": 0.7527999372055747,
+     "additive_recovered_own": 0.8947886219910922,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.1666187695617563,
+     "n_cells_common": 481,
+     "measured_budget_common": 0.9119718309859157,
+     "slope_common": 0.16515487393708383,
+     "corrected_common": 2.0663112712478697
+    },
+    {
+     "tracer_run": 15,
+     "pair_run": 3,
+     "n_cells_own": 836,
+     "identified_share": 0.6835650040883074,
+     "measured_budget_own": 0.8820569903979275,
+     "slope_own": 0.13772158059117523,
+     "collapse_recovered_own": 0.7583198809853888,
+     "additive_recovered_own": 0.8960414615765641,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8984583888842426,
+     "n_cells_common": 475,
+     "measured_budget_common": 0.9333333333333335,
+     "slope_common": 0.1507135461825908,
+     "corrected_common": 2.248822786912648
+    },
+    {
+     "tracer_run": 16,
+     "pair_run": 0,
+     "n_cells_own": 916,
+     "identified_share": 0.7489779231398201,
+     "measured_budget_own": 0.8960719159793513,
+     "slope_own": 0.16345453641544783,
+     "collapse_recovered_own": 0.7542805666099169,
+     "additive_recovered_own": 0.9177351030253648,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8674665902758871,
+     "n_cells_common": 515,
+     "measured_budget_common": 0.805555555555555,
+     "slope_common": 0.16239510053650297,
+     "corrected_common": 1.3308661303251255
+    },
+    {
+     "tracer_run": 16,
+     "pair_run": 1,
+     "n_cells_own": 910,
+     "identified_share": 0.7440719542109566,
+     "measured_budget_own": 0.8931479393711639,
+     "slope_own": 0.16122248777386794,
+     "collapse_recovered_own": 0.747098004148557,
+     "additive_recovered_own": 0.9083204919224249,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.905890594043294,
+     "n_cells_common": 510,
+     "measured_budget_common": 0.8038461538461543,
+     "slope_common": 0.1534717619269098,
+     "corrected_common": 1.356976582283568
+    },
+    {
+     "tracer_run": 16,
+     "pair_run": 2,
+     "n_cells_own": 920,
+     "identified_share": 0.7522485690923958,
+     "measured_budget_own": 0.9608897660158612,
+     "slope_own": 0.1501644031453322,
+     "collapse_recovered_own": 0.7511737442932633,
+     "additive_recovered_own": 0.9013381474385955,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.3965761347556542,
+     "n_cells_common": 518,
+     "measured_budget_common": 0.8571301908034041,
+     "slope_common": 0.16429484236531922,
+     "corrected_common": 1.7207299819704667
+    },
+    {
+     "tracer_run": 16,
+     "pair_run": 3,
+     "n_cells_own": 918,
+     "identified_share": 0.7506132461161079,
+     "measured_budget_own": 0.9064200557939374,
+     "slope_own": 0.1535099594501539,
+     "collapse_recovered_own": 0.7528383390528057,
+     "additive_recovered_own": 0.9063482985029596,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.000467443879438,
+     "n_cells_common": 514,
+     "measured_budget_common": 0.8393573179850111,
+     "slope_common": 0.16423729541850962,
+     "corrected_common": 1.550322000680422
+    },
+    {
+     "tracer_run": 17,
+     "pair_run": 0,
+     "n_cells_own": 751,
+     "identified_share": 0.6140637775960752,
+     "measured_budget_own": 0.8717948717948713,
+     "slope_own": 0.15750973285400105,
+     "collapse_recovered_own": 0.7545924680095814,
+     "additive_recovered_own": 0.9121022008635824,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7440962641586546,
+     "n_cells_common": 472,
+     "measured_budget_common": 0.8316330853103728,
+     "slope_common": 0.14778623637957478,
+     "corrected_common": 1.4911719932032366
+    },
+    {
+     "tracer_run": 17,
+     "pair_run": 1,
+     "n_cells_own": 753,
+     "identified_share": 0.615699100572363,
+     "measured_budget_own": 0.8740267882587629,
+     "slope_own": 0.15480320914389611,
+     "collapse_recovered_own": 0.7602694271636783,
+     "additive_recovered_own": 0.9150726363075744,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7348514396064125,
+     "n_cells_common": 466,
+     "measured_budget_common": 0.8633324641082469,
+     "slope_common": 0.1442659990237849,
+     "corrected_common": 1.8025224123081953
+    },
+    {
+     "tracer_run": 17,
+     "pair_run": 2,
+     "n_cells_own": 757,
+     "identified_share": 0.6189697465249386,
+     "measured_budget_own": 0.9642857142857142,
+     "slope_own": 0.14889000060208601,
+     "collapse_recovered_own": 0.7582625626548598,
+     "additive_recovered_own": 0.9071525632569458,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.383727253661976,
+     "n_cells_common": 469,
+     "measured_budget_common": 0.8926198860129961,
+     "slope_common": 0.1515738525332211,
+     "corrected_common": 1.9322118231364473
+    },
+    {
+     "tracer_run": 17,
+     "pair_run": 3,
+     "n_cells_own": 751,
+     "identified_share": 0.6140637775960752,
+     "measured_budget_own": 0.8333333333333335,
+     "slope_own": 0.15107035547899406,
+     "collapse_recovered_own": 0.759537360173774,
+     "additive_recovered_own": 0.9106077156527681,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.4884874529193821,
+     "n_cells_common": 465,
+     "measured_budget_common": 0.7902621722846439,
+     "slope_common": 0.1405364571066985,
+     "corrected_common": 1.340537097743599
+    },
+    {
+     "tracer_run": 18,
+     "pair_run": 0,
+     "n_cells_own": 707,
+     "identified_share": 0.5780866721177432,
+     "measured_budget_own": 0.9375,
+     "slope_own": 0.1508749295485674,
+     "collapse_recovered_own": 0.7487813505267054,
+     "additive_recovered_own": 0.8996562800752728,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.2508284182001566,
+     "n_cells_common": 412,
+     "measured_budget_common": 0.8962851878453669,
+     "slope_common": 0.15732732178678122,
+     "corrected_common": 2.0161671705521775
+    },
+    {
+     "tracer_run": 18,
+     "pair_run": 1,
+     "n_cells_own": 692,
+     "identified_share": 0.5658217497955846,
+     "measured_budget_own": 0.963818249813014,
+     "slope_own": 0.15125025652897817,
+     "collapse_recovered_own": 0.7462755441168316,
+     "additive_recovered_own": 0.8975258006458098,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.4382964411997756,
+     "n_cells_common": 407,
+     "measured_budget_common": 0.8999999999999996,
+     "slope_common": 0.1520192621979528,
+     "corrected_common": 2.0751543992482633
+    },
+    {
+     "tracer_run": 18,
+     "pair_run": 2,
+     "n_cells_own": 699,
+     "identified_share": 0.5715453802125919,
+     "measured_budget_own": 0.8759689922480611,
+     "slope_own": 0.1536103472556143,
+     "collapse_recovered_own": 0.7441832769417778,
+     "additive_recovered_own": 0.8977936241973921,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.857922123481605,
+     "n_cells_common": 417,
+     "measured_budget_common": 0.8999999999999996,
+     "slope_common": 0.16884704672214068,
+     "corrected_common": 1.979843266188865
+    },
+    {
+     "tracer_run": 18,
+     "pair_run": 3,
+     "n_cells_own": 709,
+     "identified_share": 0.5797219950940311,
+     "measured_budget_own": 0.931034482758621,
+     "slope_own": 0.15187767802004903,
+     "collapse_recovered_own": 0.7409277396268505,
+     "additive_recovered_own": 0.8928054176468996,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.251709570557662,
+     "n_cells_common": 414,
+     "measured_budget_common": 0.8952712920989458,
+     "slope_common": 0.13582894017719271,
+     "corrected_common": 2.123953813698577
+    },
+    {
+     "tracer_run": 19,
+     "pair_run": 0,
+     "n_cells_own": 876,
+     "identified_share": 0.7162714636140638,
+     "measured_budget_own": 0.9399127530794291,
+     "slope_own": 0.15299115297327148,
+     "collapse_recovered_own": 0.7649555760467157,
+     "additive_recovered_own": 0.9179467290199872,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.143577086861222,
+     "n_cells_common": 521,
+     "measured_budget_common": 0.9431818181818177,
+     "slope_common": 0.15106978005274385,
+     "corrected_common": 2.276208874689748
+    },
+    {
+     "tracer_run": 19,
+     "pair_run": 1,
+     "n_cells_own": 896,
+     "identified_share": 0.7326246933769419,
+     "measured_budget_own": 0.9722007722007724,
+     "slope_own": 0.14787981905628522,
+     "collapse_recovered_own": 0.7610653776430292,
+     "additive_recovered_own": 0.9089451966993144,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.4277498843664524,
+     "n_cells_common": 522,
+     "measured_budget_common": 0.9707142857142856,
+     "slope_common": 0.15096990951235856,
+     "corrected_common": 2.3747691016496733
+    },
+    {
+     "tracer_run": 19,
+     "pair_run": 2,
+     "n_cells_own": 896,
+     "identified_share": 0.7326246933769419,
+     "measured_budget_own": 0.9082491582491575,
+     "slope_own": 0.1548995791106249,
+     "collapse_recovered_own": 0.7643569209259149,
+     "additive_recovered_own": 0.9192565000365398,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9289388528323816,
+     "n_cells_common": 526,
+     "measured_budget_common": 0.863502654613288,
+     "slope_common": 0.14834798857442366,
+     "corrected_common": 1.6442804067634655
+    },
+    {
+     "tracer_run": 19,
+     "pair_run": 3,
+     "n_cells_own": 890,
+     "identified_share": 0.7277187244480785,
+     "measured_budget_own": 0.9877619760479043,
+     "slope_own": 0.15085484136118743,
+     "collapse_recovered_own": 0.7589077188544822,
+     "additive_recovered_own": 0.9097625602156696,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.5170494703944097,
+     "n_cells_common": 510,
+     "measured_budget_common": 0.9911548331907611,
+     "slope_common": 0.15101398066094118,
+     "corrected_common": 2.5084847258680316
+    },
+    {
+     "tracer_run": 20,
+     "pair_run": 0,
+     "n_cells_own": 823,
+     "identified_share": 0.6729354047424366,
+     "measured_budget_own": 0.8230088495575218,
+     "slope_own": 0.14934787805781236,
+     "collapse_recovered_own": 0.7473890488600321,
+     "additive_recovered_own": 0.8967369269178445,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.5063332782553323,
+     "n_cells_common": 487,
+     "measured_budget_common": 0.8136314080327423,
+     "slope_common": 0.15528670034407177,
+     "corrected_common": 1.3663246855333582
+    },
+    {
+     "tracer_run": 20,
+     "pair_run": 1,
+     "n_cells_own": 841,
+     "identified_share": 0.687653311529027,
+     "measured_budget_own": 0.8508771929824558,
+     "slope_own": 0.13848108984759033,
+     "collapse_recovered_own": 0.7506602707952905,
+     "additive_recovered_own": 0.8891413606428809,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7236866946776785,
+     "n_cells_common": 486,
+     "measured_budget_common": 0.8626075268817204,
+     "slope_common": 0.1445835070408158,
+     "corrected_common": 1.8298163807422725
+    },
+    {
+     "tracer_run": 20,
+     "pair_run": 2,
+     "n_cells_own": 830,
+     "identified_share": 0.678659035159444,
+     "measured_budget_own": 0.8344483927286555,
+     "slope_own": 0.14814221993176613,
+     "collapse_recovered_own": 0.7536527697316362,
+     "additive_recovered_own": 0.9017949896634023,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.5453922793531345,
+     "n_cells_common": 485,
+     "measured_budget_common": 0.8333333333333334,
+     "slope_common": 0.1512495707936261,
+     "corrected_common": 1.5034079786636299
+    },
+    {
+     "tracer_run": 20,
+     "pair_run": 3,
+     "n_cells_own": 839,
+     "identified_share": 0.6860179885527392,
+     "measured_budget_own": 0.8185430463576163,
+     "slope_own": 0.14407740342617326,
+     "collapse_recovered_own": 0.7600001351148188,
+     "additive_recovered_own": 0.904077538540992,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.4063295829230815,
+     "n_cells_common": 484,
+     "measured_budget_common": 0.8296502976190475,
+     "slope_common": 0.153833492333872,
+     "corrected_common": 1.4886839856882377
+    },
+    {
+     "tracer_run": 21,
+     "pair_run": 0,
+     "n_cells_own": 819,
+     "identified_share": 0.669664758789861,
+     "measured_budget_own": 0.9397590361445779,
+     "slope_own": 0.1433275533564039,
+     "collapse_recovered_own": 0.7555533960092784,
+     "additive_recovered_own": 0.8988809493656823,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.285207455381915,
+     "n_cells_common": 445,
+     "measured_budget_common": 0.955357142857143,
+     "slope_common": 0.1516654864052721,
+     "corrected_common": 2.337588100628802
+    },
+    {
+     "tracer_run": 21,
+     "pair_run": 1,
+     "n_cells_own": 848,
+     "identified_share": 0.6933769419460344,
+     "measured_budget_own": 0.9523809523809521,
+     "slope_own": 0.14165194657205638,
+     "collapse_recovered_own": 0.7518777481463856,
+     "additive_recovered_own": 0.893529694718442,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.415463811735007,
+     "n_cells_common": 454,
+     "measured_budget_common": 0.9516806722689073,
+     "slope_common": 0.14978049658342785,
+     "corrected_common": 2.2931890996246973
+    },
+    {
+     "tracer_run": 21,
+     "pair_run": 2,
+     "n_cells_own": 830,
+     "identified_share": 0.678659035159444,
+     "measured_budget_own": 0.8737689741523225,
+     "slope_own": 0.14130750212627263,
+     "collapse_recovered_own": 0.7612445971891868,
+     "additive_recovered_own": 0.9025520993154594,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7963085842574984,
+     "n_cells_common": 438,
+     "measured_budget_common": 0.8308926080892606,
+     "slope_common": 0.14821121191303344,
+     "corrected_common": 1.5833573983416427
+    },
+    {
+     "tracer_run": 21,
+     "pair_run": 3,
+     "n_cells_own": 846,
+     "identified_share": 0.6917416189697465,
+     "measured_budget_own": 0.8748590950981161,
+     "slope_own": 0.1373413166313544,
+     "collapse_recovered_own": 0.7539880259910186,
+     "additive_recovered_own": 0.891329342622373,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.8800779843368947,
+     "n_cells_common": 454,
+     "measured_budget_common": 0.857142857142857,
+     "slope_common": 0.14679153236492093,
+     "corrected_common": 1.7336679763526797
+    },
+    {
+     "tracer_run": 22,
+     "pair_run": 0,
+     "n_cells_own": 883,
+     "identified_share": 0.7219950940310711,
+     "measured_budget_own": 0.8846153846153839,
+     "slope_own": 0.1538649194832108,
+     "collapse_recovered_own": 0.7379484921001196,
+     "additive_recovered_own": 0.8918134115833304,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.9532185309547971,
+     "n_cells_common": 522,
+     "measured_budget_common": 0.874549180327869,
+     "slope_common": 0.15149844696793424,
+     "corrected_common": 1.8430812069372422
+    },
+    {
+     "tracer_run": 22,
+     "pair_run": 1,
+     "n_cells_own": 890,
+     "identified_share": 0.7277187244480785,
+     "measured_budget_own": 0.949084058279347,
+     "slope_own": 0.14169170211090876,
+     "collapse_recovered_own": 0.7495517732931702,
+     "additive_recovered_own": 0.891243475404079,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.4082143273993104,
+     "n_cells_common": 528,
+     "measured_budget_common": 0.9312063344455606,
+     "slope_common": 0.14656311915184694,
+     "corrected_common": 2.223970114867178
+    },
+    {
+     "tracer_run": 22,
+     "pair_run": 2,
+     "n_cells_own": 884,
+     "identified_share": 0.7228127555192151,
+     "measured_budget_own": 0.9150867823765019,
+     "slope_own": 0.14471431683384517,
+     "collapse_recovered_own": 0.7448288599885828,
+     "additive_recovered_own": 0.889543176822428,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.176510563107601,
+     "n_cells_common": 519,
+     "measured_budget_common": 0.8400000000000001,
+     "slope_common": 0.14612343074561884,
+     "corrected_common": 1.507428079820741
+    },
+    {
+     "tracer_run": 22,
+     "pair_run": 3,
+     "n_cells_own": 897,
+     "identified_share": 0.7334423548650858,
+     "measured_budget_own": 0.9310344827586208,
+     "slope_own": 0.14727119929623667,
+     "collapse_recovered_own": 0.7515388869279832,
+     "additive_recovered_own": 0.8988100862242199,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.2188099009744695,
+     "n_cells_common": 526,
+     "measured_budget_common": 0.9323818182271909,
+     "slope_common": 0.16826077978292298,
+     "corrected_common": 2.1183732628395973
+    },
+    {
+     "tracer_run": 23,
+     "pair_run": 0,
+     "n_cells_own": 873,
+     "identified_share": 0.713818479149632,
+     "measured_budget_own": 0.9006768874746893,
+     "slope_own": 0.1573304257063166,
+     "collapse_recovered_own": 0.7357281998427427,
+     "additive_recovered_own": 0.8930586255490593,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.0484220511794122,
+     "n_cells_common": 508,
+     "measured_budget_common": 0.8999999999999999,
+     "slope_common": 0.14783325463034536,
+     "corrected_common": 1.886635825655858
+    },
+    {
+     "tracer_run": 23,
+     "pair_run": 1,
+     "n_cells_own": 869,
+     "identified_share": 0.7105478331970564,
+     "measured_budget_own": 0.8563218390804599,
+     "slope_own": 0.15086022944707655,
+     "collapse_recovered_own": 0.7575984919382855,
+     "additive_recovered_own": 0.9084587213853621,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.6544027375804011,
+     "n_cells_common": 503,
+     "measured_budget_common": 0.7913416536661466,
+     "slope_common": 0.14354098338639043,
+     "corrected_common": 1.4146137350158627
+    },
+    {
+     "tracer_run": 23,
+     "pair_run": 2,
+     "n_cells_own": 857,
+     "identified_share": 0.7007358953393296,
+     "measured_budget_own": 0.9025679758308158,
+     "slope_own": 0.1461047959000893,
+     "collapse_recovered_own": 0.7515006608581509,
+     "additive_recovered_own": 0.8976054567582402,
+     "measured_within_calibrated_range_own": false,
+     "corrected_own": 2.033965476916782,
+     "n_cells_common": 495,
+     "measured_budget_common": 0.8551149645118791,
+     "slope_common": 0.15166111103092028,
+     "corrected_common": 1.749205628649622
+    },
+    {
+     "tracer_run": 23,
+     "pair_run": 3,
+     "n_cells_own": 866,
+     "identified_share": 0.7080948487326247,
+     "measured_budget_own": 0.8567323481116584,
+     "slope_own": 0.1527914952235505,
+     "collapse_recovered_own": 0.7462434974555492,
+     "additive_recovered_own": 0.8990349926790997,
+     "measured_within_calibrated_range_own": true,
+     "corrected_own": 1.7231348217022946,
+     "n_cells_common": 500,
+     "measured_budget_common": 0.75,
+     "slope_common": 0.15551830025373892,
+     "corrected_common": 1.0634666595780613
+    }
+   ],
+   "random_subset": {
+    "n": 16,
+    "indices": [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      21,
+      2
+     ],
+     [
+      23,
+      1
+     ]
+    ],
+    "spread_corrected_own": {
+     "n": 16,
+     "min": 1.5359075449744535,
+     "max": 2.656037959026948,
+     "range": 1.1201304140524946,
+     "median": 1.9149587863596922,
+     "mean": 2.0231339409401006,
+     "sd": 0.37727335723177646
+    },
+    "_why_also_exhaustive": "the brief asks for several random draws; the exhaustive sweep contains any subset and carries no draw-sampling noise of its own, so both are reported and the verdict reads the exhaustive one"
+   },
+   "spread_corrected_own_cells": {
+    "n": 96,
+    "min": 1.2927859457468938,
+    "max": 2.729583451393842,
+    "range": 1.4367975056469484,
+    "median": 1.9999201511397886,
+    "mean": 2.031983889956876,
+    "sd": 0.3478289669100838
+   },
+   "spread_corrected_common_cells": {
+    "n": 96,
+    "min": 0.9929530232331454,
+    "max": 2.6516306817360102,
+    "range": 1.6586776585028649,
+    "median": 1.8546686004975672,
+    "mean": 1.8764849169956914,
+    "sd": 0.39140816674830325
+   },
+   "at_run_index_zero": {
+    "tracer_run": 0,
+    "pair_run": 0,
+    "n_cells_own": 761,
+    "identified_share": 0.6222403924775143,
+    "measured_budget_own": 0.90024183796856,
+    "slope_own": 0.1493510295238295,
+    "collapse_recovered_own": 0.750984472688327,
+    "additive_recovered_own": 0.9003355022121565,
+    "measured_within_calibrated_range_own": true,
+    "corrected_own": 1.999372858400139,
+    "n_cells_common": 691,
+    "measured_budget_common": 0.9037037037037035,
+    "slope_common": 0.15437639477094323,
+    "corrected_common": 1.9530713607199204
+   },
+   "run_index_zero_minus_median_of_the_rest": -0.0010945854792991927,
+   "share_of_draws_at_or_above_run_index_zero": 0.5104166666666666,
+   "run_index_zero_is_the_extreme_draw": false,
+   "level_shift_as_a_share_of_the_residual": 0.0010656613849061632,
+   "corrected_value_moves_beyond_the_committed_mde": true,
+   "_the_spread_is_not_the_level": "a wide spread is a result about this column's INTERVAL: the committed bootstrap resamples question stems within one fixed run index and never resamples WHICH generation landed, so it cannot see this component at all. Whether run index 0 was an unlucky draw is a separate question, about the LEVEL, and only that one could explain why this column sits near two while the others sit near one. The two are reported separately and the verdict reads the level",
+   "_why": "if the corrected value moves materially when the run index changes, that is the finding regardless of what mechanism explains it. 'Materially' is the column's own committed MDE on the common cells, not a new threshold"
+  }
+ },
+ "verdict": {
+  "check_1": {
+   "two_plants_with_budget_one_differ_resolvedly_at_the_cheap_column": false,
+   "difference_in_measured_budget": -0.007297548074898241,
+   "difference_ci": [
+    -0.018392408646246916,
+    4.440892098500626e-16
+   ],
+   "difference_mde": 0.015201194820136033,
+   "difference_in_corrected_units": -0.04727113938452842,
+   "blend_plant_inversion_error": -0.08057794621857772,
+   "same_at_the_basis_column": {
+    "difference_in_measured_budget": -0.007285337478475595,
+    "resolved": false,
+    "difference_in_corrected_units": -0.010124575255772537
+   },
+   "difference_is_specific_to_low_density": false,
+   "difference_is_the_same_size_in_measured_units_at_both_columns": true,
+   "amplification_at_the_cheap_column": 6.4776742680366075,
+   "amplification_at_the_basis_column": 1.389719458526859,
+   "calibration_is_non_identifying_at_the_cheap_column": false,
+   "also_resolved_under_the_classical_plant_at_the_cheap_column": false,
+   "distance_from_the_measured_budget": {
+    "collapse": 0.14713172062737845,
+    "blend": 0.15957105346264944
+   },
+   "the_blend_plant_is_further_from_the_measurement_than_collapse": true,
+   "explains_the_cheap_column": false,
+   "_how_explains_is_decided": "the blend-minus-collapse difference, inverted through the column's own line, plus its OWN MDE, must reach the residual. That is rule 7 applied to the mechanism: a mechanism explains the column only if the residual is not resolvably larger than it. A non-identifiability that is real but an order of magnitude too small does not explain the column, and saying so is the point",
+   "_and_the_sign": "both budget-one plants recover far BELOW the measured budget. If the blend recovers further below than the collapse plant does, a budget-one blend truth widens the gap it would have to close, so the effect is real and points the wrong way"
+  },
+  "check_2": {
+   "the_structural_channel_is_open": true,
+   "pair_single_noise_correlated_beyond_the_null": false,
+   "pair_single_correlation_mean": -0.006902217023635282,
+   "pair_single_minus_null": 0.002335146484462012,
+   "pair_single_minus_null_ci": [
+    -0.018488092257187314,
+    0.023922496451165426
+   ],
+   "pair_single_minus_null_mde": 0.030465187903624565,
+   "run_index_zero_is_special": false,
+   "direction_matches_the_residual": false,
+   "largest_share_of_the_residual_it_could_explain": 0.052943653614408295,
+   "corrected_value_moves_materially_with_the_run_index": true,
+   "spread_across_run_indices": 1.4367975056469484,
+   "spread_as_a_multiple_of_the_committed_mde": 1.564850683900335,
+   "run_index_zero_minus_median_of_the_rest": -0.0010945854792991927,
+   "level_shift_as_a_share_of_the_residual": 0.0010656613849061632,
+   "run_index_selection_explains_the_level": false,
+   "explains_the_cheap_column": false
+  },
+  "a_separate_finding": {
+   "the_columns_corrected_value_is_not_well_determined": true,
+   "spread_across_run_indices": 1.4367975056469484,
+   "committed_mde": 0.9181690754454485,
+   "cheap_to_top_difference_it_is_compared_against": 1.0271419184392951,
+   "_what_it_means": "the corrected value at this column swings over this range depending only on WHICH single generation was bought, and the committed bootstrap cannot see that component: it resamples question stems within one fixed run index. The level is unaffected -- run index 0 sits at the median of the sweep -- so this is not an explanation of the residual. It is a statement that the column's interval is narrower than its own reproducibility, which is worth reporting on its own terms and is not what either check was looking for"
+  },
+  "contributions_to_the_level": [],
+  "either_check_explains_the_cheap_column": false,
+  "hypothesis_3_status": "still unexplained",
+  "third_plant_fitted": false,
+  "closing_sentence": "Neither check explains the R=1,Rp=1 column -- two plants with a budget of 1.0 differ there by only -0.0073 in measured budget (-0.0473 corrected, against a residual of +1.0271), the same difference the basis column shows, and a pair cell's noise is uncorrelated with its own singles' to within 0.0305 of the unrelated-cell null, which bounds that channel at 5.3% of the residual -- so hypothesis 3 is still unexplained, and the residual is now known not to be either of these two things; what the run-index sweep adds is separate, that the column's corrected value swings over 1.4368 with which single generation was bought, 1.56 times its own committed MDE, while its LEVEL does not move (-0.0011 from the median of the sweep)."
+ }
+}

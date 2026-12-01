@@ -1,0 +1,410 @@
+{
+ "_what": "the asymmetry grid's HUMAN limb refit so that a single-feature draw shares the intersection draw's error at the weight their effective samples give, with the verdict's threshold taken from the refitted human budget rather than the independent plant's",
+ "_preregistered": "docs/PILOT.md, 'the two plants the first refit left standing' (2026-10-23, night) and its amendment the same night, which raises the count to four",
+ "_supersedes": "results/pilot/asymmetry_grid.json, verdict/*/human and grid/*/human. Every model-side field of that artefact stands and every model-side macro still reads it",
+ "_construction": "planted_replay.ArmReplay.draws(nested=True) through run_asymmetry_grid.plant_grid, the committed loop",
+ "_two_things_move": "the planted grid, and the verdict's threshold, which is three quarters of the de-attenuated human budget and so inherits the blend refit. Both legs here read the matching leg of results/pilot/planted_blend_nested.json, so the comparison moves the plant and not the basis of the threshold",
+ "_what_is_still_not_nested": "the POPULATION BASELINE, as on every other plant in this work. That nesting runs the same way, so the refitted figures here are if anything still overestimates",
+ "_model_limb_untouched": "generations are not nested. The model limb is not replayed here at all, which is why the committed artefact's own model fields are still the ones the paper reads",
+ "_byte_identity": "run_asymmetry_grid.plant_grid was hoisted out of that script's main on 2026-10-23 so this refit replays the committed loop rather than a copy. The committed grid artefacts regenerate byte for byte across the hoist, which is the test that it is the same loop",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_arm_key": "gemma_c",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_reps": 20,
+ "_n_boot": 2000,
+ "_n_cells": 1223,
+ "_fractions": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "_grid_budget": 2.0,
+ "_collapse_fraction": 0.75,
+ "_mde": 2.8,
+ "_seed": 20260916,
+ "_seed_derivation": "sha256(config_seed : \"asymmetry_grid_nested\" : arm : leg), one stream per leg",
+ "_artefacts_read": [
+  "configs/pilot.yaml",
+  "results/pilot/asymmetry_grid.json",
+  "results/pilot/planted_blend_nested.json",
+  "results/pilot/planted_additive_nested.json",
+  "data/raw (the survey microdata, through run_planted_additive.human_side)"
+ ],
+ "_microdata": "the survey .sav is read for the cell distributions and effective sample sizes, and nothing respondent-level is written here",
+ "committed_for_reference": {
+  "exact": {
+   "name": "PARTIAL",
+   "asymmetry": 0.4182248252202217,
+   "ci": [
+    0.22943055008022692,
+    0.5949235457976636
+   ],
+   "alpha": 1.2144332580790134,
+   "beta": 0.7962084328587916,
+   "budget_deattenuated": 2.010641690937805,
+   "threshold": 1.5079812682033538
+  },
+  "shared": {
+   "name": "PARTIAL",
+   "asymmetry": 0.4426615440660465,
+   "ci": [
+    0.25708859918928223,
+    0.6082824198826293
+   ],
+   "alpha": 1.2503633965444032,
+   "beta": 0.8077018524783566,
+   "budget_deattenuated": 2.05806524902276,
+   "threshold": 1.5435489367670698
+  }
+ },
+ "legs": {
+  "independent": {
+   "exact": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 1.0,
+      "recovered_absdiff_median": 0.8100027202394973,
+      "recovered_budget_median": 1.7563947687308992,
+      "n_fits": 22819,
+      "clip_rate": 0.07686017988552739
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 1.25,
+      "planted_beta": 0.75,
+      "recovered_absdiff_median": 0.9110101437591616,
+      "recovered_budget_median": 1.7316215928509626,
+      "n_fits": 22735,
+      "clip_rate": 0.1054783319705642
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 1.1606999103187123,
+      "recovered_budget_median": 1.711770208487053,
+      "n_fits": 22730,
+      "clip_rate": 0.13900245298446443
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 1.4897100373917016,
+      "recovered_budget_median": 1.6821838900338717,
+      "n_fits": 22818,
+      "clip_rate": 0.18969746524938674
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 2.0,
+      "planted_alpha": 2.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.8451936516239527,
+      "recovered_budget_median": 1.6749288070176647,
+      "n_fits": 22760,
+      "clip_rate": 0.22567457072771874
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.9426500088027886,
+    "calibration": {
+     "slope": 0.5298163512802903,
+     "intercept": 0.7135069413863153
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.43249527286719974,
+     "ci": [
+      0.24651237044663152,
+      0.6003142067871732
+     ],
+     "budget_deattenuated": 1.9956244034906128,
+     "threshold": 1.4967183026179596,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 1.2140598381789063,
+     "beta": 0.7815645653117065,
+     "se": 0.09056275828046341,
+     "n_boot": 2000
+    }
+   },
+   "shared": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 1.0,
+      "recovered_absdiff_median": 0.8203340016578575,
+      "recovered_budget_median": 1.687050650858314,
+      "n_fits": 22663,
+      "clip_rate": 0.07686017988552739
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 1.25,
+      "planted_beta": 0.75,
+      "recovered_absdiff_median": 0.8990012192511645,
+      "recovered_budget_median": 1.6846483890350303,
+      "n_fits": 22752,
+      "clip_rate": 0.1054783319705642
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 1.1541357472959413,
+      "recovered_budget_median": 1.66494908988501,
+      "n_fits": 22688,
+      "clip_rate": 0.13900245298446443
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 1.4877699815673644,
+      "recovered_budget_median": 1.6351613707432604,
+      "n_fits": 22694,
+      "clip_rate": 0.18969746524938674
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 2.0,
+      "planted_alpha": 2.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.8478175279096467,
+      "recovered_budget_median": 1.6266846894254887,
+      "n_fits": 22705,
+      "clip_rate": 0.22567457072771874
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.9426500088027886,
+    "calibration": {
+     "slope": 0.5287471629639559,
+     "intercept": 0.7130645325724395
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.4342065401228445,
+     "ci": [
+      0.25080079053683,
+      0.6037281831620245
+     ],
+     "budget_deattenuated": 2.0489707732547084,
+     "threshold": 1.5367280799410312,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 1.2415886566887764,
+     "beta": 0.807382116565932,
+     "se": 0.0938607835975361,
+     "n_boot": 2000
+    }
+   }
+  },
+  "nested": {
+   "exact": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 1.0,
+      "recovered_absdiff_median": 0.4686249429973086,
+      "recovered_budget_median": 1.8872735910837317,
+      "n_fits": 22814,
+      "clip_rate": 0.07686017988552739
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 1.25,
+      "planted_beta": 0.75,
+      "recovered_absdiff_median": 0.6359177887129617,
+      "recovered_budget_median": 1.8758018974367052,
+      "n_fits": 22802,
+      "clip_rate": 0.1054783319705642
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 1.0062976941487338,
+      "recovered_budget_median": 1.8659492631885854,
+      "n_fits": 22851,
+      "clip_rate": 0.13900245298446443
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 1.4327398735993955,
+      "recovered_budget_median": 1.848295604033163,
+      "n_fits": 22826,
+      "clip_rate": 0.18969746524938674
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 2.0,
+      "planted_alpha": 2.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.8514141767172634,
+      "recovered_budget_median": 1.8401133597940504,
+      "n_fits": 22719,
+      "clip_rate": 0.22567457072771874
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.9426500088027886,
+    "calibration": {
+     "slope": 0.7124801104652687,
+     "intercept": 0.36651878476986405
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.8086277996682537,
+     "ci": [
+      0.6690385707877915,
+      0.9459966144092898
+     ],
+     "budget_deattenuated": 1.8315381038912035,
+     "threshold": 1.3736535779184027,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 1.3200829517797286,
+     "beta": 0.511455152111475,
+     "se": 0.07254199468085418,
+     "n_boot": 2000
+    }
+   },
+   "shared": {
+    "points": [
+     {
+      "fraction": 0.0,
+      "true_asymmetry": 0.0,
+      "planted_alpha": 1.0,
+      "planted_beta": 1.0,
+      "recovered_absdiff_median": 0.5130767601435726,
+      "recovered_budget_median": 1.809937248165959,
+      "n_fits": 22676,
+      "clip_rate": 0.07686017988552739
+     },
+     {
+      "fraction": 0.25,
+      "true_asymmetry": 0.5,
+      "planted_alpha": 1.25,
+      "planted_beta": 0.75,
+      "recovered_absdiff_median": 0.6473342962342126,
+      "recovered_budget_median": 1.8081055970097668,
+      "n_fits": 22641,
+      "clip_rate": 0.1054783319705642
+     },
+     {
+      "fraction": 0.5,
+      "true_asymmetry": 1.0,
+      "planted_alpha": 1.5,
+      "planted_beta": 0.5,
+      "recovered_absdiff_median": 1.0163653181912462,
+      "recovered_budget_median": 1.7983523604399545,
+      "n_fits": 22634,
+      "clip_rate": 0.13900245298446443
+     },
+     {
+      "fraction": 0.75,
+      "true_asymmetry": 1.5,
+      "planted_alpha": 1.75,
+      "planted_beta": 0.25,
+      "recovered_absdiff_median": 1.433424982788119,
+      "recovered_budget_median": 1.781946147545233,
+      "n_fits": 22658,
+      "clip_rate": 0.18969746524938674
+     },
+     {
+      "fraction": 1.0,
+      "true_asymmetry": 2.0,
+      "planted_alpha": 2.0,
+      "planted_beta": 0.0,
+      "recovered_absdiff_median": 1.85240301996373,
+      "recovered_budget_median": 1.772215272657946,
+      "n_fits": 22655,
+      "clip_rate": 0.22567457072771874
+     }
+    ],
+    "monotone": true,
+    "observed_absdiff": 0.9426500088027886,
+    "calibration": {
+     "slope": 0.6929486412388444,
+     "intercept": 0.39957223422533195
+    },
+    "verdict": {
+     "name": "PARTIAL",
+     "asymmetry": 0.7837200944741726,
+     "ci": [
+      0.6433932555020351,
+      0.9081210844544848
+     ],
+     "budget_deattenuated": 1.9158725548065607,
+     "threshold": 1.4369044161049205,
+     "opposed": false,
+     "opposed_resolved": false,
+     "alpha": 1.3497963246403666,
+     "beta": 0.5660762301661941,
+     "se": 0.0704678251660395,
+     "n_boot": 2000
+    }
+   }
+  }
+ },
+ "answer": {
+  "by_variant": {
+   "exact": {
+    "asymmetry_moves_by": 0.37613252680105397,
+    "verdict_independent": "PARTIAL",
+    "verdict_nested": "PARTIAL",
+    "verdict_unchanged": true,
+    "interval_still_excludes_zero": true,
+    "alpha_moves_by": 0.10602311360082228,
+    "beta_moves_by": -0.2701094132002315,
+    "se_on_the_move": 0.11603428019185848,
+    "mde_on_the_move": 0.3248959845372037,
+    "move_detectable": true
+   },
+   "shared": {
+    "asymmetry_moves_by": 0.3495135543513281,
+    "verdict_independent": "PARTIAL",
+    "verdict_nested": "PARTIAL",
+    "verdict_unchanged": true,
+    "interval_still_excludes_zero": true,
+    "alpha_moves_by": 0.1082076679515902,
+    "beta_moves_by": -0.24130588639973782,
+    "se_on_the_move": 0.11736933620488364,
+    "mde_on_the_move": 0.3286341413736742,
+    "move_detectable": true
+   }
+  },
+  "verdict_unchanged_everywhere": true,
+  "interval_still_excludes_zero_everywhere": true
+ }
+}

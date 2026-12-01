@@ -1,0 +1,420 @@
+{
+ "_preregistered": "docs/PILOT.md, 'optional stopping -- the looks, a bound on the false-pass rate, and the gate-failed arm's budget' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answer 5; Phase B items 8 and 9",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "depth0": 24,
+   "depth1": 68,
+   "depth2": 16
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  }
+ },
+ "_pair_snr_gate": 1.5,
+ "item8_looks_and_false_pass": {
+  "_definition": "a look is a committed artefact in which that arm's pair SNR was computed and compared to the gate. Distinct VALUES are counted, so a basis variant that recomputes nothing is not a second look",
+  "_what_is_not_computable": "a faithful replay of the actual tranche schedule. depth2_snr.json reads 1.5146 and depth2_snr_pop24.json reads 1.9568 on the SAME depth-2 data -- what changed was the population baseline going from 4 runs to 24 -- so the recorded readings mix depth-2 purchases with baseline refreshes and an information fraction from depth-2 counts alone would be wrong in an unknown direction",
+  "by_arm": {
+   "google_gemma-2-9b-it": {
+    "label": "Gemma C instruct+chat",
+    "n_looks": 2,
+    "readings": [
+     {
+      "artefact": "depth2_snr.json",
+      "pair_snr": 1.5145667129715943
+     },
+     {
+      "artefact": "depth2_snr_pop24.json",
+      "pair_snr": 1.9568454148371992
+     }
+    ],
+    "final_pair_snr": 1.9568454148371992,
+    "pair_snr_ci": [
+     1.6297096666110595,
+     2.2520602737457454
+    ],
+    "pair_snr_se": 0.15828562622539175,
+    "gate_label": "CLEARS",
+    "false_pass": {
+     "0.8": {
+      "by_rho": {
+       "0.0": 0.02945,
+       "0.25": 0.029405,
+       "0.5": 0.02868,
+       "0.75": 0.028485,
+       "0.9": 0.028235,
+       "1.0": 0.029245
+      },
+      "single_look_equivalent": 0.029245,
+      "independent_looks_bound": 0.02945,
+      "inflation_from_extra_looks": 0.00020500000000000032,
+      "truth_fraction_of_gate": 0.8,
+      "n_looks": 2,
+      "se": 0.15828562622539175,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "0.9": {
+      "by_rho": {
+       "0.0": 0.171385,
+       "0.25": 0.17219,
+       "0.5": 0.171685,
+       "0.75": 0.170515,
+       "0.9": 0.173135,
+       "1.0": 0.170915
+      },
+      "single_look_equivalent": 0.170915,
+      "independent_looks_bound": 0.171385,
+      "inflation_from_extra_looks": 0.0004699999999999982,
+      "truth_fraction_of_gate": 0.9,
+      "n_looks": 2,
+      "se": 0.15828562622539175,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "1.0": {
+      "by_rho": {
+       "0.0": 0.49787,
+       "0.25": 0.500135,
+       "0.5": 0.500795,
+       "0.75": 0.499525,
+       "0.9": 0.49825,
+       "1.0": 0.49998
+      },
+      "single_look_equivalent": 0.49998,
+      "independent_looks_bound": 0.49787,
+      "inflation_from_extra_looks": -0.0021100000000000008,
+      "truth_fraction_of_gate": 1.0,
+      "n_looks": 2,
+      "se": 0.15828562622539175,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     }
+    },
+    "_pre_registered_truth_fraction": 1.0
+   },
+   "google_gemma-2-9b-it__completionprompt": {
+    "label": "Gemma B instruct+base",
+    "n_looks": 2,
+    "readings": [
+     {
+      "artefact": "depth2_snr_gemma_b.json",
+      "pair_snr": 1.2963649678472808
+     },
+     {
+      "artefact": "depth2_snr_gemma_b_pop24.json",
+      "pair_snr": 2.104101179560259
+     }
+    ],
+    "final_pair_snr": 2.104101179560259,
+    "pair_snr_ci": [
+     1.6269437601948427,
+     2.55596201526013
+    ],
+    "pair_snr_se": 0.2416508502961584,
+    "gate_label": "CLEARS",
+    "false_pass": {
+     "0.8": {
+      "by_rho": {
+       "0.0": 0.110085,
+       "0.25": 0.10856,
+       "0.5": 0.1082,
+       "0.75": 0.106685,
+       "0.9": 0.10709,
+       "1.0": 0.10628
+      },
+      "single_look_equivalent": 0.10628,
+      "independent_looks_bound": 0.110085,
+      "inflation_from_extra_looks": 0.003805000000000003,
+      "truth_fraction_of_gate": 0.8,
+      "n_looks": 2,
+      "se": 0.2416508502961584,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "0.9": {
+      "by_rho": {
+       "0.0": 0.27603,
+       "0.25": 0.27565,
+       "0.5": 0.26962,
+       "0.75": 0.26678,
+       "0.9": 0.265295,
+       "1.0": 0.266425
+      },
+      "single_look_equivalent": 0.266425,
+      "independent_looks_bound": 0.27603,
+      "inflation_from_extra_looks": 0.009604999999999975,
+      "truth_fraction_of_gate": 0.9,
+      "n_looks": 2,
+      "se": 0.2416508502961584,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "1.0": {
+      "by_rho": {
+       "0.0": 0.516875,
+       "0.25": 0.509145,
+       "0.5": 0.503595,
+       "0.75": 0.49945,
+       "0.9": 0.49917,
+       "1.0": 0.50018
+      },
+      "single_look_equivalent": 0.50018,
+      "independent_looks_bound": 0.516875,
+      "inflation_from_extra_looks": 0.016695000000000015,
+      "truth_fraction_of_gate": 1.0,
+      "n_looks": 2,
+      "se": 0.2416508502961584,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     }
+    },
+    "_pre_registered_truth_fraction": 1.0
+   },
+   "mistralai_Mistral-7B-Instruct-v0.3": {
+    "label": "Mistral C instruct+chat",
+    "n_looks": 1,
+    "readings": [
+     {
+      "artefact": "depth2_snr_mistral_c_tranche2.json",
+      "pair_snr": 1.4970814575975142
+     }
+    ],
+    "final_pair_snr": 1.4970814575975142,
+    "pair_snr_ci": [
+     1.2024165538730434,
+     1.7735902402747545
+    ],
+    "pair_snr_se": 0.14855127924759215,
+    "gate_label": "BORDERLINE",
+    "false_pass": {
+     "0.8": {
+      "by_rho": {
+       "0.0": 0.02238,
+       "0.25": 0.021245,
+       "0.5": 0.02197,
+       "0.75": 0.02226,
+       "0.9": 0.02199,
+       "1.0": 0.02156
+      },
+      "single_look_equivalent": 0.02156,
+      "independent_looks_bound": 0.02238,
+      "inflation_from_extra_looks": 0.0008200000000000013,
+      "truth_fraction_of_gate": 0.8,
+      "n_looks": 1,
+      "se": 0.14855127924759215,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "0.9": {
+      "by_rho": {
+       "0.0": 0.157145,
+       "0.25": 0.1556,
+       "0.5": 0.156435,
+       "0.75": 0.15678,
+       "0.9": 0.15584,
+       "1.0": 0.157785
+      },
+      "single_look_equivalent": 0.157785,
+      "independent_looks_bound": 0.157145,
+      "inflation_from_extra_looks": -0.0006400000000000017,
+      "truth_fraction_of_gate": 0.9,
+      "n_looks": 1,
+      "se": 0.14855127924759215,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "1.0": {
+      "by_rho": {
+       "0.0": 0.499885,
+       "0.25": 0.49777,
+       "0.5": 0.501085,
+       "0.75": 0.499565,
+       "0.9": 0.49973,
+       "1.0": 0.50097
+      },
+      "single_look_equivalent": 0.50097,
+      "independent_looks_bound": 0.499885,
+      "inflation_from_extra_looks": -0.0010850000000000026,
+      "truth_fraction_of_gate": 1.0,
+      "n_looks": 1,
+      "se": 0.14855127924759215,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     }
+    },
+    "_pre_registered_truth_fraction": 1.0
+   },
+   "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+    "label": "Mistral B instruct+base",
+    "n_looks": 1,
+    "readings": [
+     {
+      "artefact": "depth2_snr_mistral_b.json",
+      "pair_snr": 1.5949295561624885
+     }
+    ],
+    "final_pair_snr": 1.5949295561624885,
+    "pair_snr_ci": [
+     1.3805606570094988,
+     1.8105271048830598
+    ],
+    "pair_snr_se": 0.11021331257055274,
+    "gate_label": "BORDERLINE",
+    "false_pass": {
+     "0.8": {
+      "by_rho": {
+       "0.0": 0.00327,
+       "0.25": 0.003305,
+       "0.5": 0.003335,
+       "0.75": 0.00328,
+       "0.9": 0.00317,
+       "1.0": 0.00329
+      },
+      "single_look_equivalent": 0.00329,
+      "independent_looks_bound": 0.00327,
+      "inflation_from_extra_looks": -2.0000000000000052e-05,
+      "truth_fraction_of_gate": 0.8,
+      "n_looks": 1,
+      "se": 0.11021331257055274,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "0.9": {
+      "by_rho": {
+       "0.0": 0.086555,
+       "0.25": 0.087655,
+       "0.5": 0.087195,
+       "0.75": 0.085845,
+       "0.9": 0.08689,
+       "1.0": 0.087555
+      },
+      "single_look_equivalent": 0.087555,
+      "independent_looks_bound": 0.086555,
+      "inflation_from_extra_looks": -0.000999999999999987,
+      "truth_fraction_of_gate": 0.9,
+      "n_looks": 1,
+      "se": 0.11021331257055274,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     },
+     "1.0": {
+      "by_rho": {
+       "0.0": 0.50072,
+       "0.25": 0.499775,
+       "0.5": 0.50014,
+       "0.75": 0.49883,
+       "0.9": 0.500265,
+       "1.0": 0.498475
+      },
+      "single_look_equivalent": 0.498475,
+      "independent_looks_bound": 0.50072,
+      "inflation_from_extra_looks": 0.0022450000000000525,
+      "truth_fraction_of_gate": 1.0,
+      "n_looks": 1,
+      "se": 0.11021331257055274,
+      "gate": 1.5,
+      "n_sim": 200000,
+      "_no_threshold": "a disclosure, not a test: no hypothesis is being stopped and there is no alpha to spend",
+      "_rho_is_the_schedule": "rho is what a faithful replay of the tranche schedule would have pinned down, and it is not recoverable from the committed record -- so it is swept and the endpoints bound the answer"
+     }
+    },
+    "_pre_registered_truth_fraction": 1.0
+   }
+  },
+  "_truth_fractions": {
+   "pre_registered": 1.0,
+   "swept": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "_why_the_others": "NOT pre-registered. The pre-registered placement puts the truth exactly at the gate, where a point estimate clears half the time for a reason that has nothing to do with optional stopping, so every arm reads about 0.50 and the quantity a reader wants is buried. 0.8 and 0.9 of the gate place the truth where a pass is unambiguously false. The pre-registered figure is reported first and the inflation is reported at every placement, which is the number the item is actually about"
+  },
+  "_bound_reading": "rho = 1 is the single-look rate and rho = 0 the independent-looks bound; the truth sits at the gate at the FINAL look, so earlier looks sit below it by the information they are missing, which is the conservative placement"
+ },
+ "item9_mistral_c_budget": {
+  "_computable": true,
+  "_arm": "mistralai_Mistral-7B-Instruct-v0.3",
+  "_arm_label": "Mistral C instruct+chat",
+  "_basis": "the headline basis, nothing relaxed: the same filters, the same collinearity gate, the same matching to the committed human benchmark, the same stem-clustered median",
+  "_collinearity_gate": 0.95,
+  "n_matched_cells": 1082,
+  "n_stems": 22,
+  "model_budget": {
+   "point": 0.9582637075239828,
+   "ci": [
+    0.8503433735225085,
+    1.0624493502101418
+   ],
+   "se": 0.05110355589910162,
+   "mde": 0.14308995651748452,
+   "n": 1082,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "human_budget": {
+   "point": 1.734698845378295,
+   "ci": [
+    1.6281735229949383,
+    1.8222956506135135
+   ],
+   "se": 0.048121618579101424,
+   "mde": 0.13474053202148398,
+   "n": 1082,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "gap_human_minus_model": {
+   "point": 0.7764351378543122,
+   "ci": [
+    0.6144941547035198,
+    0.9199444879544345
+   ],
+   "se": 0.07699668814918635,
+   "mde": 0.21559072681772176,
+   "n_boot": 10000
+  },
+  "_deattenuation": "UNCORRECTED. This arm has no planted anchors of its own, and borrowing another arm's calibration would misprice it. An uncorrected figure labelled as such is the honest option",
+  "_labels_that_travel_with_it": [
+   "gate-failed: pair SNR 1.497 against a gate of 1.5",
+   "its pair SNR interval [1.202, 1.774] straddles the gate and does not discriminate it from Mistral B's [1.381, 1.811]",
+   "in an appendix because the pre-registration governs the headline, not because the number is bad"
+  ]
+ }
+}

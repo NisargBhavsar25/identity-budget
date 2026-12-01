@@ -1,0 +1,1879 @@
+{
+ "_what": "the RAW and the CORRECTED human identity budget at four respondent densities, with the two-point calibration line refit at each density under both plant variants, on each density's own cells and on the cells identified at every density; the adjacent paired differences classified by the registered tolerance; the onset of stability or its absence; and the reliability ratio at each density against the model generation axis's own range",
+ "_prompted_by": "an external reader's third reply: 'corrected where it is stable' is shown for the MODEL only, because the model has a generation axis and the human instrument has none, so the 'about two' is as correction-dependent as the 'about one' and is untested. Their suggestion was to build the missing axis by thinning respondents",
+ "_the_asymmetry": "scripts/run_deattenuated_gap.py: 'the human instrument is one sample of respondents and has no run index to split'. It cannot be split but it can be thinned, and thinning is the only direction available -- so this axis runs DOWNWARD only and cannot show what more respondents would buy",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_arm_key": "gemma_c",
+ "_arm_note": "the arm enters only through the HEADLINE CELL SET and the model reliability comparison. The human budget needs no model counterpart; the cell set is the matched one the paper's gap is computed on, so the collinearity gate behind it was applied on model-side geometry, which is a known and unfixed disclosure of the paper rather than of this run",
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_artefacts_read": {
+  "headline_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+  "planted_additive": "results/pilot/planted_additive.json",
+  "planted_additive_paired": "results/pilot/planted_additive_paired.json",
+  "attenuation_unification": "results/pilot/attenuation_unification.json",
+  "question_set": "results/pilot/question_set.json",
+  "_note": "read, never written; this run is append-only to --out"
+ },
+ "_microdata": "data/raw/ holds Pew respondent-level records and is gitignored because redistribution is not permitted. NOTHING respondent-level is in this artefact: every field is an aggregate over cells, and the subsamples themselves are never serialised -- they are regenerable from the config seed alone and are not written",
+ "_seed": 20260916,
+ "_seed_derivation": "sha256(config_seed : \"human_density_axis\" : label), the convention in correction_invariance.json's _seed_derivation. Labels: \"respondents:replicate<r>\" for the nested ladder, \"replay:<f>:<r>:<variant>:<plant>\" for each refit, \"boot:common\" for the one shared stem draw list over the common cells, \"boot:own:<f>:<r>\" for a column's own-cell draws. The reproduction of the committed calibration uses np.random.default_rng(config_seed) itself, because reproducing the committed anchors requires the stream that wrote them. No seed is inline and configs/pilot.yaml is the only source of entropy",
+ "_design": {
+  "fractions": [
+   0.03125,
+   0.125,
+   0.5,
+   1.0
+  ],
+  "fraction_labels": [
+   "1/32",
+   "1/8",
+   "1/2",
+   "1"
+  ],
+  "draws_per_fraction": 20,
+  "draws_registered": 20,
+  "draws_as_registered": true,
+  "replay_reps": 25,
+  "reps_source": "results/pilot/planted_additive.json _reps",
+  "variants": [
+   "exact",
+   "shared"
+  ],
+  "n_boot": 10000,
+  "effective_n_gate": 20.0,
+  "collinearity_gate": 0.95,
+  "sampling": "one permutation of the frame per replicate, seeded from the config seed; fraction f takes its first round(f * N) positions, without replacement. The ladder is NESTED within a replicate, which is forced at the top rung anyway because f = 1 IS the full frame, and which makes the per-replicate adjacent difference paired on respondents as well as on stems. The twenty draws at any one fraction are independent of each other",
+  "f1_is_degenerate_in_respondents": "f = 1 has one realisation, so its twenty draws select the identical rows (asserted) and its raw column has an across-draw spread of exactly zero. Its CORRECTED column still varies, because the replay seed differs per draw -- which isolates the replay's own Monte-Carlo noise from respondent sampling noise",
+  "gates_untouched": "the effective-n gate, the collinearity gate and the survey weights are the committed ones. The subsample inherits the weights, so effective n falls faster than raw n, and that is the point rather than a defect",
+  "response_space_held_fixed": "option_codes is run on the FULL frame and the resulting K is held down the ladder. A thinned frame in which an option went unobserved would otherwise have a smaller simplex and would stop matching the headline cell's k",
+  "line_refit_not_borrowed": "both plant variants are replayed at every density through planted_replay.ArmReplay, whose human branch draws the pair, both singles and (on the shared variant) the baseline as multinomials at each cell's OWN effective n. The noise therefore follows the subsample automatically; the line is nonetheless refit, because borrowing the full-sample line would hand the thinned column a reliability it does not have",
+  "common_cell_line": "the line on the common cells is the SAME replay's fits restricted to those cells, not a second replay. Same estimator, same noise realisations, and the two lines are paired by construction",
+  "ceiling_simulations_skipped": "the additive-ceiling Monte Carlo is not computed. The budget does not depend on it: in scripts/run_human_contest.py the coefficients come from score_pair (line 156) and the budget is alpha + beta (line 198), while the four additive_ceiling* calls (lines 162-177) feed only the ceiling columns. The headline budget reproduced here does not pass through that script at all. The consequence is a scope limit, not a saving: the win rate and the percent-of-attainable are NOT on this axis"
+ },
+ "_clustering": "rule 4, on canonical question stems: 11 clusters on the common cell set against 22 on the full sample's cells. Stems retained: 11 of 22. One shared list of stem draws serves every fraction and both variants on the common set, so adjacent columns are differenced on identical draws; a column's own-cell leg has its own stems and so its own draw list",
+ "_quantile_basis": "plain 2.5/97.5 percentile of the stem-clustered bootstrap, through run_calibration_curve.guarded_summary and run_calibration_uncertainty.summarise, the same basis as run_collapse_floor.stem_boot and every other interval in this paper. Nothing trimmed, nothing winsorised. The corrected column's interval REFITS the line on the same drawn stems (propagated); the line-held-fixed version is reported beside it",
+ "_mde": "rule 7: MDE = 2.8 x SE on run_collapse_floor.MDE_MULTIPLIER, carried by every adjacent difference and every reference comparison whether or not it resolved. Every stability claim here is a null",
+ "_mde_by_pair": {
+  "exact": {
+   "1/32 -> 1/8": 0.3782355017966651,
+   "1/8 -> 1/2": 0.41647413987522264,
+   "1/2 -> 1": 0.2970516465886331
+  },
+  "shared": {
+   "1/32 -> 1/8": 0.579965117710702,
+   "1/8 -> 1/2": 0.5366791228978257,
+   "1/2 -> 1": 0.3353031296816744
+  }
+ },
+ "_tolerance": {
+  "tau": 0.5,
+  "_derivation": "0.5 * (ADDITIVE_TRUTH - COLLAPSE_TRUTH), imported from run_planted_additive. Half the separation between the two planted truths, so a drift smaller than it cannot change which anchor a reader would attribute the corrected estimate to",
+  "_rule": "MOVED if the interval excludes zero; STABLE_AT_TOLERANCE if it lies entirely inside [-tau, tau]; INCONCLUSIVE otherwise. The onset is the cheapest fraction above which EVERY adjacent pair is STABLE_AT_TOLERANCE -- an inconclusive pair disqualifies an onset exactly as a moved pair does",
+  "_ambiguity": "the registration's outcomes 1 and 2 are not disjoint: an interval can exclude zero and also lie inside the tolerance. Such a pair is called MOVED here, the order the registration lists and the conservative reading. Both primitives are reported per pair so the alternative reading is visible"
+ },
+ "_preregistration": {
+  "inherits": "docs/PILOT.md, 'a density axis for the human side, by subsampling respondents' (2026-10-14), which fixes the ladder, the draw count, the tolerance, the decision rule and what this cannot do; the tolerance itself is the amendment 'the invariance licence needs a tolerance' (2026-10-14)",
+  "new_entry": null,
+  "_note": "no new threshold and no new decision rule. This run DISCLOSES. docs/ is not this run's to write"
+ },
+ "_not_covered": "IT RUNS DOWNWARD ONLY. It shows how the correction behaves as the instrument gets worse; it cannot show what more respondents would buy, and the claim in attenuation_unification.json that there is nothing to buy on the human side is a different claim and is untouched. THINNING IS NOT THE MODEL AXIS'S NOISE: fewer respondents raises multinomial error at fixed population truth, fewer generations raises decoder sampling error, and the two are comparable in reliability and not in their physical source. THE COMMON SET IS ITSELF RANDOM, because it is the intersection over 80 subsamples; a different seed would intersect to a different set of the same size. THE STEM COUNT FALLS on the common set, so the common-cell intervals are on fewer clusters than the paper's headline and are wider for that reason as well as for their cell count. NO CEILING, so no win rate and no percent-of-attainable. NO RESPONDENT-LEVEL RECORD is written anywhere in this artefact",
+ "_timing_seconds": 1144.2,
+ "reproduction": {
+  "raw_column_at_f1": {
+   "n_committed_cells": 1223,
+   "n_reproduced": 1223,
+   "n_missing": 0,
+   "missing_first": [],
+   "worst_abs_diff_per_cell": 0.0,
+   "committed_pooled_median": 1.7433489927023669,
+   "rebuilt_pooled_median": 1.7433489927023669,
+   "abs_diff_pooled_median": 0.0,
+   "tolerance": 0.0,
+   "_source": "per-cell: human_budget in results/pilot/depth2_budget_cells_pop24_cal.csv; pooled: planted_additive_paired.json human_budget/measured/point, which run_planted_additive.py's MEASURED dict quotes to four places as 1.7433",
+   "ok": true
+  },
+  "committed_human_calibration": {
+   "committed_anchors": {
+    "additive": 1.7534302234017292,
+    "collapse": 0.8706075335230012
+   },
+   "rebuilt_anchors": {
+    "additive": 1.7534302234017292,
+    "collapse": 0.8706075335230012
+   },
+   "worst_abs_diff_anchor": 0.0,
+   "committed_line": {
+    "slope": 0.8828226898787279,
+    "intercept": -0.012215156355726675
+   },
+   "rebuilt_line": {
+    "slope": 0.8828226898787279,
+    "intercept": -0.012215156355726675
+   },
+   "worst_abs_diff_line": 0.0,
+   "fits_by_cell_is_the_committed_loop": true,
+   "n_keyed_fits_probed": 2276,
+   "tolerance": 0.0,
+   "_stream": "run_planted_additive.main's order: depth0 x (additive, collapse) x (model, human), one 10,000-draw stem_boot after each replay, all on np.random.default_rng(cfg['seed'])",
+   "ok": true
+  },
+  "corrected_at_f1_against_committed": {
+   "committed_deattenuated_point": 1.988580684643768,
+   "axis_f1_own_cells_point": 1.9953481103226287,
+   "difference": 0.0067674256788607945,
+   "across_draw_sd_at_f1": 0.007933888495395522,
+   "difference_in_across_draw_sds": 0.8529771602901036,
+   "_why_not_asserted_to_zero": "the axis derives one replay seed per (fraction, draw, variant, plant), while the committed figure came from the single stream run_planted_additive.main consumes in the order depth0 x (additive, collapse) x (model, human). The anchors ARE asserted bit-identical under that stream in reproduction/committed_human_calibration; this field is the price of using independent seeds for the axis, measured rather than assumed. At f = 1 the respondent draw is constant, so the spread of the twenty f = 1 draws IS the replay's Monte-Carlo noise",
+   "within_one_across_draw_sd": true
+  }
+ },
+ "cell_sets": {
+  "headline": {
+   "n": 1223,
+   "path": "results/pilot/depth2_budget_cells_pop24_cal.csv"
+  },
+  "identified_at_f1": 1223,
+  "common": {
+   "n": 76,
+   "n_stems": 11,
+   "share_of_f1": 0.06214227309893704,
+   "stems": [
+    "ABORT",
+    "Q12",
+    "Q14",
+    "Q15",
+    "Q17",
+    "Q18",
+    "Q21",
+    "Q26",
+    "Q4",
+    "Q40",
+    "Q7"
+   ],
+   "stems_lost": [
+    "Q13",
+    "Q19",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q35",
+    "Q38",
+    "Q42",
+    "Q5",
+    "Q6",
+    "Q9"
+   ],
+   "_definition": "the cells identified at EVERY one of the 4 x 20 (fraction, draw) pairs. Not the union, which would ask a thinned column for cells it never identified, and not the full sample's set, which is the largest and so would silently be the union"
+  },
+  "per_fraction_min_identified": {
+   "1/32": 489,
+   "1/8": 852,
+   "1/2": 1054,
+   "1": 1223
+  }
+ },
+ "fractions": {
+  "1/32": {
+   "fraction": 0.03125,
+   "fraction_label": "1/32",
+   "n_respondents": 937,
+   "n_identified_cells": {
+    "min": 489,
+    "median": 519.0,
+    "max": 583
+   },
+   "median_pair_effective_n": 60.850233716186715,
+   "raw_own": {
+    "point": 1.7588082351197816,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.08959714270269967,
+     "min": 1.5460044308583054,
+     "max": 1.8908783441708101,
+     "p2_5": 1.5831547984675431,
+     "p97_5": 1.8812681343067992,
+     "range": 0.3448739133125047,
+     "mean": 1.7588082351197816,
+     "median": 1.7682650910700082
+    },
+    "within_draw_interval_mean": [
+     1.617093498286124,
+     1.8864546351258085
+    ],
+    "within_draw_se_mean": 0.07088377184443599,
+    "within_draw_mde_mean": 0.19847456116442075
+   },
+   "raw_common": {
+    "point": 1.7020581644328463,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.17656600425947094,
+     "min": 1.3582019611338905,
+     "max": 2.169579805421102,
+     "p2_5": 1.3994427394761102,
+     "p97_5": 2.0358383005570597,
+     "range": 0.8113778442872115,
+     "mean": 1.7020581644328463,
+     "median": 1.722368656275437
+    },
+    "within_draw_interval_mean": [
+     1.3479774363904142,
+     2.099239041193063
+    ],
+    "within_draw_se_mean": 0.20067879997439286,
+    "within_draw_mde_mean": 0.5619006399283
+   },
+   "exact": {
+    "line": {
+     "slope_mean": 0.5278229677911426,
+     "intercept_mean": -0.07374732028756407,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.06412772845230237,
+      "min": 0.397108538978707,
+      "max": 0.6841253006642873,
+      "p2_5": 0.4134016894010703,
+      "p97_5": 0.6410750461925051,
+      "range": 0.2870167616855803,
+      "mean": 0.5278229677911426,
+      "median": 0.5245262318439536
+     },
+     "error_amplification_mean": 1.9222257007403396,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 3.4177390808350188,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.25430226638333797,
+      "min": 2.9897761653801784,
+      "max": 3.95027566418133,
+      "p2_5": 2.9967750507023583,
+      "p97_5": 3.92670961520358,
+      "range": 0.9604994988011515,
+      "mean": 3.4177390808350188,
+      "median": 3.400084191676245
+     },
+     "within_draw_interval_mean": [
+      3.0462942199451692,
+      3.8567495588009195
+     ],
+     "within_draw_se_mean": 0.20802453335888343,
+     "within_draw_mde_mean": 0.5824686934048737,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 3.390567416054045,
+     "point_across_draw_median": 3.4163441763712594,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.4091096689802694,
+      "min": 2.7862466232903635,
+      "max": 4.25506562050554,
+      "p2_5": 2.7892510385764107,
+      "p97_5": 4.246874510444769,
+      "range": 1.4688189972151768,
+      "mean": 3.390567416054045,
+      "median": 3.4163441763712594
+     },
+     "within_draw_interval_mean": [
+      2.610397245073279,
+      4.649688629269056
+     ],
+     "within_draw_se_mean": 0.5368135030946379,
+     "within_draw_mde_mean": 1.5030778086649865,
+     "within_draw_interval_mean_line_fixed": [
+      2.708553243869626,
+      4.161997949756794
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 2.390567416054045,
+     "se": 0.5368135030946379,
+     "mde": 1.5030778086649865,
+     "margin_over_se": 4.453254998752515,
+     "margin_over_mde": 1.5904482138401834,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 1.3905674160540449,
+     "se": 0.5368135030946379,
+     "mde": 1.5030778086649865,
+     "margin_over_se": 2.5904106510690617,
+     "margin_over_mde": 0.9251466610960933,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "across_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.7621076344425433,
+     "own": 1.2224628618424362
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.45407564750357865,
+     "additive_anchor_mean": 0.9818986152947213,
+     "measured_raw_budget": 1.7020581644328463,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.0,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": -0.02717166478097388,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.30134357005758156,
+    "mean_fits_per_draw": 24411.65,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "shared": {
+    "line": {
+     "slope_mean": 0.3618627606687034,
+     "intercept_mean": 0.28140563248738093,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.06334499810675936,
+      "min": 0.23597294032065574,
+      "max": 0.4878486518950821,
+      "p2_5": 0.24127673430498509,
+      "p97_5": 0.45720963762933026,
+      "range": 0.25187571157442634,
+      "mean": 0.3618627606687034,
+      "median": 0.37479858932279736
+     },
+     "error_amplification_mean": 2.8558932768041894,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 4.070737137267093,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.35667426823097775,
+      "min": 3.4250440622063842,
+      "max": 4.900660765900514,
+      "p2_5": 3.467216216294518,
+      "p97_5": 4.729259861764208,
+      "range": 1.4756167036941297,
+      "mean": 4.070737137267093,
+      "median": 4.090189459091103
+     },
+     "within_draw_interval_mean": [
+      3.5282712485871057,
+      4.738844082276541
+     ],
+     "within_draw_se_mean": 0.3110143605707741,
+     "within_draw_mde_mean": 0.8708402095981672,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 4.036348374843295,
+     "point_across_draw_median": 3.8408636758652817,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.9156486795922835,
+      "min": 2.988306370245921,
+      "max": 7.084945595001821,
+      "p2_5": 3.0335100858046093,
+      "p97_5": 6.220723660666705,
+      "range": 4.096639224755901,
+      "mean": 4.036348374843295,
+      "median": 3.8408636758652817
+     },
+     "within_draw_interval_mean": [
+      2.8540882549478184,
+      6.0986066796059175
+     ],
+     "within_draw_se_mean": 0.9553849891627866,
+     "within_draw_mde_mean": 2.6750779696558027,
+     "within_draw_interval_mean_line_fixed": [
+      3.0344789502367515,
+      5.20587289576614
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 3.0363483748432953,
+     "se": 0.9553849891627866,
+     "mde": 2.6750779696558027,
+     "margin_over_se": 3.178141177939249,
+     "margin_over_mde": 1.1350504206925889,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 2.0363483748432953,
+     "se": 0.9553849891627866,
+     "mde": 2.6750779696558027,
+     "margin_over_se": 2.131442714656599,
+     "margin_over_mde": 0.7612295409487854,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "across_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.9584080658360308,
+     "own": 1.1468096443405653
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.6432683931560842,
+     "additive_anchor_mean": 1.0051311538247878,
+     "measured_raw_budget": 1.7020581644328463,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.0,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": -0.034388762423797736,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.30134357005758156,
+    "mean_fits_per_draw": 24180.55,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "_cell_corrected_columns": {
+    "exact": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    },
+    "shared": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    }
+   }
+  },
+  "1/8": {
+   "fraction": 0.125,
+   "fraction_label": "1/8",
+   "n_respondents": 3750,
+   "n_identified_cells": {
+    "min": 852,
+    "median": 878.5,
+    "max": 921
+   },
+   "median_pair_effective_n": 105.64937240240087,
+   "raw_own": {
+    "point": 1.7739946534952225,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.05406003887627227,
+     "min": 1.6859695679295346,
+     "max": 1.89364063042383,
+     "p2_5": 1.686475537530045,
+     "p97_5": 1.8761233764299898,
+     "range": 0.20767106249429546,
+     "mean": 1.7739946534952225,
+     "median": 1.7687474483266588
+    },
+    "within_draw_interval_mean": [
+     1.6554009018177585,
+     1.879971379850889
+    ],
+    "within_draw_se_mean": 0.05792394930005673,
+    "within_draw_mde_mean": 0.16218705804015884
+   },
+   "raw_common": {
+    "point": 1.7668843122419624,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.17784087306108154,
+     "min": 1.3984446063943143,
+     "max": 2.036507976821958,
+     "p2_5": 1.4346403853663896,
+     "p97_5": 2.023511536576693,
+     "range": 0.6380633704276435,
+     "mean": 1.7668843122419624,
+     "median": 1.7518718605938735
+    },
+    "within_draw_interval_mean": [
+     1.4410616854710405,
+     2.0607893592111077
+    ],
+    "within_draw_se_mean": 0.1642464732247576,
+    "within_draw_mde_mean": 0.45989012502932125
+   },
+   "exact": {
+    "line": {
+     "slope_mean": 0.6421925722536435,
+     "intercept_mean": -0.0661918151932271,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.05077054696765382,
+      "min": 0.5489913504525292,
+      "max": 0.7302520412543168,
+      "p2_5": 0.5510136928754101,
+      "p97_5": 0.7247545386914963,
+      "range": 0.18126069080178753,
+      "mean": 0.6421925722536435,
+      "median": 0.6467958944690623
+     },
+     "error_amplification_mean": 1.5666186831649047,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 2.7291302649167504,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.11793658574114453,
+      "min": 2.462147352985631,
+      "max": 2.966907894316768,
+      "p2_5": 2.501775548222976,
+      "p97_5": 2.90886018321865,
+      "range": 0.5047605413311373,
+      "mean": 2.7291302649167504,
+      "median": 2.7372653260311184
+     },
+     "within_draw_interval_mean": [
+      2.51296567770481,
+      2.958704318191205
+     ],
+     "within_draw_se_mean": 0.11392072715624998,
+     "within_draw_mde_mean": 0.3189780360374999,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 2.869262063672109,
+     "point_across_draw_median": 2.8252426160352018,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.34226221845099264,
+      "min": 2.310222171925636,
+      "max": 3.4353686704311,
+      "p2_5": 2.383745607066012,
+      "p97_5": 3.428118932455514,
+      "range": 1.125146498505464,
+      "mean": 2.869262063672109,
+      "median": 2.8252426160352018
+     },
+     "within_draw_interval_mean": [
+      2.27137221181375,
+      3.53775660899221
+     ],
+     "within_draw_se_mean": 0.32399134593262985,
+     "within_draw_mde_mean": 0.9071757686113633,
+     "within_draw_interval_mean_line_fixed": [
+      2.3495568919467638,
+      3.327195397765595
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 1.869262063672109,
+     "se": 0.32399134593262985,
+     "mde": 0.9071757686113633,
+     "margin_over_se": 5.769481460349869,
+     "margin_over_mde": 2.060529092982097,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 0.8692620636721089,
+     "se": 0.32399134593262985,
+     "mde": 0.9071757686113633,
+     "margin_over_se": 2.682979266529118,
+     "margin_over_mde": 0.9582068809032567,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "spread_the_prose_must_quote": "across_draw",
+    "spread_the_prose_must_quote_own_cells": "across_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 1.056393088110946,
+     "own": 1.0352513426234238
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.5760007570604163,
+     "additive_anchor_mean": 1.2181933293140594,
+     "measured_raw_budget": 1.7668843122419624,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.0,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": 0.14013179875535853,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.20515695067264575,
+    "mean_fits_per_draw": 41259.35,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "shared": {
+    "line": {
+     "slope_mean": 0.48531001422185194,
+     "intercept_mean": 0.20878848462479388,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.05589029902371371,
+      "min": 0.4000543242483098,
+      "max": 0.6034117161694652,
+      "p2_5": 0.4085496598682687,
+      "p97_5": 0.5907065295593453,
+      "range": 0.20335739192115543,
+      "mean": 0.48531001422185194,
+      "median": 0.4750582724380773
+     },
+     "error_amplification_mean": 2.085333115078126,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 2.9902255078141637,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.1372677432305672,
+      "min": 2.710942431255294,
+      "max": 3.2231545074653116,
+      "p2_5": 2.7166091943996546,
+      "p97_5": 3.2069716894833817,
+      "range": 0.5122120762100177,
+      "mean": 2.9902255078141637,
+      "median": 3.021172268243978
+     },
+     "within_draw_interval_mean": [
+      2.7211782352281837,
+      3.297980838302628
+     ],
+     "within_draw_se_mean": 0.1469474807603291,
+     "within_draw_mde_mean": 0.4114529461289214,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 3.231814236999319,
+     "point_across_draw_median": 3.1792380481454563,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.44089840047482903,
+      "min": 2.5647107952378656,
+      "max": 4.123661407589428,
+      "p2_5": 2.5837456511994894,
+      "p97_5": 4.043910837120453,
+      "range": 1.5589506123515626,
+      "mean": 3.231814236999319,
+      "median": 3.1792380481454563
+     },
+     "within_draw_interval_mean": [
+      2.4395049973403333,
+      4.174441895856137
+     ],
+     "within_draw_se_mean": 0.44689233997991656,
+     "within_draw_mde_mean": 1.251298551943766,
+     "within_draw_interval_mean_line_fixed": [
+      2.5459800195667808,
+      3.8450412898814017
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 2.231814236999319,
+     "se": 0.44689233997991656,
+     "mde": 1.251298551943766,
+     "margin_over_se": 4.994075837369728,
+     "margin_over_mde": 1.7835985133463317,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 1.2318142369993188,
+     "se": 0.44689233997991656,
+     "mde": 1.251298551943766,
+     "margin_over_se": 2.756400427572056,
+     "margin_over_mde": 0.9844287241328775,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "within_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.9865875089616508,
+     "own": 0.9341279110082226
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.6940984988466458,
+     "additive_anchor_mean": 1.1794085130684977,
+     "measured_raw_budget": 1.7668843122419624,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.0,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": 0.24158872918515506,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.20515695067264575,
+    "mean_fits_per_draw": 41051.7,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "_cell_corrected_columns": {
+    "exact": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    },
+    "shared": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    }
+   }
+  },
+  "1/2": {
+   "fraction": 0.5,
+   "fraction_label": "1/2",
+   "n_respondents": 15000,
+   "n_identified_cells": {
+    "min": 1054,
+    "median": 1082.5,
+    "max": 1100
+   },
+   "median_pair_effective_n": 327.0804913622019,
+   "raw_own": {
+    "point": 1.7437726658816923,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.041104356105017434,
+     "min": 1.6222147742997486,
+     "max": 1.8117828088958632,
+     "p2_5": 1.65718269793173,
+     "p97_5": 1.804795729900412,
+     "range": 0.1895680345961146,
+     "mean": 1.7437726658816923,
+     "median": 1.7460805370901777
+    },
+    "within_draw_interval_mean": [
+     1.6419799099382626,
+     1.8354384829337884
+    ],
+    "within_draw_se_mean": 0.04942378293167533,
+    "within_draw_mde_mean": 0.1383865922086909
+   },
+   "raw_common": {
+    "point": 1.7103754155188846,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.1075761452092157,
+     "min": 1.5695669452141894,
+     "max": 1.9500573556313714,
+     "p2_5": 1.582375171656781,
+     "p97_5": 1.912959205808696,
+     "range": 0.380490410417182,
+     "mean": 1.7103754155188846,
+     "median": 1.6562537796647854
+    },
+    "within_draw_interval_mean": [
+     1.4909622045478548,
+     1.9927057429385193
+    ],
+    "within_draw_se_mean": 0.13680539820333076,
+    "within_draw_mde_mean": 0.38305511496932615
+   },
+   "exact": {
+    "line": {
+     "slope_mean": 0.7832023816918081,
+     "intercept_mean": -0.04237250013292333,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.048739154979594274,
+      "min": 0.670924212875524,
+      "max": 0.8815451728891638,
+      "p2_5": 0.6874054851568224,
+      "p97_5": 0.8618749682450355,
+      "range": 0.21062096001363984,
+      "mean": 0.7832023816918081,
+      "median": 0.7917596927297235
+     },
+     "error_amplification_mean": 1.2816802886392282,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 2.1364321439728995,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.04710448084009247,
+      "min": 1.9830996909435454,
+      "max": 2.204791534825422,
+      "p2_5": 2.0351185062583266,
+      "p97_5": 2.194845357418452,
+      "range": 0.22169184388187646,
+      "mean": 2.1364321439728995,
+      "median": 2.140404833434584
+     },
+     "within_draw_interval_mean": [
+      2.0107886775924104,
+      2.2571716260835712
+     ],
+     "within_draw_se_mean": 0.06298705663672408,
+     "within_draw_mde_mean": 0.17636375858282738,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 2.2388744802006677,
+     "point_across_draw_median": 2.221423737548501,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.14195500982850143,
+      "min": 2.0641588618727047,
+      "max": 2.5779265618014597,
+      "p2_5": 2.073650671233381,
+      "p97_5": 2.5187736488262242,
+      "range": 0.513767699928755,
+      "mean": 2.2388744802006677,
+      "median": 2.221423737548501
+     },
+     "within_draw_interval_mean": [
+      1.9141846443862627,
+      2.7328621699729467
+     ],
+     "within_draw_se_mean": 0.21318428001952722,
+     "within_draw_mde_mean": 0.5969159840546762,
+     "within_draw_interval_mean_line_fixed": [
+      1.9558591809767278,
+      2.6055667957913053
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 1.2388744802006677,
+     "se": 0.21318428001952722,
+     "mde": 0.5969159840546762,
+     "margin_over_se": 5.811284397175952,
+     "margin_over_mde": 2.075458713277126,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 0.2388744802006677,
+     "se": 0.21318428001952722,
+     "mde": 0.5969159840546762,
+     "margin_over_se": 1.1205070100796706,
+     "margin_over_mde": 0.4001810750284538,
+     "resolved": false,
+     "side": null,
+     "label": "CONTAINS"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "within_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.6658793500885649,
+     "own": 0.7478438167347004
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.7408298815588849,
+     "additive_anchor_mean": 1.5240322632506929,
+     "measured_raw_budget": 1.7103754155188846,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.05,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": 0.10244233622776822,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.10760667903525047,
+    "mean_fits_per_draw": 50735.95,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "shared": {
+    "line": {
+     "slope_mean": 0.6364377005034478,
+     "intercept_mean": 0.16242555487772892,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.029743969270046536,
+      "min": 0.5951621870725294,
+      "max": 0.6972103978825606,
+      "p2_5": 0.5993424413374374,
+      "p97_5": 0.6948890347589318,
+      "range": 0.10204821081003113,
+      "mean": 0.6364377005034478,
+      "median": 0.634813175230698
+     },
+     "error_amplification_mean": 1.5744217043379067,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 2.2395723859620533,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.05471815889934985,
+      "min": 2.058132421466736,
+      "max": 2.322021885674479,
+      "p2_5": 2.1170843442297924,
+      "p97_5": 2.3095199459339595,
+      "range": 0.2638894642077432,
+      "mean": 2.2395723859620533,
+      "median": 2.2384077115884256
+     },
+     "within_draw_interval_mean": [
+      2.094709819206537,
+      2.3838145038241785
+     ],
+     "within_draw_se_mean": 0.07371678177727684,
+     "within_draw_mde_mean": 0.20640698897637516,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 2.4370375799984183,
+     "point_across_draw_median": 2.354336353783315,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.20645501642777886,
+      "min": 2.173593736723458,
+      "max": 2.918841564245112,
+      "p2_5": 2.1885181179698154,
+      "p97_5": 2.816242110773971,
+      "range": 0.7452478275216539,
+      "mean": 2.4370375799984183,
+      "median": 2.354336353783315
+     },
+     "within_draw_interval_mean": [
+      2.0302936499962825,
+      3.0647893406265583
+     ],
+     "within_draw_se_mean": 0.27094567531989777,
+     "within_draw_mde_mean": 0.7586478908957137,
+     "within_draw_interval_mean_line_fixed": [
+      2.088928650359611,
+      2.8795712444400565
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 1.4370375799984183,
+     "se": 0.27094567531989777,
+     "mde": 0.7586478908957137,
+     "margin_over_se": 5.303784894524518,
+     "margin_over_mde": 1.8942088909016137,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 0.4370375799984183,
+     "se": 0.27094567531989777,
+     "mde": 0.7586478908957137,
+     "margin_over_se": 1.6130081407736832,
+     "margin_over_mde": 0.5760743359906011,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "within_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.761979375326893,
+     "own": 0.7422754707967555
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.7988632553811768,
+     "additive_anchor_mean": 1.4353009558846246,
+     "measured_raw_budget": 1.7103754155188846,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.0,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": 0.19746519403636498,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.10760667903525047,
+    "mean_fits_per_draw": 50527.25,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "_cell_corrected_columns": {
+    "exact": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    },
+    "shared": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    }
+   }
+  },
+  "1": {
+   "fraction": 1.0,
+   "fraction_label": "1",
+   "n_respondents": 29999,
+   "n_identified_cells": {
+    "min": 1223,
+    "median": 1223.0,
+    "max": 1223
+   },
+   "median_pair_effective_n": 557.1973600873063,
+   "raw_own": {
+    "point": 1.7433489927023669,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.0,
+     "min": 1.7433489927023669,
+     "max": 1.7433489927023669,
+     "p2_5": 1.7433489927023669,
+     "p97_5": 1.7433489927023669,
+     "range": 0.0,
+     "mean": 1.7433489927023669,
+     "median": 1.7433489927023669
+    },
+    "within_draw_interval_mean": [
+     1.6075302016562496,
+     1.8156122219001223
+    ],
+    "within_draw_se_mean": 0.05147492285986904,
+    "within_draw_mde_mean": 0.1441297840076333
+   },
+   "raw_common": {
+    "point": 1.7572918657641345,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.0,
+     "min": 1.7572918657641345,
+     "max": 1.7572918657641345,
+     "p2_5": 1.7572918657641345,
+     "p97_5": 1.7572918657641345,
+     "range": 0.0,
+     "mean": 1.7572918657641345,
+     "median": 1.7572918657641345
+    },
+    "within_draw_interval_mean": [
+     1.5991939743881212,
+     2.0761119824493415
+    ],
+    "within_draw_se_mean": 0.1244772138617201,
+    "within_draw_mde_mean": 0.3485361988128163
+   },
+   "exact": {
+    "line": {
+     "slope_mean": 0.8405074164890726,
+     "intercept_mean": -0.012566041108746984,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.026844120798642047,
+      "min": 0.7577344948713276,
+      "max": 0.8712366259141896,
+      "p2_5": 0.780938777984071,
+      "p97_5": 0.8711524887519023,
+      "range": 0.113502131042862,
+      "mean": 0.8405074164890726,
+      "median": 0.8448075987209906
+     },
+     "error_amplification_mean": 1.1909698309565446,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 1.9953481103226287,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.007933888495395522,
+      "min": 1.9825324144456864,
+      "max": 2.010162240084974,
+      "p2_5": 1.9825694820628814,
+      "p97_5": 2.007267581584149,
+      "range": 0.02762982563928751,
+      "mean": 1.9953481103226287,
+      "median": 1.9966374268388016
+     },
+     "within_draw_interval_mean": [
+      1.8548502511942744,
+      2.087133204658032
+     ],
+     "within_draw_se_mean": 0.057461631871567664,
+     "within_draw_mde_mean": 0.16089256924038944,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 2.106194672201253,
+     "point_across_draw_median": 2.1054355868734325,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.026657727023786874,
+      "min": 2.0560274311538147,
+      "max": 2.1712805013248646,
+      "p2_5": 2.0629422218981386,
+      "p97_5": 2.1570562311448276,
+      "range": 0.11525307017104991,
+      "mean": 2.106194672201253,
+      "median": 2.1054355868734325
+     },
+     "within_draw_interval_mean": [
+      1.8696624080937596,
+      2.564852278668776
+     ],
+     "within_draw_se_mean": 0.1802259164796646,
+     "within_draw_mde_mean": 0.5046325661430607,
+     "within_draw_interval_mean_line_fixed": [
+      1.9179048532345764,
+      2.48589981267538
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 1.1061946722012528,
+     "se": 0.1802259164796646,
+     "mde": 0.5046325661430607,
+     "margin_over_se": 6.1378224275867,
+     "margin_over_mde": 2.192079438423822,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 0.10619467220125278,
+     "se": 0.1802259164796646,
+     "mde": 0.5046325661430607,
+     "margin_over_se": 0.5892308624394484,
+     "margin_over_mde": 0.2104395937283745,
+     "resolved": false,
+     "side": null,
+     "label": "CONTAINS"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "within_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.1479128393101818,
+     "own": 0.1380728015718129
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.8279413753803258,
+     "additive_anchor_mean": 1.6684487918693987,
+     "measured_raw_budget": 1.7572918657641345,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.7,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": 0.11084656187862407,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.07686017988552739,
+    "mean_fits_per_draw": 56956.05,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "shared": {
+    "line": {
+     "slope_mean": 0.7356324832258115,
+     "intercept_mean": 0.12036633430600463,
+     "slope_across_draws": {
+      "n_draws": 20,
+      "sd": 0.03425115219722871,
+      "min": 0.6630914768303857,
+      "max": 0.8002467579024017,
+      "p2_5": 0.6781857257945798,
+      "p97_5": 0.7895122850186613,
+      "range": 0.13715528107201602,
+      "mean": 0.7356324832258115,
+      "median": 0.7425765110952123
+     },
+     "error_amplification_mean": 1.3622176087997664,
+     "_what": "the two-point line REFIT at this density on the common cells; error amplification is 1/slope, what the inversion multiplies the measured error by"
+    },
+    "corrected_own": {
+     "point": 2.058090973935472,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.010270695810588417,
+      "min": 2.0416194796473124,
+      "max": 2.075496754566445,
+      "p2_5": 2.0425437950725693,
+      "p97_5": 2.0747177760786615,
+      "range": 0.03387727491913273,
+      "mean": 2.058090973935472,
+      "median": 2.05745559291948
+     },
+     "within_draw_interval_mean": [
+      1.9086616993339018,
+      2.1604833060368334
+     ],
+     "within_draw_se_mean": 0.06238376280783823,
+     "within_draw_mde_mean": 0.174674535861947,
+     "n_draws_with_interval": 20
+    },
+    "corrected_common": {
+     "point": 2.227152736017822,
+     "point_across_draw_median": 2.2138338639946715,
+     "across_draws": {
+      "n_draws": 20,
+      "sd": 0.04940310769440828,
+      "min": 2.155002814695538,
+      "max": 2.356754806555861,
+      "p2_5": 2.165502188942575,
+      "p97_5": 2.3232454778896914,
+      "range": 0.201751991860323,
+      "mean": 2.227152736017822,
+      "median": 2.2138338639946715
+     },
+     "within_draw_interval_mean": [
+      1.9370461016867502,
+      2.8112094759146884
+     ],
+     "within_draw_se_mean": 0.2277963028365994,
+     "within_draw_mde_mean": 0.6378296479424782,
+     "within_draw_interval_mean_line_fixed": [
+      2.011789004471303,
+      2.6614551130060073
+     ],
+     "n_draws_with_interval": 20
+    },
+    "corrected_common_vs_collapse": {
+     "reference_name": "collapse truth",
+     "reference": 1.0,
+     "margin": 1.227152736017822,
+     "se": 0.2277963028365994,
+     "mde": 0.6378296479424782,
+     "margin_over_se": 5.387061689486994,
+     "margin_over_mde": 1.9239506033882123,
+     "resolved": true,
+     "side": "above",
+     "label": "ABOVE"
+    },
+    "corrected_common_vs_additive": {
+     "reference_name": "additive truth",
+     "reference": 2.0,
+     "margin": 0.22715273601782204,
+     "se": 0.2277963028365994,
+     "mde": 0.6378296479424782,
+     "margin_over_se": 0.9971748144690522,
+     "margin_over_mde": 0.35613386231037586,
+     "resolved": false,
+     "side": null,
+     "label": "CONTAINS"
+    },
+    "spread_the_prose_must_quote": "within_draw",
+    "spread_the_prose_must_quote_own_cells": "within_draw",
+    "across_draw_sd_over_within_draw_se": {
+     "common": 0.2168740540527808,
+     "own": 0.16463732465490127
+    },
+    "_why_that_spread": "the bootstrap resamples stems, not respondents, so it cannot see which respondents were drawn. Where the across-draw spread is the larger it is the one the prose must quote. REPORTED PER LEG, because the two legs can disagree: the common leg has 11 stems and so a wide within-draw interval that dominates, while the own-cell leg is on the paper's own 22-stem basis and is where the respondent draw can be the larger term. Quoting only the common leg's verdict would hide that",
+    "calibrated_range": {
+     "collapse_anchor_mean": 0.8559988175318161,
+     "additive_anchor_mean": 1.591631300757628,
+     "measured_raw_budget": 1.7572918657641345,
+     "share_of_draws_in_range_common": 0.0,
+     "share_of_draws_in_range_own": 0.0,
+     "measured_within_calibrated_range": false,
+     "_why_in_range_matters": "outside the two recovered plant points the inversion extrapolates past an endpoint that was PLANTED, so the returned truth is a value the calibration never saw. That is a separate caveat from the interval's position and is reported beside it, never instead of it -- the stance run_correction_invariance.py takes on its own cheap column. run_generation_factorial.within_calibrated_range is imported, not rewritten"
+    },
+    "cell_set_shift": {
+     "common_minus_own": 0.16906176208235024,
+     "_what": "hypothesis 2 of run_correction_invariance.py in human form, measured: how much holding the cell set common moves the corrected budget at this density. It moves the LINE as well as the median, because the line is refit on the same restricted cells"
+    },
+    "max_clip_rate": 0.07686017988552739,
+    "mean_fits_per_draw": 56749.0,
+    "anchor_stem_coverage_all_draws": true
+   },
+   "_cell_corrected_columns": {
+    "exact": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    },
+    "shared": {
+     "n_cells": 76,
+     "_what": "per common cell, the mean corrected value across draws"
+    }
+   }
+  }
+ },
+ "adjacent_pairs": {
+  "_order": [
+   "1/32 -> 1/8",
+   "1/8 -> 1/2",
+   "1/2 -> 1"
+  ],
+  "exact": {
+   "1/32 -> 1/8": {
+    "point": -0.5176450801048178,
+    "ci": [
+     -0.8103655928610414,
+     -0.3185513330589256
+    ],
+    "se": 0.13508410778452326,
+    "mde": 0.3782355017966651,
+    "width": 0.4918142598021158,
+    "excludes_zero": true,
+    "boot_median": -0.550581835762654,
+    "boot_bias": -0.03293675565783616,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.1646321573545556,
+    "correlation_between_columns": 0.33255550341557966,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "cheaper": "1/32",
+    "dearer": "1/8",
+    "intervals_overlap": true,
+    "across_draw_spread_of_the_difference": {
+     "n_draws": 20,
+     "sd": 0.5018842475911834,
+     "min": -1.413499415127884,
+     "max": 0.4945302794338513,
+     "p2_5": -1.346065775619257,
+     "p97_5": 0.3495939854579303,
+     "range": 1.9080296945617352,
+     "mean": -0.6246223108347042,
+     "median": -0.7756319514054462
+    },
+    "_across_draw_note": "the per-replicate difference, which the nested ladder makes paired on respondents as well as on stems. The stem bootstrap beside it cannot see the respondent draw at all",
+    "classification": {
+     "label": "MOVED",
+     "excludes_zero": true,
+     "interval_within_tolerance": false,
+     "tau": 0.5,
+     "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+     "_why": "the interval excludes zero"
+    }
+   },
+   "1/8 -> 1/2": {
+    "point": -0.4473885259596986,
+    "ci": [
+     -0.7213937751747267,
+     -0.18523885421333286
+    ],
+    "se": 0.14874076424115096,
+    "mde": 0.41647413987522264,
+    "width": 0.5361549209613938,
+    "excludes_zero": true,
+    "boot_median": -0.46434644076849274,
+    "boot_bias": -0.01695791480879416,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.14645611587764046,
+    "correlation_between_columns": -0.031455160225788655,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "cheaper": "1/8",
+    "dearer": "1/2",
+    "intervals_overlap": true,
+    "across_draw_spread_of_the_difference": {
+     "n_draws": 20,
+     "sd": 0.3634124392929206,
+     "min": -1.1998830795524729,
+     "max": 0.1959249330561783,
+     "p2_5": -1.1754824742375507,
+     "p97_5": 0.10163282165320187,
+     "range": 1.3958080126086512,
+     "mean": -0.584713145842787,
+     "median": -0.6850469039489151
+    },
+    "_across_draw_note": "the per-replicate difference, which the nested ladder makes paired on respondents as well as on stems. The stem bootstrap beside it cannot see the respondent draw at all",
+    "classification": {
+     "label": "MOVED",
+     "excludes_zero": true,
+     "interval_within_tolerance": false,
+     "tau": 0.5,
+     "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+     "_why": "the interval excludes zero"
+    }
+   },
+   "1/2 -> 1": {
+    "point": -0.24873817769107598,
+    "ci": [
+     -0.3605662432477508,
+     0.05874915446514706
+    ],
+    "se": 0.10608987378165467,
+    "mde": 0.2970516465886331,
+    "width": 0.41931539771289783,
+    "excludes_zero": false,
+    "boot_median": -0.19651749084749137,
+    "boot_bias": 0.05222068684358461,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.1799923832990181,
+    "correlation_between_columns": 0.6985601197159232,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "cheaper": "1/2",
+    "dearer": "1",
+    "intervals_overlap": true,
+    "across_draw_spread_of_the_difference": {
+     "n_draws": 20,
+     "sd": 0.19895288000754202,
+     "min": -0.7753353607211437,
+     "max": 0.16072525253159498,
+     "p2_5": -0.5876515013999479,
+     "p97_5": 0.13250881473178094,
+     "range": 0.9360606132527387,
+     "mean": -0.18734281441348968,
+     "median": -0.1755513328322984
+    },
+    "_across_draw_note": "the per-replicate difference, which the nested ladder makes paired on respondents as well as on stems. The stem bootstrap beside it cannot see the respondent draw at all",
+    "classification": {
+     "label": "STABLE_AT_TOLERANCE",
+     "excludes_zero": false,
+     "interval_within_tolerance": true,
+     "tau": 0.5,
+     "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+     "_why": "the interval lies entirely inside the tolerance"
+    }
+   }
+  },
+  "shared": {
+   "1/32 -> 1/8": {
+    "point": -0.8937194387295087,
+    "ci": [
+     -1.3116723724788266,
+     -0.5224090070736165
+    ],
+    "se": 0.2071303991823936,
+    "mde": 0.579965117710702,
+    "width": 0.7892633654052101,
+    "excludes_zero": true,
+    "boot_median": -0.8759041449857823,
+    "boot_bias": 0.017815293743726368,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.2364270946459225,
+    "correlation_between_columns": 0.24642159809662637,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "cheaper": "1/32",
+    "dearer": "1/8",
+    "intervals_overlap": true,
+    "across_draw_spread_of_the_difference": {
+     "n_draws": 20,
+     "sd": 1.073992306528709,
+     "min": -2.7962569878696533,
+     "max": 1.0624940705959962,
+     "p2_5": -2.731875211183751,
+     "p97_5": 0.7951942429877477,
+     "range": 3.8587510584656495,
+     "mean": -0.9544511898730061,
+     "median": -0.8681168327580895
+    },
+    "_across_draw_note": "the per-replicate difference, which the nested ladder makes paired on respondents as well as on stems. The stem bootstrap beside it cannot see the respondent draw at all",
+    "classification": {
+     "label": "MOVED",
+     "excludes_zero": true,
+     "interval_within_tolerance": false,
+     "tau": 0.5,
+     "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+     "_why": "the interval excludes zero"
+    }
+   },
+   "1/8 -> 1/2": {
+    "point": -0.5797133910169459,
+    "ci": [
+     -0.9981588961810983,
+     -0.28891904169334826
+    ],
+    "se": 0.19167111532065206,
+    "mde": 0.5366791228978257,
+    "width": 0.7092398544877501,
+    "excludes_zero": true,
+    "boot_median": -0.6224117670652811,
+    "boot_bias": -0.04269837604833526,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.1860515862032073,
+    "correlation_between_columns": -0.06151408935792248,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "cheaper": "1/8",
+    "dearer": "1/2",
+    "intervals_overlap": true,
+    "across_draw_spread_of_the_difference": {
+     "n_draws": 20,
+     "sd": 0.49312021523707256,
+     "min": -1.7822352714989478,
+     "max": 0.0382638432203537,
+     "p2_5": -1.6618489066821558,
+     "p97_5": -0.01984260289599836,
+     "range": 1.8204991147193015,
+     "mean": -0.7596959717729493,
+     "median": -0.652881565400864
+    },
+    "_across_draw_note": "the per-replicate difference, which the nested ladder makes paired on respondents as well as on stems. The stem bootstrap beside it cannot see the respondent draw at all",
+    "classification": {
+     "label": "MOVED",
+     "excludes_zero": true,
+     "interval_within_tolerance": false,
+     "tau": 0.5,
+     "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+     "_why": "the interval excludes zero"
+    }
+   },
+   "1/2 -> 1": {
+    "point": -0.3399932232251115,
+    "ci": [
+     -0.45636749022162526,
+     0.012113535203005732
+    ],
+    "se": 0.11975111774345515,
+    "mde": 0.3353031296816744,
+    "width": 0.468481025424631,
+    "excludes_zero": false,
+    "boot_median": -0.28171667448261717,
+    "boot_bias": 0.05827654874249433,
+    "n_boot": 10000,
+    "n_nonfinite": 0,
+    "interval_well_defined": true,
+    "se_if_columns_independent": 0.21139574307521078,
+    "correlation_between_columns": 0.7088814937187841,
+    "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+    "cheaper": "1/2",
+    "dearer": "1",
+    "intervals_overlap": true,
+    "across_draw_spread_of_the_difference": {
+     "n_draws": 20,
+     "sd": 0.25154818433867776,
+     "min": -0.8163220565685068,
+     "max": 0.1137279507692246,
+     "p2_5": -0.7805038457042687,
+     "p97_5": 0.10785624939114993,
+     "range": 0.9300500073377314,
+     "mean": -0.2706903122220815,
+     "median": -0.25391282635588697
+    },
+    "_across_draw_note": "the per-replicate difference, which the nested ladder makes paired on respondents as well as on stems. The stem bootstrap beside it cannot see the respondent draw at all",
+    "classification": {
+     "label": "STABLE_AT_TOLERANCE",
+     "excludes_zero": false,
+     "interval_within_tolerance": true,
+     "tau": 0.5,
+     "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+     "_why": "the interval lies entirely inside the tolerance"
+    }
+   }
+  }
+ },
+ "onset": {
+  "exact": {
+   "fraction": 0.5,
+   "fraction_label": "1/2",
+   "labels": [
+    "MOVED",
+    "MOVED",
+    "STABLE_AT_TOLERANCE"
+   ],
+   "_why": "the cheapest fraction above which every adjacent pair is STABLE_AT_TOLERANCE. None means the series does not settle anywhere in this ladder, which is the registration's outcome 2: the stability claim is MODEL-ONLY, written in those words, and the sentence is not softened into implying otherwise"
+  },
+  "shared": {
+   "fraction": 0.5,
+   "fraction_label": "1/2",
+   "labels": [
+    "MOVED",
+    "MOVED",
+    "STABLE_AT_TOLERANCE"
+   ],
+   "_why": "the cheapest fraction above which every adjacent pair is STABLE_AT_TOLERANCE. None means the series does not settle anywhere in this ladder, which is the registration's outcome 2: the stability claim is MODEL-ONLY, written in those words, and the sentence is not softened into implying otherwise"
+  }
+ },
+ "raw_budget_sensitivity": {
+  "point": -0.0934126471460539,
+  "insensitive": true,
+  "interval": {
+   "point": -0.0934126471460539,
+   "ci": [
+    -0.45770225917237695,
+    0.201847899341378
+   ],
+   "se": 0.16689828314732322,
+   "mde": 0.467315192812505,
+   "width": 0.659550158513755,
+   "excludes_zero": false,
+   "boot_median": -0.06891859984701632,
+   "boot_bias": 0.02449404729903759,
+   "n_boot": 10000,
+   "n_nonfinite": 0,
+   "interval_well_defined": true,
+   "se_if_columns_independent": 0.14696792875941092,
+   "correlation_between_columns": -0.32158594890269193,
+   "_why_paired": "both columns re-median the same 22 stems and differ only in how many generations were bought, so quadrature on their separate SEs prices a correlation that is there; this SE is the difference bootstrapped whole",
+   "classification": {
+    "label": "STABLE_AT_TOLERANCE",
+    "excludes_zero": false,
+    "interval_within_tolerance": true,
+    "tau": 0.5,
+    "_rule_ambiguity": "MOVED and STABLE_AT_TOLERANCE are not disjoint as registered; an interval excluding zero while lying inside the tolerance is called MOVED here, which is the conservative reading. Both primitives are reported so the reading can be checked",
+    "_why": "the interval lies entirely inside the tolerance"
+   }
+  },
+  "_what": "the registration's outcome 3: an instrument whose raw answer does not move with its own precision is not reporting its precision. Classified by the same tolerance rule"
+ },
+ "reliability": {
+  "human": {
+   "1/32": {
+    "point": 0.3902495551132435,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.033733847773842716,
+     "min": 0.3314362140481723,
+     "max": 0.4535913147007791,
+     "p2_5": 0.3342913268222608,
+     "p97_5": 0.45258388376474884,
+     "range": 0.12215510065260682,
+     "mean": 0.3902495551132435,
+     "median": 0.3890766019396772
+    },
+    "n_tracers_median": 1144.0,
+    "position_on_the_model_axis": "inside the model axis's range",
+    "nearest_model_column": "R=1",
+    "share_of_the_model_range": 0.22001432687576902
+   },
+   "1/8": {
+    "point": 0.5517027640561029,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.02931111688457836,
+     "min": 0.5094540391618562,
+     "max": 0.6077359332480782,
+     "p2_5": 0.5109513472930144,
+     "p97_5": 0.6050958141323819,
+     "range": 0.09828189408622201,
+     "mean": 0.5517027640561029,
+     "median": 0.5464985039566111
+    },
+    "n_tracers_median": 1928.0,
+    "position_on_the_model_axis": "inside the model axis's range",
+    "nearest_model_column": "R=4",
+    "share_of_the_model_range": 0.4726579618381477
+   },
+   "1/2": {
+    "point": 0.7691150647691474,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.013561589521253725,
+     "min": 0.7433819946718465,
+     "max": 0.8018611733536776,
+     "p2_5": 0.7493564953604861,
+     "p97_5": 0.7967106557035405,
+     "range": 0.05847917868183106,
+     "mean": 0.7691150647691474,
+     "median": 0.7675140869982933
+    },
+    "n_tracers_median": 2310.0,
+    "position_on_the_model_axis": "inside the model axis's range",
+    "nearest_model_column": "R=24",
+    "share_of_the_model_range": 0.8128669567372027
+   },
+   "1": {
+    "point": 0.862184615484661,
+    "across_draws": {
+     "n_draws": 20,
+     "sd": 0.0,
+     "min": 0.862184615484661,
+     "max": 0.862184615484661,
+     "p2_5": 0.862184615484661,
+     "p97_5": 0.862184615484661,
+     "range": 0.0,
+     "mean": 0.862184615484661,
+     "median": 0.862184615484661
+    },
+    "n_tracers_median": 2446.0,
+    "position_on_the_model_axis": "inside the model axis's range",
+    "nearest_model_column": "R=24",
+    "share_of_the_model_range": 0.9585031429179591
+   }
+  },
+  "model": {
+   "by_column": {
+    "R=1": 0.24964827262779438,
+    "R=4": 0.5709688952449054,
+    "R=24": 0.8887033945464664
+   },
+   "range": [
+    0.24964827262779438,
+    0.8887033945464664
+   ],
+   "_basis": "run_attenuation_unification.tracer_rows on the model side with the depth-1 delta pool scaled to r_own, aggregated by median_per_tracer on the replay basis -- the committed PRIMARY_AGGREGATION",
+   "committed_at_the_purchase": 0.8887033945464664,
+   "reproduces_committed_at_R24": true
+  },
+  "human_committed_at_full_sample": 0.862184615484661,
+  "human_reproduces_committed_at_f1": true,
+  "human_range": [
+   0.3902495551132435,
+   0.862184615484661
+  ],
+  "human_span_covers_model_span": false,
+  "_why_reliability": "the registration forbids comparing the two axes in units of their physical noise sources -- fewer respondents raises multinomial error at fixed population truth, fewer generations raises decoder sampling error. Reliability is the quantity the attenuation depends on, so it is the only currency the comparison may use"
+ },
+ "answer": {
+  "exact": {
+   "human_correction_has_an_onset": true,
+   "onset_fraction": 0.5,
+   "onset_fraction_label": "1/2",
+   "adjacent_classifications": {
+    "1/32 -> 1/8": "MOVED",
+    "1/8 -> 1/2": "MOVED",
+    "1/2 -> 1": "STABLE_AT_TOLERANCE"
+   },
+   "every_adjacent_pair_stable": false,
+   "any_adjacent_pair_moved": true,
+   "any_adjacent_pair_inconclusive": false,
+   "corrected_at_full_sample_common_cells": 2.106194672201253,
+   "corrected_at_full_sample_own_cells": 1.9953481103226287,
+   "corrected_at_full_sample_excludes_collapse_truth": true,
+   "corrected_at_full_sample_contains_additive_truth": true,
+   "corrected_at_onset_common_cells": 2.2388744802006677,
+   "corrected_at_onset_excludes_collapse_truth": true,
+   "measured_within_calibrated_range": {
+    "1/32": false,
+    "1/8": false,
+    "1/2": false,
+    "1": false
+   },
+   "cheapest_fraction_inside_its_own_calibrated_range": null,
+   "registered_outcome": "1 -- an onset at or below the full sample"
+  },
+  "shared": {
+   "human_correction_has_an_onset": true,
+   "onset_fraction": 0.5,
+   "onset_fraction_label": "1/2",
+   "adjacent_classifications": {
+    "1/32 -> 1/8": "MOVED",
+    "1/8 -> 1/2": "MOVED",
+    "1/2 -> 1": "STABLE_AT_TOLERANCE"
+   },
+   "every_adjacent_pair_stable": false,
+   "any_adjacent_pair_moved": true,
+   "any_adjacent_pair_inconclusive": false,
+   "corrected_at_full_sample_common_cells": 2.227152736017822,
+   "corrected_at_full_sample_own_cells": 2.058090973935472,
+   "corrected_at_full_sample_excludes_collapse_truth": true,
+   "corrected_at_full_sample_contains_additive_truth": true,
+   "corrected_at_onset_common_cells": 2.4370375799984183,
+   "corrected_at_onset_excludes_collapse_truth": true,
+   "measured_within_calibrated_range": {
+    "1/32": false,
+    "1/8": false,
+    "1/2": false,
+    "1": false
+   },
+   "cheapest_fraction_inside_its_own_calibrated_range": null,
+   "registered_outcome": "1 -- an onset at or below the full sample"
+  },
+  "raw_budget_insensitive_to_density": true,
+  "raw_budget_cheap_minus_top": -0.0934126471460539,
+  "raw_budget_registered_outcome_3_applies": true,
+  "across_draw_spread_exceeds_within_draw_interval": {
+   "1/32": {
+    "exact": {
+     "common_cells": false,
+     "own_cells": true
+    },
+    "shared": {
+     "common_cells": false,
+     "own_cells": true
+    }
+   },
+   "1/8": {
+    "exact": {
+     "common_cells": true,
+     "own_cells": true
+    },
+    "shared": {
+     "common_cells": false,
+     "own_cells": false
+    }
+   },
+   "1/2": {
+    "exact": {
+     "common_cells": false,
+     "own_cells": false
+    },
+    "shared": {
+     "common_cells": false,
+     "own_cells": false
+    }
+   },
+   "1": {
+    "exact": {
+     "common_cells": false,
+     "own_cells": false
+    },
+    "shared": {
+     "common_cells": false,
+     "own_cells": false
+    }
+   }
+  },
+  "_across_draw_note": "per leg, because the two disagree. The common leg carries 11 stems, so its within-draw interval is wide and usually dominates; the own-cell leg is on the paper's own 22-stem basis, and there the respondent draw is the larger term at the thinned end. Where either is true the prose must quote the across-draw spread for that leg",
+  "cell_set_shift_common_minus_own": {
+   "1/32": {
+    "exact": -0.02717166478097388,
+    "shared": -0.034388762423797736
+   },
+   "1/8": {
+    "exact": 0.14013179875535853,
+    "shared": 0.24158872918515506
+   },
+   "1/2": {
+    "exact": 0.10244233622776822,
+    "shared": 0.19746519403636498
+   },
+   "1": {
+    "exact": 0.11084656187862407,
+    "shared": 0.16906176208235024
+   }
+  },
+  "human_reliability_by_fraction": {
+   "1/32": 0.3902495551132435,
+   "1/8": 0.5517027640561029,
+   "1/2": 0.7691150647691474,
+   "1": 0.862184615484661
+  },
+  "model_reliability_range": [
+   0.24964827262779438,
+   0.8887033945464664
+  ],
+  "human_range_spans_at_least_the_model_range": false,
+  "_what_a_table_reads": "one block per calibration plant variant, plus the three cross-cutting facts: whether the raw budget moves with density at all, whether the across-draw spread is the one to quote, and where the thinned instrument's reliability lands against the model axis's"
+ }
+}

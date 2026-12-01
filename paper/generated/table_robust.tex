@@ -1,0 +1,23 @@
+\begin{tabular}{llc}
+\toprule
+check & quantity & estimate \\
+\midrule
+headline & gap & +0.888 [+0.745, +1.038] \\
+label-probability readout & model budget & 0.938 [0.869, 0.985] \\
+instrumental variable & model budget & 1.011 [0.914, 1.186] \\
+one fit pooled across cells & gap & +0.995 [+0.818, +1.394] \\
+features named in reverse order & change in budget & +0.032 [+0.000, +0.082] \\
+baseline: mix of single-feature answers & gap & +1.100 [+0.916, +1.257] \\
+reweighted by religion & gap & +0.668 [+0.500, +0.905] \\
+questions with at least 5 options & gap & +0.953 [+0.814, +1.089] \\
+survey Kish $n \geq$ 50 & gap & +0.879 [+0.734, +1.021] \\
+first half of the questions & gap & +0.923 [+0.720, +1.099] \\
+second half of the questions & gap & +0.834 [+0.622, +1.044] \\
+Gemma 2 9B, completion prompt & gap & +0.631 [+0.497, +0.735] \\
+Mistral 7B, completion prompt & gap & +0.841 [+0.745, +0.951] \\
+Qwen 2.5 7B, collinearity cutoff 0.90 & gap & +0.740 [+0.480, +0.896] \\
+Qwen 2.5 7B, collinearity cutoff 0.99 & gap & +0.735 [+0.590, +0.880] \\
+Qwen 2.5 7B, log-ratio (floor 0.001) & gap & +0.682 [+0.521, +0.888] \\
+Mistral 7B, log-ratio (floor 0.001) & gap & +0.746 [+0.533, +1.018] \\
+\bottomrule
+\end{tabular}

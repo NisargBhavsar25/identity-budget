@@ -1,0 +1,2047 @@
+{
+ "_preregistered": "docs/PILOT.md, 'Item 18 -- simplex saturation' (2026-10-09)",
+ "_prompted_by": "docs/reviews/2026-10-09-external-review.md, requested change 4 -- the only remaining threat to the central result that the review raises",
+ "_disclosure": "limb 1 is a CONFIRMATION, not a new test: the figure already sat in results/pilot/planted_additive.json, results/depth0/additive/{side}/clip_rate and was never printed. Limbs 2 and 3 are new.",
+ "_singles_basis_note": "both single-vector bases are CELL-FOR-CELL MATCHED between the two instruments -- the (profile, item) key sets are identical, 383-390 on `matched` and 780 on `own_support`, verified per arm -- so the model/human ratio carries no composition difference. The two bases differ only in item coverage: `matched` is the singles that constitute the arm's headline cells, which the K >= 4 decomposition filter restricts to the high-K items, and `own_support` adds the low-K items the budget is never computed on. `matched` is primary because it is the basis the budget is estimated on.",
+ "_identification_note": "the growth ratio of limb 3 is NOT identifying on its own -- genuine collapse with nothing clipped gives ||s_A||/||s_A + s_B||, roughly 0.5-0.6 on near-parallel singles. `forced_by_clipping` is the identifying quantity: it is the deficit clipping alone can force.",
+ "_arm": [
+  "google_gemma-2-9b-it__completionprompt",
+  "google_gemma-2-9b-it",
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+  "google_gemma-2-27b-it"
+ ],
+ "_arm_labels": {
+  "gemma_b": "Gemma B instruct+base",
+  "gemma_c": "Gemma C instruct+chat",
+  "mistral_b": "Mistral B instruct+base",
+  "gemma27_c": "Gemma-27B C instruct+chat"
+ },
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 12
+  },
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+   "depth0": 24,
+   "depth1": 16,
+   "depth2": 12
+  }
+ },
+ "_seed": 20260916,
+ "_reps": 20,
+ "_n_boot": 10000,
+ "_units": {
+  "tv": "0.5 * sum_i |s_i|, share of respondents moved",
+  "l2": "sqrt(s . s), the unit the decomposition fits in",
+  "l2_corrected": "sqrt(max(||s||^2 - var_g - var_pop, 0)), run_steering_magnitude.corrected_sq"
+ },
+ "_thresholds": {
+  "rule_out_clip": 0.025,
+  "binds_clip": 0.1,
+  "norm_factor": 2.0
+ },
+ "arms": {
+  "gemma_b": {
+   "label": "Gemma B instruct+base",
+   "cells": "results/pilot/depth2_budget_cells_gemma_b_pop24_cal.csv",
+   "n_headline_cells": 1404,
+   "off_simplex": {
+    "model": {
+     "rate": 0.0007122507122507123,
+     "n_off_simplex": 1,
+     "n_cells": 1404
+    },
+    "human": {
+     "rate": 0.07193732193732194,
+     "n_off_simplex": 101,
+     "n_cells": 1404
+    }
+   },
+   "single_norms": {
+    "matched": {
+     "model": {
+      "tv": {
+       "median": 0.05633333333333335,
+       "p90": 0.11199166666666655,
+       "n": 389,
+       "median_ci": [
+        0.05079166666666676,
+        0.06612499999999999
+       ]
+      },
+      "l2": {
+       "median": 0.06007801640829661,
+       "p90": 0.12023171508709993,
+       "n": 389,
+       "median_ci": [
+        0.053743456980752155,
+        0.06776337506352527
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.047761035854488376,
+       "p90": 0.10979621346483168,
+       "n": 389,
+       "median_ci": [
+        0.04053047997203196,
+        0.05657292171184466
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.04144779355992312,
+       "p90": 0.15372404492989877,
+       "n": 389,
+       "median_ci": [
+        0.03470587297020444,
+        0.050246054411762206
+       ]
+      },
+      "l2": {
+       "median": 0.04587100630978221,
+       "p90": 0.17251402499392507,
+       "n": 389,
+       "median_ci": [
+        0.03948711997537935,
+        0.056067551032306706
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.040655630432796686,
+       "p90": 0.17211413511929366,
+       "n": 389,
+       "median_ci": [
+        0.03020025087613178,
+        0.05035789280981607
+       ]
+      }
+     }
+    },
+    "own_support": {
+     "model": {
+      "tv": {
+       "median": 0.05816666666666666,
+       "p90": 0.13005416666666667,
+       "n": 780,
+       "median_ci": [
+        0.05212500000000002,
+        0.06654166666666658
+       ]
+      },
+      "l2": {
+       "median": 0.06285989459047508,
+       "p90": 0.14971424132224986,
+       "n": 780,
+       "median_ci": [
+        0.056842663135597146,
+        0.07211637097741538
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.05034004961843058,
+       "p90": 0.14213300401929532,
+       "n": 780,
+       "median_ci": [
+        0.043660924763511196,
+        0.06127610323273805
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.032654563963135985,
+       "p90": 0.12522145160049825,
+       "n": 780,
+       "median_ci": [
+        0.02712024434043382,
+        0.0381096334870797
+       ]
+      },
+      "l2": {
+       "median": 0.038834726378781596,
+       "p90": 0.148563333323743,
+       "n": 780,
+       "median_ci": [
+        0.03177566856913304,
+        0.04467499368769118
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.03126839645793442,
+       "p90": 0.14294745427511377,
+       "n": 780,
+       "median_ci": [
+        0.025359751309127758,
+        0.03968207102244939
+       ]
+      }
+     }
+    }
+   },
+   "growth": {
+    "model": {
+     "n_cells_with_pair": 1404,
+     "n_clipped_with_pair": 1,
+     "tv": {
+      "observed": {
+       "median": 0.6849604450011002,
+       "p90": 1.3183803364071163,
+       "n": 1404
+      },
+      "observed_median_ci": [
+       0.6502843787933581,
+       0.7307197943444731
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000002,
+       "n": 1404
+      },
+      "forced_p10": 0.9999999999999997,
+      "forced_min": 0.9931893661056653,
+      "forced_among_clipped": {
+       "median": 0.9931893661056653,
+       "p90": 0.9931893661056653,
+       "n": 1
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.3150395549988998,
+      "observed_pooled": 0.7131527325748215,
+      "forced_pooled": 0.9999894270688827,
+      "observed_deficit_pooled": 0.2868472674251785,
+      "forced_deficit_pooled": 1.057293111728086e-05,
+      "deficit_share_explained_by_clipping": 3.685909652264236e-05,
+      "null_additive_exact": {
+       "median": 1.0054202330689974,
+       "p90": 1.4925519351166094,
+       "n": 28080
+      },
+      "null_collapse_exact": {
+       "median": 0.6560590156257788,
+       "p90": 1.2180496540432313,
+       "n": 28080
+      },
+      "null_additive_shared": {
+       "median": 0.9510290479515942,
+       "p90": 1.4193814106286058,
+       "n": 28080
+      },
+      "null_collapse_shared": {
+       "median": 0.642021334660974,
+       "p90": 1.161777138352843,
+       "n": 28080
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": true,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 0.6927790123751278,
+       "p90": 1.298084078007534,
+       "n": 1404
+      },
+      "observed_median_ci": [
+       0.6510203810177613,
+       0.738584041748832
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000002,
+       "n": 1404
+      },
+      "forced_p10": 0.9999999999999998,
+      "forced_min": 0.9931746075193362,
+      "forced_among_clipped": {
+       "median": 0.9931746075193362,
+       "p90": 0.9931746075193362,
+       "n": 1
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.30722098762487215,
+      "observed_pooled": 0.7149846626850349,
+      "forced_pooled": 0.9999884697894976,
+      "observed_deficit_pooled": 0.2850153373149651,
+      "forced_deficit_pooled": 1.1530210502375127e-05,
+      "deficit_share_explained_by_clipping": 4.0454701880247617e-05,
+      "null_additive_exact": {
+       "median": 1.0039565192479891,
+       "p90": 1.462511627860842,
+       "n": 28080
+      },
+      "null_collapse_exact": {
+       "median": 0.6550887009912034,
+       "p90": 1.1971070028959732,
+       "n": 28080
+      },
+      "null_additive_shared": {
+       "median": 0.9514252842381543,
+       "p90": 1.3942733945794297,
+       "n": 28080
+      },
+      "null_collapse_shared": {
+       "median": 0.6406835551709973,
+       "p90": 1.1433087963503226,
+       "n": 28080
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": true,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     }
+    },
+    "human": {
+     "n_cells_with_pair": 1404,
+     "n_clipped_with_pair": 101,
+     "tv": {
+      "observed": {
+       "median": 1.0410676395923941,
+       "p90": 1.9019518009993526,
+       "n": 1404
+      },
+      "observed_median_ci": [
+       1.0243273507046815,
+       1.072099363909368
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000007,
+       "n": 1404
+      },
+      "forced_p10": 0.9999999999999961,
+      "forced_min": 0.7603702021554637,
+      "forced_among_clipped": {
+       "median": 0.9843566538141449,
+       "p90": 0.9989410406997213,
+       "n": 101
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.04106763959239412,
+      "observed_pooled": 1.0965356724664193,
+      "forced_pooled": 0.9963089421611162,
+      "observed_deficit_pooled": -0.09653567246641925,
+      "forced_deficit_pooled": 0.0036910578388837934,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0243506830275066,
+       "p90": 1.6803530367955124,
+       "n": 28080
+      },
+      "null_collapse_exact": {
+       "median": 0.8282810810591803,
+       "p90": 1.6230823353693205,
+       "n": 28080
+      },
+      "null_additive_shared": {
+       "median": 1.0126956465630452,
+       "p90": 1.660205055446615,
+       "n": 28080
+      },
+      "null_collapse_shared": {
+       "median": 0.8155052487114005,
+       "p90": 1.5882391518629695,
+       "n": 28080
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": true,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 1.0427557546915285,
+       "p90": 1.949861812596176,
+       "n": 1404
+      },
+      "observed_median_ci": [
+       1.0270019437540328,
+       1.0600589465854438
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.000000000000001,
+       "n": 1404
+      },
+      "forced_p10": 0.999999999999996,
+      "forced_min": 0.7556233446114347,
+      "forced_among_clipped": {
+       "median": 0.9886609576433064,
+       "p90": 1.0028619184696999,
+       "n": 101
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.04275575469152848,
+      "observed_pooled": 1.0971881349429353,
+      "forced_pooled": 0.9966011848672085,
+      "observed_deficit_pooled": -0.09718813494293532,
+      "forced_deficit_pooled": 0.0033988151327914995,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.023239732389973,
+       "p90": 1.6998852121699022,
+       "n": 28080
+      },
+      "null_collapse_exact": {
+       "median": 0.8288283621695458,
+       "p90": 1.6534785618456467,
+       "n": 28080
+      },
+      "null_additive_shared": {
+       "median": 1.0129987376273726,
+       "p90": 1.683519009119045,
+       "n": 28080
+      },
+      "null_collapse_shared": {
+       "median": 0.8148857161826292,
+       "p90": 1.620787641105314,
+       "n": 28080
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     }
+    }
+   },
+   "budget_on_inside_simplex": {
+    "model": {
+     "full": {
+      "point": 1.0643048941670412,
+      "ci": [
+       0.9995820948331371,
+       1.1248904796654555
+      ],
+      "se": 0.03352304282531285,
+      "mde": 0.09386451991087597,
+      "n": 1404,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 1.0639373818292521,
+      "ci": [
+       0.9991120931792908,
+       1.1256699532986887
+      ],
+      "se": 0.03379705794273698,
+      "mde": 0.09463176223966353,
+      "n": 1403,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": -0.00036751233778908876,
+     "n_dropped": 1
+    },
+    "human": {
+     "full": {
+      "point": 1.7417911895896376,
+      "ci": [
+       1.6194422127350805,
+       1.8132833185914778
+      ],
+      "se": 0.04729053284773935,
+      "mde": 0.13241349197367017,
+      "n": 1404,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 1.7810971785091816,
+      "ci": [
+       1.6679681044525505,
+       1.8537651532971067
+      ],
+      "se": 0.04725706333678264,
+      "mde": 0.13231977734299138,
+      "n": 1303,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": 0.039305988919543955,
+     "n_dropped": 101
+    }
+   },
+   "clipping_falsification": {
+    "model_clip_rate": 0.0007122507122507123,
+    "human_clip_rate": 0.07193732193732194,
+    "human_clip_over_model": 101.0,
+    "human_clips_more_often": true,
+    "model_growth_deficit_pooled_l2": 0.2850153373149651,
+    "human_growth_deficit_pooled_l2": -0.09718813494293532,
+    "note": "the instrument that clips MORE shows the SMALLER growth deficit -- in fact a negative one. Clipping cannot be what produces the model's deficit, and this holds without reference to any threshold."
+   },
+   "norm_ratios": {
+    "matched": {
+     "tv": 1.3591394980263418,
+     "l2": 1.3097165560870785,
+     "l2_corrected": 1.1747705138513802
+    },
+    "own_support": {
+     "tv": 1.7812721900782844,
+     "l2": 1.618651666999263,
+     "l2_corrected": 1.6099338412237858
+    }
+   },
+   "verdict": {
+    "name": "SATURATION RULED OUT",
+    "basis": "matched singles, worst of the three units -- see the module docstring on why the worst and not the mean",
+    "model_clip_rate": 0.0007122507122507123,
+    "human_clip_rate": 0.07193732193732194,
+    "norm_ratio_worst": 1.3591394980263418,
+    "norm_ratio_worst_unit": "tv",
+    "by_basis": {
+     "matched": {
+      "norm_ratio_worst": 1.3591394980263418,
+      "worst_unit": "tv",
+      "name": "SATURATION RULED OUT"
+     },
+     "own_support": {
+      "norm_ratio_worst": 1.7812721900782844,
+      "worst_unit": "tv",
+      "name": "SATURATION RULED OUT"
+     }
+    },
+    "bases_agree": true,
+    "thresholds": {
+     "rule_out_clip": 0.025,
+     "binds_clip": 0.1,
+     "norm_factor": 2.0
+    }
+   }
+  },
+  "gemma_c": {
+   "label": "Gemma C instruct+chat",
+   "cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+   "n_headline_cells": 1223,
+   "off_simplex": {
+    "model": {
+     "rate": 0.003270645952575634,
+     "n_off_simplex": 4,
+     "n_cells": 1223
+    },
+    "human": {
+     "rate": 0.07686017988552739,
+     "n_off_simplex": 94,
+     "n_cells": 1223
+    }
+   },
+   "single_norms": {
+    "matched": {
+     "model": {
+      "tv": {
+       "median": 0.04583333333333331,
+       "p90": 0.12237500000000008,
+       "n": 383,
+       "median_ci": [
+        0.03791666666666667,
+        0.06249999999999989
+       ]
+      },
+      "l2": {
+       "median": 0.04946589734352342,
+       "p90": 0.13022602415517753,
+       "n": 383,
+       "median_ci": [
+        0.03927525474701622,
+        0.0684830676558486
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.04199831777169374,
+       "p90": 0.12395171715873236,
+       "n": 383,
+       "median_ci": [
+        0.028741465862119515,
+        0.06059649648678885
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.039247697805130224,
+       "p90": 0.14508941422826857,
+       "n": 383,
+       "median_ci": [
+        0.03295996189390363,
+        0.04796405198483948
+       ]
+      },
+      "l2": {
+       "median": 0.04491390850669014,
+       "p90": 0.17029315938062503,
+       "n": 383,
+       "median_ci": [
+        0.03792064040213603,
+        0.05426836618512485
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.038652452978977105,
+       "p90": 0.16936565480923518,
+       "n": 383,
+       "median_ci": [
+        0.029180607571177925,
+        0.04928111156234292
+       ]
+      }
+     }
+    },
+    "own_support": {
+     "model": {
+      "tv": {
+       "median": 0.048333333333333325,
+       "p90": 0.13920833333333343,
+       "n": 780,
+       "median_ci": [
+        0.03999999999999999,
+        0.06322916666666664
+       ]
+      },
+      "l2": {
+       "median": 0.053656104382142356,
+       "p90": 0.16736139225689753,
+       "n": 780,
+       "median_ci": [
+        0.04279716371702937,
+        0.06929545843661492
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.046317436166331286,
+       "p90": 0.16119022411748918,
+       "n": 780,
+       "median_ci": [
+        0.03548435587346728,
+        0.06314128251762878
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.032654563963135985,
+       "p90": 0.12522145160049825,
+       "n": 780,
+       "median_ci": [
+        0.027102435732315137,
+        0.038113843277675245
+       ]
+      },
+      "l2": {
+       "median": 0.038834726378781596,
+       "p90": 0.148563333323743,
+       "n": 780,
+       "median_ci": [
+        0.03177566856913304,
+        0.04471545953847199
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.03126839645793442,
+       "p90": 0.14294745427511377,
+       "n": 780,
+       "median_ci": [
+        0.025343793856474995,
+        0.03973437499115913
+       ]
+      }
+     }
+    }
+   },
+   "growth": {
+    "model": {
+     "n_cells_with_pair": 1223,
+     "n_clipped_with_pair": 4,
+     "tv": {
+      "observed": {
+       "median": 0.8369565217391302,
+       "p90": 1.8627541412044968,
+       "n": 1223
+      },
+      "observed_median_ci": [
+       0.7458427726022316,
+       0.934086483796225
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000007,
+       "n": 1223
+      },
+      "forced_p10": 0.9999999999999996,
+      "forced_min": 0.9146340194306728,
+      "forced_among_clipped": {
+       "median": 0.9462392168384702,
+       "p90": 0.9686870951697888,
+       "n": 4
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.16304347826086985,
+      "observed_pooled": 0.8233657931583902,
+      "forced_pooled": 0.9989873440557829,
+      "observed_deficit_pooled": 0.1766342068416098,
+      "forced_deficit_pooled": 0.0010126559442170668,
+      "deficit_share_explained_by_clipping": 0.0057330681430529966,
+      "null_additive_exact": {
+       "median": 1.060193000852713,
+       "p90": 1.8818784543682598,
+       "n": 24460
+      },
+      "null_collapse_exact": {
+       "median": 0.8216092421796557,
+       "p90": 1.7807434811957168,
+       "n": 24460
+      },
+      "null_additive_shared": {
+       "median": 1.0000000000000004,
+       "p90": 1.717794784926741,
+       "n": 24460
+      },
+      "null_collapse_shared": {
+       "median": 0.7781812911407175,
+       "p90": 1.6024032604382212,
+       "n": 24460
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": true,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": true
+     },
+     "l2": {
+      "observed": {
+       "median": 0.8275528949722324,
+       "p90": 1.8428864543260428,
+       "n": 1223
+      },
+      "observed_median_ci": [
+       0.7477547712206123,
+       0.926130577729281
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000004,
+       "n": 1223
+      },
+      "forced_p10": 0.9999999999999998,
+      "forced_min": 0.918839717395048,
+      "forced_among_clipped": {
+       "median": 0.9505992417414149,
+       "p90": 0.9703115608231196,
+       "n": 4
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.1724471050277676,
+      "observed_pooled": 0.8131101233958908,
+      "forced_pooled": 0.9989902712180311,
+      "observed_deficit_pooled": 0.18688987660410916,
+      "forced_deficit_pooled": 0.0010097287819689216,
+      "deficit_share_explained_by_clipping": 0.005402800838206132,
+      "null_additive_exact": {
+       "median": 1.0582617217522339,
+       "p90": 1.8618526195988994,
+       "n": 24460
+      },
+      "null_collapse_exact": {
+       "median": 0.8258695574490773,
+       "p90": 1.765580048555188,
+       "n": 24460
+      },
+      "null_additive_shared": {
+       "median": 1.003650739581781,
+       "p90": 1.6987251715432765,
+       "n": 24460
+      },
+      "null_collapse_shared": {
+       "median": 0.7813391904081823,
+       "p90": 1.584057218640395,
+       "n": 24460
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": true,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": true
+     }
+    },
+    "human": {
+     "n_cells_with_pair": 1223,
+     "n_clipped_with_pair": 94,
+     "tv": {
+      "observed": {
+       "median": 1.0512188841797265,
+       "p90": 2.0437138635400016,
+       "n": 1223
+      },
+      "observed_median_ci": [
+       1.0308570457083683,
+       1.0831007283602756
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000009,
+       "n": 1223
+      },
+      "forced_p10": 0.9999999999999951,
+      "forced_min": 0.740314184332014,
+      "forced_among_clipped": {
+       "median": 0.982896429317696,
+       "p90": 0.9991174228437829,
+       "n": 94
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.05121888417972653,
+      "observed_pooled": 1.1160985803619317,
+      "forced_pooled": 0.9977524516991788,
+      "observed_deficit_pooled": -0.11609858036193166,
+      "forced_deficit_pooled": 0.0022475483008211894,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0250763997878758,
+       "p90": 1.7466769662287531,
+       "n": 24460
+      },
+      "null_collapse_exact": {
+       "median": 0.832912539916234,
+       "p90": 1.66585135703619,
+       "n": 24460
+      },
+      "null_additive_shared": {
+       "median": 1.0195588691682222,
+       "p90": 1.7074578744060767,
+       "n": 24460
+      },
+      "null_collapse_shared": {
+       "median": 0.8199494375045059,
+       "p90": 1.653688102037564,
+       "n": 24460
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 1.0455034361535538,
+       "p90": 2.073717681172577,
+       "n": 1223
+      },
+      "observed_median_ci": [
+       1.0302074028546744,
+       1.0697471717928249
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.000000000000001,
+       "n": 1223
+      },
+      "forced_p10": 0.9999999999999959,
+      "forced_min": 0.7087769516316771,
+      "forced_among_clipped": {
+       "median": 0.9863052129422342,
+       "p90": 1.0033084454463697,
+       "n": 94
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.04550343615355379,
+      "observed_pooled": 1.1176565017600668,
+      "forced_pooled": 0.9979575121094829,
+      "observed_deficit_pooled": -0.11765650176006681,
+      "forced_deficit_pooled": 0.0020424878905170862,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0232106348409644,
+       "p90": 1.7589947115186768,
+       "n": 24460
+      },
+      "null_collapse_exact": {
+       "median": 0.8316084170597899,
+       "p90": 1.7012073548048094,
+       "n": 24460
+      },
+      "null_additive_shared": {
+       "median": 1.0195725802024105,
+       "p90": 1.7307446016252108,
+       "n": 24460
+      },
+      "null_collapse_shared": {
+       "median": 0.8185189054197151,
+       "p90": 1.6918668335556617,
+       "n": 24460
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     }
+    }
+   },
+   "budget_on_inside_simplex": {
+    "model": {
+     "full": {
+      "point": 0.9212078697111583,
+      "ci": [
+       0.8331300896513224,
+       1.0325731664539382
+      ],
+      "se": 0.04947960114469812,
+      "mde": 0.13854288320515473,
+      "n": 1223,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 0.9193400240694316,
+      "ci": [
+       0.8331300896513224,
+       1.0322636269998264
+      ],
+      "se": 0.04838351190117632,
+      "mde": 0.13547383332329369,
+      "n": 1219,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": -0.0018678456417267064,
+     "n_dropped": 4
+    },
+    "human": {
+     "full": {
+      "point": 1.7433489927023669,
+      "ci": [
+       1.6076910956687849,
+       1.8178228850253135
+      ],
+      "se": 0.05098345007435917,
+      "mde": 0.14275366020820568,
+      "n": 1223,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 1.8070780851353934,
+      "ci": [
+       1.6837291040253874,
+       1.88055842194518
+      ],
+      "se": 0.04744733951606325,
+      "mde": 0.13285255064497709,
+      "n": 1129,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": 0.06372909243302649,
+     "n_dropped": 94
+    }
+   },
+   "clipping_falsification": {
+    "model_clip_rate": 0.003270645952575634,
+    "human_clip_rate": 0.07686017988552739,
+    "human_clip_over_model": 23.499999999999996,
+    "human_clips_more_often": true,
+    "model_growth_deficit_pooled_l2": 0.18688987660410916,
+    "human_growth_deficit_pooled_l2": -0.11765650176006681,
+    "note": "the instrument that clips MORE shows the SMALLER growth deficit -- in fact a negative one. Clipping cannot be what produces the model's deficit, and this holds without reference to any threshold."
+   },
+   "norm_ratios": {
+    "matched": {
+     "tv": 1.167796734496418,
+     "l2": 1.1013492031350431,
+     "l2_corrected": 1.0865628061053831
+    },
+    "own_support": {
+     "tv": 1.4801402152512964,
+     "l2": 1.3816526955487658,
+     "l2_corrected": 1.481285944056723
+    }
+   },
+   "verdict": {
+    "name": "SATURATION RULED OUT",
+    "basis": "matched singles, worst of the three units -- see the module docstring on why the worst and not the mean",
+    "model_clip_rate": 0.003270645952575634,
+    "human_clip_rate": 0.07686017988552739,
+    "norm_ratio_worst": 1.167796734496418,
+    "norm_ratio_worst_unit": "tv",
+    "by_basis": {
+     "matched": {
+      "norm_ratio_worst": 1.167796734496418,
+      "worst_unit": "tv",
+      "name": "SATURATION RULED OUT"
+     },
+     "own_support": {
+      "norm_ratio_worst": 1.481285944056723,
+      "worst_unit": "l2_corrected",
+      "name": "SATURATION RULED OUT"
+     }
+    },
+    "bases_agree": true,
+    "thresholds": {
+     "rule_out_clip": 0.025,
+     "binds_clip": 0.1,
+     "norm_factor": 2.0
+    }
+   }
+  },
+  "mistral_b": {
+   "label": "Mistral B instruct+base",
+   "cells": "results/pilot/depth2_budget_cells_mistral_b.csv",
+   "n_headline_cells": 1337,
+   "off_simplex": {
+    "model": {
+     "rate": 0.033657442034405384,
+     "n_off_simplex": 45,
+     "n_cells": 1337
+    },
+    "human": {
+     "rate": 0.06955871353777113,
+     "n_off_simplex": 93,
+     "n_cells": 1337
+    }
+   },
+   "single_norms": {
+    "matched": {
+     "model": {
+      "tv": {
+       "median": 0.09523958333333339,
+       "p90": 0.22586821581196592,
+       "n": 390,
+       "median_ci": [
+        0.07806249999999995,
+        0.11551041666666675
+       ]
+      },
+      "l2": {
+       "median": 0.09842446041660355,
+       "p90": 0.24376013329632584,
+       "n": 390,
+       "median_ci": [
+        0.08561011995604788,
+        0.11794925546509821
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.06879556872511389,
+       "p90": 0.22153799513793515,
+       "n": 390,
+       "median_ci": [
+        0.047811138024393726,
+        0.0891345930564997
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.04031995252162089,
+       "p90": 0.1447153943937452,
+       "n": 390,
+       "median_ci": [
+        0.03390400299454327,
+        0.04959994373975784
+       ]
+      },
+      "l2": {
+       "median": 0.04521125022630125,
+       "p90": 0.17054440342645832,
+       "n": 390,
+       "median_ci": [
+        0.0387998733605269,
+        0.054800803198876744
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.039949219822442164,
+       "p90": 0.16970774127737548,
+       "n": 390,
+       "median_ci": [
+        0.029953082240194575,
+        0.04967113387970517
+       ]
+      }
+     }
+    },
+    "own_support": {
+     "model": {
+      "tv": {
+       "median": 0.09644965034965033,
+       "p90": 0.20663125000000004,
+       "n": 780,
+       "median_ci": [
+        0.08433333333333337,
+        0.10966666666666659
+       ]
+      },
+      "l2": {
+       "median": 0.10744604532809278,
+       "p90": 0.2432318607257035,
+       "n": 780,
+       "median_ci": [
+        0.09167620878901117,
+        0.12242668437026502
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.0706614890521974,
+       "p90": 0.2252712816258127,
+       "n": 780,
+       "median_ci": [
+        0.05540138287658243,
+        0.08754719715714752
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.032654563963135985,
+       "p90": 0.12522145160049825,
+       "n": 780,
+       "median_ci": [
+        0.02711729109525568,
+        0.03820765723107454
+       ]
+      },
+      "l2": {
+       "median": 0.038834726378781596,
+       "p90": 0.148563333323743,
+       "n": 780,
+       "median_ci": [
+        0.031864352163361795,
+        0.044574389817580676
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.03126839645793442,
+       "p90": 0.14294745427511377,
+       "n": 780,
+       "median_ci": [
+        0.025265884311329475,
+        0.03957892040214081
+       ]
+      }
+     }
+    }
+   },
+   "growth": {
+    "model": {
+     "n_cells_with_pair": 1337,
+     "n_clipped_with_pair": 45,
+     "tv": {
+      "observed": {
+       "median": 0.8143825301204813,
+       "p90": 1.7523398878701038,
+       "n": 1337
+      },
+      "observed_median_ci": [
+       0.7338386090057948,
+       0.8902685922526655
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000002,
+       "n": 1337
+      },
+      "forced_p10": 0.9999999999999997,
+      "forced_min": 0.843537945558069,
+      "forced_among_clipped": {
+       "median": 0.9473939405659733,
+       "p90": 0.9932488260393397,
+       "n": 45
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.18561746987951866,
+      "observed_pooled": 0.8418725391908889,
+      "forced_pooled": 0.9946469897063687,
+      "observed_deficit_pooled": 0.1581274608091111,
+      "forced_deficit_pooled": 0.005353010293631333,
+      "deficit_share_explained_by_clipping": 0.033852502697766074,
+      "null_additive_exact": {
+       "median": 0.978110948031637,
+       "p90": 1.6438869637566071,
+       "n": 26740
+      },
+      "null_collapse_exact": {
+       "median": 0.7246519281427397,
+       "p90": 1.451967541122253,
+       "n": 26740
+      },
+      "null_additive_shared": {
+       "median": 0.9238723614263094,
+       "p90": 1.5437422291252918,
+       "n": 26740
+      },
+      "null_collapse_shared": {
+       "median": 0.6991744767493919,
+       "p90": 1.357712325580262,
+       "n": 26740
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 0.8033978474754069,
+       "p90": 1.7754031829351926,
+       "n": 1337
+      },
+      "observed_median_ci": [
+       0.7262890331060354,
+       0.882790649511405
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000002,
+       "n": 1337
+      },
+      "forced_p10": 0.9999999999999998,
+      "forced_min": 0.8554165781313975,
+      "forced_among_clipped": {
+       "median": 0.9439260066724315,
+       "p90": 0.9920806158067467,
+       "n": 45
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.19660215252459312,
+      "observed_pooled": 0.8488748495484313,
+      "forced_pooled": 0.9942764957825532,
+      "observed_deficit_pooled": 0.1511251504515687,
+      "forced_deficit_pooled": 0.005723504217446829,
+      "deficit_share_explained_by_clipping": 0.037872612204816615,
+      "null_additive_exact": {
+       "median": 0.9770302048605048,
+       "p90": 1.6376755307623811,
+       "n": 26740
+      },
+      "null_collapse_exact": {
+       "median": 0.7275162843872965,
+       "p90": 1.462176758637095,
+       "n": 26740
+      },
+      "null_additive_shared": {
+       "median": 0.9227309940795537,
+       "p90": 1.5391525401275248,
+       "n": 26740
+      },
+      "null_collapse_shared": {
+       "median": 0.7005054513879465,
+       "p90": 1.3694710390757785,
+       "n": 26740
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": true,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     }
+    },
+    "human": {
+     "n_cells_with_pair": 1337,
+     "n_clipped_with_pair": 93,
+     "tv": {
+      "observed": {
+       "median": 1.0517476934121888,
+       "p90": 1.9245790570403385,
+       "n": 1337
+      },
+      "observed_median_ci": [
+       1.03303331889883,
+       1.0794168015768513
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000007,
+       "n": 1337
+      },
+      "forced_p10": 0.9999999999999967,
+      "forced_min": 0.740314184332014,
+      "forced_among_clipped": {
+       "median": 0.9839009295829472,
+       "p90": 0.998875420141629,
+       "n": 93
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.05174769341218877,
+      "observed_pooled": 1.1073475135035844,
+      "forced_pooled": 0.995798127268457,
+      "observed_deficit_pooled": -0.1073475135035844,
+      "forced_deficit_pooled": 0.004201872731543044,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0253056940040275,
+       "p90": 1.6898312069032198,
+       "n": 26740
+      },
+      "null_collapse_exact": {
+       "median": 0.8234551151756151,
+       "p90": 1.636931292866399,
+       "n": 26740
+      },
+      "null_additive_shared": {
+       "median": 1.0112131036243124,
+       "p90": 1.657790245859949,
+       "n": 26740
+      },
+      "null_collapse_shared": {
+       "median": 0.8196164001120263,
+       "p90": 1.634351592564901,
+       "n": 26740
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 1.049677728501285,
+       "p90": 1.9830046860743316,
+       "n": 1337
+      },
+      "observed_median_ci": [
+       1.0333910775527495,
+       1.0711923145547697
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.000000000000001,
+       "n": 1337
+      },
+      "forced_p10": 0.9999999999999968,
+      "forced_min": 0.7087769516316771,
+      "forced_among_clipped": {
+       "median": 0.987344979486168,
+       "p90": 1.000744216625162,
+       "n": 93
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.049677728501285046,
+      "observed_pooled": 1.108771707587278,
+      "forced_pooled": 0.9960425130350982,
+      "observed_deficit_pooled": -0.10877170758727805,
+      "forced_deficit_pooled": 0.003957486964901835,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0263519549148714,
+       "p90": 1.7177473341847367,
+       "n": 26740
+      },
+      "null_collapse_exact": {
+       "median": 0.8190662166995059,
+       "p90": 1.6707302311543655,
+       "n": 26740
+      },
+      "null_additive_shared": {
+       "median": 1.0103551914743165,
+       "p90": 1.6833355540086512,
+       "n": 26740
+      },
+      "null_collapse_shared": {
+       "median": 0.8192022497180647,
+       "p90": 1.6725966709529472,
+       "n": 26740
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     }
+    }
+   },
+   "budget_on_inside_simplex": {
+    "model": {
+     "full": {
+      "point": 0.9316511116311372,
+      "ci": [
+       0.8178248889390045,
+       1.0596848519589142
+      ],
+      "se": 0.06252331575249159,
+      "mde": 0.17506528410697644,
+      "n": 1337,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 0.9247461587270731,
+      "ci": [
+       0.8013722522157892,
+       1.0516578602706876
+      ],
+      "se": 0.06150636458128167,
+      "mde": 0.17221782082758866,
+      "n": 1292,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": -0.006904952904064121,
+     "n_dropped": 45
+    },
+    "human": {
+     "full": {
+      "point": 1.758922365605838,
+      "ci": [
+       1.6472338603019074,
+       1.8488188540332475
+      ],
+      "se": 0.051212390045068557,
+      "mde": 0.14339469212619194,
+      "n": 1337,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 1.7873288560194347,
+      "ci": [
+       1.6546039810367708,
+       1.8876619278649893
+      ],
+      "se": 0.05589893333293438,
+      "mde": 0.15651701333221626,
+      "n": 1244,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": 0.028406490413596774,
+     "n_dropped": 93
+    }
+   },
+   "clipping_falsification": {
+    "model_clip_rate": 0.033657442034405384,
+    "human_clip_rate": 0.06955871353777113,
+    "human_clip_over_model": 2.066666666666667,
+    "human_clips_more_often": true,
+    "model_growth_deficit_pooled_l2": 0.1511251504515687,
+    "human_growth_deficit_pooled_l2": -0.10877170758727805,
+    "note": "the instrument that clips MORE shows the SMALLER growth deficit -- in fact a negative one. Clipping cannot be what produces the model's deficit, and this holds without reference to any threshold."
+   },
+   "norm_ratios": {
+    "matched": {
+     "tv": 2.3620956220685723,
+     "l2": 2.1769904597627336,
+     "l2_corrected": 1.7220754004929726
+    },
+    "own_support": {
+     "tv": 2.953634611643664,
+     "l2": 2.766751702589537,
+     "l2_corrected": 2.2598373136038092
+    }
+   },
+   "verdict": {
+    "name": "SATURATION PARTIAL",
+    "basis": "matched singles, worst of the three units -- see the module docstring on why the worst and not the mean",
+    "model_clip_rate": 0.033657442034405384,
+    "human_clip_rate": 0.06955871353777113,
+    "norm_ratio_worst": 2.3620956220685723,
+    "norm_ratio_worst_unit": "tv",
+    "by_basis": {
+     "matched": {
+      "norm_ratio_worst": 2.3620956220685723,
+      "worst_unit": "tv",
+      "name": "SATURATION PARTIAL"
+     },
+     "own_support": {
+      "norm_ratio_worst": 2.953634611643664,
+      "worst_unit": "tv",
+      "name": "SATURATION PARTIAL"
+     }
+    },
+    "bases_agree": true,
+    "thresholds": {
+     "rule_out_clip": 0.025,
+     "binds_clip": 0.1,
+     "norm_factor": 2.0
+    }
+   }
+  },
+  "gemma27_c": {
+   "label": "Gemma-27B C instruct+chat",
+   "cells": "results/pilot/depth2_budget_cells_gemma27_c_r4.csv",
+   "n_headline_cells": 1190,
+   "off_simplex": {
+    "model": {
+     "rate": 0.005042016806722689,
+     "n_off_simplex": 6,
+     "n_cells": 1190
+    },
+    "human": {
+     "rate": 0.07647058823529412,
+     "n_off_simplex": 91,
+     "n_cells": 1190
+    }
+   },
+   "single_norms": {
+    "matched": {
+     "model": {
+      "tv": {
+       "median": 0.05416666666666669,
+       "p90": 0.18120833333333325,
+       "n": 373,
+       "median_ci": [
+        0.043749999999999886,
+        0.06666666666666682
+       ]
+      },
+      "l2": {
+       "median": 0.05789669919587627,
+       "p90": 0.2204526482434186,
+       "n": 373,
+       "median_ci": [
+        0.047507127219180545,
+        0.07843457876597038
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.05357513122700052,
+       "p90": 0.2185846708095063,
+       "n": 373,
+       "median_ci": [
+        0.043174702682135725,
+        0.07252206893830172
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.040235823115782436,
+       "p90": 0.14796721610074304,
+       "n": 373,
+       "median_ci": [
+        0.03280122139639342,
+        0.04966629724755841
+       ]
+      },
+      "l2": {
+       "median": 0.04517433665102798,
+       "p90": 0.1717299253440766,
+       "n": 373,
+       "median_ci": [
+        0.038659860487202734,
+        0.05548624302205289
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.04004951337691322,
+       "p90": 0.171272729633387,
+       "n": 373,
+       "median_ci": [
+        0.029737165224544324,
+        0.04967113387970517
+       ]
+      }
+     }
+    },
+    "own_support": {
+     "model": {
+      "tv": {
+       "median": 0.05374999999999996,
+       "p90": 0.22708333333333325,
+       "n": 780,
+       "median_ci": [
+        0.04375000000000011,
+        0.07000000000000009
+       ]
+      },
+      "l2": {
+       "median": 0.0623191806441923,
+       "p90": 0.28893272135106673,
+       "n": 780,
+       "median_ci": [
+        0.0487626937295378,
+        0.08230406024816353
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.05675847171090672,
+       "p90": 0.28686290212685134,
+       "n": 780,
+       "median_ci": [
+        0.04365820252075211,
+        0.07670377567563783
+       ]
+      }
+     },
+     "human": {
+      "tv": {
+       "median": 0.032654563963135985,
+       "p90": 0.12522145160049825,
+       "n": 780,
+       "median_ci": [
+        0.02709193077642301,
+        0.0381096334870797
+       ]
+      },
+      "l2": {
+       "median": 0.038834726378781596,
+       "p90": 0.148563333323743,
+       "n": 780,
+       "median_ci": [
+        0.03177566856913304,
+        0.04463452783691037
+       ]
+      },
+      "l2_corrected": {
+       "median": 0.03126839645793442,
+       "p90": 0.14294745427511377,
+       "n": 780,
+       "median_ci": [
+        0.025265884311329475,
+        0.03968337862166711
+       ]
+      }
+     }
+    }
+   },
+   "growth": {
+    "model": {
+     "n_cells_with_pair": 1190,
+     "n_clipped_with_pair": 6,
+     "tv": {
+      "observed": {
+       "median": 0.7991935483870967,
+       "p90": 1.6696951219512208,
+       "n": 1190
+      },
+      "observed_median_ci": [
+       0.746987951807229,
+       0.8648648648648649
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000004,
+       "n": 1190
+      },
+      "forced_p10": 0.9999999999999993,
+      "forced_min": 0.864986837156826,
+      "forced_among_clipped": {
+       "median": 0.9484727962150628,
+       "p90": 0.9750015693852787,
+       "n": 6
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.20080645161290334,
+      "observed_pooled": 0.8070347586274792,
+      "forced_pooled": 0.9981625195438749,
+      "observed_deficit_pooled": 0.1929652413725208,
+      "forced_deficit_pooled": 0.0018374804561250846,
+      "deficit_share_explained_by_clipping": 0.009522339065084862,
+      "null_additive_exact": {
+       "median": 1.0382112641871246,
+       "p90": 1.7703354268004503,
+       "n": 23800
+      },
+      "null_collapse_exact": {
+       "median": 0.9120674316072882,
+       "p90": 1.743978151432394,
+       "n": 23800
+      },
+      "null_additive_shared": {
+       "median": 1.0000000000000002,
+       "p90": 1.6638794695517025,
+       "n": 23800
+      },
+      "null_collapse_shared": {
+       "median": 0.8736597614915826,
+       "p90": 1.6626095339342801,
+       "n": 23800
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": true,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": true,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 0.8217163689068705,
+       "p90": 1.6656161072228988,
+       "n": 1190
+      },
+      "observed_median_ci": [
+       0.7489906790650039,
+       0.8679059596933876
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000007,
+       "n": 1190
+      },
+      "forced_p10": 0.9999999999999996,
+      "forced_min": 0.8691814638910729,
+      "forced_among_clipped": {
+       "median": 0.950477995308273,
+       "p90": 0.9757985173084782,
+       "n": 6
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": 0.1782836310931295,
+      "observed_pooled": 0.8069852874434637,
+      "forced_pooled": 0.9981371357539043,
+      "observed_deficit_pooled": 0.19301471255653635,
+      "forced_deficit_pooled": 0.001862864246095719,
+      "deficit_share_explained_by_clipping": 0.009651410617468156,
+      "null_additive_exact": {
+       "median": 1.0361081801595722,
+       "p90": 1.7764329633146367,
+       "n": 23800
+      },
+      "null_collapse_exact": {
+       "median": 0.9146886481590414,
+       "p90": 1.7949847668528378,
+       "n": 23800
+      },
+      "null_additive_shared": {
+       "median": 1.0013350441476718,
+       "p90": 1.671955702510893,
+       "n": 23800
+      },
+      "null_collapse_shared": {
+       "median": 0.8795645473622046,
+       "p90": 1.6951065393331823,
+       "n": 23800
+      },
+      "observed_below_null_additive_exact": true,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": true,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": true,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": true,
+      "observed_contains_null_collapse_shared": false
+     }
+    },
+    "human": {
+     "n_cells_with_pair": 1190,
+     "n_clipped_with_pair": 91,
+     "tv": {
+      "observed": {
+       "median": 1.0512831068228405,
+       "p90": 1.9869335526969982,
+       "n": 1190
+      },
+      "observed_median_ci": [
+       1.024629805521012,
+       1.0791936286658803
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.0000000000000007,
+       "n": 1190
+      },
+      "forced_p10": 0.9999999999999958,
+      "forced_min": 0.740314184332014,
+      "forced_among_clipped": {
+       "median": 0.9843566538141449,
+       "p90": 0.9983949814644059,
+       "n": 91
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.05128310682284054,
+      "observed_pooled": 1.1127536391414803,
+      "forced_pooled": 0.9973967811380803,
+      "observed_deficit_pooled": -0.11275363914148029,
+      "forced_deficit_pooled": 0.0026032188619197205,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0267122378898272,
+       "p90": 1.7086642605613052,
+       "n": 23800
+      },
+      "null_collapse_exact": {
+       "median": 0.8227368686956842,
+       "p90": 1.6309630678016098,
+       "n": 23800
+      },
+      "null_additive_shared": {
+       "median": 1.016189894408178,
+       "p90": 1.687199018764952,
+       "n": 23800
+      },
+      "null_collapse_shared": {
+       "median": 0.8139581110965444,
+       "p90": 1.6084017981990302,
+       "n": 23800
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": true,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     },
+     "l2": {
+      "observed": {
+       "median": 1.046841102694234,
+       "p90": 2.0265825581207935,
+       "n": 1190
+      },
+      "observed_median_ci": [
+       1.0281316345509222,
+       1.069448293950097
+      ],
+      "forced_by_clipping": {
+       "median": 1.0,
+       "p90": 1.000000000000001,
+       "n": 1190
+      },
+      "forced_p10": 0.9999999999999959,
+      "forced_min": 0.7087769516316771,
+      "forced_among_clipped": {
+       "median": 0.9891958311849052,
+       "p90": 1.0007074112470156,
+       "n": 91
+      },
+      "forced_deficit_median": 0.0,
+      "observed_deficit_median": -0.046841102694233916,
+      "observed_pooled": 1.1137723897456397,
+      "forced_pooled": 0.9976639179485853,
+      "observed_deficit_pooled": -0.11377238974563975,
+      "forced_deficit_pooled": 0.0023360820514146674,
+      "deficit_share_explained_by_clipping": NaN,
+      "null_additive_exact": {
+       "median": 1.0266387671967379,
+       "p90": 1.728713809085783,
+       "n": 23800
+      },
+      "null_collapse_exact": {
+       "median": 0.8208352132960438,
+       "p90": 1.6637691735031819,
+       "n": 23800
+      },
+      "null_additive_shared": {
+       "median": 1.0158865006496618,
+       "p90": 1.7085637901615571,
+       "n": 23800
+      },
+      "null_collapse_shared": {
+       "median": 0.8129506485171629,
+       "p90": 1.6316100976643535,
+       "n": 23800
+      },
+      "observed_below_null_additive_exact": false,
+      "observed_contains_null_additive_exact": false,
+      "observed_below_null_collapse_exact": false,
+      "observed_contains_null_collapse_exact": false,
+      "observed_below_null_additive_shared": false,
+      "observed_contains_null_additive_shared": false,
+      "observed_below_null_collapse_shared": false,
+      "observed_contains_null_collapse_shared": false
+     }
+    }
+   },
+   "budget_on_inside_simplex": {
+    "model": {
+     "full": {
+      "point": 0.8807369470085867,
+      "ci": [
+       0.7715343203230203,
+       1.004882402390908
+      ],
+      "se": 0.058344585228838904,
+      "mde": 0.1633648386407489,
+      "n": 1190,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 0.8737654033291706,
+      "ci": [
+       0.7648930727284385,
+       1.0014944304096312
+      ],
+      "se": 0.05807438232525927,
+      "mde": 0.16260827051072596,
+      "n": 1184,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": -0.006971543679416103,
+     "n_dropped": 6
+    },
+    "human": {
+     "full": {
+      "point": 1.7304125531402224,
+      "ci": [
+       1.600991134127111,
+       1.8471057215189033
+      ],
+      "se": 0.06108060650688411,
+      "mde": 0.1710256982192755,
+      "n": 1190,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "inside_simplex": {
+      "point": 1.7753919705307273,
+      "ci": [
+       1.6485457343126282,
+       1.8873256244407883
+      ],
+      "se": 0.06120725611377542,
+      "mde": 0.17138031711857116,
+      "n": 1099,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "delta": 0.04497941739050493,
+     "n_dropped": 91
+    }
+   },
+   "clipping_falsification": {
+    "model_clip_rate": 0.005042016806722689,
+    "human_clip_rate": 0.07647058823529412,
+    "human_clip_over_model": 15.166666666666666,
+    "human_clips_more_often": true,
+    "model_growth_deficit_pooled_l2": 0.19301471255653635,
+    "human_growth_deficit_pooled_l2": -0.11377238974563975,
+    "note": "the instrument that clips MORE shows the SMALLER growth deficit -- in fact a negative one. Clipping cannot be what produces the model's deficit, and this holds without reference to any threshold."
+   },
+   "norm_ratios": {
+    "matched": {
+     "tv": 1.3462298636415841,
+     "l2": 1.281628098783799,
+     "l2_corrected": 1.3377224018378266
+    },
+    "own_support": {
+     "tv": 1.6460179979949752,
+     "l2": 1.6047282021856106,
+     "l2_corrected": 1.8152025092576864
+    }
+   },
+   "verdict": {
+    "name": "SATURATION RULED OUT",
+    "basis": "matched singles, worst of the three units -- see the module docstring on why the worst and not the mean",
+    "model_clip_rate": 0.005042016806722689,
+    "human_clip_rate": 0.07647058823529412,
+    "norm_ratio_worst": 1.3462298636415841,
+    "norm_ratio_worst_unit": "tv",
+    "by_basis": {
+     "matched": {
+      "norm_ratio_worst": 1.3462298636415841,
+      "worst_unit": "tv",
+      "name": "SATURATION RULED OUT"
+     },
+     "own_support": {
+      "norm_ratio_worst": 1.8152025092576864,
+      "worst_unit": "l2_corrected",
+      "name": "SATURATION RULED OUT"
+     }
+    },
+    "bases_agree": true,
+    "thresholds": {
+     "rule_out_clip": 0.025,
+     "binds_clip": 0.1,
+     "norm_factor": 2.0
+    }
+   }
+  }
+ },
+ "_reproduces_committed_clip_rate": {
+  "arm": "gemma_c",
+  "source": "results/pilot/planted_additive.json, results/depth0/additive/{side}/clip_rate",
+  "model_committed": 0.003270645952575634,
+  "model_recomputed": 0.003270645952575634,
+  "model_reproduces": true,
+  "human_committed": 0.07686017988552739,
+  "human_recomputed": 0.07686017988552739,
+  "human_reproduces": true
+ },
+ "verdict": {
+  "name": "SATURATION PARTIAL",
+  "per_arm": {
+   "gemma_b": "SATURATION RULED OUT",
+   "gemma_c": "SATURATION RULED OUT",
+   "mistral_b": "SATURATION PARTIAL",
+   "gemma27_c": "SATURATION RULED OUT"
+  },
+  "consequences": [
+   "the budget is recomputed on the subset of cells whose additive prediction stays strictly inside the simplex, and THAT subset's budget is what the paper reports as the primary number for this arm (see budget_on_inside_simplex)",
+   "no logit-space analysis is run on this arm either: the pre-registration names the cell-subset recomputation as PARTIAL's consequence and names no logit-space analysis under any branch, so none is licensed",
+   "arms at SATURATION PARTIAL: mistral_b; arms at SATURATION RULED OUT: gemma_b, gemma_c, gemma27_c"
+  ],
+  "per_arm_consequences": {
+   "gemma_b": [
+    "the additive prediction stays on the simplex, so projection cannot manufacture a budget near one on this arm",
+    "NO LOGIT-SPACE ANALYSIS IS RUN -- pre-registered at docs/PILOT.md item 18 so that a negative result cannot be followed by a search for a positive one",
+    "the headline budget stays on the full headline cell set; the inside-simplex subset is reported as a disclosed sensitivity and is not the primary number"
+   ],
+   "gemma_c": [
+    "the additive prediction stays on the simplex, so projection cannot manufacture a budget near one on this arm",
+    "NO LOGIT-SPACE ANALYSIS IS RUN -- pre-registered at docs/PILOT.md item 18 so that a negative result cannot be followed by a search for a positive one",
+    "the headline budget stays on the full headline cell set; the inside-simplex subset is reported as a disclosed sensitivity and is not the primary number"
+   ],
+   "mistral_b": [
+    "the budget is recomputed on the subset of cells whose additive prediction stays strictly inside the simplex, and THAT subset's budget is what the paper reports as the primary number for this arm (see budget_on_inside_simplex)",
+    "no logit-space analysis is run on this arm either: the pre-registration names the cell-subset recomputation as PARTIAL's consequence and names no logit-space analysis under any branch, so none is licensed"
+   ],
+   "gemma27_c": [
+    "the additive prediction stays on the simplex, so projection cannot manufacture a budget near one on this arm",
+    "NO LOGIT-SPACE ANALYSIS IS RUN -- pre-registered at docs/PILOT.md item 18 so that a negative result cannot be followed by a search for a positive one",
+    "the headline budget stays on the full headline cell set; the inside-simplex subset is reported as a disclosed sensitivity and is not the primary number"
+   ]
+  },
+  "logit_space_analysis_run": false,
+  "aggregation": "worst arm governs the headline label; consequences attach per arm -- see the docstring of overall()"
+ }
+}

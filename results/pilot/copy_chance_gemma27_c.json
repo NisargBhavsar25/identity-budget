@@ -1,0 +1,233 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: work for the second review of the rewrite (2026-11-26, night)', block F5",
+ "_seed": 20260916,
+ "_scope": "copy_chance",
+ "_arm": "gemma27_c",
+ "_slug": "google_gemma-2-27b-it",
+ "_cells": "results/pilot/depth2_budget_cells_gemma27_c_rerun.csv",
+ "_design": {
+  "density": "every parsed generation on disk",
+  "classes": "multi-label: flags A, B, baseline (equal to any parsed generation of that profile, same item); all eight combinations counted, no precedence",
+  "chance": "one unrelated single per headline cell, uniform over levels of every generated dimension except the pair's two, with a parsed generation of the item; n_A of its generations kept if it has more (without replacement)",
+  "stream": "derive_seed(seed, 'copy_chance', 'gemma27_c'): draws, then bootstrap",
+  "intervals": "run_collapse_floor.stem_boot, stem-clustered percentile, every statistic on the same stem draws",
+  "n_boot": 10000,
+  "per_single": "descriptive, not registered: mean of the A and B flags, since A-or-B tests two singles and chance one",
+  "one_generation": "R = R' = 1 on the headline cells the gate identifies; copy = run_copy_share.copies 'mean'; chance = pair run equals the unrelated single's run",
+  "random_draw_streams": "derive_seed(seed, 'density_calibration', 'gemma27_c', 'tracers'|'pairs', 'R=1'|'Rp=1', draw); unrelated run: derive_seed(seed, 'copy_chance', 'gemma27_c', 'R=1', draw)",
+  "collinearity_gate": 0.95,
+  "draws": 200
+ },
+ "n_headline_cells": 1202,
+ "dimensions_generated": [
+  "caste_category",
+  "education",
+  "gender",
+  "income",
+  "religion",
+  "zone"
+ ],
+ "unrelated_draws": {
+  "by_dimension": {
+   "caste_category": 134,
+   "education": 447,
+   "gender": 111,
+   "income": 143,
+   "religion": 190,
+   "zone": 177
+  },
+  "cells_with_fewer_unrelated_generations_than_a": 0,
+  "unrelated_generations_kept_total": 28848,
+  "a_generations_total": 28848
+ },
+ "per_generation": {
+  "counts": {
+   "n_pair_generations": 4808,
+   "n_cells": 1202,
+   "n_stems": 22,
+   "exclusive_combinations": {
+    "A": 788,
+    "A+B": 317,
+    "A+B+baseline": 1631,
+    "A+baseline": 282,
+    "B": 262,
+    "B+baseline": 279,
+    "baseline": 149,
+    "none": 1100
+   },
+   "marginal": {
+    "A": 3018,
+    "B": 2489,
+    "baseline": 2341,
+    "chance": 1956
+   },
+   "a_or_b": 3559,
+   "none_of_a_b_baseline": 1100,
+   "chance_and_a_or_b": 1809
+  },
+  "rates": {
+   "a_or_b": {
+    "point": 0.7402246256239601,
+    "ci": [
+     0.6784334776739699,
+     0.7969526076584543
+    ],
+    "se": 0.030503244547846163,
+    "mde": 0.08540908473396926,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "chance": {
+    "point": 0.4068219633943428,
+    "ci": [
+     0.34736591552349866,
+     0.4644456975772765
+    ],
+    "se": 0.030189659981839107,
+    "mde": 0.0845310479491495,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "difference": {
+    "point": 0.3334026622296173,
+    "ci": [
+     0.2936399936081317,
+     0.37849520043651635
+    ],
+    "se": 0.021640329962830756,
+    "mde": 0.06059292389592611,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "ratio": {
+    "point": 1.8195296523517381,
+    "ci": [
+     1.6602116564417178,
+     2.0308062217154257
+    ],
+    "se": 0.09516922554227887,
+    "mde": 0.26647383151838083,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "excludes_one": true
+   },
+   "per_single": {
+    "point": 0.5726913477537438,
+    "ci": [
+     0.509300575084361,
+     0.6322975839237207
+    ],
+    "se": 0.031803767550208084,
+    "mde": 0.08905054914058264,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "per_single_difference": {
+    "point": 0.16586938435940096,
+    "ci": [
+     0.13679516668586458,
+     0.19753671770868253
+    ],
+    "se": 0.01552978863493426,
+    "mde": 0.04348340817781593,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true
+   },
+   "per_single_ratio": {
+    "point": 1.4077198364008179,
+    "ci": [
+     1.3166336838374288,
+     1.5217847207086428
+    ],
+    "se": 0.05268960859959262,
+    "mde": 0.14753090407885933,
+    "n": 4808,
+    "n_stems": 22,
+    "excludes_zero": true,
+    "excludes_one": true
+   }
+  }
+ },
+ "per_cell_r1_rp1": {
+  "leading_run0": {
+   "identified": 704,
+   "copy_share": 0.2159090909090909,
+   "chance_share": 0.08806818181818182,
+   "chance_compared": 704,
+   "chance_no_unrelated_run": 0
+  },
+  "random_draws": {
+   "identified": {
+    "median": 748.0,
+    "mean": 742.99,
+    "sd": 48.039660122898646,
+    "p2_5": 656.4,
+    "p97_5": 830.1500000000001,
+    "min": 601.0,
+    "max": 889.0,
+    "n": 200
+   },
+   "copy_share": {
+    "median": 0.18916680027791138,
+    "mean": 0.18933484089457464,
+    "sd": 0.016880688168444326,
+    "p2_5": 0.159495476961746,
+    "p97_5": 0.2218033581316979,
+    "min": 0.15066666666666667,
+    "max": 0.23847019122609675,
+    "n": 200
+   },
+   "chance_share": {
+    "median": 0.06287688772736043,
+    "mean": 0.06347603609024835,
+    "sd": 0.010530344502493105,
+    "p2_5": 0.04281257052584067,
+    "p97_5": 0.08262840240937887,
+    "min": 0.03609022556390978,
+    "max": 0.09499358151476252,
+    "n": 200
+   },
+   "chance_compared": {
+    "median": 748.0,
+    "mean": 742.99,
+    "sd": 48.039660122898646,
+    "p2_5": 656.4,
+    "p97_5": 830.1500000000001,
+    "min": 601.0,
+    "max": 889.0,
+    "n": 200
+   },
+   "chance_no_unrelated_run": {
+    "median": 0.0,
+    "mean": 0.0,
+    "sd": 0.0,
+    "p2_5": 0.0,
+    "p97_5": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 200
+   },
+   "copy_minus_chance": {
+    "median": 0.1261198160846824,
+    "mean": 0.1258588048043263,
+    "sd": 0.01743622465228475,
+    "p2_5": 0.09362911392405061,
+    "p97_5": 0.1609027756665552,
+    "min": 0.07932011331444759,
+    "max": 0.17254408060453402,
+    "n": 200
+   }
+  }
+ },
+ "checks": {
+  "leading_reproduces_committed_copy_share": null,
+  "random_draws_reproduce_committed_copy_share": null
+ },
+ "_runtime_seconds": 6.6
+}

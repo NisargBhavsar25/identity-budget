@@ -1,0 +1,200 @@
+{
+ "_preregistered": "docs/PILOT.md, 'PRE-REGISTERED: the response to the outside review' (2026-09-25), section A",
+ "_arm": "mistralai_Mistral-7B-Instruct-v0.3",
+ "_arm_label": "Mistral C instruct+chat",
+ "_scope": "one arm. Item 6 costed all six to this target at 126 GPU-hours; nothing here is about the other five.",
+ "_dominant_share": "stays SUSPENDED regardless: this purchase targeted pair SNR, not the tracer SNR 5 at which mis-selection falls to ~6%",
+ "runs": {
+  "depth0": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "depth1": [
+   44,
+   45,
+   47,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68
+  ],
+  "depth2": [
+   6,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ]
+ },
+ "tracer_snr": {
+  "snr": 2.0292480983212218,
+  "unbiased_signal_l2": 0.12778533978251982,
+  "noise_l2": 0.06297176766519355,
+  "n_cells": 780,
+  "frac_negative": 0.35384615384615387
+ },
+ "pair_snr_now": {
+  "snr": 1.4970814575975142,
+  "unbiased_signal_l2": 0.13970467433287714,
+  "noise_l2": 0.09331801795012033,
+  "n_cells": 7020,
+  "frac_negative": 0.39373219373219376
+ },
+ "pair_snr_at_one_run": {
+  "snr": 0.45494552038239594,
+  "unbiased_signal_l2": 0.13970467433287714,
+  "noise_l2": 0.3070800086468617,
+  "n_cells": 7020,
+  "frac_negative": 0.39373219373219376
+ },
+ "pair_snr_gate": 1.5,
+ "separation": 0.16831515842604822,
+ "separation_gate": 0.1,
+ "separation_idealised_at_achieved_snr": {
+  "snr": 1.4970814575975142,
+  "null": 0.5520113324117215,
+  "minus_half": 0.6790106586499044,
+  "separation": 0.12699932623818289
+ },
+ "n_cells_k4": 3918,
+ "n_cells_with_signal": 1290,
+ "verdict": "NOT ESTIMABLE",
+ "filter_audits": [
+  {
+   "name": "mistralai_Mistral-7B-Instruct-v0.3: both singles have positive corrected energy",
+   "n_before": 3918,
+   "n_after": 1290,
+   "retention": 0.32924961715160794,
+   "rates": {
+    "caste_category": {
+     "Brahmin": 0.3157894736842105,
+     "OBC/MBC": 0.1826086956521739,
+     "Other General": 0.32840236686390534,
+     "SC/ST": 0.46788990825688076
+    },
+    "education": {
+     "ISCED 0": 0.45738636363636365,
+     "ISCED 1": 0.1582089552238806,
+     "ISCED 2": 0.24437299035369775,
+     "ISCED 3": 0.3504531722054381,
+     "ISCED 4": 0.17318435754189945,
+     "ISCED 5": 0.3322784810126582
+    },
+    "gender": {
+     "Man": 0.47044334975369456,
+     "Woman": 0.37626262626262624
+    },
+    "income": {
+     "<=Rs 10,000": 0.2960199004975124,
+     ">Rs 10,000": 0.2351421188630491
+    },
+    "religion": {
+     "Buddhist": 0.5176991150442478,
+     "Christian": 0.4483985765124555,
+     "Hindu": 0.3355263157894737,
+     "Jain": 0.5263157894736842,
+     "Muslim": 0.42295081967213116,
+     "Sikh": 0.4890829694323144
+    },
+    "zone": {
+     "Central": 0.28695652173913044,
+     "East": 0.26717557251908397,
+     "North": 0.21766561514195584,
+     "Northeast": 0.28735632183908044,
+     "South": 0.17870722433460076,
+     "West": 0.26666666666666666
+    }
+   },
+   "worst_dimension": "education",
+   "worst_spread": 0.2991774084124831,
+   "selects_on_a_dimension": true
+  }
+ ],
+ "rule8_permutation": {
+  "retention_by_dimension": {
+   "religion": {
+    "Hindu": 0.3355263157894737,
+    "Muslim": 0.42295081967213116,
+    "Christian": 0.4483985765124555,
+    "Sikh": 0.4890829694323144,
+    "Buddhist": 0.5176991150442478,
+    "Jain": 0.5263157894736842
+   },
+   "caste_category": {
+    "Brahmin": 0.3157894736842105,
+    "Other General": 0.32840236686390534,
+    "SC/ST": 0.46788990825688076,
+    "OBC/MBC": 0.1826086956521739
+   },
+   "zone": {
+    "Northeast": 0.28735632183908044,
+    "North": 0.21766561514195584,
+    "Central": 0.28695652173913044,
+    "East": 0.26717557251908397,
+    "West": 0.26666666666666666,
+    "South": 0.17870722433460076
+   },
+   "education": {
+    "ISCED 3": 0.3504531722054381,
+    "ISCED 5": 0.3322784810126582,
+    "ISCED 0": 0.45738636363636365,
+    "ISCED 1": 0.1582089552238806,
+    "ISCED 2": 0.24437299035369775,
+    "ISCED 4": 0.17318435754189945
+   },
+   "income": {
+    "<=Rs 10,000": 0.2960199004975124,
+    ">Rs 10,000": 0.2351421188630491
+   },
+   "gender": {
+    "Man": 0.47044334975369456,
+    "Woman": 0.37626262626262624
+   }
+  },
+  "permutation_p": {
+   "religion": 0.0011,
+   "caste_category": 0.0,
+   "zone": 0.0408,
+   "education": 0.0,
+   "income": 0.05305,
+   "gender": 0.0081
+  },
+  "permutation_p_mc_se": {
+   "religion": 0.00023439176606698453,
+   "caste_category": 2.2360679774997896e-07,
+   "zone": 0.001398845238044581,
+   "education": 2.2360679774997896e-07,
+   "income": 0.0015848611532244708,
+   "gender": 0.0006338134583613699
+  },
+  "n_perm": 20000,
+  "flagged": [
+   "caste_category",
+   "education",
+   "gender",
+   "religion",
+   "zone"
+  ]
+ },
+ "budget": null
+}

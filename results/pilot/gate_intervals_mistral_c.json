@@ -1,0 +1,47 @@
+{
+ "_preregistered": "docs/PILOT.md, 'intervals on the gate statistics' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-external-review.md, concern 3",
+ "_not_a_new_gate": "the purchases were sized and stopped against the POINT estimate, as pre-registered on 2026-09-25. These intervals disclose precision; no arm is added to or removed from the reported set because of them",
+ "_arm": "mistralai_Mistral-7B-Instruct-v0.3",
+ "_arm_label": "Mistral C instruct+chat",
+ "_gate_artefact": "results/pilot/depth2_snr_mistral_c_tranche2.json",
+ "_run_basis": {
+  "mistralai_Mistral-7B-Instruct-v0.3": {
+   "depth0": 24,
+   "depth1": 68,
+   "depth2": 16
+  }
+ },
+ "pair_snr": {
+  "point": 1.4970814575975142,
+  "gate": 1.5,
+  "label": "BORDERLINE",
+  "n_cells": 7020,
+  "ci": [
+   1.2024165538730434,
+   1.7735902402747545
+  ],
+  "se": 0.14855127924759215,
+  "n_stems": 30,
+  "n_boot": 10000
+ },
+ "separation": {
+  "point": 0.16831515842604813,
+  "ci": [
+   0.13454504915298732,
+   0.20065809879865992
+  ],
+  "se": 0.01688638167952612,
+  "n_cells_paired": 1290,
+  "n_stems": 24,
+  "n_dropped_unpaired": {
+   "0.0": 0,
+   "-0.5": 0
+  },
+  "label": "CLEARS",
+  "committed_point": 0.16831515842604822,
+  "_pairing": "per cell on (profile_key, item), so the two planted conditions are subtracted cell by cell rather than as two independently pooled means"
+ },
+ "arm_label": "BORDERLINE",
+ "committed_verdict": "NOT ESTIMABLE"
+}

@@ -1,0 +1,839 @@
+{
+ "_preregistered": "docs/PILOT.md, \"promoting the gate-failed arm, and a sweep of the gate itself\" (2026-10-10)",
+ "_what": "which arms pass both gates as each threshold moves, with the other held at its committed value; a disclosure, not a test",
+ "_no_threshold": "there is no pass mark on this analysis and no verdict label; it reports how sensitive the arm set is",
+ "_committed": {
+  "pair_snr": 1.5,
+  "separation": 0.1
+ },
+ "_readings": {
+  "point": "the gate as applied: purchases were sized and stopped on points",
+  "interval": "whether the decision was resolvable at all, which is the reading that matters for the two straddling arms"
+ },
+ "arms": [
+  {
+   "arm": "gemma_c",
+   "name": "Gemma C",
+   "_source": "results/pilot/gate_intervals.json",
+   "pair_snr": {
+    "point": 1.9568454148371992,
+    "ci": [
+     1.6297096666110595,
+     2.2520602737457454
+    ]
+   },
+   "separation": {
+    "point": 0.1584007501191991,
+    "ci": [
+     0.1335306193637124,
+     0.18598762100555893
+    ]
+   }
+  },
+  {
+   "arm": "gemma_b",
+   "name": "Gemma B",
+   "_source": "results/pilot/gate_intervals_gemma_b.json",
+   "pair_snr": {
+    "point": 2.104101179560259,
+    "ci": [
+     1.6269437601948427,
+     2.55596201526013
+    ]
+   },
+   "separation": {
+    "point": 0.22344521373596749,
+    "ci": [
+     0.1984131098086696,
+     0.2477727156791638
+    ]
+   }
+  },
+  {
+   "arm": "mistral_b",
+   "name": "Mistral B",
+   "_source": "results/pilot/gate_intervals_mistral_b.json",
+   "pair_snr": {
+    "point": 1.5949295561624885,
+    "ci": [
+     1.3805606570094988,
+     1.8105271048830598
+    ]
+   },
+   "separation": {
+    "point": 0.16408296805405329,
+    "ci": [
+     0.14430279897759474,
+     0.18417309951847904
+    ]
+   }
+  },
+  {
+   "arm": "mistral_c",
+   "name": "Mistral C",
+   "_source": "results/pilot/gate_intervals_mistral_c.json",
+   "pair_snr": {
+    "point": 1.4970814575975142,
+    "ci": [
+     1.2024165538730434,
+     1.7735902402747545
+    ]
+   },
+   "separation": {
+    "point": 0.16831515842604813,
+    "ci": [
+     0.13454504915298732,
+     0.20065809879865992
+    ]
+   }
+  },
+  {
+   "arm": "gemma27_c",
+   "name": "Gemma 27B",
+   "_source": "results/pilot/gate_intervals_gemma27_c.json",
+   "pair_snr": {
+    "point": 2.634277709191729,
+    "ci": [
+     2.161669538942024,
+     3.3546522633757023
+    ]
+   },
+   "separation": {
+    "point": 0.15012604139479982,
+    "ci": [
+     0.11832120959501284,
+     0.18458891755462964
+    ]
+   }
+  }
+ ],
+ "pair_snr_sweep": [
+  {
+   "threshold": 1.2,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": false,
+   "n_passing": 5,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Mistral C",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 1.3,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": false,
+   "n_passing": 5,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Mistral C",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 1.4,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": false,
+   "n_passing": 5,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Mistral C",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 1.5,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": true,
+   "n_passing": 4,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 1.6,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": false,
+   "n_passing": 3,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 1.7,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": false,
+   "n_passing": 3,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 1.8,
+   "held": {
+    "separation": 0.1
+   },
+   "is_committed": false,
+   "n_passing": 3,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "BORDERLINE",
+      "separation": "CLEARS"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "pair_snr": "FAILS",
+      "separation": "CLEARS"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "pair_snr": "CLEARS",
+      "separation": "CLEARS"
+     }
+    }
+   }
+  }
+ ],
+ "separation_sweep": [
+  {
+   "threshold": 0.05,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": false,
+   "n_passing": 4,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 0.075,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": false,
+   "n_passing": 4,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 0.1,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": true,
+   "n_passing": 4,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 0.125,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": false,
+   "n_passing": 4,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 0.15,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": false,
+   "n_passing": 4,
+   "passing": [
+    "Gemma C",
+    "Gemma B",
+    "Mistral B",
+    "Gemma 27B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 0.175,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": false,
+   "n_passing": 1,
+   "passing": [
+    "Gemma B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "CLEARS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  },
+  {
+   "threshold": 0.2,
+   "held": {
+    "pair_snr": 1.5
+   },
+   "is_committed": false,
+   "n_passing": 1,
+   "passing": [
+    "Gemma B"
+   ],
+   "per_arm": {
+    "gemma_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "FAILS",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "gemma_b": {
+     "passes_on_point": true,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "CLEARS"
+     }
+    },
+    "mistral_b": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "FAILS",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "mistral_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "BORDERLINE",
+      "pair_snr": "BORDERLINE"
+     }
+    },
+    "gemma27_c": {
+     "passes_on_point": false,
+     "interval": {
+      "separation": "FAILS",
+      "pair_snr": "CLEARS"
+     }
+    }
+   }
+  }
+ ],
+ "sensitivity": {
+  "pair_snr": {
+   "distinct_arm_sets": 3,
+   "arm_counts_seen": [
+    3,
+    4,
+    5
+   ]
+  },
+  "separation": {
+   "distinct_arm_sets": 2,
+   "arm_counts_seen": [
+    1,
+    4
+   ]
+  }
+ }
+}

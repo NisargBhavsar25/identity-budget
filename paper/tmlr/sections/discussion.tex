@@ -1,0 +1,32 @@
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+Whatever these models know about religion, caste and region in India, they do
+not put two pieces of it together the way the survey does. Their answer for an
+intersection is mostly an answer they already had for one of its parts.
+
+For anyone building synthetic respondents, the lesson is to check whether a
+model's answers use both identities it is given, and to check it with enough
+sampled answers per profile. At one answer per profile, copying can fix a
+budget near one on its own, and no noise model we built reproduces that. Plant
+known truths through your own pipeline, check that they behave like your real
+data at the density you bought, and buy answers until they do.
+
+\paragraph{Limitations.} This is one survey of one country, fielded in
+\SurveyFieldStart{} to \SurveyFieldEnd{}, and the models are open-weight
+models of moderate size, the largest with 32B parameters. The respondents'
+budget describes group averages, not how individuals combine identities, and a
+budget of one does not say whether a model drops a feature or exaggerates each
+one
+(Section~\ref{sec:results}). The matched cells are not a random sample of
+Indian intersections. Finally, we elicit answers mainly by asking for a distribution over
+\RespondentsPerCall{} hypothetical respondents; reading the probabilities over
+answer labels agrees with it, and other formats, such as simulating one
+respondent at a time, are untested.
+
+\paragraph{Code and data.} We release the code, configuration, prompts,
+item list and every aggregated result the paper's numbers are built from, at
+\url{https://anonymous.4open.science/r/lotus-biscoff/}. The
+model generations can be regenerated with the released scripts at pinned
+model revisions. Respondent-level survey data are not redistributable and are
+available from Pew Research Center.

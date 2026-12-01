@@ -1,0 +1,136 @@
+{
+ "_preregistered": "docs/PILOT.md, 'an instrumental-variables cross-check that subtracts no moments' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-reviewer-answers.md, answer 3's closing suggestion; Phase B item 10",
+ "_arm": "google_gemma-2-27b-it",
+ "_arm_label": "Gemma-27B C instruct+chat",
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_estimator": "b = (Z2'X1)^-1 Z2'y1 on the stacked design, each half centred on ITS OWN baseline, so no moment is subtracted anywhere",
+ "_runs_per_half": {
+  "0": [
+   12
+  ],
+  "1": [
+   12
+  ],
+  "2": [
+   2
+  ]
+ },
+ "_cost": "each half has half the runs, so every vector is noisier by sqrt(2) and the instrument is correspondingly weaker. Run for independence from S, not for precision",
+ "_n_stems": 22,
+ "by_ordering": [
+  {
+   "x_half": 1,
+   "z_half": 2,
+   "summary": {
+    "n_pairs": 91,
+    "budget": 1.1618677778888218,
+    "alpha": 0.7327538917783825,
+    "beta": 0.5161322807715412,
+    "signed_diff": 0.18027167814759293
+   },
+   "degenerate": 0,
+   "n_pairs_with_diagnostics": 91
+  },
+  {
+   "x_half": 2,
+   "z_half": 1,
+   "summary": {
+    "n_pairs": 91,
+    "budget": 1.2086870850027809,
+    "alpha": 0.6684156961653287,
+    "beta": 0.5635565851258995,
+    "signed_diff": 0.15309071329046386
+   },
+   "degenerate": 0,
+   "n_pairs_with_diagnostics": 91
+  }
+ ],
+ "averaged": {
+  "budget": 1.1852774314458014,
+  "alpha": 0.7005847939718556,
+  "beta": 0.5398444329487203,
+  "signed_diff": 0.1666811957190284
+ },
+ "intervals": {
+  "budget": {
+   "ci": [
+    1.053373667867796,
+    1.2756314164514269
+   ],
+   "se": 0.055704764067659285,
+   "width": 0.2222577485836308,
+   "n_boot": 2000
+  },
+  "alpha": {
+   "ci": [
+    0.5980955002332632,
+    0.7341701663679236
+   ],
+   "se": 0.03436206634212441,
+   "width": 0.13607466613466046,
+   "n_boot": 2000
+  },
+  "beta": {
+   "ci": [
+    0.4264728584860743,
+    0.6233615931618496
+   ],
+   "se": 0.04968205982512857,
+   "width": 0.19688873467577528,
+   "n_boot": 2000
+  },
+  "signed_diff": {
+   "ci": [
+    0.04262787406128247,
+    0.2816045338028605
+   ],
+   "se": 0.06269378614815835,
+   "width": 0.23897665974157803,
+   "n_boot": 2000
+  }
+ },
+ "first_stage": {
+  "median_min_first_stage_f": 33.67806882113716,
+  "q25": 17.446758157271944,
+  "q75": 96.36383138636002,
+  "share_below_10": 0.08241758241758242,
+  "share_below_5": 0.02197802197802198,
+  "median_concentration": 0.015724834383676133,
+  "n_pair_orderings": 182,
+  "_thresholds": {
+   "weak": 10.0,
+   "very_weak": 5.0
+  },
+  "_read_before_the_estimate": true
+ },
+ "comparison_to_stacked": {
+  "iv_budget": 1.1852774314458014,
+  "iv_ci": [
+   1.053373667867796,
+   1.2756314164514269
+  ],
+  "iv_interval_width": 0.2222577485836308,
+  "stacked_budget": 1.2467515941149379,
+  "stacked_ci": [
+   1.0637601295665198,
+   1.3697769297848685
+  ],
+  "stacked_interval_width": 0.30601680021834876,
+  "stacked_point_inside_iv": true,
+  "iv_point_inside_stacked": true,
+  "_width_matters": "an interval wide enough to contain any answer is not corroboration; the widths are reported for that reason"
+ },
+ "verdict": {
+  "name": "CORROBORATED WITHOUT SUBTRACTION",
+  "weak_instrument": false,
+  "_rule": "the weak-instrument rule is applied BEFORE the estimate is read: a median first-stage F below 10 means the estimate is not interpreted, whatever it says"
+ }
+}

@@ -1,0 +1,190 @@
+{
+  "_rebases": "results/pilot/ceiling_check_gemma27.json",
+  "_cost_per_call_usd": 9.961695510916147e-05,
+  "_gpu_seconds_per_call": 0.2343779629091185,
+  "_published_cost_per_call_usd": 0.000114,
+  "_published_gpu_seconds_per_call": 0.27,
+  "_rate_basis": "$7.88 and 5.15 GPU-hours over the 79,103 Modal calls the 2026-09-16/17 invoice paid for, the quarantined 10,140 included because Modal billed them. The superseded files divide by 68,963",
+  "_partial": "RATE-DERIVED FIELDS ONLY. Every key path here is the path it has in the file this supersedes, so a macro is repointed by changing the stem. Every OTHER field of that file is unchanged by the denominator and must still be read from it: this file deliberately does not carry them, so pointing a non-cost macro here raises instead of returning a plausible number",
+  "_written_by": "scripts/run_cost_rebase.py",
+  "_run_basis": {
+    "google_gemma-2-27b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b": {
+      "depth0": 48,
+      "depth1": 4,
+      "depth2": 2
+    },
+    "google_gemma-2-9b-it": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 4
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "depth0": 24,
+      "depth1": 24,
+      "depth2": 12
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "depth0": 24,
+      "depth1": 68,
+      "depth2": 16
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "depth0": 24,
+      "depth1": 16,
+      "depth2": 12
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "depth0": 384,
+      "depth1": 4,
+      "depth2": 2
+    }
+  },
+  "_run_basis_note": "INHERITED from the three artefacts rebased here, which agree on every arm they share, and verified against results/gen at write time. Nothing in this file recomputes from the generations: every call count is copied from a committed artefact, so this file is exactly as stale as its inputs and declares their basis rather than a fresher one",
+  "_seed": 20260916,
+  "_seed_note": "nothing here is sampled. No bootstrap, no permutation, no draw: every figure is a count, a division or a multiplication. The config seed is recorded so a reader can see that rather than having to infer it from a missing field",
+  "_basis": "the ceilings, baseline requirements and call counts of results/pilot/ceiling_check_gemma27.json verbatim; only the four money and GPU-hour fields are recomputed",
+  "cost_model_falsified_on": [
+    "mistralai_Mistral-7B-Instruct-v0.3"
+  ],
+  "_gpu_hour_multiply_order": "calls * (gps / 3600), which is run_ceiling_check.py's own order and differs in the last bit from run_remedy_cost.py's calls * gps / 3600",
+  "arms": {
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "extra_usd": 0.0,
+      "extra_gpu_hours": 0.0,
+      "cost_to_gate_usd": 0.0,
+      "cost_to_gate_gpu_hours": 0.0,
+      "family": "Mistral",
+      "arm": "C instruct+chat",
+      "extra_depth0_calls": 0,
+      "extra_depth1_calls": 0,
+      "extra_depth2_calls": 0,
+      "baseline_needed_both": 24,
+      "gate_reachable_at_current_baseline": true,
+      "_published": {
+        "extra_usd": 0.0,
+        "extra_gpu_hours": 0.0,
+        "cost_to_gate_usd": 0.0,
+        "cost_to_gate_gpu_hours": 0.0
+      }
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "extra_usd": 0.0,
+      "extra_gpu_hours": 0.0,
+      "cost_to_gate_usd": 0.0,
+      "cost_to_gate_gpu_hours": 0.0,
+      "family": "Mistral",
+      "arm": "B instruct+base",
+      "extra_depth0_calls": 0,
+      "extra_depth1_calls": 0,
+      "extra_depth2_calls": 0,
+      "baseline_needed_both": 24,
+      "gate_reachable_at_current_baseline": true,
+      "_published": {
+        "extra_usd": 0.0,
+        "extra_gpu_hours": 0.0,
+        "cost_to_gate_usd": 0.0,
+        "cost_to_gate_gpu_hours": 0.0
+      }
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "extra_usd": 1.1475873228575402,
+      "extra_gpu_hours": 0.7500094813091792,
+      "family": "Mistral",
+      "arm": "A base+base",
+      "extra_depth0_calls": 11520,
+      "extra_depth1_calls": null,
+      "extra_depth2_calls": 342905,
+      "baseline_needed_both": 768,
+      "gate_reachable_at_current_baseline": false,
+      "_published": {
+        "extra_usd": 1.31328,
+        "extra_gpu_hours": 0.8640000000000001,
+        "cost_to_gate_usd": null,
+        "cost_to_gate_gpu_hours": null
+      },
+      "cost_to_gate_usd": null,
+      "cost_to_gate_gpu_hours": null
+    },
+    "google_gemma-2-9b-it": {
+      "extra_usd": 0.0,
+      "extra_gpu_hours": 0.0,
+      "cost_to_gate_usd": 0.0,
+      "cost_to_gate_gpu_hours": 0.0,
+      "family": "Gemma",
+      "arm": "C instruct+chat",
+      "extra_depth0_calls": 0,
+      "extra_depth1_calls": 0,
+      "extra_depth2_calls": 0,
+      "baseline_needed_both": 24,
+      "gate_reachable_at_current_baseline": true,
+      "_published": {
+        "extra_usd": 0.0,
+        "extra_gpu_hours": 0.0,
+        "cost_to_gate_usd": 0.0,
+        "cost_to_gate_gpu_hours": 0.0
+      }
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "extra_usd": 0.0,
+      "extra_gpu_hours": 0.0,
+      "cost_to_gate_usd": 0.0,
+      "cost_to_gate_gpu_hours": 0.0,
+      "family": "Gemma",
+      "arm": "B instruct+base",
+      "extra_depth0_calls": 0,
+      "extra_depth1_calls": 0,
+      "extra_depth2_calls": 0,
+      "baseline_needed_both": 24,
+      "gate_reachable_at_current_baseline": true,
+      "_published": {
+        "extra_usd": 0.0,
+        "extra_gpu_hours": 0.0,
+        "cost_to_gate_usd": 0.0,
+        "cost_to_gate_gpu_hours": 0.0
+      }
+    },
+    "google_gemma-2-9b": {
+      "extra_usd": 0.14344841535719252,
+      "extra_gpu_hours": 0.0937511851636474,
+      "family": "Gemma",
+      "arm": "A base+base",
+      "extra_depth0_calls": 1440,
+      "extra_depth1_calls": 616980,
+      "extra_depth2_calls": null,
+      "baseline_needed_both": 96,
+      "gate_reachable_at_current_baseline": false,
+      "_published": {
+        "extra_usd": 0.16416,
+        "extra_gpu_hours": 0.10800000000000001,
+        "cost_to_gate_usd": null,
+        "cost_to_gate_gpu_hours": null
+      },
+      "cost_to_gate_usd": null,
+      "cost_to_gate_gpu_hours": null
+    },
+    "google_gemma-2-27b-it": {
+      "extra_usd": 0.0,
+      "extra_gpu_hours": 0.0,
+      "cost_to_gate_usd": 0.0,
+      "cost_to_gate_gpu_hours": 0.0,
+      "family": "Gemma",
+      "arm": "27B C instruct+chat",
+      "extra_depth0_calls": 0,
+      "extra_depth1_calls": 0,
+      "extra_depth2_calls": 0,
+      "baseline_needed_both": 24,
+      "gate_reachable_at_current_baseline": true,
+      "_published": {
+        "extra_usd": 0.0,
+        "extra_gpu_hours": 0.0,
+        "cost_to_gate_usd": 0.0,
+        "cost_to_gate_gpu_hours": 0.0
+      }
+    }
+  }
+}

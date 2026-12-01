@@ -1,0 +1,45 @@
+# Respondent-level microdata is NOT redistributable. Never commit.
+# Note "data/raw/*" not "data/raw/": git never descends into an excluded
+# DIRECTORY, so a later negation for .gitkeep would be silently ignored.
+data/raw/*
+data/interim/*
+*.sav
+*.dta
+*.por
+
+results/**/*.jsonl
+# Dry-run sandbox: pseudo-responses, never data. See run_generation.py.
+results/gen/_dry/
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+*.egg-info/
+
+# Keep the directories themselves in the tree, but nothing else inside them.
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+# LaTeX build artifacts. paper/generated/ and paper/figures/ ARE committed, so
+# the paper builds from a clean checkout.
+paper/**/*.pdf
+!paper/figures/*.pdf
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.log
+paper/**/*.out
+paper/**/*.synctex.gz
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+
+# Raw model generations: large, regenerable with scripts/run_generation.py, never committed.
+results/gen/
+
+# The source study's prompt files, not redistributed.
+prompts/rennard_*

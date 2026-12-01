@@ -1,0 +1,74 @@
+# Item paraphrases for the paraphrase-variance component (Phase D, 2026-10-09).
+#
+# WHAT IS AND IS NOT VARIED. Only the QUESTION STEM text varies. The option list is
+# byte-identical across variants, because the analysis compares distributions over those
+# options and a changed option set would compare two different measurements. The
+# surrounding allocation prompt (prompts/allocation_prompt.txt) is also held fixed, so
+# what this measures is ITEM-PARAPHRASE variance and not template variance. That is a
+# scope limit and the write-up states it.
+#
+# v0 IS THE ORIGINAL WORDING, VERBATIM, and it is generated fresh rather than reused.
+# Reusing the committed canonical records would give v0 zero decoder variance relative to
+# itself and would make the design unbalanced at depth 2, where the canonical arm has 4
+# runs and this needs 8. Generating v0 again under its own paraphrase tag also buys a free
+# reproducibility check: same prompt text, independent sampler seeds, so its decoder
+# variance must match the arm's measured run-to-run pool.
+#
+# The eight items are the first eight in questionnaire order that are eligible -- option
+# count >= 4, so the decomposition has at least three free dimensions; not one of the
+# three insert-defect items; and present in the committed cell set -- subject to a cap of
+# three per option count. That rule is in docs/PILOT.md and it yields K = 4 twice and
+# K = 5 and K = 6 three times each.
+#
+# ONE NOTE ON Q26. Its original stem says "these three statements" while four options are
+# shown, because the fourth is the don't-know catch-all the harness appends to every item.
+# The paraphrases drop the count rather than reproduce or correct it. Recorded because it
+# is the one place a paraphrase is not a word-for-word restatement.
+
+Q4:
+  v0: "Thinking about your current economic situation, how would you describe it?"
+  v1: "How would you describe your economic situation at the moment?"
+  v2: "Considering your household's finances today, how good or bad is your economic situation?"
+  v3: "Would you say your present economic situation is good or bad?"
+
+Q5:
+  v0: "Over the next 12 months, do you expect your economic situation to …?"
+  v1: "Looking ahead to the next twelve months, what do you expect to happen to your economic situation?"
+  v2: "In the coming year, do you think your economic situation will improve, stay the same, or get worse?"
+  v3: "A year from now, do you expect your financial situation to be better, the same, or worse than today?"
+
+Q6a:
+  v0: "Now I am going to read you a list of things that may be problems in India. As I read each one, please tell me if you think it is a …. a. Unemployment"
+  v1: "How big a problem is unemployment in India today?"
+  v2: "Thinking about India, would you say unemployment is a big problem or not?"
+  v3: "In your view, how serious a problem is unemployment in India?"
+
+Q7:
+  v0: "To improve the safety of women in our community, which do you think is more important?"
+  v1: "Which of these do you think matters most for making women in your community safer?"
+  v2: "What would do most to improve women's safety where you live?"
+  v3: "In your opinion, which is the more important step toward improving the safety of women in your community?"
+
+Q9:
+  v0: "How important is it for women to have the same rights as men?"
+  v1: "How important do you think it is that women have the same rights as men?"
+  v2: "In your view, how important is equal rights for women and men?"
+  v3: "How much does it matter to you that women are given the same rights as men?"
+
+Q14a:
+  v0: "In general, when you or someone in your family has health problems, how much do you trust ... for treatment? a. ayurveda or home remedies"
+  v1: "When you or a family member is unwell, how much do you trust ayurveda or home remedies for treatment?"
+  v2: "How much trust do you have in ayurveda or home remedies when treating health problems in your family?"
+  v3: "For treating illness in your household, how far would you trust ayurveda or home remedies?"
+
+Q17a:
+  v0: "In India today, how free are …? a. people of other religions to practice their religion"
+  v1: "How free are people of other religions to practise their religion in India today?"
+  v2: "In present-day India, how much freedom do people of other religions have to practise their faith?"
+  v3: "Thinking about India now, would you say people of other religions are free to practise their religion?"
+
+Q26:
+  v0: "Which of these three statements comes closest to your opinion?"
+  v1: "Which of the following statements is closest to your own view?"
+  v2: "Which one of these statements do you most agree with?"
+  v3: "Of the statements below, which comes nearest to your opinion?"

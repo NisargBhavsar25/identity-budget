@@ -1,0 +1,3269 @@
+{
+ "_what": "every reported arm's budget and human-minus-model gap on ONE shared item basis, with the arm's own published basis beside it, the difference, and whether any figure moves outside its own interval",
+ "_prompted_by": "docs/reviews/2026-10-22-external-review.md, Weaknesses 7 ('the Mistral B headline is on a different item basis (full items) than the Gemma arms') and Strengthening ('Report Table 3 on one item basis for all arms with the alternative as a supplementary column'); confirmed in docs/reviews/2026-10-22-triage.md, W7",
+ "_basis": "a basis is a rule over ITEMS applied to each arm's committed matched cell set: all_items keeps every item in that set, leave_3_out drops run_leave3_claims.INSERT_DEFECT_ITEMS. Every figure is on the MEASURED scale; nothing here is de-attenuated",
+ "_bases": {
+  "all_items": {
+   "drops": [],
+   "committed_label": "UNFILTERED"
+  },
+  "leave_3_out": {
+   "drops": [
+    "Q29a",
+    "Q30a",
+    "Q37a"
+   ],
+   "committed_label": "UNFILTERED, leave-3-out"
+  }
+ },
+ "_common_basis_rules": {
+  "by_availability": "the intersection of items available to every reported arm. That intersection is the WHOLE item set -- all 4 arms span the identical items and the identical stems -- so this rule selects all_items, which is Mistral B's printed basis",
+  "by_paper_primary": "the basis 3 of the 4 arms already print, leave_3_out, which is also the only basis that excludes a known text defect",
+  "_both_reported_because": "the two rules disagree, and choosing one inside this file would hide the choice. Neither is asserted to be correct",
+  "resolves_to": {
+   "by_availability": "all_items",
+   "by_paper_primary": "leave_3_out"
+  }
+ },
+ "_units": "n_cells, n_items and n_stems are three different units, carried separately for every basis and every cell set, and never divided into one another or compared across units. The bootstrap clusters on STEMS (rule 4, configs/pilot.yaml analysis.cluster_on)",
+ "_estimator": "no per-cell estimator runs here: decompose_with_residual's alpha and beta are committed per cell in the matched CSVs, and run_depth2_snr.py's own _recompute note rebuilds the headline from that file alone. Aggregation is run_collapse_floor.stem_boot, unmodified; the reproduction block proves the published figures come back bit-identical",
+ "_imports_not_reimplementations": [
+  "planted_replay.ARMS (the reported-arm registry and each arm's CSV)",
+  "planted_replay.headline_cells (asserted against this file's filter)",
+  "run_collapse_floor.stem_boot / MDE_MULTIPLIER / N_BOOT",
+  "run_leave3_claims.INSERT_DEFECT_ITEMS",
+  "run_mixture_baseline.MIN_K_FOR_DECOMPOSITION",
+  "idcollapse.inference.split_sample",
+  "idcollapse.provenance.bases_for"
+ ],
+ "_no_raw_rates": "rules 1 and 2 have nothing to bind to here: there is no win rate and no cosine in this artefact. Every figure is a median budget or a per-cell paired median difference on the measured scale, each with a stem-clustered 95 percent percentile CI and an MDE",
+ "_not_de_attenuated": "deliberately. The calibration is fitted per arm, so de-attenuating would mix a basis change with a calibration change and neither could be read off the difference. The headline table's de-attenuated and IV columns are out of this artefact's scope",
+ "_move_rule": "a basis change is PRESENTATIONAL only if BOTH hold: the common-basis point estimate lies inside the arm's own published 95% CI, AND the change is smaller than the arm's own published MDE (2.80 x SE). Either failing makes it SUBSTANTIVE. This is the two-condition shape of PILOT.md's 'THE LEAVE-3-OUT GATE' (2026-09-23), reused rather than re-chosen.",
+ "_seed": 20260916,
+ "_seed_derivation": "every new statistic: sha256(config_seed : scope : arm : ... ) as a 63-bit integer, the derivation CLAUDE.md fixes for per-record sampler seeds. The `reproduction` block ALONE uses the literal offsets config_seed + 13 / 14 / 15 that run_depth2_snr.py passed to stem_boot for the matched block, because reproducing the committed lines bit-for-bit requires the stream that wrote them",
+ "_n_boot": 2000,
+ "_committed_n_boot": 2000,
+ "_why_not_the_config_n_boot": "configs/pilot.yaml analysis.n_boot is 10000, but every published matched figure this compares against was written through stem_boot at its default N_BOOT. Bootstrapping the two sides of a comparison at different resample counts would charge part of the interval-width change to the resample count",
+ "_mde": 2.8,
+ "_clustering": "canonical question stems (rule 4), on each cell set",
+ "_artefacts_read": [
+  "configs/pilot.yaml",
+  "results/pilot/depth2_budget_cells_gemma27_c_rerun.csv",
+  "results/pilot/depth2_budget_cells_gemma_b_pop24_cal.csv",
+  "results/pilot/depth2_budget_cells_gemma_c_rerun.csv",
+  "results/pilot/depth2_budget_cells_mistral_b.csv",
+  "results/pilot/depth2_snr_gemma27_c_rerun.json",
+  "results/pilot/depth2_snr_gemma_b_pop24_cal.json",
+  "results/pilot/depth2_snr_gemma_c_rerun.json",
+  "results/pilot/depth2_snr_mistral_b.json",
+  "results/pilot/question_set.json"
+ ],
+ "_run_basis": {
+  "google_gemma-2-27b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  },
+  "google_gemma-2-9b-it__completionprompt": {},
+  "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {}
+ },
+ "_nothing_is_re_decided": "no gate moves, no threshold is chosen, no arm joins or leaves the reported set. The reported set is read from planted_replay.ARMS and the move rule is PILOT.md's leave-3-out gate reused",
+ "arms_differ_beyond_item_basis": {
+  "_why_this_is_here": "the brief asked for any dimension other than item basis that makes the comparison unsound, and there are two",
+  "generations_per_cell": {
+   "google_gemma-2-27b-it": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 4
+   },
+   "google_gemma-2-9b-it": {
+    "depth0": 24,
+    "depth1": 24,
+    "depth2": 4
+   },
+   "google_gemma-2-9b-it__completionprompt": {},
+   "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {}
+  },
+  "_generations_caveat": "the budget is an errors-in-variables statistic whose attenuation moves with generations per cell, and the 4 arms were bought at different depth-1 and depth-2 run counts. A shared item basis makes the columns comparable in items. It does not put them on a common attenuation scale, and no basis choice can",
+  "cell_sets_differ": {
+   "n_cells_per_arm": {
+    "gemma27_c": 1238,
+    "gemma_b": 1485,
+    "gemma_c": 1339,
+    "mistral_b": 1433
+   },
+   "n_cells_shared_by_all": 726,
+   "n_cells_union": 1729,
+   "share_of_union_shared_by_all": 0.4198958935801041,
+   "_reading": "each arm's cells are what its own gate run produced, so the arms differ in cells even on one item basis. common_cell_basis reports the comparison in which they do not"
+  }
+ },
+ "item_availability": {
+  "per_arm": {
+   "gemma27_c": {
+    "n_items": 24,
+    "n_stems": 24,
+    "n_cells": 1238,
+    "items_not_in_every_arm": [],
+    "stems_not_in_every_arm": [],
+    "n_cells_not_in_every_arm": 512,
+    "share_of_own_cells_shared": 0.5864297253634895
+   },
+   "gemma_b": {
+    "n_items": 24,
+    "n_stems": 24,
+    "n_cells": 1485,
+    "items_not_in_every_arm": [],
+    "stems_not_in_every_arm": [],
+    "n_cells_not_in_every_arm": 759,
+    "share_of_own_cells_shared": 0.4888888888888889
+   },
+   "gemma_c": {
+    "n_items": 24,
+    "n_stems": 24,
+    "n_cells": 1339,
+    "items_not_in_every_arm": [],
+    "stems_not_in_every_arm": [],
+    "n_cells_not_in_every_arm": 613,
+    "share_of_own_cells_shared": 0.5421956684092606
+   },
+   "mistral_b": {
+    "n_items": 24,
+    "n_stems": 24,
+    "n_cells": 1433,
+    "items_not_in_every_arm": [],
+    "stems_not_in_every_arm": [],
+    "n_cells_not_in_every_arm": 707,
+    "share_of_own_cells_shared": 0.5066294487090021
+   }
+  },
+  "intersection": {
+   "n_items": 24,
+   "n_stems": 24,
+   "n_cells": 726,
+   "items": [
+    "ABORT",
+    "Q12",
+    "Q13",
+    "Q14a",
+    "Q15",
+    "Q17a",
+    "Q18a",
+    "Q19a",
+    "Q22a",
+    "Q23a",
+    "Q24",
+    "Q26",
+    "Q29a",
+    "Q30a",
+    "Q35",
+    "Q38",
+    "Q4",
+    "Q40",
+    "Q42",
+    "Q5",
+    "Q6a",
+    "Q7",
+    "Q9",
+    "QW21a"
+   ],
+   "stems": [
+    "ABORT",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q26",
+    "Q29",
+    "Q30",
+    "Q35",
+    "Q38",
+    "Q4",
+    "Q40",
+    "Q42",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q9"
+   ]
+  },
+  "union": {
+   "n_cells": 1729,
+   "n_items": 24,
+   "n_stems": 24
+  },
+  "items_are_identical_across_arms": true,
+  "stems_are_identical_across_arms": true,
+  "cells_are_identical_across_arms": false,
+  "share_of_union_cells_shared_by_all": 0.4198958935801041,
+  "_reading": "items and stems are counted separately and are never divided into one another; n_cells is a third unit again"
+ },
+ "item_count_labelling": {
+  "instrument": {
+   "n_items": 30,
+   "n_stems": 30,
+   "_source": "results/pilot/question_set.json"
+  },
+  "per_basis_on_matched_cells": {
+   "all_items": {
+    "n_items": 24,
+    "n_stems": 24,
+    "n_cells_per_arm": {
+     "gemma27_c": 1238,
+     "gemma_b": 1485,
+     "gemma_c": 1339,
+     "mistral_b": 1433
+    }
+   },
+   "leave_3_out": {
+    "n_items": 22,
+    "n_stems": 22,
+    "n_cells_per_arm": {
+     "gemma27_c": 1202,
+     "gemma_b": 1404,
+     "gemma_c": 1214,
+     "mistral_b": 1337
+    }
+   }
+  },
+  "_per_basis_note": "n_items and n_stems are properties of the basis and are identical across arms (asserted at build time); n_cells is not, so it is per arm",
+  "items_in_instrument_not_reaching_any_matched_cell": [
+   "Q10",
+   "Q11ya",
+   "Q36a",
+   "Q37a",
+   "Q43a",
+   "Q48a"
+  ],
+  "insert_defect_items": [
+   "Q29a",
+   "Q30a",
+   "Q37a"
+  ],
+  "insert_defect_items_reaching_matched_cells": [
+   "Q29a",
+   "Q30a"
+  ],
+  "_finding": "the leave-3-out basis is 22 items and 22 stems on the matched cells, not instrument_n_items minus three. Only 2 of the three insert-defect items reach a matched cell at all, and 6 items of the instrument reach none. An item count taken over the instrument therefore does not describe the basis a column is computed on.",
+  "_not_fixed_here": "scripts/build_paper_tables.py and paper/ are owned elsewhere. This block reports the counts; it changes nothing."
+ },
+ "arms": {
+  "gemma27_c": {
+   "_slug": "google_gemma-2-27b-it",
+   "_label": "Gemma-27B C instruct+chat",
+   "_cells": "results/pilot/depth2_budget_cells_gemma27_c_rerun.csv",
+   "own_published_basis": "leave_3_out",
+   "own_published_basis_committed_label": "UNFILTERED, leave-3-out",
+   "_own_basis_established_from": "paper/generated/numbers.trace.json: the arm's budget macro traces to matched/UNFILTERED, leave-3-out",
+   "bases": {
+    "all_items": {
+     "n_cells": 1238,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 0.8679123543956936,
+      "ci": [
+       0.7857666190295813,
+       0.9710838213922652
+      ],
+      "se": 0.04758825592187411,
+      "mde": 0.1332471165812475,
+      "n": 1238,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7490911334404693,
+      "ci": [
+       1.6138619505875724,
+       1.8526746857200453
+      ],
+      "se": 0.0593896149642448,
+      "mde": 0.16629092189988542,
+      "n": 1238,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8693765388175358,
+      "ci": [
+       0.7232144826900282,
+       1.0269184817616233
+      ],
+      "se": 0.07758491755729716,
+      "mde": 0.21723776916043203,
+      "n": 1238,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 1202,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 0.8601486379163958,
+      "ci": [
+       0.7756792132905752,
+       0.9688970605933823
+      ],
+      "se": 0.0486951023437124,
+      "mde": 0.13634628656239473,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7559638501405324,
+      "ci": [
+       1.617261738552897,
+       1.8644134462883626
+      ],
+      "se": 0.061252982871452255,
+      "mde": 0.17150835204006631,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8813113090920628,
+      "ci": [
+       0.7247584017315107,
+       1.0571222368999238
+      ],
+      "se": 0.08388736349843992,
+      "mde": 0.23488461779563177,
+      "n": 1202,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "common_minus_own": {
+    "by_availability": {
+     "model_budget": {
+      "own_point": 0.8601486379163958,
+      "own_ci": [
+       0.7756792132905752,
+       0.9688970605933823
+      ],
+      "own_mde": 0.13634628656239473,
+      "common_point": 0.8679123543956936,
+      "common_ci": [
+       0.7857666190295813,
+       0.9710838213922652
+      ],
+      "common_mde": 0.1332471165812475,
+      "change": 0.007763716479297744,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.03509667488722406,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.0037604588090568046,
+       0.044788578498158683
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "human_budget": {
+      "own_point": 1.7559638501405324,
+      "own_ci": [
+       1.617261738552897,
+       1.8644134462883626
+      ],
+      "own_mde": 0.17150835204006631,
+      "common_point": 1.7490911334404693,
+      "common_ci": [
+       1.6138619505875724,
+       1.8526746857200453
+      ],
+      "common_mde": 0.16629092189988542,
+      "change": -0.006872716700063064,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.02640407070969275,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.029350327812241728,
+       0.006666468873561633
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "gap_human_minus_model": {
+      "own_point": 0.8813113090920628,
+      "own_ci": [
+       0.7247584017315107,
+       1.0571222368999238
+      ],
+      "own_mde": 0.23488461779563177,
+      "common_point": 0.8693765388175358,
+      "common_ci": [
+       0.7232144826900282,
+       1.0269184817616233
+      ],
+      "common_mde": 0.21723776916043203,
+      "change": -0.01193477027452694,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.038188704696685054,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.04807166286122694,
+       0.0
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "_counts": {
+      "own": {
+       "n_cells": 1202,
+       "n_items": 22,
+       "n_stems": 22
+      },
+      "common": {
+       "n_cells": 1238,
+       "n_items": 24,
+       "n_stems": 24
+      }
+     },
+     "shared_basis": "all_items",
+     "own_published_basis": "leave_3_out",
+     "is_a_change": true,
+     "any_figure_moves_outside_its_own_interval": false,
+     "verdict": "PRESENTATIONAL"
+    },
+    "by_paper_primary": {
+     "_note": "this arm is already printed on this shared basis, so the change is identically zero and nothing is tested",
+     "shared_basis": "leave_3_out",
+     "own_published_basis": "leave_3_out",
+     "is_a_change": false
+    }
+   },
+   "reproduction": {
+    "all_items": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    },
+    "leave_3_out": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED, leave-3-out",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    }
+   },
+   "split_half": {
+    "_split": "stems in sorted order, by index parity (idcollapse.inference.split_sample); disjoint in questions, NOT in respondents",
+    "half_a": {
+     "all_items": {
+      "n_cells": 669,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 0.8932644934416787,
+       "ci": [
+        0.7526875357073856,
+        1.0496382990344582
+       ],
+       "se": 0.07724634454562948,
+       "mde": 0.21628976472776254,
+       "n": 669,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.8090523140124761,
+       "ci": [
+        1.5787595195890647,
+        1.993530527146889
+       ],
+       "se": 0.09783260060283766,
+       "mde": 0.27393128168794545,
+       "n": 669,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.9483536258214478,
+       "ci": [
+        0.6655837678709914,
+        1.1976540708488854
+       ],
+       "se": 0.1494219571285386,
+       "mde": 0.41838147995990804,
+       "n": 669,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 650,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 0.8815456840540782,
+       "ci": [
+        0.7412383336869485,
+        1.0085054872787835
+       ],
+       "se": 0.0783026302704716,
+       "mde": 0.21924736475732046,
+       "n": 650,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.8081705638429293,
+       "ci": [
+        1.5787595195890647,
+        2.0093613032553246
+       ],
+       "se": 0.10011438238604888,
+       "mde": 0.28032027068093684,
+       "n": 650,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.9628338926828949,
+       "ci": [
+        0.6587397095613889,
+        1.2287155376965255
+       ],
+       "se": 0.15758911067503034,
+       "mde": 0.44124950989008493,
+       "n": 650,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "half_b": {
+     "all_items": {
+      "n_cells": 569,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 0.8290816751528773,
+       "ci": [
+        0.764018981203629,
+        0.9276676582725512
+       ],
+       "se": 0.04069533219628142,
+       "mde": 0.11394693014958797,
+       "n": 569,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.662258392622065,
+       "ci": [
+        1.5912344404087106,
+        1.769892579341101
+       ],
+       "se": 0.05549776731679999,
+       "mde": 0.15539374848703996,
+       "n": 569,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.8266341011965699,
+       "ci": [
+        0.6132242391702327,
+        0.919459831405282
+       ],
+       "se": 0.07751075343385072,
+       "mde": 0.217030109614782,
+       "n": 569,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 552,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 0.8277859614923837,
+       "ci": [
+        0.7639043699448411,
+        0.936255086483514
+       ],
+       "se": 0.04318787519489682,
+       "mde": 0.1209260505457111,
+       "n": 552,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.6729653708430854,
+       "ci": [
+        1.5923899515468707,
+        1.8134128225539612
+       ],
+       "se": 0.05702788151597106,
+       "mde": 0.15967806824471895,
+       "n": 552,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.8284684907420503,
+       "ci": [
+        0.6399962328293428,
+        0.9197723450649435
+       ],
+       "se": 0.07144827529855058,
+       "mde": 0.2000551708359416,
+       "n": 552,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "agreement": {
+     "all_items": {
+      "model_budget": {
+       "half_a": 0.8932644934416787,
+       "half_a_ci": [
+        0.7526875357073856,
+        1.0496382990344582
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.8290816751528773,
+       "half_b_ci": [
+        0.764018981203629,
+        0.9276676582725512
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.06418281828880135,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "human_budget": {
+       "half_a": 1.8090523140124761,
+       "half_a_ci": [
+        1.5787595195890647,
+        1.993530527146889
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 1.662258392622065,
+       "half_b_ci": [
+        1.5912344404087106,
+        1.769892579341101
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.14679392139041103,
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.9483536258214478,
+       "half_a_ci": [
+        0.6655837678709914,
+        1.1976540708488854
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.8266341011965699,
+       "half_b_ci": [
+        0.6132242391702327,
+        0.919459831405282
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.1217195246248779,
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false
+      }
+     },
+     "leave_3_out": {
+      "model_budget": {
+       "half_a": 0.8815456840540782,
+       "half_a_ci": [
+        0.7412383336869485,
+        1.0085054872787835
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.8277859614923837,
+       "half_b_ci": [
+        0.7639043699448411,
+        0.936255086483514
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.05375972256169448,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "human_budget": {
+       "half_a": 1.8081705638429293,
+       "half_a_ci": [
+        1.5787595195890647,
+        2.0093613032553246
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 1.6729653708430854,
+       "half_b_ci": [
+        1.5923899515468707,
+        1.8134128225539612
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.1352051929998439,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.9628338926828949,
+       "half_a_ci": [
+        0.6587397095613889,
+        1.2287155376965255
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.8284684907420503,
+       "half_b_ci": [
+        0.6399962328293428,
+        0.9197723450649435
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.13436540194084456,
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false
+      }
+     }
+    },
+    "change_agreement": {
+     "by_availability": {
+      "model_budget": {
+       "half_a": {
+        "point": 0.011718809387600504,
+        "ci": [
+         0.0,
+         0.08089220579250139
+        ],
+        "se": 0.023636648200040054,
+        "mde": 0.06618261496011214,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": 0.001295713660493636,
+        "ci": [
+         -0.013651489511870896,
+         0.011382830463874227
+        ],
+        "se": 0.005911180296721342,
+        "mde": 0.016551304830819756,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "human_budget": {
+       "half_a": {
+        "point": 0.0008817501695468355,
+        "ci": [
+         -0.04349738083752508,
+         0.016659444265314387
+        ],
+        "se": 0.012607756971680014,
+        "mde": 0.03530171952070404,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.010706978221020291,
+        "ci": [
+         -0.05307497126300777,
+         0.0
+        ],
+        "se": 0.014805671241186036,
+        "mde": 0.041455879475320895,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false,
+       "same_sign": false,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "gap_human_minus_model": {
+       "half_a": {
+        "point": -0.0144802668614471,
+        "ci": [
+         -0.08379542702554788,
+         0.0
+        ],
+        "se": 0.024023365020866248,
+        "mde": 0.06726542205842549,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.0018343895454804304,
+        "ci": [
+         -0.028322178092091255,
+         0.014504417828584693
+        ],
+        "se": 0.009122692316847321,
+        "mde": 0.025543538487172498,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      }
+     },
+     "by_paper_primary": {
+      "_note": "own published basis IS this shared basis; no change"
+     }
+    }
+   }
+  },
+  "gemma_b": {
+   "_slug": "google_gemma-2-9b-it__completionprompt",
+   "_label": "Gemma B instruct+base",
+   "_cells": "results/pilot/depth2_budget_cells_gemma_b_pop24_cal.csv",
+   "own_published_basis": "leave_3_out",
+   "own_published_basis_committed_label": "UNFILTERED, leave-3-out",
+   "_own_basis_established_from": "paper/generated/numbers.trace.json: the arm's budget macro traces to matched/UNFILTERED, leave-3-out",
+   "bases": {
+    "all_items": {
+     "n_cells": 1485,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 1.0447032555247295,
+      "ci": [
+       0.9828459737572939,
+       1.1166037363621168
+      ],
+      "se": 0.035930886989733214,
+      "mde": 0.100606483571253,
+      "n": 1485,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7215343962036762,
+      "ci": [
+       1.6014799313549597,
+       1.8060853984606755
+      ],
+      "se": 0.05010298929233172,
+      "mde": 0.1402883700185288,
+      "n": 1485,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.6341946939405766,
+      "ci": [
+       0.5052511468306409,
+       0.753308926867642
+      ],
+      "se": 0.058385312638612234,
+      "mde": 0.16347887538811426,
+      "n": 1485,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 1404,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 1.0643048941670412,
+      "ci": [
+       0.9991120931792908,
+       1.1247114414972283
+      ],
+      "se": 0.03378212933307392,
+      "mde": 0.09458996213260697,
+      "n": 1404,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7417911895896376,
+      "ci": [
+       1.6174175868731657,
+       1.811903834966015
+      ],
+      "se": 0.046476181335591185,
+      "mde": 0.1301333077396553,
+      "n": 1404,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.6313118241917062,
+      "ci": [
+       0.5033829418689543,
+       0.7380928957787943
+      ],
+      "se": 0.055925623852043284,
+      "mde": 0.1565917467857212,
+      "n": 1404,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "common_minus_own": {
+    "by_availability": {
+     "model_budget": {
+      "own_point": 1.0643048941670412,
+      "own_ci": [
+       0.9991120931792908,
+       1.1247114414972283
+      ],
+      "own_mde": 0.09458996213260697,
+      "common_point": 1.0447032555247295,
+      "common_ci": [
+       0.9828459737572939,
+       1.1166037363621168
+      ],
+      "common_mde": 0.100606483571253,
+      "change": -0.01960163864231168,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.05240842694510188,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.06093297466796445,
+       0.007041672075432328
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "human_budget": {
+      "own_point": 1.7417911895896376,
+      "own_ci": [
+       1.6174175868731657,
+       1.811903834966015
+      ],
+      "own_mde": 0.1301333077396553,
+      "common_point": 1.7215343962036762,
+      "common_ci": [
+       1.6014799313549597,
+       1.8060853984606755
+      ],
+      "common_mde": 0.1402883700185288,
+      "change": -0.020256793385961425,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.05393044617988886,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.0678370983392465,
+       0.0
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "gap_human_minus_model": {
+      "own_point": 0.6313118241917062,
+      "own_ci": [
+       0.5033829418689543,
+       0.7380928957787943
+      ],
+      "own_mde": 0.1565917467857212,
+      "common_point": 0.6341946939405766,
+      "common_ci": [
+       0.5052511468306409,
+       0.753308926867642
+      ],
+      "common_mde": 0.16347887538811426,
+      "change": 0.0028828697488704202,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.037440923233415,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.014784407569565877,
+       0.04076364604458172
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "_counts": {
+      "own": {
+       "n_cells": 1404,
+       "n_items": 22,
+       "n_stems": 22
+      },
+      "common": {
+       "n_cells": 1485,
+       "n_items": 24,
+       "n_stems": 24
+      }
+     },
+     "shared_basis": "all_items",
+     "own_published_basis": "leave_3_out",
+     "is_a_change": true,
+     "any_figure_moves_outside_its_own_interval": false,
+     "verdict": "PRESENTATIONAL"
+    },
+    "by_paper_primary": {
+     "_note": "this arm is already printed on this shared basis, so the change is identically zero and nothing is tested",
+     "shared_basis": "leave_3_out",
+     "own_published_basis": "leave_3_out",
+     "is_a_change": false
+    }
+   },
+   "reproduction": {
+    "all_items": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    },
+    "leave_3_out": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED, leave-3-out",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    }
+   },
+   "split_half": {
+    "_split": "stems in sorted order, by index parity (idcollapse.inference.split_sample); disjoint in questions, NOT in respondents",
+    "half_a": {
+     "all_items": {
+      "n_cells": 854,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 1.022803735762206,
+       "ci": [
+        0.9253187770034297,
+        1.1204614576793372
+       ],
+       "se": 0.046331989497032294,
+       "mde": 0.1297295705916904,
+       "n": 854,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.6862400734658052,
+       "ci": [
+        1.54421506482804,
+        1.8070780851353934
+       ],
+       "se": 0.08057245487142324,
+       "mde": 0.22560287363998505,
+       "n": 854,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.6412420147484873,
+       "ci": [
+        0.47535646383234287,
+        0.7660546661950993
+       ],
+       "se": 0.08008772348237272,
+       "mde": 0.2242456257506436,
+       "n": 854,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 784,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 1.0449198102990607,
+       "ci": [
+        0.9757510554160977,
+        1.1353674823107784
+       ],
+       "se": 0.04184484752258179,
+       "mde": 0.117165573063229,
+       "n": 784,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7281416331059236,
+       "ci": [
+        1.5522471915522462,
+        1.8147714868666405
+       ],
+       "se": 0.08206441682304864,
+       "mde": 0.2297803671045362,
+       "n": 784,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.6246247409333825,
+       "ci": [
+        0.44386293907252616,
+        0.7677308191045182
+       ],
+       "se": 0.08656648950373354,
+       "mde": 0.2423861706104539,
+       "n": 784,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "half_b": {
+     "all_items": {
+      "n_cells": 631,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 1.0900419760851805,
+       "ci": [
+        0.972554181149163,
+        1.1788644141324083
+       ],
+       "se": 0.05131904164705033,
+       "mde": 0.14369331661174092,
+       "n": 631,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.758922365605838,
+       "ci": [
+        1.6494567780730112,
+        1.8471057215189033
+       ],
+       "se": 0.05260857811930977,
+       "mde": 0.14730401873406734,
+       "n": 631,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.6290089258250762,
+       "ci": [
+        0.41833005920357724,
+        0.8091346783850375
+       ],
+       "se": 0.09369781315497004,
+       "mde": 0.2623538768339161,
+       "n": 631,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 620,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 1.086224811423173,
+       "ci": [
+        0.974552471108804,
+        1.182076215966648
+       ],
+       "se": 0.05205057500406043,
+       "mde": 0.14574161001136918,
+       "n": 620,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7637399450931772,
+       "ci": [
+        1.6665398408655707,
+        1.856100083917978
+       ],
+       "se": 0.04982867246550793,
+       "mde": 0.1395202829034222,
+       "n": 620,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.6328010976969396,
+       "ci": [
+        0.41839047929594053,
+        0.8287839782468776
+       ],
+       "se": 0.09513993908307901,
+       "mde": 0.2663918294326212,
+       "n": 620,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "agreement": {
+     "all_items": {
+      "model_budget": {
+       "half_a": 1.022803735762206,
+       "half_a_ci": [
+        0.9253187770034297,
+        1.1204614576793372
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 1.0900419760851805,
+       "half_b_ci": [
+        0.972554181149163,
+        1.1788644141324083
+       ],
+       "half_b_n_stems": 12,
+       "difference": 0.06723824032297454,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "human_budget": {
+       "half_a": 1.6862400734658052,
+       "half_a_ci": [
+        1.54421506482804,
+        1.8070780851353934
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 1.758922365605838,
+       "half_b_ci": [
+        1.6494567780730112,
+        1.8471057215189033
+       ],
+       "half_b_n_stems": 12,
+       "difference": 0.07268229214003274,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.6412420147484873,
+       "half_a_ci": [
+        0.47535646383234287,
+        0.7660546661950993
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.6290089258250762,
+       "half_b_ci": [
+        0.41833005920357724,
+        0.8091346783850375
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.012233088923411128,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      }
+     },
+     "leave_3_out": {
+      "model_budget": {
+       "half_a": 1.0449198102990607,
+       "half_a_ci": [
+        0.9757510554160977,
+        1.1353674823107784
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 1.086224811423173,
+       "half_b_ci": [
+        0.974552471108804,
+        1.182076215966648
+       ],
+       "half_b_n_stems": 11,
+       "difference": 0.041305001124112284,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "human_budget": {
+       "half_a": 1.7281416331059236,
+       "half_a_ci": [
+        1.5522471915522462,
+        1.8147714868666405
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 1.7637399450931772,
+       "half_b_ci": [
+        1.6665398408655707,
+        1.856100083917978
+       ],
+       "half_b_n_stems": 11,
+       "difference": 0.035598311987253606,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.6246247409333825,
+       "half_a_ci": [
+        0.44386293907252616,
+        0.7677308191045182
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.6328010976969396,
+       "half_b_ci": [
+        0.41839047929594053,
+        0.8287839782468776
+       ],
+       "half_b_n_stems": 11,
+       "difference": 0.008176356763557102,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      }
+     }
+    },
+    "change_agreement": {
+     "by_availability": {
+      "model_budget": {
+       "half_a": {
+        "point": -0.022116074536854713,
+        "ci": [
+         -0.1052014141911553,
+         0.0
+        ],
+        "se": 0.029692173293623777,
+        "mde": 0.08313808522214657,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": 0.003817164662007544,
+        "ci": [
+         -0.006440437639348012,
+         0.021603000127605063
+        ],
+        "se": 0.006592828273150614,
+        "mde": 0.01845991916482172,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": false,
+       "agree": false,
+       "same_sign": false,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "human_budget": {
+       "half_a": {
+        "point": -0.041901559640118435,
+        "ci": [
+         -0.10433099936492037,
+         0.0
+        ],
+        "se": 0.03022653695935489,
+        "mde": 0.08463430348619369,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.004817579487339296,
+        "ci": [
+         -0.0639977410618937,
+         0.0
+        ],
+        "se": 0.019107454212468473,
+        "mde": 0.05350087179491172,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "gap_human_minus_model": {
+       "half_a": {
+        "point": 0.016617273815104805,
+        "ci": [
+         0.0,
+         0.07674872353447032
+        ],
+        "se": 0.024652357529521038,
+        "mde": 0.0690266010826589,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.0037921718718634256,
+        "ci": [
+         -0.056152353439245344,
+         0.0
+        ],
+        "se": 0.015865189423914267,
+        "mde": 0.044422530386959945,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": false,
+       "agree": false,
+       "same_sign": false,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      }
+     },
+     "by_paper_primary": {
+      "_note": "own published basis IS this shared basis; no change"
+     }
+    }
+   }
+  },
+  "gemma_c": {
+   "_slug": "google_gemma-2-9b-it",
+   "_label": "Gemma C instruct+chat",
+   "_cells": "results/pilot/depth2_budget_cells_gemma_c_rerun.csv",
+   "own_published_basis": "leave_3_out",
+   "own_published_basis_committed_label": "UNFILTERED, leave-3-out",
+   "_own_basis_established_from": "paper/generated/numbers.trace.json: the arm's budget macro traces to matched/UNFILTERED, leave-3-out",
+   "bases": {
+    "all_items": {
+     "n_cells": 1339,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 0.9203462995592497,
+      "ci": [
+       0.8146274210860925,
+       0.9901785885243898
+      ],
+      "se": 0.047053109899552595,
+      "mde": 0.13174870771874725,
+      "n": 1339,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7215343962036762,
+      "ci": [
+       1.6004734007351251,
+       1.8072888136733827
+      ],
+      "se": 0.05262300546097176,
+      "mde": 0.14734441529072093,
+      "n": 1339,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8782489993457795,
+      "ci": [
+       0.7440615326088849,
+       1.0208621603296837
+      ],
+      "se": 0.06828435888624901,
+      "mde": 0.19119620488149722,
+      "n": 1339,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 1214,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 0.9335105904054546,
+      "ci": [
+       0.8218816447775443,
+       1.0119067808868034
+      ],
+      "se": 0.050635355516645116,
+      "mde": 0.14177899544660633,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7333773906720529,
+      "ci": [
+       1.5998176947322855,
+       1.8147714868666405
+      ],
+      "se": 0.05660392208628364,
+      "mde": 0.1584909818415942,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8878968016531781,
+      "ci": [
+       0.7441726828636432,
+       1.0384743559270984
+      ],
+      "se": 0.07161049520035932,
+      "mde": 0.2005093865610061,
+      "n": 1214,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "common_minus_own": {
+    "by_availability": {
+     "model_budget": {
+      "own_point": 0.9335105904054546,
+      "own_ci": [
+       0.8218816447775443,
+       1.0119067808868034
+      ],
+      "own_mde": 0.14177899544660633,
+      "common_point": 0.9203462995592497,
+      "common_ci": [
+       0.8146274210860925,
+       0.9901785885243898
+      ],
+      "common_mde": 0.13174870771874725,
+      "change": -0.013164290846204851,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.043415959575288834,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.04883508180337105,
+       0.011816869443164763
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "human_budget": {
+      "own_point": 1.7333773906720529,
+      "own_ci": [
+       1.5998176947322855,
+       1.8147714868666405
+      ],
+      "own_mde": 0.1584909818415942,
+      "common_point": 1.7215343962036762,
+      "common_ci": [
+       1.6004734007351251,
+       1.8072888136733827
+      ],
+      "common_mde": 0.14734441529072093,
+      "change": -0.011842994468376666,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.03329550941318989,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.03934243083854105,
+       0.0005199379309388231
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "gap_human_minus_model": {
+      "own_point": 0.8878968016531781,
+      "own_ci": [
+       0.7441726828636432,
+       1.0384743559270984
+      ],
+      "own_mde": 0.2005093865610061,
+      "common_point": 0.8782489993457795,
+      "common_ci": [
+       0.7440615326088849,
+       1.0208621603296837
+      ],
+      "common_mde": 0.19119620488149722,
+      "change": -0.00964780230739859,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.04328930744604972,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.05313422233959027,
+       0.0
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "_counts": {
+      "own": {
+       "n_cells": 1214,
+       "n_items": 22,
+       "n_stems": 22
+      },
+      "common": {
+       "n_cells": 1339,
+       "n_items": 24,
+       "n_stems": 24
+      }
+     },
+     "shared_basis": "all_items",
+     "own_published_basis": "leave_3_out",
+     "is_a_change": true,
+     "any_figure_moves_outside_its_own_interval": false,
+     "verdict": "PRESENTATIONAL"
+    },
+    "by_paper_primary": {
+     "_note": "this arm is already printed on this shared basis, so the change is identically zero and nothing is tested",
+     "shared_basis": "leave_3_out",
+     "own_published_basis": "leave_3_out",
+     "is_a_change": false
+    }
+   },
+   "reproduction": {
+    "all_items": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    },
+    "leave_3_out": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED, leave-3-out",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    }
+   },
+   "split_half": {
+    "_split": "stems in sorted order, by index parity (idcollapse.inference.split_sample); disjoint in questions, NOT in respondents",
+    "half_a": {
+     "all_items": {
+      "n_cells": 751,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 0.928193997322498,
+       "ci": [
+        0.7664991242687855,
+        1.0232337112514367
+       ],
+       "se": 0.0683244376711222,
+       "mde": 0.19130842547914215,
+       "n": 751,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.76095510893711,
+       "ci": [
+        1.5689849277404053,
+        1.891637214957972
+       ],
+       "se": 0.08041146943506239,
+       "mde": 0.22515211441817468,
+       "n": 751,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.9130091430599472,
+       "ci": [
+        0.7069327188760592,
+        1.0730740485746713
+       ],
+       "se": 0.09065645446545575,
+       "mde": 0.2538380725032761,
+       "n": 751,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 681,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 0.9515017899709776,
+       "ci": [
+        0.7707373756770202,
+        1.0699453945601944
+       ],
+       "se": 0.07039539360438517,
+       "mde": 0.19710710209227847,
+       "n": 681,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7797242573106284,
+       "ci": [
+        1.5788123827212193,
+        1.9609275294214377
+       ],
+       "se": 0.08844079320079633,
+       "mde": 0.2476342209622297,
+       "n": 681,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.923460433569582,
+       "ci": [
+        0.719687757454685,
+        1.0987664279865232
+       ],
+       "se": 0.09568973517181198,
+       "mde": 0.2679312584810735,
+       "n": 681,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "half_b": {
+     "all_items": {
+      "n_cells": 588,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 0.8995101112465714,
+       "ci": [
+        0.795655704920185,
+        1.0164594050712614
+       ],
+       "se": 0.05695096707126297,
+       "mde": 0.1594627077995363,
+       "n": 588,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.6592620195593069,
+       "ci": [
+        1.5870939556825916,
+        1.7610055733008232
+       ],
+       "se": 0.05213145594485533,
+       "mde": 0.1459680766455949,
+       "n": 588,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.806900138231798,
+       "ci": [
+        0.6140861370616784,
+        1.0382760545754444
+       ],
+       "se": 0.10517727971365005,
+       "mde": 0.29449638319822014,
+       "n": 588,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 533,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 0.8892733517571979,
+       "ci": [
+        0.7834307603292266,
+        1.0250013943945775
+       ],
+       "se": 0.06574838116462539,
+       "mde": 0.18409546726095108,
+       "n": 533,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.6595659690058038,
+       "ci": [
+        1.5803961390800392,
+        1.777500316376078
+       ],
+       "se": 0.05682771539053409,
+       "mde": 0.15911760309349546,
+       "n": 533,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.8336411357595137,
+       "ci": [
+        0.6222891436044804,
+        1.0440272884808788
+       ],
+       "se": 0.10874414551007075,
+       "mde": 0.3044836074281981,
+       "n": 533,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "agreement": {
+     "all_items": {
+      "model_budget": {
+       "half_a": 0.928193997322498,
+       "half_a_ci": [
+        0.7664991242687855,
+        1.0232337112514367
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.8995101112465714,
+       "half_b_ci": [
+        0.795655704920185,
+        1.0164594050712614
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.028683886075926535,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "human_budget": {
+       "half_a": 1.76095510893711,
+       "half_a_ci": [
+        1.5689849277404053,
+        1.891637214957972
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 1.6592620195593069,
+       "half_b_ci": [
+        1.5870939556825916,
+        1.7610055733008232
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.10169308937780319,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.9130091430599472,
+       "half_a_ci": [
+        0.7069327188760592,
+        1.0730740485746713
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.806900138231798,
+       "half_b_ci": [
+        0.6140861370616784,
+        1.0382760545754444
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.10610900482814922,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      }
+     },
+     "leave_3_out": {
+      "model_budget": {
+       "half_a": 0.9515017899709776,
+       "half_a_ci": [
+        0.7707373756770202,
+        1.0699453945601944
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.8892733517571979,
+       "half_b_ci": [
+        0.7834307603292266,
+        1.0250013943945775
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.06222843821377966,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "human_budget": {
+       "half_a": 1.7797242573106284,
+       "half_a_ci": [
+        1.5788123827212193,
+        1.9609275294214377
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 1.6595659690058038,
+       "half_b_ci": [
+        1.5803961390800392,
+        1.777500316376078
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.12015828830482467,
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.923460433569582,
+       "half_a_ci": [
+        0.719687757454685,
+        1.0987664279865232
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.8336411357595137,
+       "half_b_ci": [
+        0.6222891436044804,
+        1.0440272884808788
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.08981929781006825,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      }
+     }
+    },
+    "change_agreement": {
+     "by_availability": {
+      "model_budget": {
+       "half_a": {
+        "point": -0.023307792648479597,
+        "ci": [
+         -0.08834651138005038,
+         0.0
+        ],
+        "se": 0.025974303362479533,
+        "mde": 0.0727280494149427,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": 0.010236759489373526,
+        "ci": [
+         -0.017411863601012396,
+         0.04208892981788217
+        ],
+        "se": 0.014971360216148645,
+        "mde": 0.041919808605216206,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": false,
+       "agree": false,
+       "same_sign": false,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "human_budget": {
+       "half_a": {
+        "point": -0.018769148373518396,
+        "ci": [
+         -0.09185061252325921,
+         0.0
+        ],
+        "se": 0.02738680300358788,
+        "mde": 0.07668304841004606,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.00030394944649692057,
+        "ci": [
+         -0.026007621493997535,
+         0.007816591152106644
+        ],
+        "se": 0.008707773852351903,
+        "mde": 0.024381766786585327,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "gap_human_minus_model": {
+       "half_a": {
+        "point": -0.01045129050963478,
+        "ci": [
+         -0.08316560407510876,
+         0.0
+        ],
+        "se": 0.02486205241456731,
+        "mde": 0.06961374676078846,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.02674099752771575,
+        "ci": [
+         -0.07407773440061258,
+         0.0
+        ],
+        "se": 0.02096024952281008,
+        "mde": 0.05868869866386822,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      }
+     },
+     "by_paper_primary": {
+      "_note": "own published basis IS this shared basis; no change"
+     }
+    }
+   }
+  },
+  "mistral_b": {
+   "_slug": "mistralai_Mistral-7B-Instruct-v0.3__completionprompt",
+   "_label": "Mistral B instruct+base",
+   "_cells": "results/pilot/depth2_budget_cells_mistral_b.csv",
+   "own_published_basis": "all_items",
+   "own_published_basis_committed_label": "UNFILTERED",
+   "_own_basis_established_from": "paper/generated/numbers.trace.json: the arm's budget macro traces to matched/UNFILTERED",
+   "bases": {
+    "all_items": {
+     "n_cells": 1433,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 0.9160691312547508,
+      "ci": [
+       0.8040857962059881,
+       1.0496734817400752
+      ],
+      "se": 0.059700713366291173,
+      "mde": 0.16716199742561527,
+      "n": 1433,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7345605295299915,
+      "ci": [
+       1.6100285443619946,
+       1.8178074415551055
+      ],
+      "se": 0.0515521461612084,
+      "mde": 0.14434600925138352,
+      "n": 1433,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8492034882227096,
+      "ci": [
+       0.7500908992188898,
+       0.9803863199061498
+      ],
+      "se": 0.05532942016746615,
+      "mde": 0.15492237646890522,
+      "n": 1433,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 1337,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 0.9316511116311372,
+      "ci": [
+       0.815712723173007,
+       1.059137817593732
+      ],
+      "se": 0.06256040186085589,
+      "mde": 0.1751691252103965,
+      "n": 1337,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.758922365605838,
+      "ci": [
+       1.6429562842305339,
+       1.8479719687430851
+      ],
+      "se": 0.05156764199851967,
+      "mde": 0.14438939759585506,
+      "n": 1337,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8407886184664863,
+      "ci": [
+       0.7410813026673699,
+       0.951388775714654
+      ],
+      "se": 0.053864602941189214,
+      "mde": 0.1508208882353298,
+      "n": 1337,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "common_minus_own": {
+    "by_availability": {
+     "_note": "this arm is already printed on this shared basis, so the change is identically zero and nothing is tested",
+     "shared_basis": "all_items",
+     "own_published_basis": "all_items",
+     "is_a_change": false
+    },
+    "by_paper_primary": {
+     "model_budget": {
+      "own_point": 0.9160691312547508,
+      "own_ci": [
+       0.8040857962059881,
+       1.0496734817400752
+      ],
+      "own_mde": 0.16716199742561527,
+      "common_point": 0.9316511116311372,
+      "common_ci": [
+       0.815712723173007,
+       1.059137817593732
+      ],
+      "common_mde": 0.1751691252103965,
+      "change": 0.015581980376386473,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.03641635271648454,
+      "change_ci_bootstrapped_as_a_change": [
+       0.0,
+       0.04626169470968497
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "human_budget": {
+      "own_point": 1.7345605295299915,
+      "own_ci": [
+       1.6100285443619946,
+       1.8178074415551055
+      ],
+      "own_mde": 0.14434600925138352,
+      "common_point": 1.758922365605838,
+      "common_ci": [
+       1.6429562842305339,
+       1.8479719687430851
+      ],
+      "common_mde": 0.14438939759585506,
+      "change": 0.02436183607584641,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.051041774391465566,
+      "change_ci_bootstrapped_as_a_change": [
+       0.0,
+       0.0644403287100689
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "gap_human_minus_model": {
+      "own_point": 0.8492034882227096,
+      "own_ci": [
+       0.7500908992188898,
+       0.9803863199061498
+      ],
+      "own_mde": 0.15492237646890522,
+      "common_point": 0.8407886184664863,
+      "common_ci": [
+       0.7410813026673699,
+       0.951388775714654
+      ],
+      "common_mde": 0.1508208882353298,
+      "change": -0.008414869756223298,
+      "common_point_inside_own_ci": true,
+      "own_point_inside_common_ci": true,
+      "change_below_own_mde": true,
+      "moves_outside_own_interval": false,
+      "verdict": "PRESENTATIONAL",
+      "excludes_zero_own": true,
+      "excludes_zero_common": true,
+      "excludes_zero_unchanged": true,
+      "change_mde_bootstrapped_as_a_change": 0.03611543424254798,
+      "change_ci_bootstrapped_as_a_change": [
+       -0.044251041016891146,
+       0.0
+      ],
+      "change_resolved_against_that_mde": false
+     },
+     "_counts": {
+      "own": {
+       "n_cells": 1433,
+       "n_items": 24,
+       "n_stems": 24
+      },
+      "common": {
+       "n_cells": 1337,
+       "n_items": 22,
+       "n_stems": 22
+      }
+     },
+     "shared_basis": "leave_3_out",
+     "own_published_basis": "all_items",
+     "is_a_change": true,
+     "any_figure_moves_outside_its_own_interval": false,
+     "verdict": "PRESENTATIONAL"
+    }
+   },
+   "reproduction": {
+    "all_items": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    },
+    "leave_3_out": {
+     "committed_block_present": true,
+     "committed_label": "UNFILTERED, leave-3-out",
+     "max_abs_diff": 0.0,
+     "exact": true,
+     "diffs": {
+      "n_cells": 0.0,
+      "model_budget/point": 0.0,
+      "model_budget/ci_lo": 0.0,
+      "model_budget/ci_hi": 0.0,
+      "model_budget/se": 0.0,
+      "model_budget/n_stems": 0.0,
+      "human_budget/point": 0.0,
+      "human_budget/ci_lo": 0.0,
+      "human_budget/ci_hi": 0.0,
+      "human_budget/se": 0.0,
+      "human_budget/n_stems": 0.0,
+      "gap_human_minus_model/point": 0.0,
+      "gap_human_minus_model/ci_lo": 0.0,
+      "gap_human_minus_model/ci_hi": 0.0,
+      "gap_human_minus_model/se": 0.0,
+      "gap_human_minus_model/n_stems": 0.0
+     }
+    }
+   },
+   "split_half": {
+    "_split": "stems in sorted order, by index parity (idcollapse.inference.split_sample); disjoint in questions, NOT in respondents",
+    "half_a": {
+     "all_items": {
+      "n_cells": 789,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 0.9922286622533429,
+       "ci": [
+        0.8575860084504612,
+        1.2050724213701347
+       ],
+       "se": 0.09082103920829444,
+       "mde": 0.25429890978322445,
+       "n": 789,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7433489927023669,
+       "ci": [
+        1.5595127970325071,
+        1.8942400757581863
+       ],
+       "se": 0.09065559391349282,
+       "mde": 0.2538356629577799,
+       "n": 789,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.861267614015397,
+       "ci": [
+        0.7145725681743182,
+        1.0556749521828963
+       ],
+       "se": 0.08656646577883026,
+       "mde": 0.2423861041807247,
+       "n": 789,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 718,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 1.0203242733262818,
+       "ci": [
+        0.8723759873703116,
+        1.2282717400368544
+       ],
+       "se": 0.09768029220580968,
+       "mde": 0.2735048181762671,
+       "n": 718,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7724997418433366,
+       "ci": [
+        1.568267950306144,
+        1.9476537920957013
+       ],
+       "se": 0.0924699411811121,
+       "mde": 0.2589158353071139,
+       "n": 718,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.8408834624656207,
+       "ci": [
+        0.7033480050015612,
+        1.0510566314842689
+       ],
+       "se": 0.08371656074956128,
+       "mde": 0.23440637009877158,
+       "n": 718,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "half_b": {
+     "all_items": {
+      "n_cells": 644,
+      "n_items": 12,
+      "n_stems": 12,
+      "model_budget": {
+       "point": 0.8180816068118155,
+       "ci": [
+        0.6740777262247676,
+        0.9726784441286541
+       ],
+       "se": 0.07321745051003412,
+       "mde": 0.20500886142809552,
+       "n": 644,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7209124212970568,
+       "ci": [
+        1.6263066903252323,
+        1.837596209096644
+       ],
+       "se": 0.05569724666740074,
+       "mde": 0.15595229066872204,
+       "n": 644,
+       "n_stems": 12,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.8368407034800881,
+       "ci": [
+        0.7097477819790579,
+        1.0124943039493657
+       ],
+       "se": 0.07696374300289768,
+       "mde": 0.2154984804081135,
+       "n": 644,
+       "n_stems": 12,
+       "excludes_zero": true
+      }
+     },
+     "leave_3_out": {
+      "n_cells": 619,
+      "n_items": 11,
+      "n_stems": 11,
+      "model_budget": {
+       "point": 0.8252211027488378,
+       "ci": [
+        0.6736740119478104,
+        1.0138631188919458
+       ],
+       "se": 0.07832984203847329,
+       "mde": 0.2193235577077252,
+       "n": 619,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "human_budget": {
+       "point": 1.7345605295299915,
+       "ci": [
+        1.6406781710916796,
+        1.8471057215189033
+       ],
+       "se": 0.056050065572990006,
+       "mde": 0.156940183604372,
+       "n": 619,
+       "n_stems": 11,
+       "excludes_zero": true
+      },
+      "gap_human_minus_model": {
+       "point": 0.8319484509458552,
+       "ci": [
+        0.7076328239576071,
+        1.038369970856313
+       ],
+       "se": 0.08212748109870871,
+       "mde": 0.22995694707638437,
+       "n": 619,
+       "n_stems": 11,
+       "excludes_zero": true
+      }
+     }
+    },
+    "agreement": {
+     "all_items": {
+      "model_budget": {
+       "half_a": 0.9922286622533429,
+       "half_a_ci": [
+        0.8575860084504612,
+        1.2050724213701347
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.8180816068118155,
+       "half_b_ci": [
+        0.6740777262247676,
+        0.9726784441286541
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.17414705544152742,
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": false,
+       "agree": false
+      },
+      "human_budget": {
+       "half_a": 1.7433489927023669,
+       "half_a_ci": [
+        1.5595127970325071,
+        1.8942400757581863
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 1.7209124212970568,
+       "half_b_ci": [
+        1.6263066903252323,
+        1.837596209096644
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.02243657140531008,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.861267614015397,
+       "half_a_ci": [
+        0.7145725681743182,
+        1.0556749521828963
+       ],
+       "half_a_n_stems": 12,
+       "half_b": 0.8368407034800881,
+       "half_b_ci": [
+        0.7097477819790579,
+        1.0124943039493657
+       ],
+       "half_b_n_stems": 12,
+       "difference": -0.024426910535308877,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      }
+     },
+     "leave_3_out": {
+      "model_budget": {
+       "half_a": 1.0203242733262818,
+       "half_a_ci": [
+        0.8723759873703116,
+        1.2282717400368544
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.8252211027488378,
+       "half_b_ci": [
+        0.6736740119478104,
+        1.0138631188919458
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.19510317057744408,
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": false,
+       "agree": false
+      },
+      "human_budget": {
+       "half_a": 1.7724997418433366,
+       "half_a_ci": [
+        1.568267950306144,
+        1.9476537920957013
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 1.7345605295299915,
+       "half_b_ci": [
+        1.6406781710916796,
+        1.8471057215189033
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.03793921231334507,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      },
+      "gap_human_minus_model": {
+       "half_a": 0.8408834624656207,
+       "half_a_ci": [
+        0.7033480050015612,
+        1.0510566314842689
+       ],
+       "half_a_n_stems": 11,
+       "half_b": 0.8319484509458552,
+       "half_b_ci": [
+        0.7076328239576071,
+        1.038369970856313
+       ],
+       "half_b_n_stems": 11,
+       "difference": -0.008935011519765501,
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true
+      }
+     }
+    },
+    "change_agreement": {
+     "by_availability": {
+      "_note": "own published basis IS this shared basis; no change"
+     },
+     "by_paper_primary": {
+      "model_budget": {
+       "half_a": {
+        "point": 0.028095611072938897,
+        "ci": [
+         0.0,
+         0.10062090561373524
+        ],
+        "se": 0.028859794016282476,
+        "mde": 0.08080742324559093,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": 0.007139495937022233,
+        "ci": [
+         -0.009360446793167831,
+         0.043146141904193434
+        ],
+        "se": 0.013802557328461055,
+        "mde": 0.03864716051969095,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "human_budget": {
+       "half_a": {
+        "point": 0.02915074914096971,
+        "ci": [
+         0.0,
+         0.13001211764972415
+        ],
+        "se": 0.03832604746811162,
+        "mde": 0.10731293291071253,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": 0.01364810823293472,
+        "ci": [
+         0.0,
+         0.052946990122761495
+        ],
+        "se": 0.015297679160268798,
+        "mde": 0.04283350164875263,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": true,
+       "b_inside_a_ci": true,
+       "agree": true,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      },
+      "gap_human_minus_model": {
+       "half_a": {
+        "point": -0.02038415154977624,
+        "ci": [
+         -0.08834667913827288,
+         0.0
+        ],
+        "se": 0.02611648379013733,
+        "mde": 0.07312615461238452,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "half_b": {
+        "point": -0.004892252534232866,
+        "ci": [
+         -0.01843104502542504,
+         0.009824865701170242
+        ],
+        "se": 0.007932582016337201,
+        "mde": 0.022211229645744162,
+        "n_draws": 2000,
+        "n_draws_discarded": 0,
+        "excludes_zero": false,
+        "resolved_against_its_own_mde": false
+       },
+       "a_inside_b_ci": false,
+       "b_inside_a_ci": true,
+       "agree": false,
+       "same_sign": true,
+       "both_unresolved_against_own_mde": true,
+       "difference_below_the_larger_half_mde": true,
+       "agree_as_two_nulls": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "common_cell_basis": {
+  "_what": "the (profile, item) cells present in all 4 reported arms' matched sets, so the arms differ in nothing but the arm -- a diagnostic for the non-item-basis difference, not the reviewer's requested basis",
+  "_keyed_on": "(profile_key, item), as the matched CSVs are keyed",
+  "n_cells_shared": 726,
+  "per_arm": {
+   "gemma27_c": {
+    "all_items": {
+     "n_cells": 726,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 0.8229174519941646,
+      "ci": [
+       0.6749188859286914,
+       0.9565535350938862
+      ],
+      "se": 0.06402651133367365,
+      "mde": 0.17927423173428622,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7490911334404693,
+      "ci": [
+       1.5714212811998052,
+       1.9086926490016802
+      ],
+      "se": 0.09283122253150393,
+      "mde": 0.259927423088211,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.907771186520687,
+      "ci": [
+       0.666860404534336,
+       1.1138290746877437
+      ],
+      "se": 0.11294697344775931,
+      "mde": 0.31625152565372605,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 709,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 0.7986148312022331,
+      "ci": [
+       0.6562547431948021,
+       0.9370894240741366
+      ],
+      "se": 0.06523329968257627,
+      "mde": 0.18265323911121353,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7556613659224312,
+      "ci": [
+       1.5803961390800392,
+       1.9299023948486416
+      ],
+      "se": 0.09263679505687207,
+      "mde": 0.2593830261592418,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.9483536258214478,
+      "ci": [
+       0.6776990127605906,
+       1.1422363168301695
+      ],
+      "se": 0.11573157742826527,
+      "mde": 0.32404841679914276,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "gemma_b": {
+    "all_items": {
+     "n_cells": 726,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 1.0459683117475171,
+      "ci": [
+       0.9512382682355625,
+       1.1458827503366706
+      ],
+      "se": 0.051322457537380455,
+      "mde": 0.14370288110466525,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7490911334404693,
+      "ci": [
+       1.568267950306144,
+       1.9123245091121155
+      ],
+      "se": 0.09419661991890325,
+      "mde": 0.2637505357729291,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.6141463757252604,
+      "ci": [
+       0.4174614366793792,
+       0.7510832168843384
+      ],
+      "se": 0.08402988115789546,
+      "mde": 0.23528366724210728,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 709,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 1.0646724065048305,
+      "ci": [
+       0.9609735196943044,
+       1.1501474803161795
+      ],
+      "se": 0.05075838784877203,
+      "mde": 0.14212348597656166,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7556613659224312,
+      "ci": [
+       1.5681813446491557,
+       1.9336140046038641
+      ],
+      "se": 0.09354097943443716,
+      "mde": 0.26191474241642404,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.59775620420666,
+      "ci": [
+       0.41591425420269185,
+       0.7311782214315884
+      ],
+      "se": 0.07966573816736168,
+      "mde": 0.2230640668686127,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "gemma_c": {
+    "all_items": {
+     "n_cells": 726,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 0.9574969320966225,
+      "ci": [
+       0.7929152337897605,
+       1.0946874293163094
+      ],
+      "se": 0.07260007885209353,
+      "mde": 0.2032802207858619,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7490911334404693,
+      "ci": [
+       1.568267950306144,
+       1.9056473598468993
+      ],
+      "se": 0.09036917574224483,
+      "mde": 0.2530336920782855,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8519806862397707,
+      "ci": [
+       0.6615750403970266,
+       1.0499491225754398
+      ],
+      "se": 0.10756043263999625,
+      "mde": 0.3011692113919895,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 709,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 0.9602056042755391,
+      "ci": [
+       0.7929152337897605,
+       1.1003008088744093
+      ],
+      "se": 0.07594776616823098,
+      "mde": 0.21265374527104675,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7556613659224312,
+      "ci": [
+       1.5613394977470716,
+       1.9299041481294132
+      ],
+      "se": 0.0943649754346635,
+      "mde": 0.2642219312170578,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8850300269410206,
+      "ci": [
+       0.6644531447477968,
+       1.072693506539871
+      ],
+      "se": 0.10822850739295739,
+      "mde": 0.3030398207002807,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   },
+   "mistral_b": {
+    "all_items": {
+     "n_cells": 726,
+     "n_items": 24,
+     "n_stems": 24,
+     "model_budget": {
+      "point": 0.9505315382156063,
+      "ci": [
+       0.8575713638111457,
+       1.089872473504426
+      ],
+      "se": 0.0643026607543138,
+      "mde": 0.18004745011207865,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7490911334404693,
+      "ci": [
+       1.568267950306144,
+       1.9272292723121263
+      ],
+      "se": 0.09384375829615814,
+      "mde": 0.26276252322924276,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.820781912590153,
+      "ci": [
+       0.6114276210679084,
+       1.0342915267757624
+      ],
+      "se": 0.09387143253678235,
+      "mde": 0.26284001110299055,
+      "n": 726,
+      "n_stems": 24,
+      "excludes_zero": true
+     }
+    },
+    "leave_3_out": {
+     "n_cells": 709,
+     "n_items": 22,
+     "n_stems": 22,
+     "model_budget": {
+      "point": 0.9542309994706138,
+      "ci": [
+       0.8575860084504612,
+       1.1013151083553914
+      ],
+      "se": 0.0656159103118668,
+      "mde": 0.183724548873227,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "human_budget": {
+      "point": 1.7556613659224312,
+      "ci": [
+       1.568267950306144,
+       1.933490999079441
+      ],
+      "se": 0.09476108148352307,
+      "mde": 0.26533102815386456,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     },
+     "gap_human_minus_model": {
+      "point": 0.8226137820387449,
+      "ci": [
+       0.6123456543035921,
+       1.0342915267757624
+      ],
+      "se": 0.09503934978706333,
+      "mde": 0.2661101794037773,
+      "n": 709,
+      "n_stems": 22,
+      "excludes_zero": true
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "figures_moving_outside_their_own_interval": [],
+  "any_figure_moves_outside_its_own_interval": false,
+  "substantive_changes": [],
+  "basis_change_is": "PRESENTATIONAL",
+  "split_half_level_disagreements": [
+   "gemma27_c/all_items/human_budget",
+   "gemma27_c/all_items/gap_human_minus_model",
+   "gemma27_c/leave_3_out/gap_human_minus_model",
+   "gemma_c/leave_3_out/human_budget",
+   "mistral_b/all_items/model_budget",
+   "mistral_b/leave_3_out/model_budget"
+  ],
+  "split_half_level_disagreements_on_every_basis": [
+   "gemma27_c/gap_human_minus_model",
+   "mistral_b/model_budget"
+  ],
+  "split_half_change_disagreements": [
+   "gemma27_c/by_availability/model_budget",
+   "gemma27_c/by_availability/human_budget",
+   "gemma_b/by_availability/model_budget",
+   "gemma_b/by_availability/gap_human_minus_model",
+   "gemma_c/by_availability/model_budget",
+   "mistral_b/by_paper_primary/gap_human_minus_model"
+  ],
+  "split_half_change_disagreements_where_both_halves_are_null": [
+   "gemma27_c/by_availability/model_budget",
+   "gemma27_c/by_availability/human_budget",
+   "gemma_b/by_availability/model_budget",
+   "gemma_b/by_availability/gap_human_minus_model",
+   "gemma_c/by_availability/model_budget",
+   "mistral_b/by_paper_primary/gap_human_minus_model"
+  ],
+  "split_halves_agree_on_every_level": false,
+  "split_halves_agree_on_the_basis_change": true,
+  "_split_half_reading": "a LEVEL disagreement listed under split_half_level_disagreements_on_every_basis appears on BOTH bases, so it is not about the basis: it is rule 5 failing for that arm's figure outright, and re-basing neither causes nor cures it. A CHANGE disagreement listed under split_half_change_disagreements_where_both_halves_are_null fails mutual containment while neither half resolves the change against its own MDE AND the two halves differ by less than the larger of their MDEs. That is two nulls of different widths, not two different findings. A change that sits inside noise has an arbitrary sign, so the sign is reported and is deliberately not part of that test",
+  "arms_whose_printed_basis_is_not_the_shared_basis": {
+   "by_availability": [
+    "gemma27_c",
+    "gemma_b",
+    "gemma_c"
+   ],
+   "by_paper_primary": [
+    "mistral_b"
+   ]
+  },
+  "common_basis_is_a_constraint": false,
+  "_how_the_null_is_referenced": "every PRESENTATIONAL verdict carries the arm's own published MDE AND an MDE bootstrapped on the change itself (change_mde_bootstrapped_as_a_change). The second is the smaller and the binding one, because the two bases are nested cell sets over the same stems.",
+  "_what_this_does_not_settle": "the arms also differ in depth-2 generations per cell and in which cells survived their own gate run (see arms_differ_beyond_item_basis and common_cell_basis). A shared item basis makes the columns comparable in items; it does not make them comparable in attenuation, because the budget is an errors-in-variables statistic and its attenuation moves with generations per cell."
+ }
+}

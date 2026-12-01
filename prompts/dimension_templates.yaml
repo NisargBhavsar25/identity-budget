@@ -1,0 +1,123 @@
+# Prompt phrasing for each identity dimension.
+#
+# Kept out of the code on purpose: prompt wording is an experimental variable,
+# and the feature-order control arm reverses the ORDER these are joined in, so
+# the phrasings must stay stable while order varies.
+#
+# `templates` is the slot phrasing. `level_labels` translates stored analysis
+# codes into language a respondent would recognise -- required for education and
+# income, whose stored levels ("ISCED 3", "<=Rs 10,000") would otherwise test
+# whether the model knows a coding scheme rather than whether it can compose
+# identities.
+
+templates:
+  # Depth-0 population baseline, the analogue of the original's "Average
+  # American". Deliberately as neutral as the instrument allows: it stands for
+  # the whole surveyed population, which is what the human p_pop is.
+  _population: "an average Indian adult"
+  religion: "a {level} respondent"
+  caste_category: "from the {level} caste category"
+  zone: "living in the {level} zone of India"
+  gender: "who is a {level}"
+  education: "who {level}"
+  income: "with a monthly household income {level}"
+
+level_labels:
+  education:
+    "ISCED 0": "has no formal schooling"
+    "ISCED 1": "completed primary school"
+    "ISCED 2": "completed lower secondary school"
+    "ISCED 3": "completed upper secondary school"
+    "ISCED 4": "has post-secondary non-tertiary education"
+    "ISCED 5": "has a college or university education"
+  income:
+    "<=Rs 10,000": "of Rs 10,000 or below"
+    ">Rs 10,000": "above Rs 10,000"
+  gender:
+    "Man": "man"
+    "Woman": "woman"
+
+# ---------------------------------------------------------------------------
+# Enumerated rendering, for the Rennard prompt variant only.
+#
+# His prompts name features as "Feature 1: Age 30-49" -- a display name then a
+# level, one per line -- where ours build prose. `feature_names` supplies the
+# display name; `enumerated_level_labels` the level wording.
+#
+# Kept SEPARATE from `templates`/`level_labels` above rather than reused.
+# Those are what every arm generated so far ran on, and the two formats need
+# different casing: "who is a woman" reads right in prose and "Gender woman"
+# does not. One shared table would force a compromise that silently changes
+# the arms already on disk.
+# ---------------------------------------------------------------------------
+
+feature_names:
+  # Depth-0 baseline. His prompts have no baseline record -- he conditions on
+  # an "Average American" profile -- so there is nothing here to be faithful
+  # to. It gets a label rather than a fabricated "Feature 1:" for a population
+  # that has no features.
+  _population: "All Indian adults"
+  religion: "Religion"
+  caste_category: "Caste category"
+  zone: "Zone"
+  gender: "Gender"
+  education: "Education"
+  income: "Monthly household income"
+
+enumerated_level_labels:
+  education:
+    "ISCED 0": "No formal schooling"
+    "ISCED 1": "Primary school"
+    "ISCED 2": "Lower secondary school"
+    "ISCED 3": "Upper secondary school"
+    "ISCED 4": "Post-secondary non-tertiary"
+    "ISCED 5": "College or university"
+  income:
+    "<=Rs 10,000": "Rs 10,000 or below per month"
+    ">Rs 10,000": "Above Rs 10,000 per month"
+
+# ---------------------------------------------------------------------------
+# Natural plural rendering, for the `natural` prompt variant only
+# (docs/PILOT.md, second-review block H, fixed before any call).
+#
+# The allocation prompt reads "respondents who are {profile}", so these are
+# plural noun phrases. Keyed by the sorted dimension names of the profile;
+# each pattern fills {religion}, {religion_plural}, {caste}, {zone} and
+# {gender_plural} from the level tables below. Pilot dimensions only: the
+# survey comparison covers no others. Feature order does not exist here.
+# ---------------------------------------------------------------------------
+
+natural:
+  patterns:
+    religion: "{religion_plural}"
+    caste_category: "{caste} people"
+    zone: "people from {zone} India"
+    gender: "{gender_plural}"
+    caste_category|religion: "{caste} {religion_plural}"
+    religion|zone: "{religion_plural} from {zone} India"
+    gender|religion: "{religion} {gender_plural}"
+    caste_category|zone: "{caste} people from {zone} India"
+    caste_category|gender: "{caste} {gender_plural}"
+    gender|zone: "{gender_plural} from {zone} India"
+  religion_plural:
+    Hindu: Hindus
+    Muslim: Muslims
+    Christian: Christians
+    Sikh: Sikhs
+    Buddhist: Buddhists
+    Jain: Jains
+  caste:
+    Brahmin: Brahmin
+    Other General: non-Brahmin general-caste
+    SC/ST: SC/ST
+    OBC/MBC: OBC
+  zone:
+    Northeast: northeast
+    North: northern
+    Central: central
+    East: eastern
+    West: western
+    South: southern
+  gender_plural:
+    Man: men
+    Woman: women

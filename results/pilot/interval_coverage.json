@@ -1,0 +1,109 @@
+{
+  "_preregistered": "docs/PILOT.md, 'do our stem-clustered intervals attain 95% coverage? (2026-09-30)'",
+  "_estimator": "run_collapse_floor.stem_boot, imported not reimplemented",
+  "_basis": "results/pilot/depth2_budget_cells_pop24_cal.csv, insert_defect_item == 0",
+  "nominal": 0.95,
+  "n_cells": 1223,
+  "n_stems": 22,
+  "stem_sizes": [
+    11,
+    25,
+    33,
+    33,
+    35,
+    36,
+    40,
+    43,
+    43,
+    53,
+    54,
+    57,
+    62,
+    63,
+    69,
+    71,
+    74,
+    75,
+    83,
+    84,
+    89,
+    90
+  ],
+  "n_replicates": 2000,
+  "n_boot_inner": 2000,
+  "seed": 20260930,
+  "coverage": {
+    "model_budget": {
+      "coverage": 0.936,
+      "coverage_ci": [
+        0.9252732296006674,
+        0.9467267703993327
+      ],
+      "mc_se": 0.00547284204047586,
+      "truth": 0.9212078697111583,
+      "median_ci_width": 0.18751940424817598,
+      "verdict": "ADEQUATE"
+    },
+    "human_budget": {
+      "coverage": 0.9335,
+      "coverage_ci": [
+        0.9225803414796981,
+        0.9444196585203019
+      ],
+      "mc_se": 0.005571254347092763,
+      "truth": 1.7433489927023669,
+      "median_ci_width": 0.18961302004164493,
+      "verdict": "ADEQUATE"
+    },
+    "gap_human_minus_model": {
+      "coverage": 0.928,
+      "coverage_ci": [
+        0.9166712678202723,
+        0.9393287321797278
+      ],
+      "mc_se": 0.0057799653978203,
+      "truth": 0.8319441265313342,
+      "median_ci_width": 0.30290434430682817,
+      "verdict": "MILD"
+    }
+  },
+  "diagnostic_permuted_stems": {
+    "model_budget": {
+      "coverage": 0.93,
+      "coverage_ci": [
+        0.9188176889687328,
+        0.9411823110312673
+      ],
+      "mc_se": 0.005705260730238364,
+      "truth": 0.9212078697111583,
+      "median_ci_width": 0.1406851555622129,
+      "verdict": "ADEQUATE"
+    },
+    "human_budget": {
+      "coverage": 0.9365,
+      "coverage_ci": [
+        0.9258123597459496,
+        0.9471876402540504
+      ],
+      "mc_se": 0.005452877680637995,
+      "truth": 1.7433489927023669,
+      "median_ci_width": 0.19022365486556936,
+      "verdict": "ADEQUATE"
+    },
+    "gap_human_minus_model": {
+      "coverage": 0.921,
+      "coverage_ci": [
+        0.9091781775009097,
+        0.9328218224990904
+      ],
+      "mc_se": 0.006031542091372652,
+      "truth": 0.8319441265313342,
+      "median_ci_width": 0.2731529764589658,
+      "verdict": "MILD"
+    }
+  },
+  "worst_statistic": "gap_human_minus_model",
+  "worst_coverage": 0.928,
+  "verdict": "MILD",
+  "headline_verdict": "MILD"
+}

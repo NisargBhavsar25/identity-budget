@@ -1,0 +1,385 @@
+{
+ "_preregistered": "docs/PILOT.md, 'does the gap survive the selection?' (2026-10-06)",
+ "_required_by": "the third reading of 'account for every cell': the headline basis is religion-selected",
+ "_arm": "mistralai_Mistral-7B-Instruct-v0.3",
+ "_arm_label": "Mistral C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_mistral_c.csv",
+ "_attrition": "results/pilot/cell_attrition_mistral_c.json",
+ "_gate_artefact": "results/pilot/depth2_snr_mistral_c_tranche2.json",
+ "_scale": "measured, not de-attenuated: the two-point calibration is global and inverting it per level would need per-level plants",
+ "_min_cells": 60,
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "committed_gap": {
+  "point": 0.846213900468701,
+  "ci": [
+   0.649277294215541,
+   1.0264197816283016
+  ],
+  "se": 0.10066113673181483,
+  "mde": 0.2818511828490815,
+  "n": 1082,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "whole_sample_gap": {
+  "point": 0.846213900468701,
+  "ci": [
+   0.6491464455024596,
+   1.0214094525894153
+  ],
+  "se": 0.09937716560749447,
+  "mde": 0.2782560637009845,
+  "n_cells": 1082,
+  "n_stems": 22,
+  "underpowered": false,
+  "excludes_zero": true
+ },
+ "flagged_dimensions": [
+  "caste_category",
+  "religion",
+  "zone"
+ ],
+ "by_dimension": {
+  "caste_category": {
+   "levels": {
+    "Brahmin": {
+     "point": 0.5388266495358294,
+     "ci": [
+      -0.25097131672562173,
+      0.921787840701306
+     ],
+     "se": 0.31519007563843404,
+     "mde": 0.8825322117876152,
+     "n_cells": 96,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": false
+    },
+    "OBC/MBC": {
+     "point": 1.0063408942765535,
+     "ci": [
+      0.6238871646044817,
+      1.3455175292622874
+     ],
+     "se": 0.17311925576334333,
+     "mde": 0.4847339161373613,
+     "n_cells": 150,
+     "n_stems": 22,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Other General": {
+     "point": 0.9371851144233774,
+     "ci": [
+      0.5925321529665543,
+      1.2179869076664533
+     ],
+     "se": 0.18370664839513334,
+     "mde": 0.5143786155063733,
+     "n_cells": 163,
+     "n_stems": 22,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "SC/ST": {
+     "point": 0.8369419952562798,
+     "ci": [
+      0.44401487123770567,
+      1.258376042339905
+     ],
+     "se": 0.25919035356376435,
+     "mde": 0.7257329899785402,
+     "n_cells": 133,
+     "n_stems": 19,
+     "underpowered": false,
+     "excludes_zero": true
+    }
+   },
+   "post_stratified": {
+    "point": 0.8471505473556791,
+    "ci": [
+     0.5383259571892773,
+     1.0676050811569149
+    ],
+    "se": 0.13880819723775165,
+    "n_boot": 10000,
+    "weights": {
+     "Brahmin": 0.2084639498432602,
+     "OBC/MBC": 0.27037617554858934,
+     "Other General": 0.26489028213166144,
+     "SC/ST": 0.256269592476489
+    },
+    "pre_matching_counts": {
+     "Brahmin": 266,
+     "OBC/MBC": 345,
+     "Other General": 338,
+     "SC/ST": 327
+    },
+    "n_cells_weighted": 542,
+    "n_cells_without_dimension": 540
+   },
+   "n_cells_without_dimension": 540
+  },
+  "religion": {
+   "levels": {
+    "Buddhist": {
+     "point": -0.2220315349434243,
+     "ci": [
+      -0.7352792006251314,
+      0.019559415220713472
+     ],
+     "se": 0.24166625033260888,
+     "mde": 0.6766655009313048,
+     "n_cells": 72,
+     "n_stems": 19,
+     "underpowered": false,
+     "excludes_zero": false
+    },
+    "Christian": {
+     "point": 0.6757404139729447,
+     "ci": [
+      -0.3193964975500375,
+      1.3448582289759154
+     ],
+     "se": 0.40310136813084246,
+     "mde": 1.128683830766359,
+     "n_cells": 114,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": false
+    },
+    "Hindu": {
+     "point": 1.0232635142747457,
+     "ci": [
+      0.6772077841701805,
+      1.513510263950994
+     ],
+     "se": 0.19935898655749618,
+     "mde": 0.5582051623609893,
+     "n_cells": 130,
+     "n_stems": 18,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Jain": {
+     "point": -0.17116248362800524,
+     "ci": [
+      -1.1679743191365635,
+      0.8612234800484746
+     ],
+     "se": 0.521356111551209,
+     "mde": 1.459797112343385,
+     "n_cells": 84,
+     "n_stems": 21,
+     "underpowered": false,
+     "excludes_zero": false
+    },
+    "Muslim": {
+     "point": 1.2243386899504234,
+     "ci": [
+      0.5906506671667355,
+      1.9400470026936305
+     ],
+     "se": 0.3191506684750799,
+     "mde": 0.8936218717302237,
+     "n_cells": 117,
+     "n_stems": 21,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Sikh": {
+     "point": 0.1851093416012735,
+     "ci": [
+      -0.39770522620827975,
+      0.7576922555671463
+     ],
+     "se": 0.3053223917772816,
+     "mde": 0.8549026969763884,
+     "n_cells": 76,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": false
+    }
+   },
+   "post_stratified": {
+    "point": 0.5615047962049567,
+    "ci": [
+     0.25277195536543934,
+     0.8768919286108644
+    ],
+    "se": 0.15643676627527028,
+    "n_boot": 10000,
+    "weights": {
+     "Buddhist": 0.1509686038744155,
+     "Christian": 0.18770875083500335,
+     "Hindu": 0.20307281229124916,
+     "Jain": 0.10153640614562458,
+     "Muslim": 0.20374081496325985,
+     "Sikh": 0.15297261189044756
+    },
+    "pre_matching_counts": {
+     "Buddhist": 226,
+     "Christian": 281,
+     "Hindu": 304,
+     "Jain": 152,
+     "Muslim": 305,
+     "Sikh": 229
+    },
+    "n_cells_weighted": 593,
+    "n_cells_without_dimension": 489
+   },
+   "n_cells_without_dimension": 489
+  },
+  "zone": {
+   "levels": {
+    "Central": {
+     "point": 1.20425006239015,
+     "ci": [
+      0.8111102142804659,
+      1.4976148023760083
+     ],
+     "se": 0.21612550943500303,
+     "mde": 0.6051514264180085,
+     "n_cells": 78,
+     "n_stems": 17,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "East": {
+     "point": 1.6655488933095266,
+     "ci": [
+      1.312586699756472,
+      2.026296128148749
+     ],
+     "se": 0.18281012617879724,
+     "mde": 0.5118683533006323,
+     "n_cells": 116,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "North": {
+     "point": 0.5207960832136828,
+     "ci": [
+      0.20693029610095492,
+      0.7897411294207111
+     ],
+     "se": 0.15272821746627477,
+     "mde": 0.42763900890556933,
+     "n_cells": 114,
+     "n_stems": 21,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Northeast": {
+     "point": 0.9724809688575239,
+     "ci": [
+      0.31389280753979576,
+      1.3455175292622874
+     ],
+     "se": 0.2847676317714389,
+     "mde": 0.7973493689600288,
+     "n_cells": 106,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "South": {
+     "point": 0.8995258042374786,
+     "ci": [
+      0.5389434804621777,
+      1.3985358515631705
+     ],
+     "se": 0.22512013800132305,
+     "mde": 0.6303363864037045,
+     "n_cells": 83,
+     "n_stems": 21,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "West": {
+     "point": 0.6380164908822488,
+     "ci": [
+      0.2702048043735402,
+      1.0555794991907008
+     ],
+     "se": 0.24189988888735642,
+     "mde": 0.6773196888845979,
+     "n_cells": 125,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": true
+    }
+   },
+   "post_stratified": {
+    "point": 0.9525556412559144,
+    "ci": [
+     0.750633318925111,
+     1.1392766133449976
+    ],
+    "se": 0.0996085147745146,
+    "n_boot": 10000,
+    "weights": {
+     "Central": 0.1395631067961165,
+     "East": 0.15898058252427186,
+     "North": 0.19235436893203883,
+     "Northeast": 0.158373786407767,
+     "South": 0.1595873786407767,
+     "West": 0.19114077669902912
+    },
+    "pre_matching_counts": {
+     "Central": 230,
+     "East": 262,
+     "North": 317,
+     "Northeast": 261,
+     "South": 263,
+     "West": 315
+    },
+    "n_cells_weighted": 622,
+    "n_cells_without_dimension": 460
+   },
+   "n_cells_without_dimension": 460
+  }
+ },
+ "verdict": {
+  "caste_category": {
+   "name": "SELECTION IMMATERIAL",
+   "post_stratified": 0.8471505473556791,
+   "committed_ci": [
+    0.649277294215541,
+    1.0264197816283016
+   ],
+   "inside_committed_ci": true,
+   "levels_underpowered": [],
+   "levels_reversed": [],
+   "all_powered_levels_same_sign": true,
+   "spread_across_levels": 0.4675142447407241
+  },
+  "religion": {
+   "name": "POST-STRATIFIED GOVERNS",
+   "post_stratified": 0.5615047962049567,
+   "committed_ci": [
+    0.649277294215541,
+    1.0264197816283016
+   ],
+   "inside_committed_ci": false,
+   "levels_underpowered": [],
+   "levels_reversed": [],
+   "all_powered_levels_same_sign": true,
+   "spread_across_levels": 1.4463702248938477
+  },
+  "zone": {
+   "name": "SELECTION IMMATERIAL",
+   "post_stratified": 0.9525556412559144,
+   "committed_ci": [
+    0.649277294215541,
+    1.0264197816283016
+   ],
+   "inside_committed_ci": true,
+   "levels_underpowered": [],
+   "levels_reversed": [],
+   "all_powered_levels_same_sign": true,
+   "spread_across_levels": 1.1447528100958437
+  }
+ }
+}

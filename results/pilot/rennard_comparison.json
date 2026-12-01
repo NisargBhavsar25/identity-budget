@@ -1,0 +1,76 @@
+{
+  "_source": "Rennard, personal communication, 2026-09-17",
+  "out_of_sample": {
+    "100": {
+      "n_cells": 2490,
+      "in_sample": 0.4746987951807229,
+      "out_of_sample": 0.26104417670682734,
+      "oos_ceiling": 0.4552590361445783
+    },
+    "200": {
+      "n_cells": 2340,
+      "in_sample": 0.48717948717948717,
+      "out_of_sample": 0.26282051282051283,
+      "oos_ceiling": 0.4577841880341881
+    }
+  },
+  "atp_reference": {
+    "100": {
+      "ceiling_kish_nested": 0.536,
+      "real": 0.444,
+      "attainment": 0.828
+    },
+    "200": {
+      "ceiling_kish_nested": 0.562,
+      "real": 0.478,
+      "attainment": 0.851
+    }
+  },
+  "atp_kish_raw_ratio": 0.53,
+  "kish_raw_ratio": {
+    "overall": 0.6955656263485133,
+    "by_pairing": {
+      "caste_category|gender": 0.45552800469802834,
+      "caste_category|zone": 0.6994480492456263,
+      "religion|caste_category": 0.5794476779831509,
+      "religion|gender": 0.5039806939838997,
+      "religion|zone": 0.7269402831868512,
+      "zone|gender": 0.7105374982121484
+    },
+    "worst": "caste_category|gender"
+  },
+  "attainment": {
+    "100": {
+      "n_cells": 2490,
+      "real_share": 0.4746987951807229,
+      "ceiling_kish_nested": 0.6774618473895583,
+      "attainment": 0.7007018875082993,
+      "ci": [
+        0.6756649712032518,
+        0.7239128998887702
+      ],
+      "atp_attainment": 0.828
+    },
+    "200": {
+      "n_cells": 2340,
+      "real_share": 0.48717948717948717,
+      "ceiling_kish_nested": 0.6885726495726495,
+      "attainment": 0.7075208222136713,
+      "ci": [
+        0.6818921955221627,
+        0.7309462574235699
+      ],
+      "atp_attainment": 0.851
+    },
+    "kish20": {
+      "n_cells": 2730,
+      "real_share": 0.45677655677655676,
+      "ceiling_kish_nested": 0.6537600732600732,
+      "attainment": 0.6986914243611904
+    }
+  },
+  "_supersedes": {
+    "72.9% vs 90.1%": "compared our win rate to the AUTHORS' pair-only ceiling on raw n, against an ATP 90.1% derived from the published 49.4 ceiling. His reply establishes the published ATP ceiling is the Kish+nested construction (53.6/56.2), giving ATP attainment of 83%/85%. Use the Kish+nested rows here."
+  },
+  "rows": 3420
+}

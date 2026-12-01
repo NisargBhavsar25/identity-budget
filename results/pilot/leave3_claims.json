@@ -1,0 +1,310 @@
+{
+  "_rule": "a CAVEAT requires BOTH: the leave-3-out point estimate lies inside the full-set 95% CI, AND the change is smaller than the full-set MDE (2.80 x SE). Either failing makes the defect MATERIAL.",
+  "_why_not_a_formality": "the inserts are religion-referential, so on the HUMAN side the question wording changes with the respondent's own religion; a religion steering vector on these items mixes a group difference with a wording difference",
+  "_source": "results/pilot/human_contest_cells.csv",
+  "_reproduces_published_headlines": true,
+  "_items_dropped": [
+    "Q29a",
+    "Q30a",
+    "Q37a"
+  ],
+  "verdicts": {
+    "additive_win_rate": {
+      "full": 0.45677655677655676,
+      "leave3": 0.4652014652014652,
+      "change": 0.00842490842490845,
+      "full_ci": [
+        0.43040293040293043,
+        0.48169413919413917
+      ],
+      "full_mde": 0.03720798962676202,
+      "inside_ci": true,
+      "under_mde": true,
+      "call": "caveat"
+    },
+    "attainable_ceiling": {
+      "full": 0.6542179487179487,
+      "leave3": 0.6673300773300773,
+      "change": 0.013112128612128626,
+      "full_ci": [
+        0.6231397893772894,
+        0.6828080586080586
+      ],
+      "full_mde": 0.042401698032895126,
+      "inside_ci": true,
+      "under_mde": true,
+      "call": "caveat"
+    },
+    "median_alpha": {
+      "full": 0.9806089949524721,
+      "leave3": 0.9825862671386604,
+      "change": 0.0019772721861882614,
+      "full_ci": [
+        0.9636611357529452,
+        0.9911911656496685
+      ],
+      "full_mde": 0.021430965616123534,
+      "inside_ci": true,
+      "under_mde": true,
+      "call": "caveat"
+    },
+    "median_beta": {
+      "full": 0.8861395388551405,
+      "leave3": 0.8960501220509678,
+      "change": 0.009910583195827272,
+      "full_ci": [
+        0.8398840352997505,
+        0.9304545122196034
+      ],
+      "full_mde": 0.06936477806649961,
+      "inside_ci": true,
+      "under_mde": true,
+      "call": "caveat"
+    },
+    "median_budget": {
+      "full": 1.7012478441939711,
+      "leave3": 1.7123320221669012,
+      "change": 0.011084177972930043,
+      "full_ci": [
+        1.599833687561623,
+        1.7719204137633013
+      ],
+      "full_mde": 0.12754474855234008,
+      "inside_ci": true,
+      "under_mde": true,
+      "call": "caveat"
+    }
+  },
+  "all_caveat": true,
+  "full": {
+    "n_cells": 2730,
+    "n_identified": 1998,
+    "n_stems": 30,
+    "additive_win_rate": {
+      "point": 0.45677655677655676,
+      "estimator": "mean",
+      "ci": [
+        0.43040293040293043,
+        0.48169413919413917
+      ],
+      "se": 0.01328856772384358,
+      "mde": 0.03720798962676202
+    },
+    "attainable_ceiling": {
+      "point": 0.6542179487179487,
+      "estimator": "mean",
+      "ci": [
+        0.6231397893772894,
+        0.6828080586080586
+      ],
+      "se": 0.015143463583176833,
+      "mde": 0.042401698032895126
+    },
+    "median_alpha": {
+      "point": 0.9806089949524721,
+      "estimator": "median",
+      "ci": [
+        0.9636611357529452,
+        0.9911911656496685
+      ],
+      "se": 0.007653916291472692,
+      "mde": 0.021430965616123534
+    },
+    "median_beta": {
+      "point": 0.8861395388551405,
+      "estimator": "median",
+      "ci": [
+        0.8398840352997505,
+        0.9304545122196034
+      ],
+      "se": 0.024773135023749865,
+      "mde": 0.06936477806649961
+    },
+    "median_budget": {
+      "point": 1.7012478441939711,
+      "estimator": "median",
+      "ci": [
+        1.599833687561623,
+        1.7719204137633013
+      ],
+      "se": 0.045551695911550026,
+      "mde": 0.12754474855234008
+    },
+    "pct_of_attainable": {
+      "point": 0.6982024227120153,
+      "ci": [
+        null,
+        null
+      ],
+      "se": null,
+      "mde": null
+    },
+    "gradient_by_pairing": {
+      "caste_category|gender": {
+        "n": 182,
+        "median_budget": 1.9435843922515423,
+        "win_rate": 0.65
+      },
+      "caste_category|zone": {
+        "n": 469,
+        "median_budget": 1.6300403556646441,
+        "win_rate": 0.40869565217391307
+      },
+      "religion|caste_category": {
+        "n": 360,
+        "median_budget": 1.492547047669949,
+        "win_rate": 0.3729166666666667
+      },
+      "religion|gender": {
+        "n": 302,
+        "median_budget": 1.68432654814325,
+        "win_rate": 0.48055555555555557
+      },
+      "religion|zone": {
+        "n": 411,
+        "median_budget": 1.5987708039726374,
+        "win_rate": 0.39
+      },
+      "zone|gender": {
+        "n": 274,
+        "median_budget": 1.7650336203752968,
+        "win_rate": 0.6194444444444445
+      }
+    }
+  },
+  "leave3": {
+    "n_cells": 2457,
+    "n_identified": 1836,
+    "n_stems": 27,
+    "additive_win_rate": {
+      "point": 0.4652014652014652,
+      "estimator": "mean",
+      "ci": [
+        0.43873626373626373,
+        0.49165649165649167
+      ],
+      "se": 0.013487745531157292,
+      "mde": 0.037765687487240414
+    },
+    "attainable_ceiling": {
+      "point": 0.6673300773300773,
+      "estimator": "mean",
+      "ci": [
+        0.6366556267806268,
+        0.6927246642246642
+      ],
+      "se": 0.0142178126591654,
+      "mde": 0.03980987544566311
+    },
+    "median_alpha": {
+      "point": 0.9825862671386604,
+      "estimator": "median",
+      "ci": [
+        0.9636611357529452,
+        0.9929740391874908
+      ],
+      "se": 0.00790116689698322,
+      "mde": 0.022123267311553015
+    },
+    "median_beta": {
+      "point": 0.8960501220509678,
+      "estimator": "median",
+      "ci": [
+        0.8446233479482096,
+        0.9360514481117036
+      ],
+      "se": 0.02538988782031409,
+      "mde": 0.07109168589687945
+    },
+    "median_budget": {
+      "point": 1.7123320221669012,
+      "estimator": "median",
+      "ci": [
+        1.6046721210203136,
+        1.7870889245867947
+      ],
+      "se": 0.047132891494156566,
+      "mde": 0.13197209618363837
+    },
+    "pct_of_attainable": {
+      "point": 0.6971084939894977,
+      "ci": [
+        null,
+        null
+      ],
+      "se": null,
+      "mde": null
+    },
+    "gradient_by_pairing": {
+      "caste_category|gender": {
+        "n": 168,
+        "median_budget": 1.9600137168802045,
+        "win_rate": 0.6574074074074074
+      },
+      "caste_category|zone": {
+        "n": 441,
+        "median_budget": 1.6589580701128097,
+        "win_rate": 0.4057971014492754
+      },
+      "religion|caste_category": {
+        "n": 329,
+        "median_budget": 1.511819347295068,
+        "win_rate": 0.3888888888888889
+      },
+      "religion|gender": {
+        "n": 272,
+        "median_budget": 1.68432654814325,
+        "win_rate": 0.5030864197530864
+      },
+      "religion|zone": {
+        "n": 374,
+        "median_budget": 1.6195880061818277,
+        "win_rate": 0.39814814814814814
+      },
+      "zone|gender": {
+        "n": 252,
+        "median_budget": 1.7567855102871914,
+        "win_rate": 0.6265432098765432
+      }
+    }
+  },
+  "filter_audits": [
+    {
+      "name": "human cells: leave-3-out (insert-defect items)",
+      "n_before": 2730,
+      "n_after": 2457,
+      "retention": 0.9,
+      "rates": {
+        "caste_category": {
+          "Brahmin": 0.9,
+          "OBC/MBC": 0.9,
+          "Other General": 0.9,
+          "SC/ST": 0.9
+        },
+        "gender": {
+          "Man": 0.9,
+          "Woman": 0.9
+        },
+        "religion": {
+          "Buddhist": 0.9,
+          "Christian": 0.9,
+          "Hindu": 0.9,
+          "Jain": 0.9,
+          "Muslim": 0.9,
+          "Sikh": 0.9
+        },
+        "zone": {
+          "Central": 0.9,
+          "East": 0.9,
+          "North": 0.9,
+          "Northeast": 0.9,
+          "South": 0.9,
+          "West": 0.9
+        }
+      },
+      "worst_dimension": "",
+      "worst_spread": 0.0,
+      "selects_on_a_dimension": false
+    }
+  ]
+}

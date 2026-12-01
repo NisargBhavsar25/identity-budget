@@ -1,0 +1,167 @@
+{
+ "_preregistered": "docs/PILOT.md, 'does the gap survive the selection?' (2026-10-06)",
+ "_required_by": "the third reading of 'account for every cell': the headline basis is religion-selected",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_attrition": "results/pilot/cell_attrition.json",
+ "_gate_artefact": "results/pilot/depth2_snr_pop24_cal.json",
+ "_scale": "measured, not de-attenuated: the two-point calibration is global and inverting it per level would need per-level plants",
+ "_min_cells": 60,
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "committed_gap": {
+  "point": 0.8319441265313342,
+  "ci": [
+   0.6596141296143123,
+   0.9832877474010463
+  ],
+  "se": 0.08458760371672092,
+  "mde": 0.23684529040681854,
+  "n": 1223,
+  "n_stems": 22,
+  "excludes_zero": true
+ },
+ "whole_sample_gap": {
+  "point": 0.8319441265313342,
+  "ci": [
+   0.6596141296143123,
+   0.9865037885181303
+  ],
+  "se": 0.08532270591532251,
+  "mde": 0.238903576562903,
+  "n_cells": 1223,
+  "n_stems": 22,
+  "underpowered": false,
+  "excludes_zero": true
+ },
+ "flagged_dimensions": [
+  "religion"
+ ],
+ "by_dimension": {
+  "religion": {
+   "levels": {
+    "Buddhist": {
+     "point": 0.5323298612226226,
+     "ci": [
+      -0.2880754158993073,
+      1.3755880475758935
+     ],
+     "se": 0.4193996899899228,
+     "mde": 1.1743191319717836,
+     "n_cells": 75,
+     "n_stems": 21,
+     "underpowered": false,
+     "excludes_zero": false
+    },
+    "Christian": {
+     "point": 0.7147761193479876,
+     "ci": [
+      0.2469678308044676,
+      1.3920308469421396
+     ],
+     "se": 0.29377635440659994,
+     "mde": 0.8225737923384798,
+     "n_cells": 131,
+     "n_stems": 21,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Hindu": {
+     "point": 1.0279774381502709,
+     "ci": [
+      0.48195176032491016,
+      1.4006931990352136
+     ],
+     "se": 0.24531314474303095,
+     "mde": 0.6868768052804867,
+     "n_cells": 168,
+     "n_stems": 22,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Jain": {
+     "point": 0.09698168406421559,
+     "ci": [
+      -0.8988965797793576,
+      0.8531531391746643
+     ],
+     "se": 0.47290481864778977,
+     "mde": 1.3241334922138113,
+     "n_cells": 83,
+     "n_stems": 22,
+     "underpowered": false,
+     "excludes_zero": false
+    },
+    "Muslim": {
+     "point": 1.091576947308032,
+     "ci": [
+      0.829122434484455,
+      1.3823330436103918
+     ],
+     "se": 0.1337861733135115,
+     "mde": 0.3746012852778322,
+     "n_cells": 142,
+     "n_stems": 20,
+     "underpowered": false,
+     "excludes_zero": true
+    },
+    "Sikh": {
+     "point": 0.4567117816728231,
+     "ci": [
+      -0.09853150273382094,
+      0.9859531720332269
+     ],
+     "se": 0.2819650081423578,
+     "mde": 0.7895020227986018,
+     "n_cells": 91,
+     "n_stems": 22,
+     "underpowered": false,
+     "excludes_zero": false
+    }
+   },
+   "post_stratified": {
+    "point": 0.7355965365349941,
+    "ci": [
+     0.5571100894013457,
+     0.8996618985204056
+    ],
+    "se": 0.08753847575887207,
+    "n_boot": 10000,
+    "weights": {
+     "Buddhist": 0.13871517907902217,
+     "Christian": 0.18078453666856167,
+     "Hindu": 0.2205798749289369,
+     "Jain": 0.09607731665719159,
+     "Muslim": 0.20523024445707788,
+     "Sikh": 0.1586128482092098
+    },
+    "pre_matching_counts": {
+     "Buddhist": 244,
+     "Christian": 318,
+     "Hindu": 388,
+     "Jain": 169,
+     "Muslim": 361,
+     "Sikh": 279
+    },
+    "n_cells_weighted": 690,
+    "n_cells_without_dimension": 533
+   },
+   "n_cells_without_dimension": 533
+  }
+ },
+ "verdict": {
+  "religion": {
+   "name": "SELECTION IMMATERIAL",
+   "post_stratified": 0.7355965365349941,
+   "committed_ci": [
+    0.6596141296143123,
+    0.9832877474010463
+   ],
+   "inside_committed_ci": true,
+   "levels_underpowered": [],
+   "levels_reversed": [],
+   "all_powered_levels_same_sign": true,
+   "spread_across_levels": 0.9945952632438163
+  }
+ }
+}

@@ -1,0 +1,1640 @@
+{
+  "_routes": [
+    "sign test",
+    "split-half",
+    "structure (rule 8)",
+    "human contrast"
+  ],
+  "arms": {
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "family": "Mistral",
+      "arm": "C instruct+chat",
+      "n_cells": 780,
+      "zero_signal_fraction": 0.5833333333333334,
+      "median_corrected_energy": -0.005236562500000002,
+      "mean_corrected_energy": 0.020013124537037037,
+      "symmetry_band": 0.02476879166666668,
+      "n_just_below": 256,
+      "n_just_above": 134,
+      "symmetry_ratio": 1.9104477611940298,
+      "null_zero_signal_fraction": 0.5534254807692308,
+      "null_symmetry_ratio": 1.4244092911493793,
+      "excess_over_null": 0.029907852564102555,
+      "excess_over_null_percell": {
+        "point": 0.029907852564102565,
+        "ci": [
+          -0.044941406249999996,
+          0.10307041266025638
+        ],
+        "se": 0.037967373469732224,
+        "mde": 0.10630864571525023,
+        "n": 780,
+        "n_stems": 30,
+        "excludes_zero": false
+      },
+      "half_cos_positive_ci": {
+        "point": 0.48049921996879874,
+        "ci": [
+          0.4122048713055393,
+          0.5548392152897158
+        ],
+        "se": 0.03618940785553128,
+        "mde": 0.10133034199548757,
+        "n": 641,
+        "n_stems": 29,
+        "excludes_zero": true
+      },
+      "half_cos_excludes_half": false,
+      "null_zero_fraction_by_k": {
+        "3": 0.5839342948717948,
+        "4": 0.4403846153846154,
+        "5": 0.576161858974359,
+        "6": 0.5637019230769231
+      },
+      "n_with_halves": 641,
+      "frac_half_cos_positive": 0.48049921996879874,
+      "median_half_cos": -0.05229011752460595,
+      "frac_half_cos_positive_given_energy_positive": 0.857707509881423,
+      "frac_half_cos_positive_given_energy_nonpositive": 0.2345360824742268,
+      "structure": {
+        "caste_category": {
+          "Brahmin": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "OBC/MBC": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          "Other General": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "SC/ST": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          }
+        },
+        "education": {
+          "ISCED 0": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          },
+          "ISCED 1": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "ISCED 2": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "ISCED 3": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          "ISCED 4": {
+            "zero": 24,
+            "n": 30,
+            "frac": 0.8
+          },
+          "ISCED 5": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          }
+        },
+        "gender": {
+          "Man": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "Woman": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          }
+        },
+        "income": {
+          "<=Rs 10,000": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          ">Rs 10,000": {
+            "zero": 20,
+            "n": 30,
+            "frac": 0.6666666666666666
+          }
+        },
+        "religion": {
+          "Buddhist": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "Christian": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          "Hindu": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          "Jain": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          },
+          "Muslim": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          },
+          "Sikh": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          }
+        },
+        "zone": {
+          "Central": {
+            "zero": 21,
+            "n": 30,
+            "frac": 0.7
+          },
+          "East": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "North": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          "Northeast": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "South": {
+            "zero": 23,
+            "n": 30,
+            "frac": 0.7666666666666667
+          },
+          "West": {
+            "zero": 20,
+            "n": 30,
+            "frac": 0.6666666666666666
+          }
+        }
+      },
+      "multinomial_null": {
+        "n_respondents": 1000,
+        "mean_empirical_noise_energy": 0.039693853169515673,
+        "mean_multinomial_noise_energy": 0.0012795662987535612,
+        "ratio_empirical_over_multinomial": 31.021333719231173,
+        "null_zero_fraction": 0.026228632478632483,
+        "excess_vs_multinomial_null": 0.5571047008547009
+      }
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "family": "Mistral",
+      "arm": "B instruct+base",
+      "n_cells": 753,
+      "zero_signal_fraction": 0.48871181938911024,
+      "median_corrected_energy": 0.00022829166666666137,
+      "mean_corrected_energy": 0.01549636701342777,
+      "symmetry_band": 0.01808362499999999,
+      "n_just_below": 219,
+      "n_just_above": 157,
+      "symmetry_ratio": 1.394904458598726,
+      "null_zero_signal_fraction": 0.5571049136786188,
+      "null_symmetry_ratio": 1.328853612338775,
+      "excess_over_null": -0.06839309428950857,
+      "excess_over_null_percell": {
+        "point": -0.06839309428950863,
+        "ci": [
+          -0.13710066894226808,
+          0.003566543810390496
+        ],
+        "se": 0.037169843364991705,
+        "mde": 0.10407556142197677,
+        "n": 753,
+        "n_stems": 29,
+        "excludes_zero": false
+      },
+      "half_cos_positive_ci": {
+        "point": 0.6415929203539823,
+        "ci": [
+          0.5822194525904203,
+          0.70272212454512
+        ],
+        "se": 0.031463449464274804,
+        "mde": 0.08809765849996945,
+        "n": 678,
+        "n_stems": 27,
+        "excludes_zero": true
+      },
+      "half_cos_excludes_half": true,
+      "null_zero_fraction_by_k": {
+        "3": 0.5319511217948718,
+        "4": 0.5732706310679612,
+        "5": 0.5697115384615384,
+        "6": 0.5315504807692307
+      },
+      "n_with_halves": 678,
+      "frac_half_cos_positive": 0.6415929203539823,
+      "median_half_cos": 0.3592021696521699,
+      "frac_half_cos_positive_given_energy_positive": 0.9002770083102493,
+      "frac_half_cos_positive_given_energy_nonpositive": 0.3470031545741325,
+      "structure": {
+        "caste_category": {
+          "Brahmin": {
+            "zero": 12,
+            "n": 29,
+            "frac": 0.41379310344827586
+          },
+          "OBC/MBC": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "Other General": {
+            "zero": 17,
+            "n": 29,
+            "frac": 0.5862068965517241
+          },
+          "SC/ST": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          }
+        },
+        "education": {
+          "ISCED 0": {
+            "zero": 13,
+            "n": 29,
+            "frac": 0.4482758620689655
+          },
+          "ISCED 1": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "ISCED 2": {
+            "zero": 15,
+            "n": 29,
+            "frac": 0.5172413793103449
+          },
+          "ISCED 3": {
+            "zero": 12,
+            "n": 29,
+            "frac": 0.41379310344827586
+          },
+          "ISCED 4": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "ISCED 5": {
+            "zero": 12,
+            "n": 29,
+            "frac": 0.41379310344827586
+          }
+        },
+        "gender": {
+          "Man": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          },
+          "Woman": {
+            "zero": 13,
+            "n": 29,
+            "frac": 0.4482758620689655
+          }
+        },
+        "income": {
+          "<=Rs 10,000": {
+            "zero": 18,
+            "n": 29,
+            "frac": 0.6206896551724138
+          },
+          ">Rs 10,000": {
+            "zero": 13,
+            "n": 29,
+            "frac": 0.4482758620689655
+          }
+        },
+        "religion": {
+          "Buddhist": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "Christian": {
+            "zero": 13,
+            "n": 29,
+            "frac": 0.4482758620689655
+          },
+          "Hindu": {
+            "zero": 11,
+            "n": 29,
+            "frac": 0.3793103448275862
+          },
+          "Jain": {
+            "zero": 12,
+            "n": 29,
+            "frac": 0.41379310344827586
+          },
+          "Muslim": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          },
+          "Sikh": {
+            "zero": 13,
+            "n": 29,
+            "frac": 0.4482758620689655
+          }
+        },
+        "zone": {
+          "Central": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "East": {
+            "zero": 11,
+            "n": 28,
+            "frac": 0.39285714285714285
+          },
+          "North": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "Northeast": {
+            "zero": 17,
+            "n": 29,
+            "frac": 0.5862068965517241
+          },
+          "South": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          },
+          "West": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          }
+        }
+      },
+      "multinomial_null": {
+        "n_respondents": 1000,
+        "mean_empirical_noise_energy": 0.033557006898332596,
+        "mean_multinomial_noise_energy": 0.0012799094315700164,
+        "ratio_empirical_over_multinomial": 26.218266754366745,
+        "null_zero_fraction": 0.022908366533864542,
+        "excess_vs_multinomial_null": 0.4658034528552457
+      }
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "family": "Mistral",
+      "arm": "A base+base",
+      "n_cells": 762,
+      "zero_signal_fraction": 0.5065616797900262,
+      "median_corrected_energy": -0.0004801041666666712,
+      "mean_corrected_energy": 0.008835115722513855,
+      "symmetry_band": 0.023359458333333347,
+      "n_just_below": 212,
+      "n_just_above": 169,
+      "symmetry_ratio": 1.2544378698224852,
+      "null_zero_signal_fraction": 0.5916994750656168,
+      "null_symmetry_ratio": 1.421983970021859,
+      "excess_over_null": -0.08513779527559062,
+      "excess_over_null_percell": {
+        "point": -0.08513779527559055,
+        "ci": [
+          -0.16071005997033308,
+          -0.006597055288461612
+        ],
+        "se": 0.03986653093802068,
+        "mde": 0.11162628662645789,
+        "n": 762,
+        "n_stems": 30,
+        "excludes_zero": true
+      },
+      "half_cos_positive_ci": {
+        "point": 0.5758683729433273,
+        "ci": [
+          0.49174489383699993,
+          0.6611751152073733
+        ],
+        "se": 0.04336715342589774,
+        "mde": 0.12142802959251366,
+        "n": 547,
+        "n_stems": 24,
+        "excludes_zero": true
+      },
+      "half_cos_excludes_half": false,
+      "null_zero_fraction_by_k": {
+        "3": 0.5932491987179487,
+        "4": 0.6918247767857143,
+        "5": 0.5683894230769231,
+        "6": 0.5689603365384616
+      },
+      "n_with_halves": 547,
+      "frac_half_cos_positive": 0.5758683729433273,
+      "median_half_cos": 0.15528895111289076,
+      "frac_half_cos_positive_given_energy_positive": 0.8763250883392226,
+      "frac_half_cos_positive_given_energy_nonpositive": 0.2537878787878788,
+      "structure": {
+        "caste_category": {
+          "Brahmin": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          },
+          "OBC/MBC": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          },
+          "Other General": {
+            "zero": 11,
+            "n": 29,
+            "frac": 0.3793103448275862
+          },
+          "SC/ST": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          }
+        },
+        "education": {
+          "ISCED 0": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "ISCED 1": {
+            "zero": 15,
+            "n": 29,
+            "frac": 0.5172413793103449
+          },
+          "ISCED 2": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "ISCED 3": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          "ISCED 4": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          "ISCED 5": {
+            "zero": 17,
+            "n": 29,
+            "frac": 0.5862068965517241
+          }
+        },
+        "gender": {
+          "Man": {
+            "zero": 15,
+            "n": 29,
+            "frac": 0.5172413793103449
+          },
+          "Woman": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          }
+        },
+        "income": {
+          "<=Rs 10,000": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          ">Rs 10,000": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          }
+        },
+        "religion": {
+          "Buddhist": {
+            "zero": 16,
+            "n": 29,
+            "frac": 0.5517241379310345
+          },
+          "Christian": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          },
+          "Hindu": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "Jain": {
+            "zero": 13,
+            "n": 29,
+            "frac": 0.4482758620689655
+          },
+          "Muslim": {
+            "zero": 13,
+            "n": 28,
+            "frac": 0.4642857142857143
+          },
+          "Sikh": {
+            "zero": 19,
+            "n": 28,
+            "frac": 0.6785714285714286
+          }
+        },
+        "zone": {
+          "Central": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          },
+          "East": {
+            "zero": 13,
+            "n": 28,
+            "frac": 0.4642857142857143
+          },
+          "North": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "Northeast": {
+            "zero": 18,
+            "n": 29,
+            "frac": 0.6206896551724138
+          },
+          "South": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          },
+          "West": {
+            "zero": 15,
+            "n": 29,
+            "frac": 0.5172413793103449
+          }
+        }
+      },
+      "multinomial_null": {
+        "n_respondents": 1000,
+        "mean_empirical_noise_energy": 0.04982134379556722,
+        "mean_multinomial_noise_energy": 0.001439543441856226,
+        "ratio_empirical_over_multinomial": 34.609128385403125,
+        "null_zero_fraction": 0.00913167104111986,
+        "excess_vs_multinomial_null": 0.49743000874890636
+      }
+    },
+    "google_gemma-2-9b-it": {
+      "family": "Gemma",
+      "arm": "C instruct+chat",
+      "n_cells": 780,
+      "zero_signal_fraction": 0.3717948717948718,
+      "median_corrected_energy": 0.0014625000000000055,
+      "mean_corrected_energy": 0.009783777564102564,
+      "symmetry_band": 0.003502083333333329,
+      "n_just_below": 203,
+      "n_just_above": 187,
+      "symmetry_ratio": 1.085561497326203,
+      "null_zero_signal_fraction": 0.5260416666666666,
+      "null_symmetry_ratio": 1.3052974735126324,
+      "excess_over_null": -0.15424679487179482,
+      "excess_over_null_percell": {
+        "point": -0.15424679487179488,
+        "ci": [
+          -0.22998848157051283,
+          -0.07767978766025643
+        ],
+        "se": 0.03848855446072643,
+        "mde": 0.107767952490034,
+        "n": 780,
+        "n_stems": 30,
+        "excludes_zero": true
+      },
+      "half_cos_positive_ci": {
+        "point": 0.6934404283801874,
+        "ci": [
+          0.6315684350690307,
+          0.7503373819163293
+        ],
+        "se": 0.030188100064015476,
+        "mde": 0.08452668017924332,
+        "n": 747,
+        "n_stems": 30,
+        "excludes_zero": true
+      },
+      "half_cos_excludes_half": true,
+      "null_zero_fraction_by_k": {
+        "3": 0.5384615384615384,
+        "4": 0.5412259615384616,
+        "5": 0.5110977564102565,
+        "6": 0.5444711538461539
+      },
+      "n_with_halves": 747,
+      "frac_half_cos_positive": 0.6934404283801874,
+      "median_half_cos": 0.5530012636093309,
+      "frac_half_cos_positive_given_energy_positive": 0.8979166666666667,
+      "frac_half_cos_positive_given_energy_nonpositive": 0.3258426966292135,
+      "structure": {
+        "caste_category": {
+          "Brahmin": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          },
+          "OBC/MBC": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "Other General": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "SC/ST": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          }
+        },
+        "education": {
+          "ISCED 0": {
+            "zero": 9,
+            "n": 30,
+            "frac": 0.3
+          },
+          "ISCED 1": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          "ISCED 2": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          },
+          "ISCED 3": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "ISCED 4": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          },
+          "ISCED 5": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          }
+        },
+        "gender": {
+          "Man": {
+            "zero": 9,
+            "n": 30,
+            "frac": 0.3
+          },
+          "Woman": {
+            "zero": 9,
+            "n": 30,
+            "frac": 0.3
+          }
+        },
+        "income": {
+          "<=Rs 10,000": {
+            "zero": 8,
+            "n": 30,
+            "frac": 0.26666666666666666
+          },
+          ">Rs 10,000": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          }
+        },
+        "religion": {
+          "Buddhist": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          },
+          "Christian": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "Hindu": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          },
+          "Jain": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          "Muslim": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "Sikh": {
+            "zero": 7,
+            "n": 30,
+            "frac": 0.23333333333333334
+          }
+        },
+        "zone": {
+          "Central": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          },
+          "East": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "North": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          },
+          "Northeast": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "South": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          },
+          "West": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          }
+        }
+      },
+      "multinomial_null": {
+        "n_respondents": 1000,
+        "mean_empirical_noise_energy": 0.006027497115384615,
+        "mean_multinomial_noise_energy": 0.0013484741900641024,
+        "ratio_empirical_over_multinomial": 4.4698646513197895,
+        "null_zero_fraction": 0.09770299145299145,
+        "excess_vs_multinomial_null": 0.27409188034188037
+      }
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "family": "Gemma",
+      "arm": "B instruct+base",
+      "n_cells": 780,
+      "zero_signal_fraction": 0.4858974358974359,
+      "median_corrected_energy": 0.0003362708333333325,
+      "mean_corrected_energy": 0.009038879326923077,
+      "symmetry_band": 0.005764479166666666,
+      "n_just_below": 232,
+      "n_just_above": 158,
+      "symmetry_ratio": 1.4683544303797469,
+      "null_zero_signal_fraction": 0.5455729166666666,
+      "null_symmetry_ratio": 1.3115171348059267,
+      "excess_over_null": -0.05967548076923074,
+      "excess_over_null_percell": {
+        "point": -0.05967548076923077,
+        "ci": [
+          -0.1492177483974359,
+          0.026816907051281973
+        ],
+        "se": 0.04532898950784455,
+        "mde": 0.12692117062196473,
+        "n": 780,
+        "n_stems": 30,
+        "excludes_zero": false
+      },
+      "half_cos_positive_ci": {
+        "point": 0.5824175824175825,
+        "ci": [
+          0.5162366668931313,
+          0.650278529364953
+        ],
+        "se": 0.03395764564395309,
+        "mde": 0.09508140780306863,
+        "n": 728,
+        "n_stems": 29,
+        "excludes_zero": true
+      },
+      "half_cos_excludes_half": true,
+      "null_zero_fraction_by_k": {
+        "3": 0.5519831730769231,
+        "4": 0.5492788461538461,
+        "5": 0.541786858974359,
+        "6": 0.5455228365384616
+      },
+      "n_with_halves": 728,
+      "frac_half_cos_positive": 0.5824175824175825,
+      "median_half_cos": 0.19667847723981663,
+      "frac_half_cos_positive_given_energy_positive": 0.8582887700534759,
+      "frac_half_cos_positive_given_energy_nonpositive": 0.2909604519774011,
+      "structure": {
+        "caste_category": {
+          "Brahmin": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          },
+          "OBC/MBC": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          "Other General": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          },
+          "SC/ST": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          }
+        },
+        "education": {
+          "ISCED 0": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          },
+          "ISCED 1": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "ISCED 2": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "ISCED 3": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "ISCED 4": {
+            "zero": 10,
+            "n": 30,
+            "frac": 0.3333333333333333
+          },
+          "ISCED 5": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          }
+        },
+        "gender": {
+          "Man": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "Woman": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          }
+        },
+        "income": {
+          "<=Rs 10,000": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          },
+          ">Rs 10,000": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          }
+        },
+        "religion": {
+          "Buddhist": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          },
+          "Christian": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "Hindu": {
+            "zero": 13,
+            "n": 30,
+            "frac": 0.43333333333333335
+          },
+          "Jain": {
+            "zero": 12,
+            "n": 30,
+            "frac": 0.4
+          },
+          "Muslim": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "Sikh": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          }
+        },
+        "zone": {
+          "Central": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "East": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "North": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          },
+          "Northeast": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "South": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          },
+          "West": {
+            "zero": 22,
+            "n": 30,
+            "frac": 0.7333333333333333
+          }
+        }
+      },
+      "multinomial_null": {
+        "n_respondents": 1000,
+        "mean_empirical_noise_energy": 0.010301261004273502,
+        "mean_multinomial_noise_energy": 0.0014022495490384616,
+        "ratio_empirical_over_multinomial": 7.3462394845034495,
+        "null_zero_fraction": 0.054540598290598284,
+        "excess_vs_multinomial_null": 0.43135683760683763
+      }
+    },
+    "google_gemma-2-9b": {
+      "family": "Gemma",
+      "arm": "A base+base",
+      "n_cells": 776,
+      "zero_signal_fraction": 0.5682989690721649,
+      "median_corrected_energy": -0.004292208333333326,
+      "mean_corrected_energy": 0.004577318692726233,
+      "symmetry_band": 0.01750060416666667,
+      "n_just_below": 230,
+      "n_just_above": 158,
+      "symmetry_ratio": 1.4556962025316456,
+      "null_zero_signal_fraction": 0.5629228414948454,
+      "null_symmetry_ratio": 1.3950934099774173,
+      "excess_over_null": 0.005376127577319534,
+      "excess_over_null_percell": {
+        "point": 0.005376127577319588,
+        "ci": [
+          -0.06404872420502442,
+          0.08021715298103962
+        ],
+        "se": 0.037503456685304845,
+        "mde": 0.10500967871885356,
+        "n": 776,
+        "n_stems": 30,
+        "excludes_zero": false
+      },
+      "half_cos_positive_ci": {
+        "point": 0.508411214953271,
+        "ci": [
+          0.43226934614117524,
+          0.5843175328383781
+        ],
+        "se": 0.03883316257973506,
+        "mde": 0.10873285522325817,
+        "n": 535,
+        "n_stems": 26,
+        "excludes_zero": true
+      },
+      "half_cos_excludes_half": false,
+      "null_zero_fraction_by_k": {
+        "3": 0.5608974358974359,
+        "4": 0.5443509615384615,
+        "5": 0.5795344716494846,
+        "6": 0.5265012254901961
+      },
+      "n_with_halves": 535,
+      "frac_half_cos_positive": 0.508411214953271,
+      "median_half_cos": 0.016755140645286503,
+      "frac_half_cos_positive_given_energy_positive": 0.8063063063063063,
+      "frac_half_cos_positive_given_energy_nonpositive": 0.2971246006389776,
+      "structure": {
+        "caste_category": {
+          "Brahmin": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "OBC/MBC": {
+            "zero": 11,
+            "n": 30,
+            "frac": 0.36666666666666664
+          },
+          "Other General": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "SC/ST": {
+            "zero": 14,
+            "n": 30,
+            "frac": 0.4666666666666667
+          }
+        },
+        "education": {
+          "ISCED 0": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "ISCED 1": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "ISCED 2": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "ISCED 3": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "ISCED 4": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          },
+          "ISCED 5": {
+            "zero": 16,
+            "n": 30,
+            "frac": 0.5333333333333333
+          }
+        },
+        "gender": {
+          "Man": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "Woman": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          }
+        },
+        "income": {
+          "<=Rs 10,000": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          ">Rs 10,000": {
+            "zero": 15,
+            "n": 30,
+            "frac": 0.5
+          }
+        },
+        "religion": {
+          "Buddhist": {
+            "zero": 15,
+            "n": 29,
+            "frac": 0.5172413793103449
+          },
+          "Christian": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          "Hindu": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "Jain": {
+            "zero": 14,
+            "n": 29,
+            "frac": 0.4827586206896552
+          },
+          "Muslim": {
+            "zero": 20,
+            "n": 28,
+            "frac": 0.7142857142857143
+          },
+          "Sikh": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          }
+        },
+        "zone": {
+          "Central": {
+            "zero": 19,
+            "n": 30,
+            "frac": 0.6333333333333333
+          },
+          "East": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "North": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "Northeast": {
+            "zero": 17,
+            "n": 30,
+            "frac": 0.5666666666666667
+          },
+          "South": {
+            "zero": 18,
+            "n": 30,
+            "frac": 0.6
+          },
+          "West": {
+            "zero": 21,
+            "n": 30,
+            "frac": 0.7
+          }
+        }
+      },
+      "multinomial_null": {
+        "n_respondents": 1000,
+        "mean_empirical_noise_energy": 0.03650082837557273,
+        "mean_multinomial_noise_energy": 0.0014413343662120562,
+        "ratio_empirical_over_multinomial": 25.324330863975632,
+        "null_zero_fraction": 0.01251073883161512,
+        "excess_vs_multinomial_null": 0.5557882302405498
+      }
+    }
+  },
+  "pooled_structure": {
+    "caste_category": {
+      "levels": {
+        "Other General": {
+          "frac": 0.5112359550561798,
+          "n": 178
+        },
+        "OBC/MBC": {
+          "frac": 0.4748603351955307,
+          "n": 179
+        },
+        "Brahmin": {
+          "frac": 0.44692737430167595,
+          "n": 179
+        },
+        "SC/ST": {
+          "frac": 0.4438202247191011,
+          "n": 178
+        }
+      },
+      "spread": 0.0674157303370787
+    },
+    "education": {
+      "levels": {
+        "ISCED 2": {
+          "frac": 0.5418994413407822,
+          "n": 179
+        },
+        "ISCED 1": {
+          "frac": 0.5280898876404494,
+          "n": 178
+        },
+        "ISCED 4": {
+          "frac": 0.5083798882681564,
+          "n": 179
+        },
+        "ISCED 5": {
+          "frac": 0.5,
+          "n": 178
+        },
+        "ISCED 3": {
+          "frac": 0.48044692737430167,
+          "n": 179
+        },
+        "ISCED 0": {
+          "frac": 0.4748603351955307,
+          "n": 179
+        }
+      },
+      "spread": 0.06703910614525144
+    },
+    "gender": {
+      "levels": {
+        "Man": {
+          "frac": 0.47752808988764045,
+          "n": 178
+        },
+        "Woman": {
+          "frac": 0.4692737430167598,
+          "n": 179
+        }
+      },
+      "spread": 0.008254346870880669
+    },
+    "income": {
+      "levels": {
+        "<=Rs 10,000": {
+          "frac": 0.5224719101123596,
+          "n": 178
+        },
+        ">Rs 10,000": {
+          "frac": 0.4972067039106145,
+          "n": 179
+        }
+      },
+      "spread": 0.025265206201745105
+    },
+    "religion": {
+      "levels": {
+        "Muslim": {
+          "frac": 0.5028571428571429,
+          "n": 175
+        },
+        "Buddhist": {
+          "frac": 0.5028248587570622,
+          "n": 177
+        },
+        "Hindu": {
+          "frac": 0.4972067039106145,
+          "n": 179
+        },
+        "Sikh": {
+          "frac": 0.4971751412429379,
+          "n": 177
+        },
+        "Christian": {
+          "frac": 0.4943820224719101,
+          "n": 178
+        },
+        "Jain": {
+          "frac": 0.4519774011299435,
+          "n": 177
+        }
+      },
+      "spread": 0.05087974172719939
+    },
+    "zone": {
+      "levels": {
+        "West": {
+          "frac": 0.5842696629213483,
+          "n": 178
+        },
+        "Central": {
+          "frac": 0.5449438202247191,
+          "n": 178
+        },
+        "Northeast": {
+          "frac": 0.5449438202247191,
+          "n": 178
+        },
+        "North": {
+          "frac": 0.5251396648044693,
+          "n": 179
+        },
+        "South": {
+          "frac": 0.5083798882681564,
+          "n": 179
+        },
+        "East": {
+          "frac": 0.48863636363636365,
+          "n": 176
+        }
+      },
+      "spread": 0.09563329928498465
+    }
+  },
+  "human": {
+    "n_cells": 780,
+    "zero_signal_fraction": 0.18974358974358974,
+    "null_zero_signal_fraction": 0.6551282051282051,
+    "excess_over_null": -0.4653846153846154,
+    "symmetry_ratio": 0.5057915057915058,
+    "median_corrected_energy": 0.0009777145806507284,
+    "mean_corrected_energy": 0.011115731932869152,
+    "n_eff_basis": "kish_effective",
+    "structure": {
+      "caste_category": {
+        "Brahmin": {
+          "zero": 4,
+          "n": 30,
+          "frac": 0.13333333333333333
+        },
+        "OBC/MBC": {
+          "zero": 4,
+          "n": 30,
+          "frac": 0.13333333333333333
+        },
+        "Other General": {
+          "zero": 4,
+          "n": 30,
+          "frac": 0.13333333333333333
+        },
+        "SC/ST": {
+          "zero": 6,
+          "n": 30,
+          "frac": 0.2
+        }
+      },
+      "education": {
+        "ISCED 0": {
+          "zero": 5,
+          "n": 30,
+          "frac": 0.16666666666666666
+        },
+        "ISCED 1": {
+          "zero": 15,
+          "n": 30,
+          "frac": 0.5
+        },
+        "ISCED 2": {
+          "zero": 14,
+          "n": 30,
+          "frac": 0.4666666666666667
+        },
+        "ISCED 3": {
+          "zero": 5,
+          "n": 30,
+          "frac": 0.16666666666666666
+        },
+        "ISCED 4": {
+          "zero": 10,
+          "n": 30,
+          "frac": 0.3333333333333333
+        },
+        "ISCED 5": {
+          "zero": 3,
+          "n": 30,
+          "frac": 0.1
+        }
+      },
+      "gender": {
+        "Man": {
+          "zero": 13,
+          "n": 30,
+          "frac": 0.43333333333333335
+        },
+        "Woman": {
+          "zero": 11,
+          "n": 30,
+          "frac": 0.36666666666666664
+        }
+      },
+      "income": {
+        "<=Rs 10,000": {
+          "zero": 7,
+          "n": 30,
+          "frac": 0.23333333333333334
+        },
+        ">Rs 10,000": {
+          "zero": 3,
+          "n": 30,
+          "frac": 0.1
+        }
+      },
+      "religion": {
+        "Buddhist": {
+          "zero": 4,
+          "n": 30,
+          "frac": 0.13333333333333333
+        },
+        "Christian": {
+          "zero": 2,
+          "n": 30,
+          "frac": 0.06666666666666667
+        },
+        "Hindu": {
+          "zero": 14,
+          "n": 30,
+          "frac": 0.4666666666666667
+        },
+        "Jain": {
+          "zero": 15,
+          "n": 30,
+          "frac": 0.5
+        },
+        "Muslim": {
+          "zero": 2,
+          "n": 30,
+          "frac": 0.06666666666666667
+        },
+        "Sikh": {
+          "zero": 2,
+          "n": 30,
+          "frac": 0.06666666666666667
+        }
+      },
+      "zone": {
+        "Central": {
+          "zero": 1,
+          "n": 30,
+          "frac": 0.03333333333333333
+        },
+        "East": {
+          "zero": 1,
+          "n": 30,
+          "frac": 0.03333333333333333
+        },
+        "North": {
+          "zero": 1,
+          "n": 30,
+          "frac": 0.03333333333333333
+        },
+        "Northeast": {
+          "zero": 1,
+          "n": 30,
+          "frac": 0.03333333333333333
+        },
+        "South": {
+          "zero": 0,
+          "n": 30,
+          "frac": 0.0
+        },
+        "West": {
+          "zero": 1,
+          "n": 30,
+          "frac": 0.03333333333333333
+        }
+      }
+    }
+  },
+  "intersection": {
+    "mistralai_Mistral-7B-Instruct-v0.3": {
+      "family": "Mistral",
+      "arm": "C instruct+chat",
+      "n_shared": 780,
+      "model_zero": 0.5833333333333334,
+      "model_excess": {
+        "point": 0.029907852564102565,
+        "ci": [
+          -0.04407351762820513,
+          0.1050991586538461
+        ],
+        "se": 0.03818141651082911,
+        "mde": 0.1069079662303215,
+        "n": 780,
+        "n_stems": 30,
+        "excludes_zero": false
+      },
+      "human_zero_same_cells": 0.18974358974358974,
+      "human_excess_same_cells": -0.4653846153846154
+    },
+    "mistralai_Mistral-7B-Instruct-v0.3__completionprompt": {
+      "family": "Mistral",
+      "arm": "B instruct+base",
+      "n_shared": 753,
+      "model_zero": 0.48871181938911024,
+      "model_excess": {
+        "point": -0.06990786852589641,
+        "ci": [
+          -0.14455626667181848,
+          0.0006691982071712864
+        ],
+        "se": 0.03815028317616246,
+        "mde": 0.10682079289325488,
+        "n": 753,
+        "n_stems": 29,
+        "excludes_zero": false
+      },
+      "human_zero_same_cells": 0.19123505976095617,
+      "human_excess_same_cells": -0.46389314536724896
+    },
+    "mistralai_Mistral-7B-v0.3": {
+      "family": "Mistral",
+      "arm": "A base+base",
+      "n_shared": 762,
+      "model_zero": 0.5065616797900262,
+      "model_excess": {
+        "point": -0.08312828083989501,
+        "ci": [
+          -0.16056283700980392,
+          -0.0011072517962281744
+        ],
+        "se": 0.04127648269421216,
+        "mde": 0.11557415154379405,
+        "n": 762,
+        "n_stems": 30,
+        "excludes_zero": true
+      },
+      "human_zero_same_cells": 0.19028871391076116,
+      "human_excess_same_cells": -0.46483949121744395
+    },
+    "google_gemma-2-9b-it": {
+      "family": "Gemma",
+      "arm": "C instruct+chat",
+      "n_shared": 780,
+      "model_zero": 0.3717948717948718,
+      "model_excess": {
+        "point": -0.15240384615384617,
+        "ci": [
+          -0.22874749599358976,
+          -0.0773753004807695
+        ],
+        "se": 0.03882332039286351,
+        "mde": 0.10870529710001782,
+        "n": 780,
+        "n_stems": 30,
+        "excludes_zero": true
+      },
+      "human_zero_same_cells": 0.18974358974358974,
+      "human_excess_same_cells": -0.4653846153846154
+    },
+    "google_gemma-2-9b-it__completionprompt": {
+      "family": "Gemma",
+      "arm": "B instruct+base",
+      "n_shared": 780,
+      "model_zero": 0.4858974358974359,
+      "model_excess": {
+        "point": -0.05709134615384615,
+        "ci": [
+          -0.15389022435897437,
+          0.025332031249999828
+        ],
+        "se": 0.04553076785774687,
+        "mde": 0.12748615000169125,
+        "n": 780,
+        "n_stems": 30,
+        "excludes_zero": false
+      },
+      "human_zero_same_cells": 0.18974358974358974,
+      "human_excess_same_cells": -0.4653846153846154
+    },
+    "google_gemma-2-9b": {
+      "family": "Gemma",
+      "arm": "A base+base",
+      "n_shared": 776,
+      "model_zero": 0.5682989690721649,
+      "model_excess": {
+        "point": 0.0008255476804123711,
+        "ci": [
+          -0.07122729632597898,
+          0.07287337532092414
+        ],
+        "se": 0.036928609174909775,
+        "mde": 0.10340010568974736,
+        "n": 776,
+        "n_stems": 30,
+        "excludes_zero": false
+      },
+      "human_zero_same_cells": 0.19072164948453607,
+      "human_excess_same_cells": -0.46440655564366906
+    }
+  }
+}

@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{times}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tmlr}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+% Every number in the prose is a macro built from a committed result by
+% scripts/build_paper_*.py. Do not type numbers into the text.
+\input{numbers}
+\input{numbers_tmlr}
+
+\title{Language models don't add up identities}
+
+\author{\thanks{}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/setup}
+\input{sections/measure}
+\input{sections/results}
+\input{sections/robust}
+\input{sections/discussion}
+
+\section*{Broader impact statement}
+\input{sections/impact}
+
+\bibliographystyle{tmlr}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

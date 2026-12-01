@@ -1,0 +1,22 @@
+% cell_flow_reported_{gemma_rerun,larger}.json; survey-side steps are the arm's matching_step_split removals, applied in _matching_split_order
+\begin{tabular}{lcccccc}
+\toprule
+ & Gemma 2 & Gemma 2 & Mistral & Mistral Small & Qwen 2.5 & Qwen 2.5 \\
+cells remaining after & 9B & 27B & 7B & 24B & 7B & 32B \\
+\midrule
+\multicolumn{7}{l}{\emph{model side}} \\
+planned cells with $\geq$ 2 parsed runs & 7,020 & 7,020 & 7,020 & 6,375 & 7,020 & 7,020 \\
+two features and a baseline & 7,020 & 7,020 & 7,020 & 6,375 & 7,020 & 7,020 \\
+option count matches $K$ & 7,020 & 7,020 & 7,020 & 6,375 & 7,020 & 7,020 \\
+both singles measured & 7,020 & 7,020 & 7,020 & 6,375 & 7,020 & 7,020 \\
+collinearity gate & 4,870 & 4,365 & 4,828 & 5,138 & 5,239 & 4,865 \\
+$K \geq$ 4 & 4,279 & 3,836 & 4,127 & 4,366 & 4,429 & 4,228 \\
+\multicolumn{7}{l}{\emph{survey side}} \\
+survey covers both dimensions & 1,682 & 1,512 & 1,582 & 1,703 & 1,699 & 1,641 \\
+survey Kish gate & 1,682 & 1,512 & 1,582 & 1,703 & 1,699 & 1,641 \\
+survey collinearity gate (no survey budget) & 1,339 & 1,238 & 1,266 & 1,389 & 1,354 & 1,333 \\
+\midrule
+matched & 1,339 & 1,238 & 1,266 & 1,389 & 1,354 & 1,333 \\
+headline (\NDefectItems{} questions dropped) & 1,214 & 1,202 & 1,144 & 1,302 & 1,291 & 1,267 \\
+\bottomrule
+\end{tabular}

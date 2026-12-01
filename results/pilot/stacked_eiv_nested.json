@@ -1,0 +1,253 @@
+{
+ "_preregistered": "docs/PILOT.md, 'a second estimator, stacked and analytically corrected' (2026-10-06)",
+ "_prompted_by": "docs/reviews/2026-10-06-external-review.md, concern 2",
+ "_arm": "google_gemma-2-9b-it",
+ "_arm_label": "Gemma C instruct+chat",
+ "_cells": "results/pilot/depth2_budget_cells_pop24_cal.csv",
+ "_item_basis": "UNFILTERED, leave-3-out",
+ "_min_items_per_pair": 5,
+ "_run_basis": {
+  "google_gemma-2-9b-it": {
+   "depth0": 24,
+   "depth1": 24,
+   "depth2": 4
+  }
+ },
+ "_n_stems": 22,
+ "estimates": {
+  "shared_baseline": {
+   "model_budget": {
+    "point": 1.0987436960668304,
+    "ci": [
+     0.9827408389117914,
+     1.2721946951125442
+    ],
+    "se": 0.07303969622472391,
+    "n_boot": 2000
+   },
+   "human_budget": {
+    "point": 2.160847642384311,
+    "ci": [
+     2.0867775172587173,
+     2.4313416940682107
+    ],
+    "se": 0.08949333708031194,
+    "n_boot": 2000
+   },
+   "gap_human_minus_model": {
+    "point": 0.9421308112288196,
+    "ci": [
+     0.8191199200452026,
+     1.399682465679653
+    ],
+    "se": 0.14405767508283174,
+    "n_boot": 2000
+   },
+   "n_pairs": 87,
+   "n_pairs_model": 91,
+   "n_pairs_human": 87,
+   "degenerate_model": 0,
+   "degenerate_human": 4,
+   "degenerate_share_model": 0.0,
+   "alpha_median_model": 0.7407725932196703,
+   "beta_median_model": 0.3877115483133845,
+   "alpha_median_human": 1.0470347565146405,
+   "beta_median_human": 1.0521572605750287,
+   "absdiff_model": {
+    "point": 0.5608058571766936,
+    "ci": [
+     0.5081918198624223,
+     0.8439937516218476
+    ],
+    "se": 0.08703119890073724,
+    "n_boot": 2000
+   },
+   "absdiff_human": {
+    "point": 0.5167289776047617,
+    "ci": [
+     0.440097391891002,
+     0.9906970256988147
+    ],
+    "se": 0.14659705105466264,
+    "n_boot": 2000
+   },
+   "dominant_share_model": 0.7368016160265266,
+   "dominant_share_human": 0.623879344046249
+  },
+  "naive": {
+   "model_budget": {
+    "point": 1.1181397231598842,
+    "ci": [
+     1.062422173483499,
+     1.3876331458086089
+    ],
+    "se": 0.0796685550056802,
+    "n_boot": 2000
+   },
+   "human_budget": {
+    "point": 2.1472394495071043,
+    "ci": [
+     2.0838168275071345,
+     2.4188673643159087
+    ],
+    "se": 0.08581934226353001,
+    "n_boot": 2000
+   },
+   "gap_human_minus_model": {
+    "point": 0.9064190951979708,
+    "ci": [
+     0.7249245850620022,
+     1.299255275248339
+    ],
+    "se": 0.14587299813611226,
+    "n_boot": 2000
+   },
+   "n_pairs": 87,
+   "n_pairs_model": 91,
+   "n_pairs_human": 87,
+   "degenerate_model": 0,
+   "degenerate_human": 4,
+   "degenerate_share_model": 0.0,
+   "alpha_median_model": 0.7871302604999099,
+   "beta_median_model": 0.41792846673019235,
+   "alpha_median_human": 1.0463014028628246,
+   "beta_median_human": 1.044877673000514,
+   "absdiff_model": {
+    "point": 0.6437444441049867,
+    "ci": [
+     0.5736146538486717,
+     0.9920555355923184
+    ],
+    "se": 0.10505458690165134,
+    "n_boot": 2000
+   },
+   "absdiff_human": {
+    "point": 0.5121851572381821,
+    "ci": [
+     0.4414102546564117,
+     0.983720001361293
+    ],
+    "se": 0.14533272336475805,
+    "n_boot": 2000
+   },
+   "dominant_share_model": 0.785365588539345,
+   "dominant_share_human": 0.624601940021889
+  }
+ },
+ "inherited": {
+  "measured_model": {
+   "point": 0.9212078697111583,
+   "ci": [
+    0.8331300896513224,
+    1.0322636269998264
+   ],
+   "se": 0.04890017144867847,
+   "mde": 0.1369204800562997,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "measured_human": {
+   "point": 1.7433489927023669,
+   "ci": [
+    1.607085180718682,
+    1.8178228850253138
+   ],
+   "se": 0.05192864101348917,
+   "mde": 0.14540019483776967,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "measured_gap": {
+   "point": 0.8319441265313342,
+   "ci": [
+    0.6596141296143123,
+    0.9832877474010463
+   ],
+   "se": 0.08458760371672092,
+   "mde": 0.23684529040681854,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "_basis": "UNFILTERED, leave-3-out",
+  "_plant": "nested survey draws",
+  "deattenuated_model": {
+   "point": 1.0014209149931168,
+   "ci": [
+    0.8994851816038056,
+    1.13030304299123
+   ],
+   "se": 0.057046007039549616,
+   "mde": 0.1597288197107389,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated_human": {
+   "point": 1.83038859210581,
+   "ci": [
+    1.6699419388955599,
+    1.91467388285366
+   ],
+   "se": 0.06117494636514984,
+   "mde": 0.17128984982241954,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  },
+  "deattenuated_gap": {
+   "point": 0.8356710014637772,
+   "ci": [
+    0.6376927994003703,
+    1.0132481458555584
+   ],
+   "se": 0.09805105416751096,
+   "mde": 0.2745429516690307,
+   "n": 1223,
+   "n_stems": 22,
+   "excludes_zero": true
+  }
+ },
+ "verdict": {
+  "name": "CORROBORATED",
+  "stacked_gap": 0.9421308112288196,
+  "stacked_ci": [
+   0.8191199200452026,
+   1.399682465679653
+  ],
+  "inherited_gap": 0.8356710014637772,
+  "inherited_ci": [
+   0.6376927994003703,
+   1.0132481458555584
+  ],
+  "stacked_inside_inherited": true,
+  "inherited_inside_stacked": true,
+  "degenerate_share": 0.0
+ },
+ "split_comparison": {
+  "stacked_absdiff": 0.5608058571766936,
+  "stacked_absdiff_ci": [
+   0.5081918198624223,
+   0.8439937516218476
+  ],
+  "stacked_dominant_share": 0.7368016160265266,
+  "stacked_alpha": 0.7407725932196703,
+  "stacked_beta": 0.3877115483133845,
+  "inverted_absdiff": 1.0747679650584567,
+  "inverted_absdiff_ci": [
+   0.8433812219389697,
+   1.3151054029670142
+  ],
+  "inverted_alpha": 1.0260722096992452,
+  "inverted_beta": -0.048695755359211446,
+  "inverted_verdict": "COLLAPSE EARNED",
+  "intervals_overlap": true,
+  "_what": "the two estimators' de-attenuated splits side by side. The gap verdict above is about the SUM; agreement there is not agreement about the mechanism"
+ },
+ "shared_baseline_term": {
+  "gap_shift_vs_naive": 0.03571171603084877,
+  "_what": "how much the shared-baseline moments move the gap. This is concern 2's correlated-error term, as a number"
+ }
+}
