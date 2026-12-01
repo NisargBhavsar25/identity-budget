@@ -62,3 +62,8 @@ survey file. The failures need what is not included: two re-read raw
 generations (`test_endpoints_load`, `test_instrument_gate`), two need `modal`
 (`test_generation`, `test_readout_arm`), and one checks constants against the
 working repository's lab notebook (`test_human_density_axis`).
+
+## License
+
+The code is under the MIT License (`LICENSE`). The paper text and figures
+under `paper/` are under CC BY 4.0, as on arXiv.
