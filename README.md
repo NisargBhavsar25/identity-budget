@@ -5,6 +5,8 @@ behind the paper *Language models don't add up identities* (Nisarg Bhavsar),
 with the paper source. It is a filtered export of a working repository, cut
 down to what rebuilds the paper and what produced the results it reports.
 
+Paper: [arXiv:2612.01930](https://arxiv.org/abs/2612.01930)
+
 ## What is here
 
 - `src/idcollapse/`: the analysis library (geometry, contest, noise floors,
@@ -62,6 +64,19 @@ survey file. The failures need what is not included: two re-read raw
 generations (`test_endpoints_load`, `test_instrument_gate`), two need `modal`
 (`test_generation`, `test_readout_arm`), and one checks constants against the
 working repository's lab notebook (`test_human_density_axis`).
+
+## Citation
+
+    @misc{bhavsar2026identities,
+      title         = {Language models don't add up identities},
+      author        = {Bhavsar, Nisarg},
+      year          = {2026},
+      eprint        = {2612.01930},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.CL},
+      doi           = {10.48550/arXiv.2612.01930},
+      url           = {https://arxiv.org/abs/2612.01930}
+    }
 
 ## License
 

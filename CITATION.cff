@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Language models don't add up identities"
+authors:
+  - family-names: Bhavsar
+    given-names: Nisarg
+repository-code: "https://github.com/NisargBhavsar25/identity-budget"
+preferred-citation:
+  type: article
+  title: "Language models don't add up identities"
+  authors:
+    - family-names: Bhavsar
+      given-names: Nisarg
+  year: 2026
+  doi: "10.48550/arXiv.2612.01930"
+  url: "https://arxiv.org/abs/2612.01930"
